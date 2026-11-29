@@ -1,6 +1,6 @@
 # Screen patterns
 
-Read when a new functional screen's task matches one below: the owner-approved composition of the groups inside its panes ([ADR 0020](../../../docs/adr/0020-approved-functional-patterns-reach-skills-and-examples-before-the-gate.md) lets them ship). Each is a default, not a template: [page anatomy](page-anatomy.md) gives the layout and pane roles, [functional patterns](functional-patterns.md) the parts (rows, actions, overlays, states), and Core's docs the components. Under `composition: 'preserve'` a miss is an observation. Groups are in reading order.
+Read when a new functional screen's task matches one below: the owner-approved composition of the groups inside its panes. Each is a default, not a template: [page anatomy](page-anatomy.md) gives the layout and pane roles, [functional patterns](functional-patterns.md) the parts (rows, actions, overlays, states), and Core's docs the components. Under `composition: 'preserve'` a miss is an observation. Groups are in reading order.
 
 ## Set up one thing with sensible defaults (value-row form)
 
