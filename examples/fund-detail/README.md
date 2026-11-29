@@ -19,7 +19,7 @@ An example of pattern P14, an item page with a live chart: one fund's page, in [
 
 The range values, the facts and the sections under the chart follow the item: a stock page might show a day's range and volume instead of fees. The order (identity, figure, chart, range, then the rest) and the Inspector's role don't vary.
 
-The chart's colors are resolved by hand in [chart.css](chart.css): Neon's theme has no chart role yet, so they are not an approved color mapping.
+The chart's colors come from the theme's roles in [chart.css](chart.css): the line takes the positive, negative or muted role by the sign of the range's change, and the gridlines take the border role. Neon has no chart role yet, so these roles stand in.
 
 ## Verified
 
