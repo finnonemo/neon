@@ -83,6 +83,7 @@ async function assembleNeon() {
   await cp(join(root, 'examples/fund-detail'), join(app, 'src/app/fund-detail'), { recursive: true });
   await cp(join(root, 'examples/order-form'), join(app, 'src/app/order-form'), { recursive: true });
   await cp(join(root, 'examples/money-move'), join(app, 'src/app/money-move'), { recursive: true });
+  await cp(join(root, 'examples/screen-patterns'), join(app, 'src/app/screen-patterns'), { recursive: true });
   await cp(join(here, 'fixtures/neon/expansion'), join(app, 'src/app/expansion'), { recursive: true });
   await copyFile(join(here, 'fixtures/shared/data.ts'), join(app, 'src/app/shared/data.ts'));
   const mainPath = join(app, 'src/main.tsx');
