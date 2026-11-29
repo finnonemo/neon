@@ -8,7 +8,7 @@ Simple layout. A title and one line of help, with a way to save a draft in the t
 
 ## Finish a task with a real sequence (stepped form)
 
-Simple layout. Progress steps first. One heading per step, which takes focus when the step changes. A choice shows what it brings under it. Fields in groups. The last step is a review whose rows each go back to their step, with the answers kept. Back and continue in the dock.
+Simple layout. Progress steps first. One heading per step, which takes focus when the step changes. A choice shows what it brings under it. Fields in groups. The last step is a review whose rows each go back to their step, with the answers kept. Back and continue in the dock. The reviewed [screen patterns](../../../examples/screen-patterns/README.md) example runs it (`?p=P2`).
 
 ## Enter much related information (long form)
 
@@ -20,11 +20,11 @@ Content layout. A segmented control first when the form has kinds. Rows that car
 
 ## Find one record and read it (filtered list and detail)
 
-Detailed layout. List: tabs with counts; menu filters and search in one row that stays in view; the result count; rows grouped by period, with a tag only on an exception. Detail: the figure and status first, the record's identity with a copy action, an alert with its action when something needs one, a band of figures, then tabs over its history (vertical progress with times), its line items (which open), a chart marked at the record's moment and its documents. On narrow a tap on the row opens the record; nothing else repeats that.
+Detailed layout. List: tabs with counts; menu filters and search in one row that stays in view; the result count; rows grouped by period, with a tag only on an exception. Detail: the figure and status first, the record's identity with a copy action, an alert with its action when something needs one, a band of figures, then tabs over its history (vertical progress with times), its line items (which open), a chart marked at the record's moment and its documents. On narrow a tap on the row opens the record; nothing else repeats that. The reviewed [screen patterns](../../../examples/screen-patterns/README.md) example runs it (`?p=P5`).
 
 ## Act on records one by one or in bulk (work queue)
 
-Simple layout. An alert with its action first when the queue needs attention. Status with counts and search in one row that stays in view. Rows show the time left or progress and one secondary action. Selecting several swaps in a selection bar of its own, with the bulk action and a count; a bulk action that cannot be undone asks for confirmation.
+Simple layout. An alert with its action first when the queue needs attention. Status with counts and search in one row that stays in view. Rows show the time left or progress and one secondary action. Selecting several swaps in a selection bar of its own, with the bulk action and a count; a bulk action that cannot be undone asks for confirmation. The reviewed [screen patterns](../../../examples/screen-patterns/README.md) example runs it (`?p=P6`).
 
 ## See where things stand (overview of figures)
 
@@ -44,7 +44,7 @@ A sheet or dialog keeps its heading and actions fixed while its content scrolls.
 
 ## Choose among many things worth seeing (browsing)
 
-Content layout. A segmented control and a category row first. Shelves, each with arrows that reach its ends and a way to the full set. Tiles that carry a small line chart and a follow toggle. An editorial block beside its links. The Inspector holds sort, switches and filter chips; any of them turns the shelves into one grid.
+Content layout. A segmented control and a category row first. Shelves, each with arrows that reach its ends and a way to the full set. Tiles that carry a small line chart and a follow toggle. An editorial block beside its links. The Inspector holds sort, switches and filter chips; any of them turns the shelves into one grid. The reviewed [screen patterns](../../../examples/screen-patterns/README.md) example runs it (`?p=P12`).
 
 ## Finance pages
 

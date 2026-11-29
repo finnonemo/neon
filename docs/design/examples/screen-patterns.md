@@ -35,4 +35,8 @@ npm test --prefix evals/templates -- --target neon neon-a11y.spec.mjs --grep scr
 
 ## Review
 
-Composition and interaction approved on 2026-11-24 as drafts (the register's Second drafts). The move changed links and chart colors only; the owner confirms the moved captures before a skill links this example. Not approved: typography, color mapping, copy and sample facts.
+Composition and interaction approved on 2026-11-24 as drafts (the register's Second drafts). The move changed links and chart colors only; the owner confirmed the moved captures on 2026-11-29 ("Confirm captures"). Not approved: typography, color mapping, copy and sample facts.
+
+## Used by
+
+- [Screen patterns](../../../skills/neon-audit/references/screen-patterns.md) links the shipped README.
