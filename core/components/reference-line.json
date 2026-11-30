@@ -1,0 +1,47 @@
+{
+"component": "Reference line",
+"sets": [
+{
+  "name": "Reference line",
+  "axes": [],
+  "exclude": [],
+  "properties": [
+    {
+      "name": "Label",
+      "type": "TEXT",
+      "default": "Target"
+    },
+    {
+      "name": "Show label",
+      "type": "BOOLEAN",
+      "default": true
+    }
+  ],
+  "variables": {
+    "Reference line/Container/Default/Gap vertical": 4,
+    "Reference line/Item/Default/Stroke weight": 2,
+    "Reference line/Label/Default/Padding right": 4,
+    "Reference line/Label/Default/Type token": "$caption1",
+    "Reference line/Label/Default/Type emphasis": "Regular",
+    "Reference line/Label/Default/Align horizontal": "Right",
+    "Reference line/Label/Default/Align vertical": "Top",
+    "Reference line/Label/Default/Decoration": "-"
+  },
+  "bindings": [
+    {"layer":"Container","property":"layoutSizingHorizontal","when":"","value":"FILL","literal":true},
+    {"layer":"Container","property":"layoutSizingVertical","when":"","value":"HUG","literal":true},
+    {"layer":"Container","property":"itemSpacing","when":"","value":"Components/Reference line/Container/Default/Gap vertical"},
+    {"layer":"Container","property":"paddingTop","when":"","value":"31","literal":true},
+    {"layer":"Container / Label row","property":"layoutSizingHorizontal","when":"","value":"FILL","literal":true},
+    {"layer":"Container / Label row","property":"layoutSizingVertical","when":"","value":"HUG","literal":true},
+    {"layer":"Container / Label row","property":"paddingRight","when":"","value":"Components/Reference line/Label/Default/Padding right"},
+    {"layer":"Container / Label row / Label","property":"layoutSizingHorizontal","when":"","value":"FILL","literal":true},
+    {"layer":"Container / Label row / Label","property":"layoutSizingVertical","when":"","value":"HUG","literal":true},
+    {"layer":"Container / Label row / Label","property":"fills.0","when":"","value":"Theme/Text/text-secondary"},
+    {"layer":"Container / Line","property":"layoutSizingHorizontal","when":"","value":"FILL","literal":true},
+    {"layer":"Container / Line","property":"strokeWeight","when":"","value":"Components/Reference line/Item/Default/Stroke weight"},
+    {"layer":"Container / Line","property":"strokes.0","when":"","value":"Chart/chart-axis"}
+  ]
+}
+]
+}

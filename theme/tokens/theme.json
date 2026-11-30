@@ -329,7 +329,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-success border": {
+      "support-success-border": {
         "value": "{Green.10}",
         "type": "color",
         "prefix": "color"
@@ -339,7 +339,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-warning border": {
+      "support-warning-border": {
         "value": "{Orange.5}",
         "type": "color",
         "prefix": "color"
@@ -349,7 +349,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-error border": {
+      "support-error-border": {
         "value": "{Red.5}",
         "type": "color",
         "prefix": "color"
@@ -359,7 +359,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-info border": {
+      "support-info-border": {
         "value": "{Indigo.5}",
         "type": "color",
         "prefix": "color"
@@ -369,7 +369,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-caution-major border": {
+      "support-caution-major-border": {
         "value": "{Navy.8}",
         "type": "color",
         "prefix": "color"
@@ -379,7 +379,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-caution-minor border": {
+      "support-caution-minor-border": {
         "value": "{Navy.3}",
         "type": "color",
         "prefix": "color"
@@ -406,7 +406,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "link-visted": {
+      "link-visited": {
         "value": "{Violet.100}",
         "type": "color",
         "prefix": "color"
@@ -2251,7 +2251,7 @@
         }
       }
     },
-    "Chart": {
+    "Domain": {
       "Asset allocation": {
         "equity": {
           "value": "{Orange.100}",
@@ -2471,6 +2471,77 @@
             "type": "color",
             "prefix": "color"
           }
+        }
+      }
+    },
+    "Risk": {
+      "Suitability": {
+        "suitability-01": {
+          "value": "{Green.145}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-02": {
+          "value": "{Green.115}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-03": {
+          "value": "{Yellow.130}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-04": {
+          "value": "{Orange.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-05": {
+          "value": "{Red.130}",
+          "type": "color",
+          "prefix": "color"
+        }
+      },
+      "Fund": {
+        "fund-risk-01": {
+          "value": "{Green.170}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-02": {
+          "value": "{Green.150}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-03": {
+          "value": "{Green.130}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-04": {
+          "value": "{Green.115}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-05": {
+          "value": "{Yellow.130}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-06": {
+          "value": "{Red.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-07": {
+          "value": "{Red.130}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-08": {
+          "value": "{Red.155}",
+          "type": "color",
+          "prefix": "color"
         }
       }
     }
@@ -2805,7 +2876,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-success border": {
+      "support-success-border": {
         "value": "{Green.15A}",
         "type": "color",
         "prefix": "color"
@@ -2815,7 +2886,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-warning border": {
+      "support-warning-border": {
         "value": "{Orange.15A}",
         "type": "color",
         "prefix": "color"
@@ -2825,7 +2896,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-error border": {
+      "support-error-border": {
         "value": "{Red.15A}",
         "type": "color",
         "prefix": "color"
@@ -2835,7 +2906,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-info border": {
+      "support-info-border": {
         "value": "{Indigo.25A}",
         "type": "color",
         "prefix": "color"
@@ -2845,7 +2916,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-caution-major border": {
+      "support-caution-major-border": {
         "value": "{Light Grey.15A}",
         "type": "color",
         "prefix": "color"
@@ -2855,7 +2926,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-caution-minor border": {
+      "support-caution-minor-border": {
         "value": "{Light Grey.8A}",
         "type": "color",
         "prefix": "color"
@@ -2882,7 +2953,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "link-visted": {
+      "link-visited": {
         "value": "{Purple.75}",
         "type": "color",
         "prefix": "color"
@@ -4727,7 +4798,7 @@
         }
       }
     },
-    "Chart": {
+    "Domain": {
       "Asset allocation": {
         "equity": {
           "value": "{Orange.100}",
@@ -4947,6 +5018,77 @@
             "type": "color",
             "prefix": "color"
           }
+        }
+      }
+    },
+    "Risk": {
+      "Suitability": {
+        "suitability-01": {
+          "value": "{Green.130}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-02": {
+          "value": "{Green.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-03": {
+          "value": "{Yellow.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-04": {
+          "value": "{Orange.75}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-05": {
+          "value": "{Red.100}",
+          "type": "color",
+          "prefix": "color"
+        }
+      },
+      "Fund": {
+        "fund-risk-01": {
+          "value": "{Green.145}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-02": {
+          "value": "{Green.125}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-03": {
+          "value": "{Green.105}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-04": {
+          "value": "{Green.50}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-05": {
+          "value": "{Yellow.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-06": {
+          "value": "{Red.50}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-07": {
+          "value": "{Red.80}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-08": {
+          "value": "{Red.125}",
+          "type": "color",
+          "prefix": "color"
         }
       }
     }

@@ -13,9 +13,9 @@ Allocation bar (variant root)    Fill × Hug, no fill, no padding
    └─ Legend (Inline)            HORIZONTAL wrap, gap 16 × 8, Fill × Hug; `Legend item` instances; shown when Legend=Inline
 
 _Allocation segment              Fill × Fill (grow = its share), min width 4, radius 4 (Bar/<Size>/Radius, bound by hand: Slot content), 60% smoothing, fill Chart/chart-categorical-NN or chart-other by `Series`
-Legend item (set, Series)       Hug × Hug
+Legend item (set, Series, Mark)  Hug × Hug
 └─ Container                     HORIZONTAL, gap 8 (Legend item/Container/Default/Gap horizontal), Hug × Hug
-   ├─ Icon                       `square-small`, fill Categorical/Full/NN or Chart/chart-other by `Series`
+   ├─ Icon                       `square-small` · `minus` by `Mark`; fill by `Series`: Square Categorical/Full/NN, Line Chart/chart-line-NN, Other Chart/chart-other
    └─ Label text                 Body, one line, Text/text-primary; TEXT `Label`, BOOLEAN `Show label`
 ```
 
@@ -31,9 +31,9 @@ Legend item (set, Series)       Hug × Hug
 | `Size` | Medium · Small | the bar's height, 16 · 8 |
 | `State` | Data · Empty · Skeleton | Data: segments. Empty: the bare track, as Port's `Value = False`. Skeleton: the track pulses, no legend |
 
-`_Allocation segment`: `Series` = 01 · 02 · 03 · 04 · 05 · 06 · 07 · 08 · Other (9). `Legend item`: the same `Series` (9 variants), with the properties `Label` (TEXT) and `Show label` (BOOLEAN, on).
+`_Allocation segment`: `Series` = 01 · 02 · 03 · 04 · 05 · 06 · 07 · 08 · Other (9). `Legend item`: `Series` = 01 … 10 · Other and `Mark` = Square · Line (11 × 2 = 22 variants), with the properties `Label` (TEXT) and `Show label` (BOOLEAN, on).
 
-Properties: none on the bar; the segments and legend rows are content (Slots). 3 × 2 × 3 = **18 variants** on the bar, 9 on each Item. The domain colours (`Chart/Asset allocation/equity`, …) are not an axis: a fill override bound to the domain token, the recipe List item's legend row already uses ([R1](list-item.md)), so one set serves every domain set without a `Domain` axis that grows with each new set.
+Properties: none on the bar; the segments and legend rows are content (Slots). 3 × 2 × 3 = **18 variants** on the bar, 9 on `_Allocation segment` and 22 on `Legend item`. The domain colours (`Domain/Asset allocation/equity`, …) are not an axis: a fill override bound to the domain token, the recipe List item's legend row already uses ([R1](list-item.md)), so one set serves every domain set without a `Domain` axis that grows with each new set.
 
 ## Component variables and Theme tokens
 
@@ -50,7 +50,7 @@ Properties: none on the bar; the segments and legend rows are content (Slots). 3
 
 Templates: `Components/Allocation bar/<Group>/{{Size=*}}/<Property>`. Every value aliases a Scale step, or is `None`.
 
-`Theme`: no Component-scoped token. Every colour is a Core `Chart/*` token, so the file has no colour collection:
+`Theme`: no Component-scoped token. Every colour is an Extension `Chart/*` or Core `Domain/*` token, so the file has no colour collection:
 
 | Theme token | Light | Dark | Paired with |
 | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ The grow is an app behaviour, not a Figma variant. The Skeleton's own shimmer is
 
 - Both modes, Light and its Dark twin, with Thai copy (Localisation); the Focus ring does not apply.
 - **Port's allocation case** (`Asset Detail Chart`): a two-part bar, the asset value (`มูลค่าสินทรัพย์`, `Series 01`) and the cash in the account (`มูลค่าเงินสดในบัญชี`, `Other`), with the List legend and the amounts `250,000.00 ฿` and `50,000.00 ฿`, then `Empty` (`0.00 ฿`) and the `-- ฿` error legend. Port's two product hues (purple, blue) are not chart colours: a Pattern may wrap the bar for one product, but the bar takes the Chart palette (Q5).
-- **An asset allocation**: six parts from `Chart/Asset allocation/*` (หุ้น · ตราสารหนี้ · ทองคำ · เงินสด · พันธบัตรรัฐบาล · อื่นๆ) over the Inline legend, then the same bar over the List legend with percentages summing to 100.00.
+- **An asset allocation**: six parts from `Domain/Asset allocation/*` (หุ้น · ตราสารหนี้ · ทองคำ · เงินสด · พันธบัตรรัฐบาล · อื่นๆ) over the Inline legend, then the same bar over the List legend with percentages summing to 100.00.
 - Use it for a whole split into 2–9 parts. Fold a ninth and later part into `Other`. Don't use it for one progress amount ([Progress bar](progress-bar.md)), a trend (line chart) or a ring (Donut).
 - Segments are set by share. Re-weight by setting each segment's Fill share (Q3).
 - **Placement**: part of the page component, in its scrolling content under the Toolbar - Top, with the 16 inset on a phone; never in the Button dock, a Toolbar or pinned. A title or value sits above it as host content (HIG: descriptive text as a headline). Its legend is inside it (`Inline` or `List`) or the host labels it (`None`, Small); the List legend's rows stay flat on the host surface. Inside a Tile it takes the Tile's inner width; at Regular width, the content column's width (open call D3).
@@ -120,7 +120,7 @@ Samples on Usage, eight in Light and their Dark twins (`twin-check.js` clean, 8 
 | Port's allocation | `List · Medium · Data` | `มูลค่าสินทรัพย์` `250,000.00 ฿` (`chart-categorical-01`, share 250), `มูลค่าเงินสดในบัญชี` `50,000.00 ฿` (`chart-other`, share 50) |
 | Port's empty | same | Segments slot left empty (the bare track), rows `0.00 ฿` |
 | Port's error | same | Segments slot left empty, rows `-- ฿` |
-| Asset allocation, Inline | `Inline · Medium · Data` | six parts from `Chart/Asset allocation/*`: หุ้น 35 · ตราสารหนี้ 25 · ทองคำ 15 · เงินสด 10 · พันธบัตรรัฐบาล 10 · อื่นๆ 5 |
+| Asset allocation, Inline | `Inline · Medium · Data` | six parts from `Domain/Asset allocation/*`: หุ้น 35 · ตราสารหนี้ 25 · ทองคำ 15 · เงินสด 10 · พันธบัตรรัฐบาล 10 · อื่นๆ 5 |
 | Asset allocation, List | `List · Medium · Data` | the same parts, rows in percent (35.00 … 5.00, sum 100.00) |
 | Loading | `List · Medium · Skeleton` | the bare track in the skeleton colour, no legend |
 | Host-labelled | `None · Small · Data` | three parts, an 8-high bar, no legend |

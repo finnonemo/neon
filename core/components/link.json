@@ -120,7 +120,7 @@
     {"layer":"Container / Link","property":"fills.0","when":"{{Style=Primary}}{{State=Enabled, Hover, Focus}}{{Size=*}}","value":"Theme/Text/text-primary"},
     {"layer":"Container / Link","property":"fills.0","when":"{{Style=Primary}}{{State=Active}}{{Size=*}}","value":"Theme/Text/text-primary"},
     {"layer":"Container / Link","property":"fills.0","when":"{{Style=Highlight}}{{State=Active}}{{Size=*}}","value":"Theme/Link/link-primary-hover"},
-    {"layer":"Container / Link","property":"fills.0","when":"{{Style=*}}{{State=Visited}}{{Size=*}}","value":"Theme/Link/link-visted"},
+    {"layer":"Container / Link","property":"fills.0","when":"{{Style=*}}{{State=Visited}}{{Size=*}}","value":"Theme/Link/link-visited"},
     {"layer":"Container / Link","property":"fills.0","when":"{{Style=*}}{{State=Disabled}}{{Size=*}}","value":"Theme/Text/text-disabled"},
     {"layer":"Container / Trailing Icon","property":"textStyleId","when":"{{Style=*}}{{State=*}}{{Size=Large}}","value":"fa-sharp fa-solid/Large"},
     {"layer":"Container / Trailing Icon","property":"textStyleId","when":"{{Style=*}}{{State=*}}{{Size=Medium}}","value":"fa-sharp fa-solid/Medium"},
@@ -130,7 +130,7 @@
     {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=Primary}}{{State=Enabled, Hover, Focus}}{{Size=*}}","value":"Theme/Text/text-primary"},
     {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=Primary}}{{State=Active}}{{Size=*}}","value":"Theme/Text/text-primary"},
     {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=Highlight}}{{State=Active}}{{Size=*}}","value":"Theme/Link/link-primary-hover"},
-    {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=*}}{{State=Visited}}{{Size=*}}","value":"Theme/Link/link-visted"},
+    {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=*}}{{State=Visited}}{{Size=*}}","value":"Theme/Link/link-visited"},
     {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=*}}{{State=Disabled}}{{Size=*}}","value":"Theme/Text/text-disabled"}
   ]
 }

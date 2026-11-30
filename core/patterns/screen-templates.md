@@ -9,12 +9,13 @@ Every template has the same tree. An Area that a breakpoint doesn't use is hidde
 ```
 <Device or breakpoint>            frame, the screen size
 └─ Screen                         HORIZONTAL
-   ├─ Sidebar View                spacer: the width Navigation's Sidebar draws over
+   ├─ Sidebar View                spacer: the width the Sidebar draws over
    ├─ Content View                the main column
    │  └─ Content  ▸ Toolbar · Content Area · Bottom Navigation (a 96-high spacer)
    ├─ Inspector View              the detail column
    │  └─ Inspector ▸ Toolbar · Content Area
-   └─ Navigation                  absolute, over Screen: Bottom, Sidebar, Top or Rail by mode
+   ├─ Compact navigation          absolute, over Screen, shown by `Tab Bar/Show` (SM): the Tab Bar, Layout=Bottom
+   └─ Regular navigation          absolute, over Screen, shown by `Sidebar/Show` (MD and wider): the Sidebar
 ```
 
 | Area | Holds | Filled by |
@@ -26,6 +27,8 @@ Every template has the same tree. An Area that a breakpoint doesn't use is hidde
 | Content ▸ Bottom Navigation | room for the tab bar at Compact width (a spacer, Fill × 96, no fill) |  |
 | Inspector ▸ Toolbar | title and actions of the detail column | Toolbar - Top |
 | Inspector ▸ Content Area | **a second page component**: the detail of what Content lists |  |
+| Compact navigation | the tab bar at Compact width |  |
+| Regular navigation | the Sidebar at Regular width |  |
 
 ## Width class
 

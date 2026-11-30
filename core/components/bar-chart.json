@@ -16,6 +16,7 @@
       "name": "State",
       "values": [
         "Data",
+        "Scrubbing",
         "Empty",
         "Skeleton"
       ]
@@ -43,8 +44,23 @@
       "default": false
     },
     {
+      "name": "Reference line",
+      "type": "BOOLEAN",
+      "default": false
+    },
+    {
       "name": "Bars",
       "type": "SLOT"
+    },
+    {
+      "name": "Readout label",
+      "type": "TEXT",
+      "default": "Apr"
+    },
+    {
+      "name": "Readout value",
+      "type": "TEXT",
+      "default": "12,400 THB"
     },
     {
       "name": "Empty text",
@@ -100,6 +116,7 @@
   "variables": {
     "Bar chart/Container/Medium/Gap vertical": 12,
     "Bar chart/Content/Medium/Plot height": 160,
+    "Bar chart/Content/Medium/Readout height": 40,
     "Bar chart/Content/Medium/Gap horizontal": 8,
     "Bar chart/Content/Medium/Gap vertical": 4,
     "Bar chart/Item/Medium/Gap horizontal": 8,
@@ -107,11 +124,22 @@
     "Bar chart/Legend/Medium/Gap vertical": 8,
     "Bar chart/Container/Small/Gap vertical": 8,
     "Bar chart/Content/Small/Plot height": 96,
+    "Bar chart/Content/Small/Readout height": 32,
     "Bar chart/Content/Small/Gap horizontal": 8,
     "Bar chart/Content/Small/Gap vertical": 4,
     "Bar chart/Item/Small/Gap horizontal": 4,
     "Bar chart/Legend/Small/Gap horizontal": 16,
     "Bar chart/Legend/Small/Gap vertical": 8,
+    "Bar chart/Label/Readout label/Type token": "$footnote",
+    "Bar chart/Label/Readout label/Type emphasis": "Regular",
+    "Bar chart/Label/Readout label/Align horizontal": "Left",
+    "Bar chart/Label/Readout label/Align vertical": "Top",
+    "Bar chart/Label/Readout label/Decoration": "-",
+    "Bar chart/Label/Readout value/Type token": "$headline",
+    "Bar chart/Label/Readout value/Type emphasis": "Strong",
+    "Bar chart/Label/Readout value/Align horizontal": "Left",
+    "Bar chart/Label/Readout value/Align vertical": "Top",
+    "Bar chart/Label/Readout value/Decoration": "-",
     "Bar chart/Label/Axis/Type token": "$caption1",
     "Bar chart/Label/Axis/Type emphasis": "Regular",
     "Bar chart/Label/Axis/Align horizontal": "Center",
@@ -127,6 +155,13 @@
     {"layer":"Container","property":"layoutSizingHorizontal","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"FILL","literal":true},
     {"layer":"Container","property":"layoutSizingVertical","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"HUG","literal":true},
     {"layer":"Container","property":"itemSpacing","when":"{{Size=*}}","value":"Components/Bar chart/Container/{{Size=*}}/Gap vertical"},
+    {"layer":"Container / Readout","property":"layoutSizingHorizontal","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Readout","property":"layoutSizingVertical","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"FIXED","literal":true},
+    {"layer":"Container / Readout","property":"height","when":"{{Size=*}}","value":"Components/Bar chart/Content/{{Size=*}}/Readout height"},
+    {"layer":"Container / Readout / Label","property":"visible","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"false","literal":true},
+    {"layer":"Container / Readout / Label","property":"visible","when":"{{State=Scrubbing}}","value":"true","literal":true},
+    {"layer":"Container / Readout / Value","property":"visible","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"false","literal":true},
+    {"layer":"Container / Readout / Value","property":"visible","when":"{{State=Scrubbing}}","value":"true","literal":true},
     {"layer":"Container / Chart","property":"layoutSizingHorizontal","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"FILL","literal":true},
     {"layer":"Container / Chart","property":"layoutSizingVertical","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"HUG","literal":true},
     {"layer":"Container / Chart","property":"itemSpacing","when":"{{Size=*}}","value":"Components/Bar chart/Content/{{Size=*}}/Gap horizontal"},
@@ -155,7 +190,7 @@
     {"layer":"Container / Chart / Plot column / Plot / Gridlines / Base","property":"fills.0","when":"{{Type=!Gain/loss}}","value":"Chart/chart-axis"},
     {"layer":"Container / Chart / Plot column / Plot / Gridlines / Base","property":"strokes.0","when":"{{Type=Gain/loss}}","value":"Chart/chart-gridline"},
     {"layer":"Container / Chart / Plot column / Plot / Bars","property":"visible","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"false","literal":true},
-    {"layer":"Container / Chart / Plot column / Plot / Bars","property":"visible","when":"{{State=Data}}","value":"true","literal":true},
+    {"layer":"Container / Chart / Plot column / Plot / Bars","property":"visible","when":"{{State=Data, Scrubbing}}","value":"true","literal":true},
     {"layer":"Container / Chart / Plot column / Plot / Bars","property":"layoutSizingHorizontal","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"FILL","literal":true},
     {"layer":"Container / Chart / Plot column / Plot / Bars","property":"layoutSizingVertical","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"FILL","literal":true},
     {"layer":"Container / Chart / Plot column / Plot / Bars","property":"itemSpacing","when":"{{Size=*}}","value":"Components/Bar chart/Item/{{Size=*}}/Gap horizontal"},
@@ -385,6 +420,12 @@
     {"layer":"Container / Chart / Plot column / Plot / Bars / Column 6 / Above / Segment 1","property":"height","when":"{{Type=Stacked}}{{Size=Small}}","value":"46","literal":true},
     {"layer":"Container / Chart / Plot column / Plot / Bars / Column 6 / Below / Loss","property":"visible","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"false","literal":true},
     {"layer":"Container / Chart / Plot column / Plot / Bars / Column 6 / Below / Loss","property":"fills.0","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"Chart/chart-negative"},
+    {"layer":"Container / Chart / Plot column / Plot / Reference line","property":"visible","when":"{{State=Empty, Skeleton}}","value":"false","literal":true},
+    {"layer":"Container / Chart / Plot column / Plot / Reference line","property":"isExposedInstance","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"true","literal":true},
+    {"layer":"Container / Chart / Plot column / Plot / Reference line / Container","property":"paddingTop","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"31","literal":true},
+    {"layer":"Container / Chart / Plot column / Plot / Reference line / Container","property":"paddingTop","when":"{{Size=Small}}","value":"10","literal":true},
+    {"layer":"Container / Chart / Plot column / Plot / _Scrubber","property":"visible","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"false","literal":true},
+    {"layer":"Container / Chart / Plot column / Plot / _Scrubber","property":"visible","when":"{{State=Scrubbing}}","value":"true","literal":true},
     {"layer":"Container / Chart / Plot column / Plot / Empty text","property":"visible","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"false","literal":true},
     {"layer":"Container / Chart / Plot column / Plot / Empty text","property":"visible","when":"{{State=Empty}}","value":"true","literal":true},
     {"layer":"Container / Chart / Plot column / X axis","property":"visible","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"true","literal":true},
@@ -399,7 +440,7 @@
     {"layer":"Container / Chart / Plot column / X axis / X label 5","property":"layoutSizingHorizontal","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"FILL","literal":true},
     {"layer":"Container / Chart / Plot column / X axis / X label 6","property":"layoutSizingHorizontal","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"FILL","literal":true},
     {"layer":"Container / Legend","property":"visible","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"false","literal":true},
-    {"layer":"Container / Legend","property":"visible","when":"{{Legend=Inline}}{{State=Data, Empty}}","value":"true","literal":true},
+    {"layer":"Container / Legend","property":"visible","when":"{{Legend=Inline}}{{State=Data, Scrubbing, Empty}}","value":"true","literal":true},
     {"layer":"Container / Legend","property":"layoutSizingHorizontal","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"FILL","literal":true},
     {"layer":"Container / Legend","property":"layoutSizingVertical","when":"{{Type=*}}{{State=*}}{{Size=*}}{{Legend=*}}","value":"HUG","literal":true},
     {"layer":"Container / Legend","property":"itemSpacing","when":"{{Size=*}}","value":"Components/Bar chart/Legend/{{Size=*}}/Gap horizontal"}

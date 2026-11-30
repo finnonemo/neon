@@ -29,11 +29,6 @@
   "exclude": [],
   "properties": [
     {
-      "name": "Show Previous",
-      "type": "BOOLEAN",
-      "default": true
-    },
-    {
       "name": "Pages",
       "type": "SLOT"
     },
@@ -101,7 +96,7 @@
     {"layer":"Container / Previous","property":"componentProperties.Type","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"Default","literal":true},
     {"layer":"Container / Previous","property":"componentProperties.Size","when":"{{Size=Medium}}","value":"Medium","literal":true},
     {"layer":"Container / Previous","property":"componentProperties.Size","when":"{{Size=Small}}","value":"Small","literal":true},
-    {"layer":"Container / Previous","property":"componentProperties.State","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"Enabled","literal":true},
+    {"layer":"Container / Previous","property":"componentProperties.State","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"Disabled","literal":true},
     {"layer":"Container / Pages","property":"visible","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"false","literal":true},
     {"layer":"Container / Pages","property":"visible","when":"{{Type=Numbered}}{{State=Default}}","value":"true","literal":true},
     {"layer":"Container / Pages / Item 1","property":"componentProperties.Size","when":"{{Size=Medium}}","value":"Medium","literal":true},
@@ -178,9 +173,7 @@
     {"layer":"Container / Nav / Previous button","property":"componentProperties.Type","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"Default","literal":true},
     {"layer":"Container / Nav / Previous button","property":"componentProperties.Size","when":"{{Size=Medium}}","value":"Medium","literal":true},
     {"layer":"Container / Nav / Previous button","property":"componentProperties.Size","when":"{{Size=Small}}","value":"Small","literal":true},
-    {"layer":"Container / Nav / Previous button","property":"componentProperties.State","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"Enabled","literal":true},
-    {"layer":"Container / Nav / Previous button","property":"componentProperties.Leading Icon","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"false","literal":true},
-    {"layer":"Container / Nav / Previous button","property":"componentProperties.Trailing Icon","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Nav / Previous button","property":"componentProperties.State","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"Disabled","literal":true},
     {"layer":"Container / Nav / Next button","property":"visible","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"false","literal":true},
     {"layer":"Container / Nav / Next button","property":"visible","when":"{{Type=Overflow}}{{State=Default}}","value":"true","literal":true},
     {"layer":"Container / Nav / Next button","property":"componentProperties.Hierarchy","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"Tertiary","literal":true},
@@ -188,8 +181,6 @@
     {"layer":"Container / Nav / Next button","property":"componentProperties.Size","when":"{{Size=Medium}}","value":"Medium","literal":true},
     {"layer":"Container / Nav / Next button","property":"componentProperties.Size","when":"{{Size=Small}}","value":"Small","literal":true},
     {"layer":"Container / Nav / Next button","property":"componentProperties.State","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"Enabled","literal":true},
-    {"layer":"Container / Nav / Next button","property":"componentProperties.Leading Icon","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"false","literal":true},
-    {"layer":"Container / Nav / Next button","property":"componentProperties.Trailing Icon","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"false","literal":true},
     {"layer":"Container / Skeleton","property":"visible","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"false","literal":true},
     {"layer":"Container / Skeleton","property":"visible","when":"{{State=Skeleton}}","value":"true","literal":true},
     {"layer":"Container / Skeleton / Bar start","property":"fills.0","when":"{{Type=*}}{{Size=*}}{{State=*}}","value":"Theme/Skeleton/skeleton-background"},
@@ -299,7 +290,9 @@
     {"layer":"Container","property":"fills.0","when":"{{Selected=False}}{{State=Enabled, Focus, Disabled}}","value":"Theme/Transparent"},
     {"layer":"Container","property":"fills.0","when":"{{Selected=False}}{{State=Hover}}","value":"Theme/Layer/layer-hover-01"},
     {"layer":"Container","property":"fills.0","when":"{{Selected=False}}{{State=Pressed}}","value":"Theme/Layer/layer-active-01"},
-    {"layer":"Container","property":"fills.0","when":"{{Selected=True}}{{State=Enabled, Hover, Pressed, Focus}}","value":"Theme/Background/background-inverse"},
+    {"layer":"Container","property":"fills.0","when":"{{Selected=True}}{{State=Enabled, Focus}}","value":"Theme/Button/button-secondary"},
+    {"layer":"Container","property":"fills.0","when":"{{Selected=True}}{{State=Hover}}","value":"Theme/Button/button-secondary-hover"},
+    {"layer":"Container","property":"fills.0","when":"{{Selected=True}}{{State=Pressed}}","value":"Theme/Button/button-secondary-active"},
     {"layer":"Container","property":"fills.0","when":"{{Selected=True}}{{State=Disabled}}","value":"Theme/Layer/layer-active-01"},
     {"layer":"Container","property":"strokes.0","when":"{{State=!Focus}}","value":"none","literal":true},
     {"layer":"Container","property":"strokes.0","when":"{{State=Focus}}","value":"Theme/Focus/focus"},
@@ -309,8 +302,7 @@
     {"layer":"Container / Label","property":"textStyleId","when":"{{Size=Small}}","value":"Body/Subheadline"},
     {"layer":"Container / Label","property":"explicitMode.Type Emphasis","when":"{{Kind=*}}{{Selected=*}}{{State=*}}{{Size=*}}","value":"none","literal":true},
     {"layer":"Container / Label","property":"explicitMode.Type Emphasis","when":"{{Selected=True}}","value":"Strong","literal":true},
-    {"layer":"Container / Label","property":"fills.0","when":"{{Selected=False}}{{State=!Disabled}}","value":"Theme/Text/text-primary"},
-    {"layer":"Container / Label","property":"fills.0","when":"{{Selected=True}}{{State=!Disabled}}","value":"Theme/Text/text-inverse"},
+    {"layer":"Container / Label","property":"fills.0","when":"{{State=!Disabled}}","value":"Theme/Text/text-primary"},
     {"layer":"Container / Label","property":"fills.0","when":"{{State=Disabled}}","value":"Theme/Text/text-disabled"},
     {"layer":"Container / Label","property":"textAutoResize","when":"{{Kind=*}}{{Selected=*}}{{State=*}}{{Size=*}}","value":"WIDTH_AND_HEIGHT","literal":true},
     {"layer":"Container / Icon","property":"visible","when":"{{Kind=*}}{{Selected=*}}{{State=*}}{{Size=*}}","value":"false","literal":true},
@@ -318,8 +310,7 @@
     {"layer":"Container / Icon","property":"characters","when":"{{Kind=*}}{{Selected=*}}{{State=*}}{{Size=*}}","value":"ellipsis","literal":true},
     {"layer":"Container / Icon","property":"textStyleId","when":"{{Size=Medium}}","value":"fa-sharp fa-solid/Medium"},
     {"layer":"Container / Icon","property":"textStyleId","when":"{{Size=Small}}","value":"fa-sharp fa-solid/Small"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Selected=False}}{{State=!Disabled}}","value":"Theme/Text/text-primary"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Selected=True}}{{State=!Disabled}}","value":"Theme/Text/text-inverse"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{State=!Disabled}}","value":"Theme/Text/text-primary"},
     {"layer":"Container / Icon","property":"fills.0","when":"{{State=Disabled}}","value":"Theme/Text/text-disabled"},
     {"layer":"Container / Icon","property":"textAutoResize","when":"{{Kind=*}}{{Selected=*}}{{State=*}}{{Size=*}}","value":"WIDTH_AND_HEIGHT","literal":true}
   ]

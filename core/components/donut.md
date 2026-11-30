@@ -42,13 +42,13 @@ Properties: SLOT `Segments`. 2 × 3 = **6 variants** on Donut. No count axis (Q3
 
 Templates: `Components/Donut/<Group>/{{Size=*}}/<Property>`. The ring's thickness is not a variable: `arcData.innerRadius` is a ratio no variable binds, so it is a literal per Size (0.72 · 0.6, giving 16.8 · 4) in the spec (What does not fit).
 
-`Theme`: no Component-scoped token. Every colour is a Core `Chart/*` token:
+`Theme`: no Component-scoped token. Every colour is an Extension `Chart/*` or Core `Domain/*` token:
 
 | Theme token | Light | Dark | Paired with |
 | --- | --- | --- | --- |
 | `Categorical/Full/01` … `08` (Extension collection; `Series` 01–08) | Carbon's Categorical, Option 1 (charts.md, ADR 0016) | none (Option modes) | Large: `Layer/layer-01`, 01–06 Light 3.16–8.09, Dark 3.01–6.05; Small: the chip's `Button/button-secondary`, decorative (Accessibility) |
 | `Chart/chart-other` (`Series` Other) | Navy/50 | Grey/40 | 3.47 Light, 6.11 Dark on `layer-01` |
-| `Chart/<Domain set>/<member>` (fill override) | aliases a categorical slot or `chart-other` | the same | as the slot it aliases (ADR 0011) |
+| `Domain/<Domain set>/<member>` (fill override) | aliases a categorical slot or `chart-other` | the same | as the slot it aliases (ADR 0011) |
 | `Chart/chart-empty` (Track) | Navy/8 | Grey/80 | decorative: it marks the part of the whole not shown |
 | `Skeleton/skeleton-background` (Track on Skeleton) | as [Tile](tile.md) | as Tile | decorative |
 
@@ -96,7 +96,7 @@ The sweep is an app behaviour, not a Figma variant, as the bar's grow. The compa
 ## Usage
 
 - Both modes, Light and its Dark twin, with Thai copy around it (Localisation).
-- **The Today chip** (Overview): `Size=Small`, one segment per asset class (สินทรัพย์หลัก), each Arc's fill overridden to `Chart/Asset allocation/<member>` (equity, fixed-income, gold, cash, government-bond, miscellaneous). It can't sit in Button's leading place until Button takes leading artwork (Q2); until then the chip keeps `chart-pie` (pawisssh/design-system#803's Out of scope). Since 2026-11-14 it does: is built and published, and Port's chip holds the donut in `Leading artwork` with `Artwork` on and `Leading Icon` off (plan-value.md).
+- **The Today chip** (Overview): `Size=Small`, one segment per asset class (สินทรัพย์หลัก), each Arc's fill overridden to `Domain/Asset allocation/<member>` (equity, fixed-income, gold, cash, government-bond, miscellaneous). It can't sit in Button's leading place until Button takes leading artwork (Q2); until then the chip keeps `chart-pie` (pawisssh/design-system#803's Out of scope). Since 2026-11-14 it does: is built and published, and Port's chip holds the donut in `Leading artwork` with `Artwork` on and `Leading Icon` off (plan-value.md).
 - **Current vs new** (Rebalance compare): two `Size=Large` donuts under the column labels สัดส่วนปัจจุบัน | สัดส่วนที่แนะนำ (rebalance-compare.md, DES-13 Q15), one segment per fund. The same fund takes the same `Series` in both, so a fund keeps its colour from current to new (Q5, Q6); a fund at 0% keeps no segment.
 - Use it for a whole split into 2–9 parts at a glance, beside labels or as a decoration of a labelled control. Fold a ninth and later part into `Other`. Don't use it to compare parts precisely (a bar or rows read lengths better), for a trend, or for one amount.
 - Set each share by the segment's Arc end angle, from 12 o'clock clockwise: every Arc starts at `−90°` and ends at `−90° + 360·T`, where `T` (0–1) is its share plus every share before it; the first segment sits on top, the last at the bottom.
@@ -106,7 +106,7 @@ Samples on Usage (each Light with its Dark twin):
 
 | Sample | Sets | Light / Dark |
 | --- | --- | --- |
-| Today chip | `Size=Small`; six segments 40 · 25 · 10 · 10 · 10 · 5, `Series` 01–05 and Other, each Arc filled `Chart/Asset allocation/<member>` |  |
+| Today chip | `Size=Small`; six segments 40 · 25 · 10 · 10 · 10 · 5, `Series` 01–05 and Other, each Arc filled `Domain/Asset allocation/<member>` |  |
 | Current vs new | two `Size=Large` under สัดส่วนปัจจุบัน and สัดส่วนที่แนะนำ; current 25 · 25 · 0 · 15 · 5 · 5 · 25 (no fund 03), new 25 · 25 · 25 · 15 · 5 · 5 · 0 (no fund 07), funds in the concept's row order |  |
 | Empty | `Size=Large, State=Empty` |  |
 | Skeleton | `Size=Large, State=Skeleton` |  |

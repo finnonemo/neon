@@ -1,0 +1,197 @@
+{
+"component": "Narrow action tile",
+"sets": [
+{
+  "name": "Narrow action tile",
+  "axes": [
+    {
+      "name": "Leading content",
+      "values": [
+        "None",
+        "Artwork medium",
+        "Artwork large",
+        "Artwork custom",
+        "Artwork cover"
+      ]
+    },
+    {
+      "name": "Trailing content",
+      "values": [
+        "None",
+        "Badge",
+        "Display tag"
+      ]
+    },
+    {
+      "name": "State",
+      "values": [
+        "Enabled",
+        "Active",
+        "Focus",
+        "Skeleton"
+      ]
+    }
+  ],
+  "exclude": [
+    "{{Leading content=None}}{{Trailing content=Display tag}}"
+  ],
+  "properties": [
+    {
+      "name": "Title text",
+      "type": "TEXT",
+      "default": "Title"
+    },
+    {
+      "name": "Description text",
+      "type": "TEXT",
+      "default": "Description"
+    },
+    {
+      "name": "Description",
+      "type": "BOOLEAN",
+      "default": true
+    },
+    {
+      "name": "Highlight text",
+      "type": "TEXT",
+      "default": "Highlight"
+    },
+    {
+      "name": "Highlight",
+      "type": "BOOLEAN",
+      "default": false
+    },
+    {
+      "name": "Show Slot",
+      "type": "BOOLEAN",
+      "default": false
+    },
+    {
+      "name": "Slot",
+      "type": "SLOT"
+    }
+  ],
+  "variables": {
+    "Narrow action tile/Container/Default/Layout horizontal": "Fill container",
+    "Narrow action tile/Container/Default/Layout vertical": "Hug contents",
+    "Narrow action tile/Container/Default/Gap vertical": 0,
+    "Narrow action tile/Container/Default/Radius": 12,
+    "Narrow action tile/Container/Default/Layout min-width": 80,
+    "Narrow action tile/Container/Default/Layout min-height": 80,
+    "Narrow action tile/Content/Default/Padding left": 16,
+    "Narrow action tile/Content/Default/Padding right": 16,
+    "Narrow action tile/Content/Default/Padding top": 16,
+    "Narrow action tile/Content/Default/Padding bottom": 16,
+    "Narrow action tile/Content/Default/Gap vertical": 16,
+    "Narrow action tile/Icon/Large/Type token": "fa-sharp fa-solid/Large",
+    "Narrow action tile/Icon/Large/Layout width": 24,
+    "Narrow action tile/Icon/Large/Layout height": 24,
+    "Narrow action tile/Icon/2XLarge/Type token": "fa-sharp fa-solid/2XLarge",
+    "Narrow action tile/Icon/2XLarge/Layout width": 36,
+    "Narrow action tile/Icon/2XLarge/Layout height": 36,
+    "Narrow action tile/Artwork/Custom/Layout width": 48,
+    "Narrow action tile/Artwork/Custom/Layout height": 48,
+    "Narrow action tile/Artwork/Custom/Radius": 8,
+    "Narrow action tile/Media/Cover/Layout horizontal": "Fill container",
+    "Narrow action tile/Media/Cover/Radius": 0,
+    "Narrow action tile/Label/Title/Type token": "$headline",
+    "Narrow action tile/Label/Title/Type emphasis": "Regular",
+    "Narrow action tile/Label/Title/Align horizontal": "Center",
+    "Narrow action tile/Label/Title/Align vertical": "Top",
+    "Narrow action tile/Label/Title/Decoration": "-",
+    "Narrow action tile/Label/Description/Type token": "$subhead",
+    "Narrow action tile/Label/Description/Type emphasis": "Regular",
+    "Narrow action tile/Label/Description/Align horizontal": "Center",
+    "Narrow action tile/Label/Description/Align vertical": "Top",
+    "Narrow action tile/Label/Description/Decoration": "-",
+    "Narrow action tile/Label/Highlight/Type token": "$subhead",
+    "Narrow action tile/Label/Highlight/Type emphasis": "Regular",
+    "Narrow action tile/Label/Highlight/Align horizontal": "Center",
+    "Narrow action tile/Label/Highlight/Align vertical": "Top",
+    "Narrow action tile/Label/Highlight/Decoration": "-",
+    "Narrow action tile/Bar/Default/Layout width": 80,
+    "Narrow action tile/Bar/Default/Layout height": 8,
+    "Narrow action tile/Bar/Default/Radius": 0,
+    "Narrow action tile/Bar/Default/Padding top": 8,
+    "Narrow action tile/Bar/Default/Padding bottom": 8,
+    "Narrow action tile/Focus ring/Default/Stroke weight": 2,
+    "Narrow action tile/Focus ring/Default/Radius": 16,
+    "Interactive/Medium/Interactive min-height": 48
+  },
+  "bindings": [
+    {"layer":"(root)","property":"minWidth","when":"{{State=*}}","value":"Components/Interactive/Medium/Interactive min-height"},
+    {"layer":"(root)","property":"minHeight","when":"{{State=*}}","value":"Components/Interactive/Medium/Interactive min-height"},
+    {"layer":"Focus ring","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Focus ring","property":"visible","when":"{{State=Focus}}","value":"true","literal":true},
+    {"layer":"Focus ring","property":"strokes.0","when":"{{State=*}}","value":"Theme/Focus/focus"},
+    {"layer":"Focus ring","property":"strokeWeight","when":"{{State=*}}","value":"Components/Narrow action tile/Focus ring/Default/Stroke weight"},
+    {"layer":"Focus ring","property":"cornerRadius","when":"{{State=*}}","value":"Components/Narrow action tile/Focus ring/Default/Radius"},
+    {"layer":"Container","property":"fills.0","when":"{{State=*}}","value":"Theme/Layer/layer-02"},
+    {"layer":"Container","property":"fills.0","when":"{{State=Active}}","value":"Theme/Layer/layer-active-02"},
+    {"layer":"Container","property":"cornerRadius","when":"{{State=*}}","value":"Components/Narrow action tile/Container/Default/Radius"},
+    {"layer":"Container","property":"itemSpacing","when":"{{State=*}}","value":"Components/Narrow action tile/Container/Default/Gap vertical"},
+    {"layer":"Container","property":"minWidth","when":"{{State=*}}","value":"Components/Narrow action tile/Container/Default/Layout min-width"},
+    {"layer":"Container","property":"minHeight","when":"{{State=*}}","value":"Components/Narrow action tile/Container/Default/Layout min-height"},
+    {"layer":"Container / Media","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Media","property":"visible","when":"{{Leading content=Artwork cover}}","value":"true","literal":true},
+    {"layer":"Container / Media","property":"cornerRadius","when":"{{State=*}}","value":"Components/Narrow action tile/Media/Cover/Radius"},
+    {"layer":"Container / Media","property":"fills.1","when":"{{State=*}}","value":"Theme/Transparent"},
+    {"layer":"Container / Media","property":"fills.1","when":"{{State=Skeleton}}","value":"Theme/Skeleton/skeleton-background"},
+    {"layer":"Container / Content","property":"paddingLeft","when":"{{State=*}}","value":"Components/Narrow action tile/Content/Default/Padding left"},
+    {"layer":"Container / Content","property":"paddingRight","when":"{{State=*}}","value":"Components/Narrow action tile/Content/Default/Padding right"},
+    {"layer":"Container / Content","property":"paddingTop","when":"{{State=*}}","value":"Components/Narrow action tile/Content/Default/Padding top"},
+    {"layer":"Container / Content","property":"paddingBottom","when":"{{State=*}}","value":"Components/Narrow action tile/Content/Default/Padding bottom"},
+    {"layer":"Container / Content","property":"itemSpacing","when":"{{State=*}}","value":"Components/Narrow action tile/Content/Default/Gap vertical"},
+    {"layer":"Container / Content / Content top","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Content / Content top","property":"visible","when":"{{Leading content=Artwork medium, Artwork large, Artwork custom}}","value":"true","literal":true},
+    {"layer":"Container / Content / Content top / Content leading","property":"layoutSizingHorizontal","when":"{{State=*}}","value":"FIXED","literal":true},
+    {"layer":"Container / Content / Content top / Content leading","property":"layoutSizingHorizontal","when":"{{Leading content=Artwork custom}}","value":"HUG","literal":true},
+    {"layer":"Container / Content / Content top / Content leading","property":"layoutSizingVertical","when":"{{State=*}}","value":"FIXED","literal":true},
+    {"layer":"Container / Content / Content top / Content leading","property":"layoutSizingVertical","when":"{{Leading content=Artwork custom}}","value":"HUG","literal":true},
+    {"layer":"Container / Content / Content top / Content leading","property":"width","when":"{{Leading content=Artwork medium}}","value":"Components/Narrow action tile/Icon/Large/Layout width"},
+    {"layer":"Container / Content / Content top / Content leading","property":"width","when":"{{Leading content=Artwork large, None, Artwork cover}}","value":"Components/Narrow action tile/Icon/2XLarge/Layout width"},
+    {"layer":"Container / Content / Content top / Content leading","property":"height","when":"{{Leading content=Artwork medium}}","value":"Components/Narrow action tile/Icon/Large/Layout height"},
+    {"layer":"Container / Content / Content top / Content leading","property":"height","when":"{{Leading content=Artwork large, None, Artwork cover}}","value":"Components/Narrow action tile/Icon/2XLarge/Layout height"},
+    {"layer":"Container / Content / Content top / Content leading","property":"fills.0","when":"{{State=*}}","value":"Theme/Transparent"},
+    {"layer":"Container / Content / Content top / Content leading","property":"fills.0","when":"{{Leading content=Artwork medium, Artwork large}}{{State=Skeleton}}","value":"Theme/Skeleton/skeleton-background"},
+    {"layer":"Container / Content / Content top / Content leading / Artwork","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Content / Content top / Content leading / Artwork","property":"visible","when":"{{Leading content=Artwork custom}}","value":"true","literal":true},
+    {"layer":"Container / Content / Content top / Content leading / Artwork","property":"width","when":"{{State=*}}","value":"Components/Narrow action tile/Artwork/Custom/Layout width"},
+    {"layer":"Container / Content / Content top / Content leading / Artwork","property":"height","when":"{{State=*}}","value":"Components/Narrow action tile/Artwork/Custom/Layout height"},
+    {"layer":"Container / Content / Content top / Content leading / Artwork","property":"cornerRadius","when":"{{State=*}}","value":"Components/Narrow action tile/Artwork/Custom/Radius"},
+    {"layer":"Container / Content / Content top / Content leading / Artwork","property":"fills.1","when":"{{State=*}}","value":"Theme/Transparent"},
+    {"layer":"Container / Content / Content top / Content leading / Artwork","property":"fills.1","when":"{{State=Skeleton}}","value":"Theme/Skeleton/skeleton-background"},
+    {"layer":"Container / Content / Content top / Content leading / Icon","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Content / Content top / Content leading / Icon","property":"visible","when":"{{Leading content=Artwork medium, Artwork large}}","value":"true","literal":true},
+    {"layer":"Container / Content / Content top / Content leading / Icon","property":"visible","when":"{{State=Skeleton}}","value":"false","literal":true},
+    {"layer":"Container / Content / Content top / Content leading / Icon","property":"textStyleId","when":"{{State=*}}","value":"fa-sharp fa-solid/Large"},
+    {"layer":"Container / Content / Content top / Content leading / Icon","property":"textStyleId","when":"{{Leading content=Artwork large, None, Artwork custom, Artwork cover}}","value":"fa-sharp fa-solid/2XLarge"},
+    {"layer":"Container / Content / Content top / Content leading / Icon","property":"fills.0","when":"{{State=*}}","value":"Theme/Icon/icon-primary"},
+    {"layer":"Container / Content / Content bottom","property":"layoutMode","when":"{{State=*}}","value":"VERTICAL","literal":true},
+    {"layer":"Container / Content / Content bottom","property":"itemSpacing","when":"{{State=*}}","value":"0","literal":true},
+    {"layer":"Container / Content / Content bottom","property":"visible","when":"{{State=*}}","value":"true","literal":true},
+    {"layer":"Container / Content / Content bottom","property":"visible","when":"{{State=Skeleton}}","value":"false","literal":true},
+    {"layer":"Container / Content / Content bottom / Label","property":"layoutMode","when":"{{State=*}}","value":"VERTICAL","literal":true},
+    {"layer":"Container / Content / Content bottom / Label","property":"itemSpacing","when":"{{State=*}}","value":"0","literal":true},
+    {"layer":"Container / Content / Content bottom / Label / Title","property":"fills.0","when":"{{State=*}}","value":"Theme/Text/text-primary"},
+    {"layer":"Container / Content / Content bottom / Label / Description","property":"fills.0","when":"{{State=*}}","value":"Theme/Text/text-secondary"},
+    {"layer":"Container / Content / Content bottom / Highlight","property":"fills.0","when":"{{State=*}}","value":"Theme/Text/text-positive"},
+    {"layer":"Container / Content / Skeleton","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Content / Skeleton","property":"visible","when":"{{State=Skeleton}}","value":"true","literal":true},
+    {"layer":"Container / Content / Skeleton","property":"paddingTop","when":"{{State=*}}","value":"Components/Narrow action tile/Bar/Default/Padding top"},
+    {"layer":"Container / Content / Skeleton","property":"paddingBottom","when":"{{State=*}}","value":"Components/Narrow action tile/Bar/Default/Padding bottom"},
+    {"layer":"Container / Content / Skeleton / Title line","property":"fills.0","when":"{{State=*}}","value":"Theme/Skeleton/skeleton-background"},
+    {"layer":"Container / Content / Skeleton / Title line","property":"width","when":"{{State=*}}","value":"Components/Narrow action tile/Bar/Default/Layout width"},
+    {"layer":"Container / Content / Skeleton / Title line","property":"height","when":"{{State=*}}","value":"Components/Narrow action tile/Bar/Default/Layout height"},
+    {"layer":"Container / Content / Skeleton / Title line","property":"cornerRadius","when":"{{State=*}}","value":"Components/Narrow action tile/Bar/Default/Radius"},
+    {"layer":"Container / Content trailing","property":"visible","when":"{{State=*}}","value":"true","literal":true},
+    {"layer":"Container / Content trailing","property":"visible","when":"{{Trailing content=None}}","value":"false","literal":true},
+    {"layer":"Container / Content trailing","property":"visible","when":"{{State=Skeleton}}","value":"false","literal":true},
+    {"layer":"Container / Content trailing / Badge","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Content trailing / Badge","property":"visible","when":"{{Trailing content=Badge}}","value":"true","literal":true},
+    {"layer":"Container / Content trailing / Display tag","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Content trailing / Display tag","property":"visible","when":"{{Trailing content=Display tag}}","value":"true","literal":true}
+  ]
+}
+]
+}
