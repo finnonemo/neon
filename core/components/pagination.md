@@ -7,21 +7,22 @@
 Three sets. A page item is a private Item in a Slot, as Segmented control's; Previous and Next, the selects, the search and the buttons are public Core sets nested as instances.
 
 ```
-Pagination (variant root)       Fill × Hug, min height Interactive/<Size>; Type=Numbered hugs its width, Overflow fills
+Pagination (variant root)       Fill × Hug, min height `Sizing/control-large` · `control-medium`; both Types fill, Numbered centres
 └─ Container                    HORIZONTAL, Fill × Hug; Numbered: centred, Overflow: space-between; wraps at large text
    ├─ [Numbered]
-   │  ├─ Previous               Icon button Tertiary · Default · <Size> · iOS=False, chevron-left; hidden on page 1 by a BOOLEAN
+   │  ├─ Previous               Icon button Tertiary · Default · <Size> · iOS=False, chevron-left; Disabled on page 1 (the set's default), never hidden
    │  ├─ Pages                  SLOT `Pages`, HORIZONTAL, Hug; default `_Pagination item` ×7: 1 2 3 4 5 … 30 (1 Selected)
    │  └─ Next                   Icon button, chevron-right
    └─ [Overflow]
       ├─ Rows per page          HORIZONTAL, gap 8: Text `Rows per page:` + Select (no Title, no Detail, `Size`), value 10
-      ├─ Range                  TEXT `1–10 จาก 100 รายการ` (Fill, wraps), `text-secondary`
-      ├─ Page                   HORIZONTAL, gap 8: Select (the page number) + Text `จาก 10 หน้า`
-      └─ Nav                    Previous and Next: Button Tertiary · Default · <Size> text buttons (Uber's `Prev` `Next`), Disabled at the ends
-Divider ×3                      Divider instance, vertical, between the Overflow groups (Carbon's), BOOLEAN `Dividers`
+      ├─ Range                  TEXT `1–10 of 100 items` (Hug), `text-secondary`
+      ├─ Page                   HORIZONTAL, gap 8: Select (the page number) + Text `of 10 pages`
+      └─ Nav                    Previous button, Next button: Icon button Tertiary · Default · <Size> · iOS=False, chevron-left / chevron-right,
+                                `หน้าก่อนหน้า` / `หน้าถัดไป`; Previous Disabled in the set's default, both Disabled at the ends
+Divider 1–3                     1-wide frames between the Overflow groups (Carbon's), BOOLEAN `Dividers` (all three)
 
 _Pagination item (variant root) Hug × Hug, min size Interactive/<Size> (48 × 48), Container centred
-└─ Container                    Fixed 36 × 36 (Control step), radius 8, fill by `Selected`
+└─ Container                    Hug, min 36 × 36 (Control step), radius 8; fill by `Selected`: Button Secondary's ladder
    └─ Label                     TEXT (Page) · `ellipsis` Icon (Ellipsis), one line
 
 Table toolbar (variant root)    Fill × Hug, min height by Size
@@ -29,9 +30,9 @@ Table toolbar (variant root)    Fill × Hug, min height by Size
    ├─ [Default]  Search         Search field Size Small, BOOLEAN `Show Search`; a collapsed search is an Icon button
    │             Actions        SLOT `Actions` of Icon button Tertiary · Default · Small (Carbon's three)
    │             Primary        Button Secondary · Default · Small, BOOLEAN `Show Primary action`
-   └─ [Batch actions]  Count    TEXT `เลือกแล้ว 1 รายการ`, `Text/text-inverse`, Fill, on `Background/background-inverse`
-                       Actions  SLOT `Actions` of Button Tertiary · Inverse · Small
-                       Divider  Divider, Cancel Button Tertiary · Inverse
+   └─ [Batch actions]  Count    TEXT `1 item selected`, `Text/text-inverse`, Fill, on `Background/background-inverse`
+                       Batch actions  SLOT `Batch actions` of Button Tertiary · Inverse · Small
+                       Divider  1 × 24 frame, `Border/border-inverse`; Cancel Button Tertiary · Inverse
 ```
 
 Page items are a Slot because the pages shown change with the total (Uber has eight `Layout` values, 2–9 and 10+) and the component's values don't depend on it (Slot or axis). The Slot's `…` item opens a Menu with the hidden pages; the Menu is placed by the screen, not nested ([Select](select.md)).
@@ -46,7 +47,7 @@ Page items are a Slot because the pages shown change with the total (Uber has ei
 | `Size` | Medium · Small | bar min height 56 · 48, text style, Select's `Size` (P3) |
 | `State` | Default · Skeleton | Skeleton replaces the parts with bars (P4) |
 
-Properties: BOOLEANs `Show Previous` (Numbered, on), `Dividers` (Overflow, on); the exposed nested Select values and Button states. 2 × 2 × 2 = **8 variants**.
+Properties: SLOT `Pages`; BOOLEAN `Dividers` (Overflow, on); TEXTs `Rows label`, `Range`, `Total pages`; the exposed nested Select values and Button states. 2 × 2 × 2 = **8 variants**.
 
 **`_Pagination item`**
 
@@ -75,22 +76,24 @@ Page 2 × 5 + Ellipsis 5 = 15, × 2 Sizes = **30 variants**.
 
 | Group | Keyed by | Properties | Values |
 | --- | --- | --- | --- |
-| `Pagination/Container/<Size>` | `Size` | Layout min-height | `Interactive/<Size>` 56 · 48 |
+| `Pagination/Container/<Size>` | `Size` | Layout min-height | `Sizing/control-large` · `control-medium` 56 · 48 |
 |  |  | Padding left / right | `Spacing/spacing-05` (16) |
 |  |  | Gap horizontal | `Spacing/spacing-05` · `spacing-03` (16 · 8) |
-| `Pagination/Text/<Size>` | `Size` | Type token | `Body/Callout` · `Body/Subheadline` |
-| `Pagination item/Container/<Size>` | `Size` | Layout width / height | `Sizing/control-small` 36 (both) |
+| `Pagination/Label/<Size>` | `Size` | Type token | `Body/Callout` · `Body/Subheadline` |
+| `Pagination item/Container/<Size>` | `Size` | Layout min width / min height | `Sizing/control-small` 36 (Hug) |
 |  |  | Radius | `Radius/8px (radius-sm)` |
+| `Pagination item/Label/<Size>` | `Size` | Type token, emphasis, align, decoration | as `Pagination/Label`; Selected `Type Emphasis` Strong |
 | `Pagination item/Icon/<Step>` | Icon step | Type token | `fa-sharp fa-solid/<Step>` |
 | `Table toolbar/Container/<Size>` | `Size` | Layout min-height, Padding left / right, Gap | as `Pagination/Container` |
 
-Templates: `Components/Pagination/Container/{{Size=*}}/<Property>`, `Components/Interactive/{{Size=*}}/Interactive min-height`, `Theme/<Semantic token>`. All new; none created in `Theme`: Uber's black selected page is `Background/background-inverse` (no Component-scoped token), and Carbon's `layer-contextual` bar is `Layer/layer-01` ([Table](table.md) took `layer-02` for Carbon's missing `layer-accent`, so the bar takes the next surface).
+Templates: `Components/Pagination/Container/{{Size=*}}/<Property>`, `Sizing/control-large` · `control-medium`, `Theme/<Semantic token>`. All new; none created in `Theme`: the selected page is Button Secondary's `Button/button-secondary` ladder (Uber's black was `Background/background-inverse`, no Component-scoped token), and Carbon's `layer-contextual` bar is `Layer/layer-01` ([Table](table.md) took `layer-02` for Carbon's missing `layer-accent`, so the bar takes the next surface).
 
 | Theme token | Light | Dark | Paired with |
 | --- | --- | --- | --- |
 | `Layer/layer-01` | White/100 | Grey/90 | bar fill: `text-primary`, `text-secondary` |
 | `Border/border-subtle` | Black/12A | White/18A | the bar's top line: decorative, no pair |
-| `Background/background-inverse` | Grey/100 | Grey/0 | the selected page's fill and the batch bar's, paired with `Text/text-inverse` |
+| `Background/background-inverse` | Grey/100 | Grey/0 | the batch bar's fill, paired with `Text/text-inverse` |
+| `Button/button-secondary` · `Button/button-secondary-hover` · `Button/button-secondary-active` | Navy/10A · Navy/12A · Navy/15A | White/12A · White/15A · White/15A | the selected page's fill at Enabled and Focus · Hover · Pressed, with `Text/text-primary` (12.82 · 12.08); 1.24 · 1.44 against `layer-01`, the owner's |
 | `Text/text-inverse` | White/100 | Black/85A | on `background-inverse` (21.00 · 15.13) |
 | `Layer/layer-hover-01` · `Layer/layer-active-01` | Navy/5A · Navy/8A | White/8A · White/12A | page item Hover · Pressed, with `text-primary` |
 | `Text/text-disabled` | Black/45A | White/45A | a Disabled item, on `layer-01` (3.36 · 4.47: Disabled is exempt) |
@@ -99,7 +102,7 @@ Templates: `Components/Pagination/Container/{{Size=*}}/<Property>`, `Components/
 
 `text-primary` on `layer-01` over the Hover and Pressed fills: 15.13 · 17.40; `text-secondary` on `layer-01`: 7.00 · 7.93 (`contrast.mjs`, 2026-11-11). **Not `Background/background-brand`:** our brand is Yellow/100, and `Text/text-on-color` (white) on it is 1.14:1 in both modes. Carbon's blue batch bar (`background-brand`, white text) therefore becomes the inverse fill, as Uber's black, with `Tertiary · Inverse` buttons (P2).
 
-Pairs (the spec's `contrast` list): text `text-primary`, `text-secondary` on `layer-01`; `text-inverse` on `background-inverse`; `text-disabled` on `layer-01`. Non-text: the Focus ring; the Ellipsis glyph. Decorative: the divider and the bar's top line.
+Pairs (the spec's `contrast` list): text `text-primary`, `text-secondary` on `layer-01`; `text-primary` on `button-secondary` and its ladder; `text-inverse` on `background-inverse`; `text-disabled` on `layer-01`. Non-text: the Focus ring; the Ellipsis glyph. Decorative: the divider, the bar's top line, and the selected page's fill.
 
 ## Icon records
 
@@ -110,7 +113,7 @@ Pairs (the spec's `contrast` list): text `text-primary`, `text-secondary` on `la
 | Layer | Text style (Medium · Small) | Lines | Text property |
 | --- | --- | --- | --- |
 | Page item Label | `Body/Callout` · `Body/Subheadline`, Strong when Selected | one line, never cut | `Label` (TEXT) |
-| `Rows per page:` · `จาก 10 หน้า` | `Body/Callout` · `Body/Subheadline` | one line, never cut | `Rows label`, `Total pages` |
+| `Rows per page:` · `of 10 pages` | `Body/Callout` · `Body/Subheadline` | one line, never cut | `Rows label`, `Total pages` |
 | Range | the same, `text-secondary` | wraps; a figure never truncates | `Range` |
 | Toolbar count | the same, `text-inverse` | wraps | `Count` |
 
@@ -131,15 +134,15 @@ Thai floors 12 on one line and 13 where it wraps: both Sizes' styles are 15 and 
 
 ## Accessibility
 
-- [ ] 1. Each text / background pair, in both modes, passes: the lint reads the spec's `contrast` list.
-- [ ] 2. The Focus ring, the Ellipsis glyph and the selected page's fill (black on the bar's surface) pass 3:1.
+- [x] 1. Each text / background pair, in both modes, passes: the lint reads the spec's `contrast` list (`lint` ok on both specs, 2026-11-23).
+- [x] 2. The Focus ring and the Ellipsis glyph pass 3:1. The selected page's fill (`button-secondary`) is 1.24 · 1.44 against the bar, accepted by the owner: it isn't the sole cue (item 4).
 - [x] 3. N/A: no field of its own (the Select nested is a field and brings its own cue).
-- [ ] 4. The selected page is the fill and the heavier weight, and `aria-current`, not colour alone.
-- [ ] 5. The Focus ring sits outside the 36 Container, inside the 48 target (`iOS=False`).
-- [ ] 6. nothing clipped.
+- [x] 4. The selected page is the fill and the heavier weight, and `aria-current`, not colour alone.
+- [x] 5. The Focus ring sits outside the 36 Container, inside the 48 target (`iOS=False`).
+- [ ] 6. Numbered's Slot flag is the check's long Thai in place of page numbers.
 - [x] 7. The smallest text is 15.
 - [x] 8. Motion above: None.
-- [ ] 9. Role, accessible name, announced states and focus order:
+- [x] 9. Role, accessible name, announced states and focus order:
 
 |  | Web |
 | --- | --- |
@@ -152,11 +155,11 @@ Thai floors 12 on one line and 13 where it wraps: both Sizes' styles are 15 and 
 
 - Under a list or Table that has more rows than one screen shows. Not for a short list that loads more on scroll.
   - **Placement** (R1, Uber's rules): at the foot of the page under its list or Table, never above it.
-  - Numbered spans the screen on a phone (five items at 375) and the container on web, nine pages at most.
+  - Numbered spans the screen on a phone (four items at 375, shows Previous) and the container on web, nine pages at most.
   - Overflow spans the container; Rows per page only on web.
-- Numbered under a list or a gallery whose pages the reader jumps between (up to about ten pages); Overflow under a Table with a total and a rows-per-page choice. Many pages and no choice of rows: Overflow without Rows per page (hide the group), not Numbered with a long Slot.
-- Previous is hidden on page 1 in Numbered; in Overflow Previous and Next are Disabled at the ends (Uber's `Substate` First · Last).
-- At 375 Numbered shows five items (1 2 3 … 10); Overflow wraps its groups.
+- Numbered under a list or a gallery whose pages the reader jumps between (nine pages at most); Overflow under a Table with a total and a rows-per-page choice. Many pages and no choice of rows: Overflow without Rows per page (hide the group), not Numbered with a long Slot.
+- Previous and Next are Disabled on the first and last page, in both Types, never hidden (R3; Uber's `Substate` First · Last).
+- At 375 Numbered shows four items (1 2 … 10): five and both chevrons need 400; Overflow wraps its groups.
 - a Table (Medium, Selection on, one row Selected) with `Table toolbar` Default above, the `Table toolbar` Batch actions case, and Overflow as the footer; Numbered at 375; the Focus ring once.
 
 ### Hierarchy
@@ -164,7 +167,7 @@ Thai floors 12 on one line and 13 where it wraps: both Sizes' styles are 15 and 
 | Part · slot | Pin | Rule | Agrees |
 | --- | --- | --- | --- |
 | Pagination `Previous` `Next` (Numbered) | Icon button `Tertiary · Default` | [H3](../hierarchy.md), amended: the bar is a container, as Table row (TA1) | yes (P8) |
-| Pagination `Nav` (Overflow) | Button `Tertiary · Default` | same | yes (P8) |
+| Pagination `Nav` (Overflow) | Icon button `Tertiary · Default` | same | yes (P8) |
 | Table toolbar `Actions` | Icon button `Tertiary · Default · Small` | same | yes (P8) |
 | Table toolbar `Primary` | Button `Secondary · Default · Small` | [rule 3](../hierarchy.md): the screen's one Primary is the page's, not the table's | decided in P8 |
-| Batch `Actions` and Cancel | Button `Tertiary · Inverse · Small` | rule 4 for Cancel; Inverse for the inverse fill | yes (P8) |
+| Batch `Batch actions` and Cancel | Button `Tertiary · Inverse · Small` | rule 4 for Cancel; Inverse for the inverse fill | yes (P8) |

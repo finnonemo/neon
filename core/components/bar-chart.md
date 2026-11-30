@@ -6,13 +6,15 @@
 
 ```
 Bar chart (variant root)            Fill × Hug, no fill, no padding
-└─ Container                        VERTICAL, gap Container/<Size>/Gap vertical (chart to legend), Fill × Hug
+└─ Container                        VERTICAL, gap Container/<Size>/Gap vertical (readout to chart, chart to legend), Fill × Hug
+   ├─ Readout                       HORIZONTAL, space between, centred, Fill × Fixed 40 · 32 (Content/<Size>/Readout height); `Label` ($footnote, text-secondary, the X label) and `Value` ($headline Strong, text-primary); the row is there in every state, the two texts only when State=Scrubbing
    ├─ Chart                         HORIZONTAL, gap Content/<Size>/Gap horizontal (8), Fill × Hug
    │  ├─ Y axis                     VERTICAL, space between, Hug × Fixed (the plot's height); three labels, right-aligned, $caption1, Text/text-secondary; shown by `Y axis`
    │  └─ Plot column                VERTICAL, gap Content/<Size>/Gap vertical (4), Fill × Hug
    │     ├─ Plot                    FRAME, Fill × Fixed 160 · 96 (Content/<Size>/Plot height)
    │     │  ├─ Gridlines            ABSOLUTE; top, middle and base: a gridline is a LINE, 2 dotted `0 4` round, chart-gridline; on Gain/loss the middle one is the zero line, a solid 1 FRAME in chart-axis, and on the others the base is
-   │     │  ├─ Bars                 SLOT, HORIZONTAL, gap Item/<Size>/Gap horizontal, Fill × Fill; `Column 1` … `Column 6`, each a `_Bar column`
+   │     │  ├─ Bars                 SLOT, HORIZONTAL, gap Item/<Size>/Gap horizontal, Fill × Fill; `Column 1` … `Column 6`, each a `_Bar column`; shown when State=Data or Scrubbing
+│     │  ├─ _Scrubber            ABSOLUTE, 2 wide, stretch × scale, at column 4's centre; one `Rule` (a vector, 2 dotted `0 4` round, chart-gridline, stretching with the plot); shown when State=Scrubbing; no dot
    │     │  └─ Empty text           centred, $subhead, Text/text-secondary; shown when State=Empty
    │     └─ X axis                  HORIZONTAL, gap Item/<Size>/Gap horizontal, Fill × Hug; one label per column, FILL, centred, $caption1, Text/text-secondary
    └─ Legend                        HORIZONTAL wrap, gap Legend/<Size>/Gap horizontal × Gap vertical (16 × 8), Fill × Hug; `Legend item` instances; shown when Legend=Inline
@@ -28,17 +30,18 @@ _Bar column                         VERTICAL, Fill × Fill, gap 0: `Above` (Fill
 - **The columns are plain frames in this set**, as the Line chart's `_Line series` and the Allocation bar's `_Legend item` were. A sample sets its own heights and colours by script; an Item set of bar parts comes later, if hosts need one.
 - **The bar heights are illustrative**, as the Line chart's path is. The variant draws six columns at fixed heights that read true for the type; a sample sets its own heights by script, and code draws bars from data.
 - The Y axis has three labels, the top, middle and base gridlines' values (on Gain/loss: a gain, `0`, a loss). It has no title: the host's header names the unit.
+- **The reference line** sits above `Bars` and under `_Scrubber` (and `Empty text`), so a column never hides it and the scrubber's rule crosses it. The line sits at `Padding top` + 22 from the plot's top (the nested `Container`'s padding, set on the instance: reference-line.md Call 12), its label above the plot's right end, over the columns; a column's top can cross the label, and the host moves the line or shortens the label (no background, reference-line.md Call 4). With `Y axis` on, the host sets `Padding top` so the line meets the label's value on the Y labels' scale (8,000 on 10K, Medium: 11); the variants default to 31 Medium · 10 Small (53 of 160 · 32 of 96). On Gain/loss the zero line stays a solid 1 in `chart-axis`; the dotted line differs by its dash and its label.
 
 ## Axes
 
 | Axis | Values (default first) | Drives |
 | --- | --- | --- |
 | `Type` | Simple · Stacked · Gain/loss | Simple: one `Bar` per column, `Categorical/Full/01`. Stacked: three segments per column, `Categorical/Full/01` to `03` from the base up. Gain/loss: a `Bar` in `chart-positive` above the zero line, or a `Loss` in `chart-negative` below it (columns 3 and 5 in the variant); the zero line moves to the middle |
-| `State` | Data · Empty · Skeleton | Data: the bars. Empty: the gridlines and the `Empty text`, no bars. Skeleton: the plot in `skeleton-background`, no gridlines or labels, the same height |
+| `State` | Data · Scrubbing · Empty · Skeleton | Data: the bars. Scrubbing: the bars as in Data (none dimmed), the `_Scrubber` rule through column 4 and the `Readout` texts; Empty: the gridlines and the `Empty text`, no bars. Skeleton: the plot in `skeleton-background`, no gridlines or labels, the same height |
 | `Size` | Medium · Small | the plot's height (160 · 96), the gaps and label row |
 | `Legend` | None · Inline | whether the legend shows. Inline for Stacked; None where one series or the colour's meaning (gain and loss) is named by the host |
 
-Properties: `Y axis` (BOOLEAN, default off: Q9), `Bars` (SLOT), `Empty text` (TEXT, English default), `X label 1` … `X label 6` (TEXT), `Y label top`, `Y label middle`, `Y label base` (TEXT). 3 × 3 × 2 × 2 = **36 variants** on the chart, and no nested set.
+Properties: `Y axis` (BOOLEAN, default off: Q9), `Reference line` (BOOLEAN, default off; linked in Data and Scrubbing only), with the nested part's `Label` (TEXT, `Target`) and `Show label` exposed on the chart instance, `Bars` (SLOT), `Empty text` (TEXT, English default), `X label 1` … `X label 6` (TEXT), `Y label top`, `Y label middle`, `Y label base` (TEXT), `Readout label` (TEXT, `Apr`), `Readout value` (TEXT, `12,400 THB`). 3 × 4 × 2 × 2 = **48 variants** on the chart, and no nested set. The Readout row is in every variant at its fixed height, so a Data chart carries 52 (Medium) or 40 (Small) of empty space above it: nothing shifts when a finger lands.
 
 ## Component variables and Theme tokens
 
@@ -46,11 +49,11 @@ Properties: `Y axis` (BOOLEAN, default off: Q9), `Bars` (SLOT), `Empty text` (TE
 
 | Group | Keyed by | Properties | Values (Medium · Small) |
 | --- | --- | --- | --- |
-| `Bar chart/Container` | `Size` | Gap vertical (chart to legend) | `spacing-04` (12) · `spacing-03` (8) |
-| `Bar chart/Content` | `Size` | Plot height, Gap horizontal (Y axis to plot), Gap vertical (plot to X axis) | `spacing-13` (160) · `spacing-12` (96); `spacing-03` (8) · `spacing-03` (8); `spacing-02` (4) · `spacing-02` (4) |
+| `Bar chart/Container` | `Size` | Gap vertical (readout to chart, chart to legend) | `spacing-04` (12) · `spacing-03` (8) |
+| `Bar chart/Content` | `Size` | Plot height, Readout height, Gap horizontal (Y axis to plot), Gap vertical (plot to X axis) | `spacing-13` (160) · `spacing-12` (96); `spacing-08` (40) · `spacing-07` (32); `spacing-03` (8) · `spacing-03` (8); `spacing-02` (4) · `spacing-02` (4) |
 | `Bar chart/Item` | `Size` | Gap horizontal (between columns) | `spacing-03` (8) · `spacing-02` (4) |
 | `Bar chart/Legend` | `Size` | Gap horizontal, Gap vertical | `spacing-05` (16), `spacing-03` (8) at both |
-| `Bar chart/Label` | role: `Axis`, `Empty text` | Type token, Type emphasis, Align horizontal, Align vertical, Decoration | `$caption1` Regular · `$subhead` Regular; `Center`, `Top`, `-` |
+| `Bar chart/Label` | role: `Readout label`, `Readout value`, `Axis`, `Empty text` | Type token, Type emphasis, Align horizontal, Align vertical, Decoration | `$footnote` Regular · `$headline` Strong · `$caption1` Regular · `$subhead` Regular; `Left`, `Left`, `Center`, `Center`; `Top`, `-` |
 
 `Legend` joins lint's group list for this set: the Allocation bar put its legend gaps in `Content`, which here holds the plot's.
 
@@ -64,7 +67,7 @@ Templates: `Components/Bar chart/<Group>/{{Size=*}}/<Property>`. **Literals**: t
 | `Chart/chart-positive` | Green/135 | Green/115 | **3.85** Light, **7.50** Dark |
 | `Chart/chart-negative` | Red/125 | Red/115 | **5.39** Light, **4.02** Dark |
 | `Chart/chart-gridline`, `Chart/chart-axis` | Navy/12A · Navy/25A | White/15A · White/25A | decorative |
-| `Text/text-secondary`, `Text/text-primary` | as Core | as Core | labels on the host surface; the legend's label is `text-primary` |
+| `Text/text-secondary`, `Text/text-primary` | as Core | as Core | labels on the host surface; the readout's label is `text-secondary` and its value `text-primary`; the legend's label is `text-primary` |
 | `Skeleton/skeleton-background` | as Tile | as Tile | decorative |
 
 Stacked segments touch with no gap, so two adjacent Categorical colours must hold Carbon's own order; the Extension's order 01 → 08 is the one checked for adjacent contrast.
@@ -77,6 +80,8 @@ Stacked segments touch with no gap, so two adjacent Categorical colours must hol
 
 | Layer | Text style | Lines | Text property |
 | --- | --- | --- | --- |
+| Readout label | `$footnote` (13) | one line, left | `Readout label` |
+| Readout value | `$headline` (17) Strong | one line, right (space between) | `Readout value` |
 | X labels | `$caption1` (12, the Thai floor for one line) | one line, centred under its column, never cut | `X label 1` … `6` |
 | Y labels | `$caption1` | one line, right-aligned | `Y label top`, `middle`, `base` |
 | `Empty text` | `$subhead` (15) | up to two lines, centred | `Empty text` |
@@ -86,8 +91,9 @@ The host picks X labels short enough for a column (a month `ม.ค.`, a quarter
 
 ## Hit target and Skeleton
 
-- **Hit target**: none. The chart doesn't take a touch in this version: no bar is selectable and no tooltip shows (see Calls). A host that needs a tap wraps the chart.
-- **Skeleton**: `State=Skeleton` fills the plot with `skeleton-background` at the same height, with no gridlines, labels or legend, so nothing shifts on load.
+- **Hit target**: `Plot` is the touch area for a drag, Fill × 160 · 96, which meets the 48 by its size (ADR 0003). The `_Scrubber` rule snaps to the nearest column and moves with the finger, and leaves on lift with no pinned column. Keyboard: the arrows move a column, Escape ends (CDS `Scrubber`). A host that wants no gesture leaves it unwired and shows `State=Data`. The Reference line takes no touch: a drag on the `Plot` passes through it. A tap on a bar still selects nothing and no tooltip shows (see Calls); a host that needs a tap wraps the chart.
+
+- **Skeleton**: `State=Skeleton` fills the plot with `skeleton-background` at the same height, with no gridlines, labels or legend, so nothing shifts on load. The `Readout` row keeps its height, empty.
 
 ## Motion
 
@@ -102,11 +108,11 @@ The host picks X labels short enough for a column (a month `ม.ค.`, a quarter
 - [x] 1. Each text / background pair passes in both modes: labels are `text-secondary` on the host surface.
 - [x] 2. Each bar passes 3:1 against `layer-01` in both modes (rows above). Gridlines and the zero line are decorative: every value they mark is also a label.
 - [ ] 3. N/A: not a field.
-- [x] 4. **No meaning by colour alone**: Stacked takes `Legend=Inline`; Gain/loss shows direction by position (above or below the zero line) as well as colour; the accessible name states each value.
-- [ ] 5. N/A until a bar takes focus (see Calls).
+- [x] 4. **No meaning by colour alone**: Stacked takes `Legend=Inline`; Gain/loss shows direction by position (above or below the zero line) as well as colour; the accessible name states each value, and a reference line's label states its value, so the dotted line never carries the figure alone.
+- [x] 5. Focus is on the plot, not on a bar: it takes the arrows to move the scrubbed column and Escape to end, one stop for the whole chart. The scrubbed column is announced as its label and value (item 9). A bar takes no focus of its own (see Calls).
 - [x] 7. No text under 11 pt: the smallest label is 12.
 - [x] 8. Motion table above.
-- [ ] 9. Role, accessible name, announced states:
+- [x] 9. Role, accessible name, announced states: while scrubbing, each column is announced as its label and value (`เม.ย. 12,400 บาท`) and the `Readout` is a live region (`aria-live="polite"` on web) that reads the same pair. The reference line's label joins the accessible name ("เป้าหมาย 8,000 บาท") and is one more row in the visually hidden table.
 
 |  | Web |
 | --- | --- |
@@ -119,6 +125,8 @@ The host picks X labels short enough for a column (a month `ม.ค.`, a quarter
 - **A monthly value**: Simple, six months `ม.ค.` … `มิ.ย.`, `Y axis` on.
 - **A split per month**: Stacked, three series, `Legend=Inline`.
 - **A cash flow**: Gain/loss, six months with two losses, the zero line in the middle.
+- **A scrubbed month**: `State=Scrubbing`, Simple, `Y axis` on, the rule through `เม.ย.` and the readout `เม.ย.` / `8,500 บาท` above (a value that reads true on the 10K scale).
 - **No data** and **Loading**: Empty with `ไม่มีข้อมูลในช่วงนี้`, then Skeleton.
 - **A card**: `Size=Small`, Simple, `Y axis` off.
+- **A target**: Simple, `Y axis` on (12K, 6K, 0), `Reference line` on, `Label` `เป้าหมาย 8,000 บาท`; `Y axis` on (10K, 5K, 0) and the nested `Container`'s `Padding top` 11, so the line sits at 8,000 on the scale; the last bars are set below the label (เม.ย. 9,200, พ.ค. 6,000, มิ.ย. 7,200), so it is clear (Call 4).
 - Use it to compare values across a few categories or periods. Don't use it for a split of one whole ([Allocation bar](allocation-bar.md)) or a price over time ([Line chart](line-chart.md)).

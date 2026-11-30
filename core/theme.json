@@ -581,7 +581,7 @@
       "hex": "#00E76B26"
     }
   },
-  "Notifications/support-success border": {
+  "Notifications/support-success-border": {
     "light": {
       "primitive": "Green/10",
       "hex": "#E6FDF0FF"
@@ -601,7 +601,7 @@
       "hex": "#F2641426"
     }
   },
-  "Notifications/support-warning border": {
+  "Notifications/support-warning-border": {
     "light": {
       "primitive": "Orange/5",
       "hex": "#FEF7F3FF"
@@ -621,7 +621,7 @@
       "hex": "#F7323226"
     }
   },
-  "Notifications/support-error border": {
+  "Notifications/support-error-border": {
     "light": {
       "primitive": "Red/5",
       "hex": "#FFF5F5FF"
@@ -641,7 +641,7 @@
       "hex": "#1817E740"
     }
   },
-  "Notifications/support-info border": {
+  "Notifications/support-info-border": {
     "light": {
       "primitive": "Indigo/5",
       "hex": "#F3F3FEFF"
@@ -661,7 +661,7 @@
       "hex": "#A6BFCC26"
     }
   },
-  "Notifications/support-caution-major border": {
+  "Notifications/support-caution-major-border": {
     "light": {
       "primitive": "Navy/8",
       "hex": "#EBECEEFF"
@@ -681,7 +681,7 @@
       "hex": "#A6BFCC14"
     }
   },
-  "Notifications/support-caution-minor border": {
+  "Notifications/support-caution-minor-border": {
     "light": {
       "primitive": "Navy/3",
       "hex": "#F7F8F9FF"
@@ -731,7 +731,7 @@
       "hex": "#D1D1FAFF"
     }
   },
-  "Link/link-visted": {
+  "Link/link-visited": {
     "light": {
       "primitive": "Violet/100",
       "hex": "#6B46C3FF"
@@ -4394,7 +4394,7 @@
       "hex": "#FFFFFF08"
     }
   },
-  "Chart/Asset allocation/equity": {
+  "Domain/Asset allocation/equity": {
     "light": {
       "primitive": "Orange/100",
       "hex": "#F26414FF"
@@ -4404,7 +4404,7 @@
       "hex": "#F26414FF"
     }
   },
-  "Chart/Asset allocation/fixed-income": {
+  "Domain/Asset allocation/fixed-income": {
     "light": {
       "primitive": "Green/130",
       "hex": "#00A24BFF"
@@ -4414,7 +4414,7 @@
       "hex": "#00E76BFF"
     }
   },
-  "Chart/Asset allocation/gold": {
+  "Domain/Asset allocation/gold": {
     "light": {
       "primitive": "Yellow/160",
       "hex": "#747804FF"
@@ -4424,7 +4424,7 @@
       "hex": "#F4FA59FF"
     }
   },
-  "Chart/Asset allocation/cash": {
+  "Domain/Asset allocation/cash": {
     "light": {
       "primitive": "Green/155",
       "hex": "#006830FF"
@@ -4434,7 +4434,7 @@
       "hex": "#00AD50FF"
     }
   },
-  "Chart/Asset allocation/government-bond": {
+  "Domain/Asset allocation/government-bond": {
     "light": {
       "primitive": "Blue/135",
       "hex": "#009EDAFF"
@@ -4444,7 +4444,7 @@
       "hex": "#50CFFFFF"
     }
   },
-  "Chart/Asset allocation/unit-trust": {
+  "Domain/Asset allocation/unit-trust": {
     "light": {
       "primitive": "Yellow/150",
       "hex": "#919605FF"
@@ -4454,7 +4454,7 @@
       "hex": "#F2F93CFF"
     }
   },
-  "Chart/Asset allocation/derivatives": {
+  "Domain/Asset allocation/derivatives": {
     "light": {
       "primitive": "Red/145",
       "hex": "#9D0606FF"
@@ -4464,7 +4464,7 @@
       "hex": "#F73232FF"
     }
   },
-  "Chart/Asset allocation/warrant": {
+  "Domain/Asset allocation/warrant": {
     "light": {
       "primitive": "Purple/100",
       "hex": "#AA46C3FF"
@@ -4474,7 +4474,7 @@
       "hex": "#AA46C3FF"
     }
   },
-  "Chart/Asset allocation/miscellaneous": {
+  "Domain/Asset allocation/miscellaneous": {
     "light": {
       "primitive": "Navy/50",
       "hex": "#808B95FF"
@@ -4484,7 +4484,7 @@
       "hex": "#999999FF"
     }
   },
-  "Chart/Multi-asset/equity": {
+  "Domain/Multi-asset/equity": {
     "light": {
       "primitive": "Purple/100",
       "hex": "#AA46C3FF"
@@ -4494,7 +4494,7 @@
       "hex": "#AA46C3FF"
     }
   },
-  "Chart/Multi-asset/thai-equity": {
+  "Domain/Multi-asset/thai-equity": {
     "light": {
       "primitive": "Indigo/100",
       "hex": "#1817E7FF"
@@ -4504,7 +4504,7 @@
       "hex": "#5251EDFF"
     }
   },
-  "Chart/Multi-asset/gold": {
+  "Domain/Multi-asset/gold": {
     "light": {
       "primitive": "Yellow/150",
       "hex": "#919605FF"
@@ -4514,7 +4514,7 @@
       "hex": "#F2F93CFF"
     }
   },
-  "Chart/Multi-asset/cash": {
+  "Domain/Multi-asset/cash": {
     "light": {
       "primitive": "Green/150",
       "hex": "#007435FF"
@@ -4524,7 +4524,7 @@
       "hex": "#00D060FF"
     }
   },
-  "Chart/Multi-asset/mutual-fund": {
+  "Domain/Multi-asset/mutual-fund": {
     "light": {
       "primitive": "Navy/100",
       "hex": "#01172BFF"
@@ -4534,7 +4534,7 @@
       "hex": "#5A6875FF"
     }
   },
-  "Chart/Multi-asset/tax-saving": {
+  "Domain/Multi-asset/tax-saving": {
     "light": {
       "primitive": "Blue/135",
       "hex": "#009EDAFF"
@@ -4544,7 +4544,7 @@
       "hex": "#50CFFFFF"
     }
   },
-  "Chart/Multi-asset/esavings": {
+  "Domain/Multi-asset/esavings": {
     "light": {
       "primitive": "Green/130",
       "hex": "#00A24BFF"
@@ -4554,7 +4554,7 @@
       "hex": "#00E76BFF"
     }
   },
-  "Chart/Multi-asset/cryptocurrency": {
+  "Domain/Multi-asset/cryptocurrency": {
     "light": {
       "primitive": "Red/135",
       "hex": "#BA0707FF"
@@ -4564,7 +4564,7 @@
       "hex": "#F61515FF"
     }
   },
-  "Chart/Multi-asset/crowdfunding": {
+  "Domain/Multi-asset/crowdfunding": {
     "light": {
       "primitive": "Red/100",
       "hex": "#F73232FF"
@@ -4574,7 +4574,7 @@
       "hex": "#F73232FF"
     }
   },
-  "Chart/Multi-asset/p2p-lending": {
+  "Domain/Multi-asset/p2p-lending": {
     "light": {
       "primitive": "Orange/100",
       "hex": "#F26414FF"
@@ -4584,7 +4584,7 @@
       "hex": "#F26414FF"
     }
   },
-  "Chart/Mutual fund/equity": {
+  "Domain/Mutual fund/equity": {
     "light": {
       "primitive": "Purple/100",
       "hex": "#AA46C3FF"
@@ -4594,7 +4594,7 @@
       "hex": "#AA46C3FF"
     }
   },
-  "Chart/Mutual fund/fixed-income": {
+  "Domain/Mutual fund/fixed-income": {
     "light": {
       "primitive": "Green/130",
       "hex": "#00A24BFF"
@@ -4604,7 +4604,7 @@
       "hex": "#00E76BFF"
     }
   },
-  "Chart/Mutual fund/balanced": {
+  "Domain/Mutual fund/balanced": {
     "light": {
       "primitive": "Navy/100",
       "hex": "#01172BFF"
@@ -4614,7 +4614,7 @@
       "hex": "#5A6875FF"
     }
   },
-  "Chart/Mutual fund/reits": {
+  "Domain/Mutual fund/reits": {
     "light": {
       "primitive": "Blue/135",
       "hex": "#009EDAFF"
@@ -4624,7 +4624,7 @@
       "hex": "#50CFFFFF"
     }
   },
-  "Chart/Mutual fund/commodities": {
+  "Domain/Mutual fund/commodities": {
     "light": {
       "primitive": "Yellow/150",
       "hex": "#919605FF"
@@ -4634,7 +4634,7 @@
       "hex": "#F2F93CFF"
     }
   },
-  "Chart/Tax saving/ssf": {
+  "Domain/Tax saving/ssf": {
     "light": {
       "primitive": "Blue/135",
       "hex": "#009EDAFF"
@@ -4644,7 +4644,7 @@
       "hex": "#50CFFFFF"
     }
   },
-  "Chart/Tax saving/rmf": {
+  "Domain/Tax saving/rmf": {
     "light": {
       "primitive": "Purple/115",
       "hex": "#9337AAFF"
@@ -4654,7 +4654,7 @@
       "hex": "#AA46C3FF"
     }
   },
-  "Chart/Tax saving/thaiesg": {
+  "Domain/Tax saving/thaiesg": {
     "light": {
       "primitive": "Green/130",
       "hex": "#00A24BFF"
@@ -4664,7 +4664,7 @@
       "hex": "#00E76BFF"
     }
   },
-  "Chart/Tax saving/thaiesgx": {
+  "Domain/Tax saving/thaiesgx": {
     "light": {
       "primitive": "Green/135",
       "hex": "#009646FF"
@@ -4674,7 +4674,7 @@
       "hex": "#00D060FF"
     }
   },
-  "Chart/Tax saving/ltf": {
+  "Domain/Tax saving/ltf": {
     "light": {
       "primitive": "Navy/100",
       "hex": "#01172BFF"
@@ -4684,7 +4684,7 @@
       "hex": "#5A6875FF"
     }
   },
-  "Chart/Super sector/Cyclical/basic-materials": {
+  "Domain/Super sector/Cyclical/basic-materials": {
     "light": {
       "primitive": "Purple/80",
       "hex": "#BB6BCFFF"
@@ -4694,7 +4694,7 @@
       "hex": "#CC90DBFF"
     }
   },
-  "Chart/Super sector/Cyclical/consumer-cyclical": {
+  "Domain/Super sector/Cyclical/consumer-cyclical": {
     "light": {
       "primitive": "Purple/120",
       "hex": "#8A34A0FF"
@@ -4704,7 +4704,7 @@
       "hex": "#AA46C3FF"
     }
   },
-  "Chart/Super sector/Cyclical/financial-services": {
+  "Domain/Super sector/Cyclical/financial-services": {
     "light": {
       "primitive": "Purple/75",
       "hex": "#BF74D2FF"
@@ -4714,7 +4714,7 @@
       "hex": "#D099DEFF"
     }
   },
-  "Chart/Super sector/Cyclical/real-estate": {
+  "Domain/Super sector/Cyclical/real-estate": {
     "light": {
       "primitive": "Purple/115",
       "hex": "#9337AAFF"
@@ -4724,7 +4724,7 @@
       "hex": "#B359C9FF"
     }
   },
-  "Chart/Super sector/Sensitive/consumer-services": {
+  "Domain/Super sector/Sensitive/consumer-services": {
     "light": {
       "primitive": "Blue/140",
       "hex": "#0092C9FF"
@@ -4734,7 +4734,7 @@
       "hex": "#50CFFFFF"
     }
   },
-  "Chart/Super sector/Sensitive/energy": {
+  "Domain/Super sector/Sensitive/energy": {
     "light": {
       "primitive": "Blue/160",
       "hex": "#006186FF"
@@ -4744,7 +4744,7 @@
       "hex": "#0092C9FF"
     }
   },
-  "Chart/Super sector/Sensitive/industrials": {
+  "Domain/Super sector/Sensitive/industrials": {
     "light": {
       "primitive": "Blue/135",
       "hex": "#009EDAFF"
@@ -4754,7 +4754,7 @@
       "hex": "#7CDBFFFF"
     }
   },
-  "Chart/Super sector/Sensitive/technology": {
+  "Domain/Super sector/Sensitive/technology": {
     "light": {
       "primitive": "Blue/155",
       "hex": "#006D97FF"
@@ -4764,7 +4764,7 @@
       "hex": "#00AAEBFF"
     }
   },
-  "Chart/Super sector/Defensive/consumer-defensive": {
+  "Domain/Super sector/Defensive/consumer-defensive": {
     "light": {
       "primitive": "Green/135",
       "hex": "#009646FF"
@@ -4774,7 +4774,7 @@
       "hex": "#00E76BFF"
     }
   },
-  "Chart/Super sector/Defensive/healthcare": {
+  "Domain/Super sector/Defensive/healthcare": {
     "light": {
       "primitive": "Green/165",
       "hex": "#005125FF"
@@ -4784,7 +4784,7 @@
       "hex": "#00AD50FF"
     }
   },
-  "Chart/Super sector/Defensive/utilities": {
+  "Domain/Super sector/Defensive/utilities": {
     "light": {
       "primitive": "Green/130",
       "hex": "#00A24BFF"
@@ -4794,7 +4794,7 @@
       "hex": "#40ED90FF"
     }
   },
-  "Chart/Super sector/Defensive/medical": {
+  "Domain/Super sector/Defensive/medical": {
     "light": {
       "primitive": "Green/155",
       "hex": "#006830FF"
@@ -4812,6 +4812,136 @@
     "dark": {
       "primitive": "White/25A",
       "hex": "#FFFFFF40"
+    }
+  },
+  "Risk/Suitability/suitability-01": {
+    "light": {
+      "primitive": "Green/145",
+      "hex": "#007F3BFF"
+    },
+    "dark": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    }
+  },
+  "Risk/Suitability/suitability-02": {
+    "light": {
+      "primitive": "Green/115",
+      "hex": "#00C45BFF"
+    },
+    "dark": {
+      "primitive": "Green/100",
+      "hex": "#00E76BFF"
+    }
+  },
+  "Risk/Suitability/suitability-03": {
+    "light": {
+      "primitive": "Yellow/130",
+      "hex": "#CAD206FF"
+    },
+    "dark": {
+      "primitive": "Yellow/100",
+      "hex": "#F2F93CFF"
+    }
+  },
+  "Risk/Suitability/suitability-04": {
+    "light": {
+      "primitive": "Orange/100",
+      "hex": "#F26414FF"
+    },
+    "dark": {
+      "primitive": "Orange/75",
+      "hex": "#F58B4FFF"
+    }
+  },
+  "Risk/Suitability/suitability-05": {
+    "light": {
+      "primitive": "Red/130",
+      "hex": "#C80808FF"
+    },
+    "dark": {
+      "primitive": "Red/100",
+      "hex": "#F73232FF"
+    }
+  },
+  "Risk/Fund/fund-risk-01": {
+    "light": {
+      "primitive": "Green/170",
+      "hex": "#004520FF"
+    },
+    "dark": {
+      "primitive": "Green/145",
+      "hex": "#007F3BFF"
+    }
+  },
+  "Risk/Fund/fund-risk-02": {
+    "light": {
+      "primitive": "Green/150",
+      "hex": "#007435FF"
+    },
+    "dark": {
+      "primitive": "Green/125",
+      "hex": "#00AD50FF"
+    }
+  },
+  "Risk/Fund/fund-risk-03": {
+    "light": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    },
+    "dark": {
+      "primitive": "Green/105",
+      "hex": "#00DB66FF"
+    }
+  },
+  "Risk/Fund/fund-risk-04": {
+    "light": {
+      "primitive": "Green/115",
+      "hex": "#00C45BFF"
+    },
+    "dark": {
+      "primitive": "Green/50",
+      "hex": "#80F3B5FF"
+    }
+  },
+  "Risk/Fund/fund-risk-05": {
+    "light": {
+      "primitive": "Yellow/130",
+      "hex": "#CAD206FF"
+    },
+    "dark": {
+      "primitive": "Yellow/100",
+      "hex": "#F2F93CFF"
+    }
+  },
+  "Risk/Fund/fund-risk-06": {
+    "light": {
+      "primitive": "Red/100",
+      "hex": "#F73232FF"
+    },
+    "dark": {
+      "primitive": "Red/50",
+      "hex": "#FB9999FF"
+    }
+  },
+  "Risk/Fund/fund-risk-07": {
+    "light": {
+      "primitive": "Red/130",
+      "hex": "#C80808FF"
+    },
+    "dark": {
+      "primitive": "Red/80",
+      "hex": "#F95B5BFF"
+    }
+  },
+  "Risk/Fund/fund-risk-08": {
+    "light": {
+      "primitive": "Red/155",
+      "hex": "#810505FF"
+    },
+    "dark": {
+      "primitive": "Red/125",
+      "hex": "#D60808FF"
     }
   }
 }

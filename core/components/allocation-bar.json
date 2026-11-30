@@ -109,7 +109,16 @@
         "06",
         "07",
         "08",
+        "09",
+        "10",
         "Other"
+      ]
+    },
+    {
+      "name": "Mark",
+      "values": [
+        "Square",
+        "Line"
       ]
     }
   ],
@@ -133,15 +142,30 @@
     {"layer":"Container","property":"layoutSizingHorizontal","when":"{{Series=*}}","value":"HUG","literal":true},
     {"layer":"Container","property":"layoutSizingVertical","when":"{{Series=*}}","value":"HUG","literal":true},
     {"layer":"Container","property":"itemSpacing","when":"{{Series=*}}","value":"Components/Legend item/Container/Default/Gap horizontal"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=01}}","value":"Categorical/Full/01"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=02}}","value":"Categorical/Full/02"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=03}}","value":"Categorical/Full/03"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=04}}","value":"Categorical/Full/04"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=05}}","value":"Categorical/Full/05"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=06}}","value":"Categorical/Full/06"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=07}}","value":"Categorical/Full/07"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=08}}","value":"Categorical/Full/08"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=Other}}","value":"Chart/chart-other"},
+    {"layer":"Container / Icon","property":"characters","when":"{{Mark=Square}}","value":"square-small","literal":true},
+    {"layer":"Container / Icon","property":"characters","when":"{{Mark=Line}}","value":"minus","literal":true},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=01}}","value":"Categorical/Full/01"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=02}}","value":"Categorical/Full/02"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=03}}","value":"Categorical/Full/03"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=04}}","value":"Categorical/Full/04"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=05}}","value":"Categorical/Full/05"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=06}}","value":"Categorical/Full/06"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=07}}","value":"Categorical/Full/07"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=08}}","value":"Categorical/Full/08"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=09}}","value":"Categorical/Full/09"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=10}}","value":"Categorical/Full/10"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=Other}}","value":"Chart/chart-other"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=01}}","value":"Chart/chart-line-01"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=02}}","value":"Chart/chart-line-02"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=03}}","value":"Chart/chart-line-03"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=04}}","value":"Chart/chart-line-04"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=05}}","value":"Chart/chart-line-05"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=06}}","value":"Chart/chart-line-06"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=07}}","value":"Chart/chart-line-07"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=08}}","value":"Chart/chart-line-08"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=09}}","value":"Chart/chart-line-09"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=10}}","value":"Chart/chart-line-10"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=Other}}","value":"Chart/chart-other"},
     {"layer":"Container / Label text","property":"fills.0","when":"{{Series=*}}","value":"Theme/Text/text-primary"}
   ]
 }

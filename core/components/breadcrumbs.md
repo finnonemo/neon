@@ -111,9 +111,10 @@ No text under 13 (Localisation). Breadcrumbs never wraps to a second line (Carbo
 - [x] 3. N/A: not a field.
 - [ ] 4. Current is told apart from the links by more than colour: under Q1's recommendation, by the links' underline and Current's missing separator, and in code by `aria-current="page"`. Under Q1's option B, Current and the links differ by colour only.
 - [x] 5. The item's own Focus ring: a 2 `Focus/focus` stroke inside `Text`'s and `Overflow`'s box (at least 32, growing with the text), so Focus doesn't grow the item; web only.
-- [x] 6. `Text` 32 · 40 · 60 and `Overflow` 32 · 42 · 66, so Hover's fill and the Focus ring grow with the text. 18 `overflow`, all one kind:
-  - Link and Current run past a 343 column with the check's long unspaced phrase, at every size. A Link label is never cut (Q6), and Current cuts only when a designer sets it Fill, which the check doesn't. So this is the one-line rule meeting a phrase longer than the column, which Overflow (Q5) handles in product.
+- [x] 6. `Text` 32 · 40 · 60 and `Overflow` 32 · 42 · 66, so Hover's fill and the Focus ring grow with the text.
+  - Link and Current run past a 343 column with the check's long unspaced phrase; at Large they fit. `Separator` is pushed out by the `Label` before it. A Link label is never cut (Q6), and Current cuts only when a designer sets it Fill, which the check doesn't. So this is the one-line rule meeting a phrase longer than the column, which Overflow (Q5) handles in product.
   - With a short Thai label (a probe, same day), nothing overflows at any size. fixed by the min height (owner, 2026-11-06: "Yes, min height").
+  - The 42 a 2026-11-22 run counted (pawisssh/design-system#1343) came from the check, which turned the "/" into the Thai phrase; pawisssh/design-system#910's change isn't the cause (the same 42 with and without it). The check now leaves a mark that no TEXT property sets.
   - The Link and Icon button notes of 2026-11-05 are gone: nothing is nested.
 - [x] 7. No text under 11: 15 and 13.
 - [x] 8. Motion part above.
