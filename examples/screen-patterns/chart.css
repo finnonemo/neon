@@ -1,0 +1,8 @@
+/* The chart's colors come from the theme's roles: the line takes the sign of the
+   range's change (positive, negative, else muted foreground) and the gridlines and
+   base axis take the border role. Neon's theme has no chart role, and Core's Theme
+   carries no line-chart token, so the roles stand in for them; light and dark come
+   with the roles. */
+.chart { --chart-series: var(--color-muted-foreground); --chart-gridline: var(--color-border); --chart-axis: var(--color-border); }
+.chart[data-tone=positive] { --chart-series: var(--color-positive); }
+.chart[data-tone=negative] { --chart-series: var(--color-negative); }

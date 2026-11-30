@@ -41,7 +41,7 @@ npm test --prefix evals/templates -- --target neon neon-a11y.spec.mjs --grep fun
 
 ## Review
 
-Composition and interaction approved on 2026-11-28 ("Approve P14"), from the captures above at 375 and 1440, light and dark, with a day read from the chart. Not approved: typography and color mapping (the chart's colors are resolved by hand, [chart.css](../../../examples/fund-detail/chart.css)), copy and sample facts, and what the captures did not show (widths between, a screen reader, 200% text). With the approval it may reach the skills ([ADR 0020](../../adr/0020-approved-functional-patterns-reach-skills-and-examples-before-the-gate.md)).
+Composition and interaction approved on 2026-11-28 ("Approve P14"), from the captures above at 375 and 1440, light and dark, with a day read from the chart. Not approved: typography and color mapping (the chart's colors, first resolved by hand, now take the theme's positive, negative, muted and border roles in [chart.css](../../../examples/fund-detail/chart.css), owner's choice on 2026-11-29; the mapping itself awaits review), copy and sample facts, and what the captures did not show (widths between, a screen reader, 200% text). With the approval it may reach the skills ([ADR 0020](../../adr/0020-approved-functional-patterns-reach-skills-and-examples-before-the-gate.md)).
 
 ## Used by
 

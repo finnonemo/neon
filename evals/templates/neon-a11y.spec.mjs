@@ -136,6 +136,23 @@ for (const mode of ['light', 'dark']) {
   });
 }
 
+// The screen-patterns example (docs/design/examples/screen-patterns.md): four approved patterns,
+// each in both modes at 375 and 1440; the screenshots, the whole page, are its review captures.
+for (const [p, mode] of ['P2', 'P5', 'P6', 'P12'].flatMap((p) => ['light', 'dark'].map((mode) => [p, mode]))) {
+  test(`screen-patterns ${p} passes axe in ${mode}`, async ({ page }) => {
+    for (const width of [375, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/?example=screen-patterns&p=${p}${mode === 'dark' ? '&mode=dark' : ''}`);
+      await page.evaluate(() => document.fonts.ready);
+      await settled(page);
+      const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(violations.map((v) => `${width}px ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+      await page.setViewportSize({ width, height: 2000 });
+      await page.screenshot({ path: test.info().outputPath(`screen-patterns-${p}-${mode}-${width}.png`) });
+    }
+  });
+}
+
 // The campaign-sections example (docs/design/examples/campaign-sections.md): the rules a Campaign
 // Page can be measured on, and its booking flow. The screenshots are its review captures.
 for (const width of [375, 768, 1024, 1440]) {

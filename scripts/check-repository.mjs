@@ -77,7 +77,19 @@ async function check(root, { sourceTree = false } = {}) {
   }
   await checkPlainTextReferences(root, await referenceFiles(root, ignored), { ignored });
 }
+// ADR 0017: reference screens of other products stay with the maintainer in resources/,
+// and what Neon keeps of them names no product.
+const REFERENCE_PRODUCTS = /\b(coinbase|uber)\b/i;
+async function checkReferenceScreens(root) {
+  if (!ignored.includes('resources/')) throw new Error('.gitignore must ignore resources/, where ADR 0017 keeps reference screens');
+  const kept = [join(root, 'docs/design/pattern-register.md'), ...await markdownFiles(join(root, 'docs/design/examples')), ...await markdownFiles(join(root, 'examples'))];
+  for (const file of kept) {
+    const found = (await readFile(file, 'utf8')).match(REFERENCE_PRODUCTS);
+    if (found) throw new Error(`${file} names "${found[0]}"; the pattern register and examples name no reference product (ADR 0017)`);
+  }
+}
 await check(sourceRoot, { sourceTree: true });
+await checkReferenceScreens(sourceRoot);
 await checkAdrNumbers(join(sourceRoot, 'docs/adr'));
 const destination = await mkdtemp(join(tmpdir(), 'neon-check-'));
 await packagePlugin({ sourceRoot, destination });
