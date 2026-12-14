@@ -86,6 +86,16 @@
       "default": "(Bank account name matching the new full name)"
     },
     {
+      "name": "Show helper text",
+      "type": "BOOLEAN",
+      "default": true
+    },
+    {
+      "name": "Show helper text",
+      "type": "BOOLEAN",
+      "default": true
+    },
+    {
       "name": "Helper text",
       "type": "TEXT",
       "default": "Files up to 5 MB\n(.jpg / .jpeg, .png, .pdf)"

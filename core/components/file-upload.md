@@ -89,13 +89,12 @@ File upload (variant root)       Fill × Hug, no fill, no padding, no min size (
 └─ Container                     VERTICAL, Fill × Hug, gap 8 (File upload/Container/<State>/Gap vertical)
    │  ├─ Title                   TEXT, Fill × Hug, wraps; BOOLEAN "Title" (on); Text field's Title
    │  └─ Description             TEXT, Fill × Hug, wraps; BOOLEAN "Description" (off)
-   │  ├─ Helper Text             TEXT the constraints, centred, wraps; hidden on `List=Single`'s Uploading
    │  ├─ Artwork                 56 × 56, centred, radius 8 (File upload/Artwork/Uploaded/Radius), fill Layer/layer-02; hidden on Skeleton
    │  │  └─ Upload icon          Icons XLarge `file-arrow-up`, Icon/icon-secondary (Text/text-disabled on Disabled)
    │  ├─ Texts                   VERTICAL, Fill × Hug, gap 4 (File upload/Content/Standard/Gap vertical), left-aligned; hidden on Skeleton
    │  │  ├─ Title                TEXT, Headings/Headline, Text/text-primary, one line ENDING; `Title text`; hidden on Drag over
    │  │  ├─ Prompt               TEXT "Drop the file to upload", Headings/Headline, Text/text-primary, one line ENDING; Drag over only
-   │  │  └─ Description          TEXT, Body/Subheadline, Text/text-helper, one line ENDING; `Helper text`
+   │  │  └─ Description          TEXT, Body/Subheadline, Text/text-helper, one line ENDING; `Helper text`; BOOLEAN "Show helper text" (on, Enabled, Drag over and Disabled)
    │  └─ Button                  Icon button, exposed, Hierarchy=Primary, Type=Inverse (Secondary, Default on Disabled), Size=Small, `plus`, {{iOS=*}}, State Enabled | Disabled; hidden on Skeleton (the owner's change, 2026-11-17)
    │  └─ _File media item        instance, Fill × Fill, exposed; State Uploaded; {{iOS=*}}; its Container radius Preview/<State>/Radius
    │  ├─ Error glyph             TEXT ligature `circle-exclamation`, `fa-sharp fa-solid/Medium`, Support/support-error
@@ -174,7 +173,7 @@ _File media item (variant root)  80 × 80, VERTICAL, no fill
 
 Grid (Grid order): rows `State`; columns `Size` (Medium, Small) × `List` (Item, Media, Single) × `iOS` (False, True) (owner, 2026-11-05: "มันควรเป็น ios=false แล้วตามด้วย column ios=true"); 7 × 12, gaps 20, 30 holes (Small × Item and Media, and Drag over × Medium × Single); `MANUAL`; a Fill grid: the set Fixed 4376, columns FLEX, roots Fill × Hug. `_File item`: rows `State`, columns `Type` × `iOS` (7 × 4). `_File media item`: rows `State`, columns `iOS` (6 × 2). Ids for `grid-args.mjs`: set `File upload`, set `_File item`, set `_File media item`.
 
-Properties: `Title` (BOOLEAN, on), `Description` (BOOLEAN, off), `Zone` (BOOLEAN, on; the Small zone too), `Show File list` (BOOLEAN, on), `Title text` = "Name-change certificate", `Description text` = "(Bank account name matching the new full name)", `Helper text` = "Files up to 5 MB" and "(.jpg / .jpeg, .png, .pdf)" on a second line (on Small, the Description's one line shows the first), `Error text` = "Please upload a document"; the nested Button exposed for its label. `Title text` also drives the Small zone's Title, `Helper text` its Description.
+Properties: `Title` (BOOLEAN, on), `Description` (BOOLEAN, off), `Zone` (BOOLEAN, on; the Small zone too), `Show File list` (BOOLEAN, on), `Show helper text` (BOOLEAN, on; the Small zone's Description, and Medium's Helper Text in its idle States), `Title text` = "Name-change certificate", `Description text` = "(Bank account name matching the new full name)", `Helper text` = "Files up to 5 MB" and "(.jpg / .jpeg, .png, .pdf)" on a second line (on Small, the Description's one line shows the first), `Error text` = "Please upload a document"; the nested Button exposed for its label. `Title text` also drives the Small zone's Title, `Helper text` its Description.
 
 The screen breaks its constraints line with a U+2028 line separator. The generator writes a plain `\n`: U+2028 in a `use_figma` result breaks the MCP stream.
 

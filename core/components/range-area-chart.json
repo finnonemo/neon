@@ -1,0 +1,164 @@
+{
+"component": "Range area chart",
+"sets": [
+{
+  "name": "Range area chart",
+  "axes": [
+    {
+      "name": "State",
+      "values": [
+        "Data",
+        "Scrubbing",
+        "Empty",
+        "Skeleton"
+      ]
+    }
+  ],
+  "exclude": [],
+  "properties": [
+    {
+      "name": "Series",
+      "type": "SLOT"
+    },
+    {
+      "name": "Reference line",
+      "type": "BOOLEAN",
+      "default": false
+    },
+    {
+      "name": "Legend",
+      "type": "BOOLEAN",
+      "default": true
+    },
+    {
+      "name": "Readout date",
+      "type": "TEXT",
+      "default": "Dec 2035"
+    },
+    {
+      "name": "Readout value",
+      "type": "TEXT",
+      "default": "12,450,000.00 ฿"
+    },
+    {
+      "name": "Empty text",
+      "type": "TEXT",
+      "default": "No data for this plan"
+    },
+    {
+      "name": "X label 1",
+      "type": "TEXT",
+      "default": "2026"
+    },
+    {
+      "name": "X label 2",
+      "type": "TEXT",
+      "default": "2030"
+    },
+    {
+      "name": "X label 3",
+      "type": "TEXT",
+      "default": "2035"
+    },
+    {
+      "name": "Y label top",
+      "type": "TEXT",
+      "default": "20M"
+    },
+    {
+      "name": "Y label middle",
+      "type": "TEXT",
+      "default": "10M"
+    },
+    {
+      "name": "Y label base",
+      "type": "TEXT",
+      "default": "0"
+    }
+  ],
+  "variables": {
+    "Range area chart/Container/Default/Gap vertical": 12,
+    "Range area chart/Content/Default/Plot height": 160,
+    "Range area chart/Content/Default/Readout min height": 40,
+    "Range area chart/Content/Default/Gap horizontal": 8,
+    "Range area chart/Content/Default/Gap vertical": 4,
+    "Range area chart/Item/Default/Dot size": 12,
+    "Range area chart/Item/Default/Stroke weight": 2,
+    "Range area chart/Label/Readout date/Type token": "$footnote",
+    "Range area chart/Label/Readout date/Type emphasis": "Regular",
+    "Range area chart/Label/Readout date/Align horizontal": "Left",
+    "Range area chart/Label/Readout date/Align vertical": "Top",
+    "Range area chart/Label/Readout date/Decoration": "-",
+    "Range area chart/Label/Readout value/Type token": "$headline",
+    "Range area chart/Label/Readout value/Type emphasis": "Strong",
+    "Range area chart/Label/Readout value/Align horizontal": "Left",
+    "Range area chart/Label/Readout value/Align vertical": "Top",
+    "Range area chart/Label/Readout value/Decoration": "-",
+    "Range area chart/Label/Axis/Type token": "$caption1",
+    "Range area chart/Label/Axis/Type emphasis": "Regular",
+    "Range area chart/Label/Axis/Align horizontal": "Left",
+    "Range area chart/Label/Axis/Align vertical": "Top",
+    "Range area chart/Label/Axis/Decoration": "-"
+  },
+  "bindings": [
+    {"layer":"Container","property":"layoutSizingHorizontal","when":"{{State=*}}","value":"FILL","literal":true},
+    {"layer":"Container","property":"layoutSizingVertical","when":"{{State=*}}","value":"HUG","literal":true},
+    {"layer":"Container","property":"itemSpacing","when":"{{State=*}}","value":"Components/Range area chart/Container/Default/Gap vertical"},
+    {"layer":"Container / Readout","property":"layoutSizingHorizontal","when":"{{State=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Readout","property":"layoutSizingVertical","when":"{{State=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Readout","property":"minHeight","when":"{{State=*}}","value":"Components/Range area chart/Content/Default/Readout min height"},
+    {"layer":"Container / Readout / Date","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Readout / Date","property":"visible","when":"{{State=Data, Scrubbing}}","value":"true","literal":true},
+    {"layer":"Container / Readout / Date","property":"fills.0","when":"{{State=*}}","value":"Theme/Text/text-secondary"},
+    {"layer":"Container / Readout / Value","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Readout / Value","property":"visible","when":"{{State=Data, Scrubbing}}","value":"true","literal":true},
+    {"layer":"Container / Readout / Value","property":"fills.0","when":"{{State=*}}","value":"Theme/Text/text-primary"},
+    {"layer":"Container / Plot row","property":"layoutSizingHorizontal","when":"{{State=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Plot row","property":"layoutSizingVertical","when":"{{State=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Plot row","property":"itemSpacing","when":"{{State=*}}","value":"Components/Range area chart/Content/Default/Gap horizontal"},
+    {"layer":"Container / Plot row / Plot column","property":"layoutSizingHorizontal","when":"{{State=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Plot row / Plot column","property":"layoutSizingVertical","when":"{{State=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Plot row / Plot column","property":"itemSpacing","when":"{{State=*}}","value":"Components/Range area chart/Content/Default/Gap vertical"},
+    {"layer":"Container / Plot row / Plot column / Plot","property":"layoutSizingHorizontal","when":"{{State=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot","property":"layoutSizingVertical","when":"{{State=*}}","value":"FIXED","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot","property":"height","when":"{{State=*}}","value":"Components/Range area chart/Content/Default/Plot height"},
+    {"layer":"Container / Plot row / Plot column / Plot","property":"fills.0","when":"{{State=*}}","value":"none","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot","property":"fills.0","when":"{{State=Skeleton}}","value":"Theme/Skeleton/skeleton-background"},
+    {"layer":"Container / Plot row / Plot column / Plot / Gridlines","property":"visible","when":"{{State=*}}","value":"true","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot / Gridlines","property":"visible","when":"{{State=Skeleton}}","value":"false","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot / Series","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot / Series","property":"visible","when":"{{State=Data, Scrubbing}}","value":"true","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot / Series","property":"layoutSizingHorizontal","when":"{{State=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot / Series","property":"layoutSizingVertical","when":"{{State=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot / Series / _Range area series / Upside band","property":"fills.0","when":"{{State=*}}","value":"Chart/chart-band-upside"},
+    {"layer":"Container / Plot row / Plot column / Plot / Series / _Range area series / Normal band","property":"fills.0","when":"{{State=*}}","value":"Chart/chart-band-normal"},
+    {"layer":"Container / Plot row / Plot column / Plot / Series / _Range area series / Downside band","property":"fills.0","when":"{{State=*}}","value":"Chart/chart-band-downside"},
+    {"layer":"Container / Plot row / Plot column / Plot / Series / _Range area series / Worst case","property":"strokeWeight","when":"{{State=*}}","value":"Components/Range area chart/Item/Default/Stroke weight"},
+    {"layer":"Container / Plot row / Plot column / Plot / Series / _Range area series / Worst case","property":"strokes.0","when":"{{State=*}}","value":"Chart/chart-neutral"},
+    {"layer":"Container / Plot row / Plot column / Plot / Series / _Range area series / Median","property":"strokeWeight","when":"{{State=*}}","value":"Components/Range area chart/Item/Default/Stroke weight"},
+    {"layer":"Container / Plot row / Plot column / Plot / Series / _Range area series / Median","property":"strokes.0","when":"{{State=*}}","value":"Chart/chart-median"},
+    {"layer":"Container / Plot row / Plot column / Plot / Reference line","property":"visible","when":"{{State=Empty, Skeleton}}","value":"false","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot / Reference line","property":"isExposedInstance","when":"{{State=*}}","value":"true","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot / Reference line / Container","property":"paddingTop","when":"{{State=*}}","value":"58","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot / _Scrubber","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot / _Scrubber","property":"visible","when":"{{State=Scrubbing}}","value":"true","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot / _Scrubber / Dot","property":"width","when":"{{State=*}}","value":"Components/Range area chart/Item/Default/Dot size"},
+    {"layer":"Container / Plot row / Plot column / Plot / _Scrubber / Dot","property":"height","when":"{{State=*}}","value":"Components/Range area chart/Item/Default/Dot size"},
+    {"layer":"Container / Plot row / Plot column / Plot / _Scrubber / Dot","property":"fills.0","when":"{{State=*}}","value":"Chart/chart-median"},
+    {"layer":"Container / Plot row / Plot column / Plot / Empty text","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Plot row / Plot column / Plot / Empty text","property":"visible","when":"{{State=Empty}}","value":"true","literal":true},
+    {"layer":"Container / Plot row / Plot column / X axis","property":"layoutSizingHorizontal","when":"{{State=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Plot row / Plot column / X axis","property":"layoutSizingVertical","when":"{{State=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Plot row / Plot column / X axis","property":"visible","when":"{{State=*}}","value":"true","literal":true},
+    {"layer":"Container / Plot row / Plot column / X axis","property":"visible","when":"{{State=Skeleton}}","value":"false","literal":true},
+    {"layer":"Container / Plot row / Y axis","property":"visible","when":"{{State=*}}","value":"false","literal":true},
+    {"layer":"Container / Plot row / Y axis","property":"visible","when":"{{State=Data, Scrubbing}}","value":"true","literal":true},
+    {"layer":"Container / Plot row / Y axis","property":"layoutSizingHorizontal","when":"{{State=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Plot row / Y axis","property":"layoutSizingVertical","when":"{{State=*}}","value":"FIXED","literal":true},
+    {"layer":"Container / Plot row / Y axis","property":"height","when":"{{State=*}}","value":"Components/Range area chart/Content/Default/Plot height"},
+    {"layer":"Container / Legend","property":"visible","when":"{{State=Empty, Skeleton}}","value":"false","literal":true},
+    {"layer":"Container / Legend","property":"isExposedInstance","when":"{{State=*}}","value":"true","literal":true}
+  ]
+}
+]
+}

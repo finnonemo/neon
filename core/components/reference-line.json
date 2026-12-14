@@ -1,0 +1,66 @@
+{
+"component": "Reference line",
+"sets": [
+{
+  "name": "Reference line",
+  "axes": [
+    {
+      "name": "Label position",
+      "values": [
+        "Right",
+        "Left"
+      ]
+    }
+  ],
+  "exclude": [],
+  "properties": [
+    {
+      "name": "Label",
+      "type": "TEXT",
+      "default": "Target"
+    },
+    {
+      "name": "Show label",
+      "type": "BOOLEAN",
+      "default": true
+    }
+  ],
+  "variables": {
+    "Reference line/Container/Default/Gap vertical": 4,
+    "Reference line/Item/Default/Stroke weight": 2,
+    "Reference line/Label/Right/Padding right": 4,
+    "Reference line/Label/Right/Type token": "$caption1",
+    "Reference line/Label/Right/Type emphasis": "Regular",
+    "Reference line/Label/Right/Align horizontal": "Right",
+    "Reference line/Label/Right/Align vertical": "Top",
+    "Reference line/Label/Right/Decoration": "-",
+    "Reference line/Label/Left/Padding left": 4,
+    "Reference line/Label/Left/Type token": "$caption1",
+    "Reference line/Label/Left/Type emphasis": "Regular",
+    "Reference line/Label/Left/Align horizontal": "Left",
+    "Reference line/Label/Left/Align vertical": "Top",
+    "Reference line/Label/Left/Decoration": "-"
+  },
+  "bindings": [
+    {"layer":"Container","property":"layoutSizingHorizontal","when":"","value":"FILL","literal":true},
+    {"layer":"Container","property":"layoutSizingVertical","when":"","value":"HUG","literal":true},
+    {"layer":"Container","property":"itemSpacing","when":"","value":"Components/Reference line/Container/Default/Gap vertical"},
+    {"layer":"Container","property":"paddingTop","when":"","value":"31","literal":true},
+    {"layer":"Container / Label row","property":"layoutSizingHorizontal","when":"","value":"FILL","literal":true},
+    {"layer":"Container / Label row","property":"layoutSizingVertical","when":"","value":"HUG","literal":true},
+    {"layer":"Container / Label row","property":"paddingRight","when":"{{Label position=Right}}","value":"Components/Reference line/Label/Right/Padding right"},
+    {"layer":"Container / Label row","property":"paddingRight","when":"{{Label position=Left}}","value":"0","literal":true},
+    {"layer":"Container / Label row","property":"paddingLeft","when":"{{Label position=Right}}","value":"0","literal":true},
+    {"layer":"Container / Label row","property":"paddingLeft","when":"{{Label position=Left}}","value":"Components/Reference line/Label/Left/Padding left"},
+    {"layer":"Container / Label row / Label","property":"layoutSizingHorizontal","when":"","value":"FILL","literal":true},
+    {"layer":"Container / Label row / Label","property":"layoutSizingVertical","when":"","value":"HUG","literal":true},
+    {"layer":"Container / Label row / Label","property":"textAlignHorizontal","when":"{{Label position=Right}}","value":"RIGHT","literal":true},
+    {"layer":"Container / Label row / Label","property":"textAlignHorizontal","when":"{{Label position=Left}}","value":"LEFT","literal":true},
+    {"layer":"Container / Label row / Label","property":"fills.0","when":"","value":"Theme/Text/text-secondary"},
+    {"layer":"Container / Line","property":"layoutSizingHorizontal","when":"","value":"FILL","literal":true},
+    {"layer":"Container / Line","property":"strokeWeight","when":"","value":"Components/Reference line/Item/Default/Stroke weight"},
+    {"layer":"Container / Line","property":"strokes.0","when":"","value":"Chart/chart-axis"}
+  ]
+}
+]
+}
