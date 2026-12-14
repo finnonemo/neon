@@ -25,7 +25,8 @@ _Line series                       Fill × Fill, clip: `Area` (vector, a linear 
 - **The line is a vector, so Figma draws one illustrative path per `Style` and a sample replaces it** (Q1). The Positive path rises, the Negative falls and the Neutral stays flat, so the default instance reads true. A sample puts its own `_Line series` in the Slot, with a path drawn from real data by script and the same token bound to its stroke and area; code draws the line from data and never reads these paths.
 - The drag indicator is a part of the plot, not a separate set: it has no state of its own other than shown and hidden, so it is `State=Scrubbing` on the chart rather than an axis of a part.
 - Gridlines are solid hairlines (Carbon's), not Investment Call's dashes: a dash pattern is not a bindable variable and a gridline carries no meaning. (reversed: dotted 2, `0 4`, round, CDS's; the dash is a logged literal)
-- No Y-axis labels (Q9): the readout carries the value the finger is on, and the X axis names the span.
+- No Y-axis labels (Q9): the readout carries the value the finger is on, and the X axis names the span. A reference line's value is in its own label, so the chart gains no axis for it.
+- **The reference line** sits above `Series` and under `_Scrubber`, so the scrubber's rule crosses it. The label sits above the line at the plot's right end; the line is `Padding top` + 22 from the plot's top, set on the instance's nested `Container` (reference-line.md Call 12). The variants default to 31 Medium · 10 Small (the line at 53 of 160 · 32 of 96), and code places it from the value. In `State=Empty` and `Skeleton` it is hidden and its boolean is not linked.
 
 ## Axes
 
@@ -33,10 +34,10 @@ _Line series                       Fill × Fill, clip: `Area` (vector, a linear 
 | --- | --- | --- |
 | `Style` | Positive · Negative · Neutral | the line, the area and the dot: `chart-positive` · `chart-negative` · `chart-neutral` and their `-area` twins. Positive when the period ends higher than it began, Negative lower, Neutral when level or unknown |
 | `State` | Data · Scrubbing · Empty · Skeleton | Data: the line. Scrubbing: the line with the drag indicator and the readout. Empty: the gridlines and the `Empty text`, no line. Skeleton: the plot in `skeleton-background`, no gridlines or axis labels |
-| `Period` | Below · None | whether the period selector shows under the X axis (Q2). None where the host picks the span elsewhere |
+| `Show Period` | Below · None | whether the period selector shows under the X axis (Q2). None where the host picks the span elsewhere |
 | `Size` | Medium · Small | the plot's height, 160 · 96. Medium is Investment Call's chart; Small fits a card |
 
-Properties: `Series` (SLOT), `Period` (SLOT), `Empty text` (TEXT, English default), `Readout date` and `Readout value` (TEXT), `X label 1`, `X label 2`, `X label 3` (TEXT). 3 × 4 × 2 × 2 = **48 variants** on the chart, 3 on `_Line series`. `State=Scrubbing` with `Style` or `Size` does not multiply: each combination is a real case. `Style` is not a state of the data: the host sets it from the sign of the period's change, and it can change when the period does.
+Properties: `Series` (SLOT), `Period` (SLOT), `Reference line` (BOOLEAN, default off; linked in Data and Scrubbing only), with the nested part's `Label` (TEXT, `Target`) and `Show label` exposed on the chart instance, `Empty text` (TEXT, English default), `Readout date` and `Readout value` (TEXT), `X label 1`, `X label 2`, `X label 3` (TEXT). 3 × 4 × 2 × 2 = **48 variants** on the chart, 3 on `_Line series`. `State=Scrubbing` with `Style` or `Size` does not multiply: each combination is a real case. `Style` is not a state of the data: the host sets it from the sign of the period's change, and it can change when the period does.
 
 ## Scrubbing
 
@@ -58,7 +59,7 @@ Properties: `Series` (SLOT), `Period` (SLOT), `Empty text` (TEXT, English defaul
 
 Templates: `Components/Line chart/<Group>/{{Size=*}}/<Property>`. Every value aliases a Scale step. **Literals, logged as in the allocation bar**: the line width (3 Medium · 2 Small), the rule width (1) and the dot's ring (2) are stroke weights, which have no Scale.
 
-`Theme`: no Component-scoped token. Every colour is a Core `Chart/*` token (charts.md), so the file has no colour collection:
+`Theme`: no Component-scoped token. Every colour is an Extension `Chart/*` token (charts.md), so the file has no colour collection:
 
 | Theme token | Light | Dark | Paired with |
 | --- | --- | --- | --- |
@@ -90,7 +91,7 @@ A label never wraps or truncates: the three X labels are short (a month, a day a
 
 ## Hit target and Skeleton
 
-- **Hit target**: the Plot is the touch area, Fill × at least 96, over the 48 (ADR 0003). The period selector keeps Segmented control's own: the Root's 48 minimum height, with segments as wide as their share of 343 (37.2, under 48 and over WCAG 2.5.8's 24, touching), the same trade [segmented-control.md](segmented-control.md) settled for the period selector (call 9).
+- **Hit target**: the Plot is the touch area, Fill × at least 96, over the 48 (ADR 0003). The Reference line takes no touch: a drag on the Plot passes through it. The period selector keeps Segmented control's own: the Root's 48 minimum height, with segments as wide as their share of 343 (37.2, under 48 and over WCAG 2.5.8's 24, touching), the same trade [segmented-control.md](segmented-control.md) settled for the period selector (call 9).
 - **Skeleton**: `State=Skeleton` fills the plot with `skeleton-background`, no gridlines, no labels, no readout; the same height as Data so nothing shifts on load. The selector stays live.
 
 ## Motion
@@ -111,7 +112,7 @@ The draw-in is an app behaviour, not a Figma variant. Haptics are the architectu
 - [x] 1. Each text / background pair passes in both modes: the readout, the labels and the empty text are `text-primary` or `text-secondary` on the host surface.
 - [x] 2. Each meaningful non-text part passes 3:1 against `layer-01`: the line and the dot, in both modes (3.85 / 7.50, 5.39 / 4.02, 4.09 / 4.41). Gridlines, the axis rule and the areas are decorative; every value they stand beside is also a label or the readout.
 - [ ] 3. N/A: not a field.
-- [x] 4. **No meaning by colour alone**: the green and red mean gain and loss only beside text. The chart's accessible name states the change in words and a sign, and the host's header value carries the sign, an arrow and the percentage (Q5). A chart in `Neutral` is not "no change" by colour; the name says so.
+- [x] 4. **No meaning by colour alone**: the green and red mean gain and loss only beside text. The chart's accessible name states the change in words and a sign, and the host's header value carries the sign, an arrow and the percentage (Q5). A reference line's label states its value ("เป้าหมาย 12.50 บาท"), so the dotted line is never the only carrier of the figure. A chart in `Neutral` is not "no change" by colour; the name says so.
 - [ ] 5. To check once built: the Plot is one focus stop (the period selector has its own, in reading order after it), with Focus ring on the Plot's outline.
 - [ ] 6. Segmented control's own switch at AX sizes applies to the selector ([segmented-control.md](segmented-control.md)).
 - [x] 7. No text under 11 pt: the smallest label is 12.
@@ -135,7 +136,7 @@ The draw-in is an app behaviour, not a Figma variant. Haptics are the architectu
 - Use it for one series over time with a span the reader can change. Don't use it for a split of a whole ([Allocation bar](allocation-bar.md)), one progress amount ([Progress bar](progress-bar.md)) or a list-row trend (the later sparkline).
 - **Placement** (R1): content, at the column's width. A part of the page component, in its scrolling content under the Toolbar - Top, inside the 16 inset on a phone; never in the Button dock, a Toolbar, or pinned. The title or value above it is host content (HIG: descriptive text as a headline). The period selector stays directly under the plot; Scrubbing's readout replaces the header value while the finger is down. `Size=Small` (a card) sits in a Tile beside a host header. At Regular width it takes the content column's width, not the screen's (open call D3).
 
-Samples on Usage, eight in `Light` and their twins in `Dark`, each with an English `Note`; a sample sets component properties, text and Slot content, nothing else:
+Samples on Usage, nine in `Light` and their twins in `Dark`, each with an English `Note`; a sample sets component properties, text and Slot content, nothing else:
 
 | Sample | Variant | Content |
 | --- | --- | --- |
@@ -147,3 +148,4 @@ Samples on Usage, eight in `Light` and their twins in `Dark`, each with an Engli
 | No data | `Neutral · Empty · Below · Medium` | `ไม่มีข้อมูลในช่วงนี้`, selected `1Y` |
 | Loading | `Neutral · Skeleton · None · Medium` | the skeleton plot (reversed by the build: planned as `Below`; Page-check's "Usage copy English" flags a sample whose only copy is the selector's Latin labels, and the host's own selector sits above a loading plot) |
 | A card | `Neutral · Data · None · Small` | the illustrative path, X `ก.ค.` `ก.ย.` `พ.ย.`, no selector |
+| A target | `Positive · Data · Below · Medium`, `Reference line` on | the rising 1Y path, `Label` `เป้าหมาย 1,250 บาท`, the nested `Container`'s `Padding top` 93 (the line at 115 of 160, where the label clears the series) |

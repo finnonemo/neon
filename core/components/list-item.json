@@ -141,6 +141,11 @@
       "name": "Checkmark",
       "type": "BOOLEAN",
       "default": false
+    },
+    {
+      "name": "Unread",
+      "type": "BOOLEAN",
+      "default": false
     }
   ],
   "variables": {
@@ -218,7 +223,7 @@
     {"layer":"Container","property":"paddingLeft","when":"{{State=*}}","value":"Components/List item/Container/{{Size=*}}/Padding left"},
     {"layer":"Container","property":"paddingRight","when":"{{State=*}}","value":"Components/List item/Container/{{Size=*}}/Padding right"},
     {"layer":"Container","property":"cornerRadius","when":"{{State=*}}","value":"Components/List item/Container/{{Size=*}}/Radius"},
-    {"layer":"Container / Main table cell","property":"fills.0","when":"{{State=*}}","value":"Theme/Layer/layer-01"},
+    {"layer":"Container / Main table cell","property":"fills.0","when":"{{State=*}}","value":"none","literal":true},
     {"layer":"Container / Main table cell","property":"fills.0","when":"{{State=Active}}","value":"Theme/Layer/layer-active-01"},
     {"layer":"Container / Main table cell","property":"strokes.0","when":"{{State=*}}","value":"Theme/Transparent"},
     {"layer":"Container / Main table cell","property":"strokes.0","when":"{{State=Focus}}","value":"Theme/Focus/focus"},
@@ -406,6 +411,7 @@
     {"layer":"Container / Main table cell / Right content / Checkmark","property":"visible","when":"{{State=*}}","value":"false","literal":true},
     {"layer":"Container / Main table cell / Right content / Checkmark","property":"fills.0","when":"{{State=*}}","value":"Theme/Link/link-primary"},
     {"layer":"Container / Main table cell / Right content / Checkmark","property":"fills.0","when":"{{State=Disabled}}","value":"Theme/Icon/icon-disabled"},
+    {"layer":"Container / Main table cell / Right content / Unread","property":"visible","when":"{{State=*}}","value":"false","literal":true},
     {"layer":"Container / Main table cell / Right content / Chevron","property":"visible","when":"{{State=*}}","value":"false","literal":true},
     {"layer":"Container / Main table cell / Right content / Chevron","property":"fills.0","when":"{{State=*}}","value":"Theme/Icon/icon-secondary"},
     {"layer":"Container / Main table cell / Right content / Chevron","property":"fills.0","when":"{{State=Disabled}}","value":"Theme/Icon/icon-disabled"},
@@ -542,7 +548,7 @@
     {"layer":"Container","property":"paddingLeft","when":"{{State=*}}","value":"Components/List item/Container/{{Size=*}}/Padding left"},
     {"layer":"Container","property":"paddingRight","when":"{{State=*}}","value":"Components/List item/Container/{{Size=*}}/Padding right"},
     {"layer":"Container","property":"cornerRadius","when":"{{State=*}}","value":"Components/List item/Container/{{Size=*}}/Radius"},
-    {"layer":"Container / Main table cell","property":"fills.0","when":"{{State=*}}","value":"Theme/Layer/layer-01"},
+    {"layer":"Container / Main table cell","property":"fills.0","when":"{{State=*}}","value":"none","literal":true},
     {"layer":"Container / Main table cell","property":"fills.0","when":"{{State=Active}}","value":"Theme/Layer/layer-active-01"},
     {"layer":"Container / Main table cell","property":"strokes.0","when":"{{State=*}}","value":"Theme/Transparent"},
     {"layer":"Container / Main table cell","property":"strokes.0","when":"{{State=Focus}}","value":"Theme/Focus/focus"},
@@ -762,7 +768,7 @@
     {"layer":"Container","property":"paddingLeft","when":"{{State=*}}","value":"Components/List item/Container/{{Size=*}}/Padding left"},
     {"layer":"Container","property":"paddingRight","when":"{{State=*}}","value":"Components/List item/Container/{{Size=*}}/Padding right"},
     {"layer":"Container","property":"cornerRadius","when":"{{State=*}}","value":"Components/List item/Container/{{Size=*}}/Radius"},
-    {"layer":"Container / Main table cell","property":"fills.0","when":"{{State=*}}","value":"Theme/Layer/layer-01"},
+    {"layer":"Container / Main table cell","property":"fills.0","when":"{{State=*}}","value":"none","literal":true},
     {"layer":"Container / Main table cell","property":"fills.0","when":"{{State=Active}}","value":"Theme/Layer/layer-active-01"},
     {"layer":"Container / Main table cell","property":"strokes.0","when":"{{State=*}}","value":"Theme/Transparent"},
     {"layer":"Container / Main table cell","property":"strokes.0","when":"{{State=Focus}}","value":"Theme/Focus/focus"},
@@ -905,8 +911,8 @@
     {"layer":"Container / Glyph","property":"characters","when":"{{Type=Unselected}}","value":"circle","literal":true},
     {"layer":"Container / Glyph","property":"textStyleId","when":"{{Type=*}}{{State=*}}","value":"fa-sharp fa-solid/Large"},
     {"layer":"Container / Glyph","property":"textStyleId","when":"{{Type=Unselected}}","value":"fa-sharp fa-regular/Large"},
-    {"layer":"Container / Glyph","property":"fills.0","when":"{{Type=Remove}}","value":"Theme/Support/support-error"},
-    {"layer":"Container / Glyph","property":"fills.0","when":"{{Type=Add}}","value":"Theme/Support/support-success"},
+    {"layer":"Container / Glyph","property":"fills.0","when":"{{Type=Remove}}","value":"Theme/Text/text-negative"},
+    {"layer":"Container / Glyph","property":"fills.0","when":"{{Type=Add}}","value":"Theme/Text/text-positive"},
     {"layer":"Container / Glyph","property":"fills.0","when":"{{Type=Selected}}","value":"Theme/Icon/icon-primary"},
     {"layer":"Container / Glyph","property":"fills.0","when":"{{Type=Unselected}}","value":"Theme/Icon/icon-secondary"},
     {"layer":"Container / Glyph","property":"fills.0","when":"{{State=Disabled}}","value":"Theme/Icon/icon-disabled"},

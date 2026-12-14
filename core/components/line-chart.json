@@ -22,7 +22,7 @@
       ]
     },
     {
-      "name": "Period",
+      "name": "Show Period",
       "values": [
         "Below",
         "None"
@@ -45,6 +45,11 @@
     {
       "name": "Period",
       "type": "SLOT"
+    },
+    {
+      "name": "Reference line",
+      "type": "BOOLEAN",
+      "default": false
     },
     {
       "name": "Readout date",
@@ -110,50 +115,54 @@
     "Line chart/Label/Empty text/Decoration": "-"
   },
   "bindings": [
-    {"layer":"Container","property":"layoutSizingHorizontal","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"FILL","literal":true},
-    {"layer":"Container","property":"layoutSizingVertical","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"HUG","literal":true},
+    {"layer":"Container","property":"layoutSizingHorizontal","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"FILL","literal":true},
+    {"layer":"Container","property":"layoutSizingVertical","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"HUG","literal":true},
     {"layer":"Container","property":"itemSpacing","when":"{{Size=*}}","value":"Components/Line chart/Container/{{Size=*}}/Gap vertical"},
-    {"layer":"Container / Readout","property":"layoutSizingHorizontal","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"FILL","literal":true},
-    {"layer":"Container / Readout","property":"layoutSizingVertical","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"FIXED","literal":true},
+    {"layer":"Container / Readout","property":"layoutSizingHorizontal","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Readout","property":"layoutSizingVertical","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"FIXED","literal":true},
     {"layer":"Container / Readout","property":"height","when":"{{Size=*}}","value":"Components/Line chart/Content/{{Size=*}}/Readout height"},
-    {"layer":"Container / Readout / Date","property":"visible","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"false","literal":true},
+    {"layer":"Container / Readout / Date","property":"visible","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"false","literal":true},
     {"layer":"Container / Readout / Date","property":"visible","when":"{{State=Scrubbing}}","value":"true","literal":true},
-    {"layer":"Container / Readout / Value","property":"visible","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"false","literal":true},
+    {"layer":"Container / Readout / Value","property":"visible","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"false","literal":true},
     {"layer":"Container / Readout / Value","property":"visible","when":"{{State=Scrubbing}}","value":"true","literal":true},
-    {"layer":"Container / Plot","property":"layoutSizingHorizontal","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"FILL","literal":true},
-    {"layer":"Container / Plot","property":"layoutSizingVertical","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"FIXED","literal":true},
+    {"layer":"Container / Plot","property":"layoutSizingHorizontal","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Plot","property":"layoutSizingVertical","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"FIXED","literal":true},
     {"layer":"Container / Plot","property":"height","when":"{{Size=*}}","value":"Components/Line chart/Content/{{Size=*}}/Plot height"},
-    {"layer":"Container / Plot","property":"fills.0","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"none","literal":true},
+    {"layer":"Container / Plot","property":"fills.0","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"none","literal":true},
     {"layer":"Container / Plot","property":"fills.0","when":"{{State=Skeleton}}","value":"Theme/Skeleton/skeleton-background"},
-    {"layer":"Container / Plot / Gridlines","property":"visible","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"true","literal":true},
+    {"layer":"Container / Plot / Gridlines","property":"visible","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"true","literal":true},
     {"layer":"Container / Plot / Gridlines","property":"visible","when":"{{State=Skeleton}}","value":"false","literal":true},
-    {"layer":"Container / Plot / Series","property":"visible","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"false","literal":true},
+    {"layer":"Container / Plot / Series","property":"visible","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"false","literal":true},
     {"layer":"Container / Plot / Series","property":"visible","when":"{{State=Data, Scrubbing}}","value":"true","literal":true},
-    {"layer":"Container / Plot / Series","property":"layoutSizingHorizontal","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"FILL","literal":true},
-    {"layer":"Container / Plot / Series","property":"layoutSizingVertical","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"FILL","literal":true},
-    {"layer":"Container / Plot / Series / _Line series / Area","property":"visible","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"true","literal":true},
+    {"layer":"Container / Plot / Series","property":"layoutSizingHorizontal","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Plot / Series","property":"layoutSizingVertical","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Plot / Series / _Line series / Area","property":"visible","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"true","literal":true},
     {"layer":"Container / Plot / Series / _Line series / Area","property":"visible","when":"{{Style=Neutral}}","value":"false","literal":true},
     {"layer":"Container / Plot / Series / _Line series / Line","property":"strokeWeight","when":"{{Size=*}}","value":"Components/Line chart/Item/{{Size=*}}/Stroke weight"},
     {"layer":"Container / Plot / Series / _Line series / Line","property":"strokes.0","when":"{{Style=Positive}}","value":"Chart/chart-positive"},
     {"layer":"Container / Plot / Series / _Line series / Line","property":"strokes.0","when":"{{Style=Negative}}","value":"Chart/chart-negative"},
     {"layer":"Container / Plot / Series / _Line series / Line","property":"strokes.0","when":"{{Style=Neutral}}","value":"Chart/chart-neutral"},
-    {"layer":"Container / Plot / _Scrubber","property":"visible","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"false","literal":true},
+    {"layer":"Container / Plot / Reference line","property":"visible","when":"{{State=Empty, Skeleton}}","value":"false","literal":true},
+    {"layer":"Container / Plot / Reference line","property":"isExposedInstance","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"true","literal":true},
+    {"layer":"Container / Plot / Reference line / Container","property":"paddingTop","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"31","literal":true},
+    {"layer":"Container / Plot / Reference line / Container","property":"paddingTop","when":"{{Size=Small}}","value":"10","literal":true},
+    {"layer":"Container / Plot / _Scrubber","property":"visible","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"false","literal":true},
     {"layer":"Container / Plot / _Scrubber","property":"visible","when":"{{State=Scrubbing}}","value":"true","literal":true},
     {"layer":"Container / Plot / _Scrubber / Dot","property":"width","when":"{{Size=*}}","value":"Components/Line chart/Item/{{Size=*}}/Dot size"},
     {"layer":"Container / Plot / _Scrubber / Dot","property":"height","when":"{{Size=*}}","value":"Components/Line chart/Item/{{Size=*}}/Dot size"},
     {"layer":"Container / Plot / _Scrubber / Dot","property":"fills.0","when":"{{Style=Positive}}","value":"Chart/chart-positive"},
     {"layer":"Container / Plot / _Scrubber / Dot","property":"fills.0","when":"{{Style=Negative}}","value":"Chart/chart-negative"},
     {"layer":"Container / Plot / _Scrubber / Dot","property":"fills.0","when":"{{Style=Neutral}}","value":"Chart/chart-neutral"},
-    {"layer":"Container / Plot / Empty text","property":"visible","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"false","literal":true},
+    {"layer":"Container / Plot / Empty text","property":"visible","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"false","literal":true},
     {"layer":"Container / Plot / Empty text","property":"visible","when":"{{State=Empty}}","value":"true","literal":true},
-    {"layer":"Container / X axis","property":"visible","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"true","literal":true},
+    {"layer":"Container / X axis","property":"visible","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"true","literal":true},
     {"layer":"Container / X axis","property":"visible","when":"{{State=Skeleton}}","value":"false","literal":true},
-    {"layer":"Container / X axis","property":"layoutSizingHorizontal","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"FILL","literal":true},
-    {"layer":"Container / X axis","property":"layoutSizingVertical","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"HUG","literal":true},
-    {"layer":"Container / Period","property":"visible","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"false","literal":true},
-    {"layer":"Container / Period","property":"visible","when":"{{Period=Below}}","value":"true","literal":true},
-    {"layer":"Container / Period","property":"layoutSizingHorizontal","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"FILL","literal":true},
-    {"layer":"Container / Period","property":"layoutSizingVertical","when":"{{Style=*}}{{State=*}}{{Period=*}}{{Size=*}}","value":"HUG","literal":true}
+    {"layer":"Container / X axis","property":"layoutSizingHorizontal","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"FILL","literal":true},
+    {"layer":"Container / X axis","property":"layoutSizingVertical","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Period","property":"visible","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"false","literal":true},
+    {"layer":"Container / Period","property":"visible","when":"{{Show Period=Below}}","value":"true","literal":true},
+    {"layer":"Container / Period","property":"layoutSizingHorizontal","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Period","property":"layoutSizingVertical","when":"{{Style=*}}{{State=*}}{{Show Period=*}}{{Size=*}}","value":"HUG","literal":true}
   ]
 }
 ]

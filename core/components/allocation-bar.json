@@ -33,14 +33,6 @@
     {
       "name": "Segments",
       "type": "SLOT"
-    },
-    {
-      "name": "Legend (List)",
-      "type": "SLOT"
-    },
-    {
-      "name": "Legend (Inline)",
-      "type": "SLOT"
     }
   ],
   "variables": {
@@ -84,65 +76,12 @@
     {"layer":"Container / Bar / Segments","property":"layoutSizingHorizontal","when":"{{Legend=*}}","value":"FILL","literal":true},
     {"layer":"Container / Bar / Segments","property":"layoutSizingVertical","when":"{{Legend=*}}","value":"FILL","literal":true},
     {"layer":"Container / Bar / Segments","property":"itemSpacing","when":"{{Size=*}}","value":"Components/Allocation bar/Bar/{{Size=*}}/Gap horizontal"},
-    {"layer":"Container / Legend (List)","property":"visible","when":"{{Legend=*}}","value":"false","literal":true},
-    {"layer":"Container / Legend (List)","property":"visible","when":"{{Legend=List}}{{State=Data}}","value":"true","literal":true},
-    {"layer":"Container / Legend (List)","property":"layoutSizingHorizontal","when":"{{Legend=*}}","value":"FILL","literal":true},
-    {"layer":"Container / Legend (List)","property":"layoutSizingVertical","when":"{{Legend=*}}","value":"HUG","literal":true},
-    {"layer":"Container / Legend (Inline)","property":"visible","when":"{{Legend=*}}","value":"false","literal":true},
-    {"layer":"Container / Legend (Inline)","property":"visible","when":"{{Legend=Inline}}{{State=Data}}","value":"true","literal":true},
-    {"layer":"Container / Legend (Inline)","property":"layoutSizingHorizontal","when":"{{Legend=*}}","value":"FILL","literal":true},
-    {"layer":"Container / Legend (Inline)","property":"layoutSizingVertical","when":"{{Legend=*}}","value":"HUG","literal":true},
-    {"layer":"Container / Legend (Inline)","property":"itemSpacing","when":"{{Size=*}}","value":"Components/Allocation bar/Content/{{Size=*}}/Gap horizontal"}
-  ]
-},
-{
-  "name": "Legend item",
-  "axes": [
-    {
-      "name": "Series",
-      "values": [
-        "01",
-        "02",
-        "03",
-        "04",
-        "05",
-        "06",
-        "07",
-        "08",
-        "Other"
-      ]
-    }
-  ],
-  "exclude": [],
-  "properties": [
-    {
-      "name": "Label",
-      "type": "TEXT",
-      "default": "Label"
-    },
-    {
-      "name": "Show label",
-      "type": "BOOLEAN",
-      "default": true
-    }
-  ],
-  "variables": {
-    "Legend item/Container/Default/Gap horizontal": 8
-  },
-  "bindings": [
-    {"layer":"Container","property":"layoutSizingHorizontal","when":"{{Series=*}}","value":"HUG","literal":true},
-    {"layer":"Container","property":"layoutSizingVertical","when":"{{Series=*}}","value":"HUG","literal":true},
-    {"layer":"Container","property":"itemSpacing","when":"{{Series=*}}","value":"Components/Legend item/Container/Default/Gap horizontal"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=01}}","value":"Categorical/Full/01"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=02}}","value":"Categorical/Full/02"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=03}}","value":"Categorical/Full/03"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=04}}","value":"Categorical/Full/04"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=05}}","value":"Categorical/Full/05"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=06}}","value":"Categorical/Full/06"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=07}}","value":"Categorical/Full/07"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=08}}","value":"Categorical/Full/08"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{Series=Other}}","value":"Chart/chart-other"},
-    {"layer":"Container / Label text","property":"fills.0","when":"{{Series=*}}","value":"Theme/Text/text-primary"}
+    {"layer":"Container / Legend","property":"visible","when":"{{Legend=*}}","value":"false","literal":true},
+    {"layer":"Container / Legend","property":"visible","when":"{{Legend=List}}{{State=Data}}","value":"true","literal":true},
+    {"layer":"Container / Legend","property":"visible","when":"{{Legend=Inline}}{{State=Data}}","value":"true","literal":true},
+    {"layer":"Container / Legend","property":"componentProperties.Layout","when":"{{Legend=List}}{{State=Data}}","value":"List","literal":true},
+    {"layer":"Container / Legend","property":"componentProperties.Layout","when":"{{Legend=Inline}}{{State=Data}}","value":"Inline","literal":true},
+    {"layer":"Container / Legend","property":"layoutSizingHorizontal","when":"{{Legend=*}}","value":"FILL","literal":true}
   ]
 }
 ]

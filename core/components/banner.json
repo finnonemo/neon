@@ -59,6 +59,11 @@
       "default": "Title"
     },
     {
+      "name": "Tag",
+      "type": "BOOLEAN",
+      "default": false
+    },
+    {
       "name": "Description text",
       "type": "TEXT",
       "default": "Description"
@@ -128,6 +133,8 @@
     "Banner/In-line/Label/Description/Align horizontal": "Left",
     "Banner/In-line/Label/Description/Align vertical": "Center",
     "Banner/In-line/Label/Description/Decoration": "-",
+    "Banner/In-line/Label/Title/Gap horizontal": 8,
+    "Banner/In-line/Label/Description/Gap horizontal": 8,
     "Banner/Success/Primary/background": {
       "light": {
         "ref": "Notifications/notification-success-background",
@@ -631,7 +638,10 @@
     {"layer":"Container / Leading Icon","property":"characters","when":"{{Status=Caution major}}","value":"circle-check","literal":true},
     {"layer":"Container / Leading Icon","property":"characters","when":"{{Status=Caution minor}}","value":"circle-check","literal":true},
     {"layer":"Container / Leading Icon","property":"fills.0","when":"{{Status=*}}","value":"Theme/Banner/{{Status=*}}/{{Hierarchy=*}}/icon"},
-    {"layer":"Container / Title and Description / Title","property":"fills.0","when":"{{Status=*}}","value":"Theme/Banner/{{Status=*}}/{{Hierarchy=*}}/text"},
+    {"layer":"Container / Title and Description / Title row / Title","property":"fills.0","when":"{{Status=*}}","value":"Theme/Banner/{{Status=*}}/{{Hierarchy=*}}/text"},
+    {"layer":"Container / Title and Description / Title row / Title","property":"layoutSizingHorizontal","when":"{{Status=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Title and Description / Title row / Title","property":"textAutoResize","when":"{{Status=*}}","value":"WIDTH_AND_HEIGHT","literal":true},
+    {"layer":"Container / Title and Description / Title row / Title","property":"layoutSizingVertical","when":"{{Status=*}}","value":"HUG","literal":true},
     {"layer":"Container / Title and Description / Description","property":"fills.0","when":"{{Status=*}}","value":"Theme/Banner/{{Status=*}}/{{Hierarchy=*}}/text"},
     {"layer":"Container / Icon button","property":"visible","when":"{{Status=*}}","value":"true","literal":true},
     {"layer":"Container / Icon button","property":"visible","when":"{{Action=None, Button, 2 Icon Buttons, Toggle}}","value":"false","literal":true},
@@ -652,7 +662,15 @@
     {"layer":"Container / Icon Buttons / Icon button","property":"componentProperties.Type","when":"{{Action=2 Icon Buttons}}","value":"Default","literal":true},
     {"layer":"Container / Action / Toggle","property":"visible","when":"{{Status=*}}","value":"false","literal":true},
     {"layer":"Container / Action / Toggle","property":"visible","when":"{{Action=Toggle}}","value":"true","literal":true},
-    {"layer":"Container / Action / Toggle","property":"componentProperties.Style","when":"{{Action=Toggle}}","value":"Toggle only","literal":true}
+    {"layer":"Container / Action / Toggle","property":"componentProperties.Style","when":"{{Action=Toggle}}","value":"Toggle only","literal":true},
+    {"layer":"Container / Title and Description / Title row","property":"itemSpacing","when":"{{Status=*}}","value":"Components/Banner/In-line/Label/Title/Gap horizontal"},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"isExposedInstance","when":"{{Status=*}}","value":"true","literal":true},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"componentProperties.Size","when":"{{Status=*}}","value":"XSmall","literal":true},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"componentProperties.Hierarchy","when":"{{Status=*}}","value":"Tertiary","literal":true},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"componentProperties.Color","when":"{{Status=*}}","value":"Light Grey","literal":true},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"componentProperties.State","when":"{{Status=*}}","value":"Enabled","literal":true},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"componentProperties.Leading Icon","when":"{{Status=*}}","value":"false","literal":true},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"componentProperties.Trailing Icon","when":"{{Status=*}}","value":"false","literal":true}
   ]
 }
 ]

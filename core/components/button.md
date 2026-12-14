@@ -4,43 +4,57 @@
 
 ## Usage
 
-The first part of Button's Guidelines (ADR 0022). It has no Focus ring example yet.
+The first part of Button's Guidelines (ADR 0022), laid out as Carbon's Button guidelines are and drawn as Uber Base's are. Each picture is a small screen in grey placeholders with real `Button` instances and Thai labels, tagged Do, Don't or Caution, with the tag's caption written above its `Picture:` line.
+
+### Overview
+
+A Button starts an action: it submits, saves, confirms or moves a flow forward (Base). Its Label says what happens when it is tapped, even when that is only to acknowledge something (Base, Principles). Two sets carry it: `Button`, the pill, for every new nester, and `Rect button`, which stays for the screens that use it today (Variant axes). How loud a Button is, is its `Hierarchy`; what it means is its `Type` (Hierarchy).
 
 ### When to use
 
-Draft (2026-11-17), put together from the rules this doc already held; the two "when" lists are not yet approved.
-
 - For an action that does something on this screen or moves a flow forward. Which `Hierarchy` and `Type` it takes: Hierarchy.
-- `Button` for every new nester; pin `iOS` (ADR 0005). `Rect button` stays for the screens that use it today; new sets don't nest it (Variant axes).
-- Expressive for a fixed 256 action; a full-width button is the nester's Fill.
-- Leading artwork: turn `Artwork` on and `Leading Icon` off, then swap the artwork into `Leading artwork`. An artwork is at most 20 tall at XSmall and 24 at the other Sizes; a taller one grows the capsule. The gap to the Label is the Container's (4 · 8). A Donut is swapped in from the Charts library in the product file: it can't be a preferred value (ADR 0009). First case: Port's Today chip, Donut `Size=Small` with one segment per asset class ([donut.md](donut.md), Usage).
-- Trailing value: for a change figure beside a short label, as Port's Today chip. Type the label alone ("วันนี้"), turn `Value` on, then on the nested Value pick `Change` (Positive · Negative · Zero) and type the unsigned digits into `Value text` ("4.27"); `Unit` stays Percent and `Text style` the Size's. Never type a figure with its sign into `Label Text` where its direction matters. One figure per Button, on Secondary and Tertiary Default only, and only beside a label that stays on one line (Accessibility); a row of figures is a List item's. The gap to the Label is the Container's (4 · 8); a Small Secondary grows from 94 to 147 wide with "+4.27%".
-- Tertiary Inverse only on `Background/background-inverse` (Snackbar), for a single quiet action or Close; Primary Inverse there for a filled call (P2).
-- Primary and Secondary Inverse are also the white buttons over maps, photos and headers; Toolbars, Tab bars and Segmented controls use them on `iOS=False`. Primary Inverse on `iOS=False` carries the effect style `Elevation/Button inverse` (Elevation). In Dark both are dark grey (`Grey/90`, `Grey/80`), following `background-secondary` and `background-tertiary`.
+- `Button` for every new nester; pin `iOS` (ADR 0005). `Rect button` stays for the screens that use it today (Variant axes).
+- Expressive for a fixed 256 action; a full-width button is the nester's Fill (Placement).
+- A leading artwork, a trailing figure or a second line: Artwork, Value and Subtitle.
 
 ### When not to use
 
-- A destination, in or beside text: a [Link](link.md) (Base's Button page; Link).
+- A destination, in or beside text: a [Link](link.md) (Base; Link). A Button does something; a Link goes somewhere (Base, Carbon).
 - An action with an icon and no label: an [Icon button](icon-button.md).
 - A row of figures: a List item's. A Button carries one Trailing value.
 - A new set never nests `Rect button`: it stays for the screens that use it today (Variant axes).
 - Brand anywhere but on Primary. Danger outside a destructive action: Destructive flow.
+
+### Anatomy
+
+A Button is a Container with a Label, and up to three optional parts beside it (Base, Anatomy; Carbon, Anatomy). The layers are in Anatomy and layer tree.
+
+1. **Container**: the pill, its fill and its Focus stroke. Its Root is the 48 hit target (Touch target).
+2. **Leading Icon or Artwork**: before the Label, to reinforce what it says (Base). An artwork replaces the icon (Artwork, Value and Subtitle).
+3. **Label**: required. One to three words (Content).
+4. **Trailing Icon**: after the Label, for what happens next or for more options, such as a `angle-down` that opens a menu (Base).
+
+Picture: `Anatomy`.
 
 ### Placement
 
 Icon button and Rect button keep their own Usage.
 
 - **Where a Primary and a Secondary sit** (R1): the Primary is in the Button dock (pinned), in a Sheet's footer or scrolling content, or at the trailing end of a top-level Toolbar (HIG: one primary action, trailing). In page content, beside a List item or inside a Tile, a Button is Secondary, never Primary (Base: "avoid using primary buttons in the middle of the page"). One Primary per screen, or per panel in a web tool with several visible panels.
-- **Width and alignment** (R2): up to 600, the button fills its container (Fill), in the dock and in a Sheet with the 16 inset. Above 600 it keeps its size (Hug) and aligns to the leading side of the content; a dock's Wide layout is [Button dock](button-dock.md).
+- **Width and alignment** (R2): up to 600, the button fills its container (Fill), in the dock and in a Sheet with the 16 inset. Above 600 it keeps its size (Hug) and aligns to the leading side of the content; a dock's Wide layout is [Button dock](button-dock.md). On Fill, the Label and a Leading Icon stay centred (Base, Width variants).
 - **Two side by side in content** (R3, open call D5): Tertiary on the leading side, Primary on the trailing side; stacked, Primary above Tertiary (HIG Alerts; Button dock `Two`, `Split` and Stacked). Same Size on both. Base is silent on the order: this is a recommendation, not a source.
 
-Picture: `Placement on a phone`.
-Picture: `Placement at Regular width`.
-The two pictures are screens put together by hand from Core instances: the one part of the frame that is not drawn from this doc.
+On a phone: the Primary fills the Button dock, pinned under the content, and the rows' actions are Secondary.
+
+Picture: `Phone: the Button dock, Fill`.
+
+At Regular width: the buttons keep their size (Hug) and sit on the leading side of the content, Tertiary then Primary.
+
+Picture: `Regular width: Hug, leading side`.
 
 ### Hierarchy
 
-What each `Hierarchy` and `Type` is for. The words, the rules every component keeps and the owner's calls H1–H4 are in [hierarchy.md](../hierarchy.md); this section adds Button's own. Sources: Uber Base [Button, Usage](https://base.uber.com/6d2425e9f/p/756216-button/b/336373) and [Content](https://base.uber.com/6d2425e9f/p/756216-button/b/49b497), Apple HIG [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons), read 2026-11-09.
+What each `Hierarchy` and `Type` is for. The words, the rules every component keeps and the owner's calls H1–H4 are in [hierarchy.md](../hierarchy.md); this section adds Button's own. Sources: Uber Base [Button, Usage](https://base.uber.com/6d2425e9f/p/756216-button/b/336373) and [Content](https://base.uber.com/6d2425e9f/p/756216-button/b/49b497), Apple HIG [Buttons](https://developer.apple.com/design/human-interface-guidelines/buttons), read 2026-11-09 and again 2026-11-27.
 
 Covers `Button`, `Icon button` and `Rect button`. All three have `Hierarchy` Primary · Secondary · Tertiary and `Type` Default · Brand · Danger (Inverse on Button and Icon button).
 
@@ -50,6 +64,46 @@ Covers `Button`, `Icon button` and `Rect button`. All three have `Hierarchy` Pri
 | **Secondary** | Most actions. Supporting actions next to content, inline in List items and rows, and most Icon buttons, since the grey fill keeps them visible and accessible. | Not for dismissive actions. | Short, with no noun when the button sits next to its object: "Edit", not "Edit address". | Normal |
 | **Tertiary** | Dismissive actions that give a way out: Cancel, Dismiss, Skip, Not now, No thanks, Go back. It pairs with a Primary as the opposite action. | Not a quiet Primary. Not an Icon button standing alone on the page ([H3](../hierarchy.md)). | The inverse verb of the Primary: "Keep reservation" for "Cancel reservation". Never "Cancel" when the task itself is cancelling. Never Yes / No. | Cancel, when it cancels |
 
+#### Primary
+
+One Primary per screen, for the action the user will most likely take (Base; [rule 1](../hierarchy.md)). Not every screen needs one: a screen for reading or browsing can hold Secondary and Tertiary actions only (Carbon).
+
+- **Do**: one Primary, for the action most people take next.
+- **Don't**: two Primaries on one screen.
+
+Picture: `Primary: one per screen`.
+
+#### Secondary
+
+Secondary handles most actions: its grey fill keeps it visible and accessible ([rule 3](../hierarchy.md)). It sits inline with List items and other content.
+
+- **Do**: Secondary inline with List items.
+- **Caution**: a Primary in the middle of the page. Use Secondary there; the Primary is pinned at the bottom.
+
+Picture: `Secondary: for most actions`.
+
+#### Tertiary
+
+Tertiary is for dismissive actions, the way out: not now, skip, go back ([rule 4](../hierarchy.md)).
+
+- **Do**: a dismissive action on Tertiary.
+- **Don't**: a dismissive action on Secondary.
+
+Picture: `Tertiary: for dismissive actions`.
+
+#### Destructive flow
+
+Danger is for actions that permanently remove data ([rule 5](../hierarchy.md)). Uber's flow, and our recommendation ([H2](../hierarchy.md)):
+1. The entry point (a row's or a screen's Delete) is **Secondary Danger**. It signals caution without being the main action.
+2. A confirmation dialog or sheet follows. It says exactly what will be removed, and its final action is **Primary Danger**, paired with a Tertiary way out.
+3. Secondary Danger passes contrast since 2026-11-09 (Accessibility item 1), so the entry point carries no known defect.
+4. Apple: a destructive button never gets the default (Return) role, even when it is the likely choice. In code, Primary Danger is styled loud but is not the default button.
+
+- **Do**: Primary Danger for the final step, after a confirmation that says what will be removed.
+- **Don't**: Danger for an action that loses no data, such as logging out.
+
+Picture: `Danger: for destructive actions`.
+
 #### Type with Hierarchy
 
 | `Type` | With | Use for |
@@ -57,28 +111,65 @@ Covers `Button`, `Icon button` and `Rect button`. All three have `Hierarchy` Pri
 | Default | all | standard actions |
 | Brand | Primary only | branded moments such as a membership (Uber's OnBrand) |
 | Danger | Secondary, then Primary | destructive actions: Destructive flow |
-| Inverse | Primary · Secondary · Tertiary | on `background-inverse` (Snackbar) and over maps, photos and headers, where a floating, background-safe button is needed (see above) |
+| Inverse | Primary · Secondary · Tertiary | on `background-inverse` (Snackbar) and over maps, photos and headers, where a floating, background-safe button is needed (Base's Background safe) |
 
-#### Pairs
+- Tertiary Inverse only on `Background/background-inverse` (Snackbar), for a single quiet action or Close; Primary Inverse there for a filled call (P2).
+- Primary and Secondary Inverse are also the white buttons over maps, photos and headers; Toolbars, Tab bars and Segmented controls use them on `iOS=False`. Primary Inverse on `iOS=False` carries the effect style `Elevation/Button inverse` (Elevation). In Dark both are dark grey (`Grey/90`, `Grey/80`), following `background-secondary` and `background-tertiary`.
+
+Brand: a Primary for a branded moment, such as joining a membership. Inverse: on `background-inverse`, a filled Primary Inverse and a quiet Tertiary Inverse.
+
+Picture: `Brand and Inverse`.
+
+### Sizes
+
+Four Sizes, by the Container's height; each of Medium and Large also has an Expressive width, a fixed 256 (Base, Sizes; R1). Buttons that sit together take the same Size ([rule 2](../hierarchy.md); Carbon).
+
+| `Size` | Height | Use for |
+| --- | --- | --- |
+| Large | 56 | high-emphasis actions and prominent calls to action (Base); ours: the Button dock and a Sheet's footer |
+| Medium | 48 | the default, in content and dialogs |
+| Small | 36 | compact rows, inline Secondary actions, tight layouts |
+| XSmall | 28 | inline and supporting actions; the Root still gives a 48 target |
+
+Large 56, Medium 48, Small 36 and XSmall 28, each with its use.
+
+Picture: `Sizes`.
+
+### Pairs and groups
 
 - **Opposite actions**: Primary + Tertiary, side by side and the same `Size`, e.g. Continue order / Cancel order. The Primary may be the destructive one, as in a confirmation step.
-- **Related actions**, e.g. End ride / Unlock: Uber names the pair but its tab didn't render, so it gives no Hierarchy for it. The owner's pick is Primary + Secondary, which is Button dock's stack ([H4](../hierarchy.md)).
+- **Related actions**, e.g. End ride / Unlock: Uber names the pair but its tab didn't render, so it gives no Hierarchy for it. The owner's pick is Primary + Secondary, which is Button dock's stack ([H4](../hierarchy.md)). Equal related actions are all Secondary, in one row ([H7](../hierarchy.md)).
 - Never two Primaries, and never Secondary + Secondary for a main action plus its way out.
+- **At most three** buttons in a group; past three, the rest go behind an overflow (Button dock's `Overflow`) (Carbon, Button groups; R3).
+- **Icons in a group**: on every button or on none (Carbon, Modifiers; R4).
 
-#### Destructive flow
+- **Do**: an opposite pair, Tertiary then Primary, at one Size.
+- **Don't**: two Primaries side by side.
 
-Uber's flow, and our recommendation ([H2](../hierarchy.md)):
-1. The entry point (a row's or a screen's Delete) is **Secondary Danger**. It signals caution without being the main action.
-2. A confirmation dialog or sheet follows. It says exactly what will be removed, and its final action is **Primary Danger**, paired with a Tertiary way out.
-3. Secondary Danger passes contrast since 2026-11-09 (Accessibility item 1), so the entry point carries no known defect.
-4. Apple: a destructive button never gets the default (Return) role, even when it is the likely choice. In code, Primary Danger is styled loud but is not the default button.
+Picture: `Pairs and groups`.
 
-#### States that carry meaning
+### Artwork, Value and Subtitle
 
-- **Disabled**: avoid it ([rule 6](../hierarchy.md)). Disabled does not explain what is missing.
-- **Loading**: for an action that doesn't finish at once. The button stays where it is and shows the indicator. Apple allows a changed label next to the indicator ("Checkout" → "Checking out…"); that text is the nester's.
-- **Focus, Hover, Active**: feedback only. They never change a button's Hierarchy.
+- **Leading artwork**: turn `Artwork` on and `Leading Icon` off, then swap the artwork into `Leading artwork`. An artwork is at most 20 tall at XSmall and 24 at the other Sizes; a taller one grows the capsule. The gap to the Label is the Container's (4 · 8). A Donut is swapped in from the Charts library in the product file: it can't be a preferred value (ADR 0009). First case: Port's Today chip, Donut `Size=Small` with one segment per asset class ([donut.md](donut.md), Usage).
+- **Trailing value**: for a change figure beside a short label, as Port's Today chip. Type the label alone ("วันนี้"), turn `Value` on, then on the nested Value pick `Change` (Positive · Negative · Zero) and type the unsigned digits into `Value text` ("4.27"); `Unit` stays Percent and `Text style` the Size's. Never type a figure with its sign into `Label Text` where its direction matters. One figure per Button, on Secondary and Tertiary Default only, and only beside a label that stays on one line (Accessibility); a row of figures is a List item's. The gap to the Label is the Container's (4 · 8); a Small Secondary grows from 94 to 147 wide with "+4.27%".
+- **Subtitle**: a short second line under the Label at the same height (56 Large, 48 Medium), on Medium, Medium (Expressive), Large and Large (Expressive). Set `Subtitle` True and type it into `Subtitle Text` ("ยอดเงินคงเหลือ ฿1,250.00"). Not on XSmall or Small, Loading or Skeleton. The Subtitle takes the Label's colour, so it says what the Label's action needs, never a second action.
+- **An icon** only where it says the action at a glance; most Buttons need none (Carbon, Modifiers; R4).
 
+A leading artwork, a trailing change figure, and a Subtitle under the Label at the same height.
+
+Picture: `Artwork, Value and Subtitle`.
+
+### States
+
+- **Loading**: for an action that doesn't finish at once. The button stays where it is and shows the indicator, and can't be tapped again until it finishes (Carbon, Loading). Apple allows a changed label next to the indicator ("Checkout" → "Checking out…"); that text is the nester's.
+- **Disabled**: avoid it ([rule 6](../hierarchy.md)). A disabled button is hard to discover and does not explain what is missing: keep it enabled, and on tap show an error that says how to fix it. Where one must be Disabled, say why next to it (Base, Disabled buttons).
+- **Focus, Hover, Active**: feedback only. They never change a button's Hierarchy. Focus shows on the keyboard's stop.
+
+- Loading: the button keeps its place and shows the indicator.
+- **Caution**: avoid Disabled; keep the button enabled and say what is missing.
+- Focus: the stroke on the keyboard's stop.
+
+Picture: `States`.
 ### Content
 
 What a Label says. The rules every component keeps are in content.md. Source: Uber Base [Button, Content](https://base.uber.com/6d2425e9f/p/756216-button/b/49b497) (Base, read 2026-11-17), in our words with our own Thai examples; a Why with no "(Base)" is ours. On approval the Hierarchy table's "Label (Uber Content)" column goes, and its English examples with it.
@@ -98,6 +189,14 @@ Drawn on: `Type=Default` `Size=Medium` `iOS=False` `Leading Icon=false` `Trailin
 - Base's sentence case, articles and pronouns rules are English only: Thai has no case or articles. Ours: no polite particle (ครับ, ค่ะ) and no "กรุณา" in a Label; both are open calls in content.md (C1, C2).
 - Base's circle-button rules belong to [Icon button](icon-button.md).
 
+### Touch target
+
+Every Button is a 48 × 48 tap target, at every Size: XSmall (28) and Small (36) draw a smaller pill, and their Root overflows to 48 (Hit target and Skeleton; Base, Touch targets; WCAG 2.2 Target size). Leave the 48 clear: two small Buttons side by side keep their Roots apart, not only their pills. Base's 28 click target for a pointer is a web build's, not the set's (R2).
+
+The pill is 36 or 28; the target is the 48 Root around it.
+
+Picture: `Touch target 48`.
+
 ## Anatomy and layer tree
 
 ```
@@ -105,7 +204,10 @@ Button | Rect button (variant root)   Hug × Hug, no fill, no padding; min width
 └─ Container                          HORIZONTAL, Hug × Hug, min height Button/Container/<Round | Rect>/<Size>/Layout height (Fixed on Loading), centred, stroke 2 on Focus
    ├─ Artwork                         instance, hidden; shown by `Artwork`, swapped by `Leading artwork` (default Avatar 3XSmall, 18 × 18); hugs; opacity 45% on Disabled; none on Loading and Skeleton
    ├─ Leading Icon                    TEXT glyph (Icons library), shown by `Leading Icon`
-   ├─ Label                           TEXT, `Label Text`
+   ├─ Label                           TEXT, `Label Text` (on `Subtitle=False`)
+   ├─ Text                            `Subtitle=True` only, in Label's place: VERTICAL, Hug × Hug, centred, gap 0
+   │  ├─ Label                        TEXT, `Label Text`
+   │  └─ Subtitle                     TEXT, `Subtitle Text` (default "Subtitle"), `Utility/Caption 1`, the Label's ink
    ├─ Value                           exposed Value instance, hidden; shown by `Value`; `Unit=Percent`, `Change` Positive by default, `Text style` the Label's step, `State=Disabled` on Disabled; Secondary and Tertiary Default only, none on Loading and Skeleton
    ├─ Trailing Icon                   TEXT glyph, shown by `Trailing Icon`
    └─ _Loading                        instance, State=Loading only, Size pinned Medium
@@ -123,11 +225,12 @@ Button | Rect button (variant root)   Hug × Hug, no fill, no padding; min width
 | `Type` | Default · Brand · Danger · Inverse | colour role; Brand only on Primary; Inverse on every Hierarchy and State, `Button` only |
 | `Size` | XSmall · Small · Medium · Medium (Expressive) · Large · Large (Expressive) | Container 28 / 36 / 48 / 48 / 56 / 56, text style, icon step; Expressive fixes the width at 256 |
 | `State` | Enabled · Hover · Focus · Active · Disabled · Loading · Skeleton | fill, Focus stroke, `_Loading`, Skeleton |
+| `Subtitle` | False · True | True: `Text` holds `Label` and `Subtitle`, padding top and bottom 7 (Large, L (Expr.)) or 3 (Medium, M (Expr.)) so the height stays 56 / 48; Medium and Large sizes only, not Loading or Skeleton |
 
-`Rect button`: `Type` · `Hierarchy` · `Size` · `State` in that order, the same values except `Type`, which has no Inverse (Default · Brand · Danger), and no `iOS`.
+`Rect button`: `Type` · `Hierarchy` · `Size` · `State` · `Subtitle` in that order, the same values except `Type`, which has no Inverse (Default · Brand · Danger), and no `iOS`.
 
-Properties (both): `Leading Icon`, `Trailing Icon` (BOOLEAN), `Label Text`, `L. Icon Text`, `T. Icon Text` (TEXT). `Label Text` is new on `Rect button` (pawisssh/design-system#126). `Artwork` (BOOLEAN, off) and `Leading artwork` (INSTANCE_SWAP, default Avatar `Size=3XSmall, Artwork=Image`, preferred values Avatar's variants), on the 600 and 210 cells that have a `Leading Icon`. `Value` (BOOLEAN, off) on the 120 and 60 cells of `Hierarchy` Secondary and Tertiary at `Type=Default` with a Label (not Loading or Skeleton); the nested [Value](value.md) is exposed, so its `Change`, `Unit` and `Value text` sit in the Button's panel.
-(3 × 3 − 2 Brand cells) × 6 × 7 = **294 variants** per look: 588 on `Button` plus 252 Inverse (3 Hierarchies × 6 Sizes × 7 States × 2 `iOS`) = **840**, and 294 on `Rect button`, whose `Type` keeps Default · Brand · Danger.
+Properties (both): `Leading Icon`, `Trailing Icon` (BOOLEAN), `Label Text`, `L. Icon Text`, `T. Icon Text` (TEXT). `Label Text` is new on `Rect button` (pawisssh/design-system#126). `Artwork` (BOOLEAN, off) and `Leading artwork` (INSTANCE_SWAP, default Avatar `Size=3XSmall, Artwork=Image`, preferred values Avatar's variants), on the 600 and 210 cells that have a `Leading Icon`. `Value` (BOOLEAN, off) on the 120 and 60 cells of `Hierarchy` Secondary and Tertiary at `Type=Default` with a Label (not Loading or Skeleton); the nested [Value](value.md) is exposed, so its `Change`, `Unit` and `Value text` sit in the Button's panel. `Subtitle Text` (TEXT, default "Subtitle") on the `Subtitle=True` cells.
+(3 × 3 − 2 Brand cells) × 6 × 7 = **294 variants** per look: 588 on `Button` plus 252 Inverse (3 Hierarchies × 6 Sizes × 7 States × 2 `iOS`) = 840 on `Subtitle=False`, plus 400 on `Subtitle=True` (4 Sizes × 5 States × 20 `Hierarchy` × `Type` × `iOS` cells) = **1,240**; 294 + 140 = **434** on `Rect button`, whose `Type` keeps Default · Brand · Danger.
 
 ## Component variables and Theme tokens
 
@@ -141,8 +244,10 @@ Properties (both): `Leading Icon`, `Trailing Icon` (BOOLEAN), `Label Text`, `L. 
 |  |  | Gap horizontal | 4 · 4 · 8 · 8 · 8 · 8 |
 |  |  | Radius | 200 (Capsule) |
 |  |  | Layout width | 256 on the Expressive sizes |
+|  |  | Subtitle padding top / bottom | 4 · 6 · 3 · 3 · 7 · 7, raw; bound on `Subtitle=True` only, so XSmall and Small (and XLarge, 16) only repeat their Padding top for the full set |
 | `Button/Container/Rect/<Size>` | `Size` | Padding left / right | 8 · 12 · 16 · 16 · 24 · 16 |
 |  |  | Radius | 8 · 8 · 12 · 12 · 16 · 16 |
+|  |  | Subtitle padding top / bottom | 4 · 6 · 3 · 3 · 7 · 7, as Round's (bound on `Subtitle=True` only) |
 | `Button/Icon/<Step>` | Icon step | Type token | `fa-sharp fa-solid/Small` · `/Medium` · `/Large` |
 
 Root min width and height bind the shared `Interactive/<Size>/Interactive min-height`: XSmall and Small 48 (`hit-target`), Medium and Medium (Expressive) 48, Large and Large (Expressive) 56 (`control-large`), read 2026-11-01. A `Round/XLarge` record exists with no variant on it.
@@ -182,6 +287,7 @@ Pairs (the spec's `contrast` list): Label (text) and Leading Icon (non-text) on 
 | Layer | Text style (XSmall · Small · Medium · M (Expr.) · Large · L (Expr.)) | Lines | Text property |
 | --- | --- | --- | --- |
 | `Label` | `Utility/Footnote` · `Body/Subheadline` × 3 · `Body/Body` × 2 | wraps at 200 (or the Fill column's width), centred, never cut (Localisation) | `Label Text` |
+| `Subtitle` | `Utility/Caption 1` (12/18) on Medium, M (Expr.), Large, L (Expr.) | one line at 42 = Label 24 + 18; wraps at 200, centred, never cut, and then grows the Container (R7) | `Subtitle Text` |
 | `Leading Icon` · `Trailing Icon` | the icon step above | one glyph | `L. Icon Text` · `T. Icon Text` |
 
 ## Hit target and Skeleton
@@ -207,7 +313,7 @@ Item 5 is open: the nine-point criterion of pawisssh/design-system#126 is not me
 - [x] 4. No state by colour alone: Disabled dims label and icons, Loading shows a spinner, Skeleton drops the content, Focus adds a stroke.
 - [ ] 5. **The Focus ring isn't outside the Container**: `State=Focus` draws a 2 px `Focus/focus` stroke `INSIDE` the Container (all 126 Focus variants: 84 Button, 42 Rect button), not the 2 px ring with a 2 px gap outside it (Accessibility). Owner's call; not changed here.
 - [x] 6. **Reflows.** A long label wraps at 200 and stays inside: Large 104 · 140 · 368, Medium 96 · 120 · 284, Small 84 · 108 · 272, XSmall 68 · 92 · 248. Clean in Button dock and Alert too ([Button dock](button-dock.md) and [Alert](alert.md) item 6).
-- [x] 7. No text under 11 pt: the smallest is Footnote.
+- [x] 7. No text under 11 pt: the smallest is the Subtitle's Caption 1 (12).
 - [x] 8. The Motion part names each transition.
 - [x] 9. Role, name, states and focus order:
 
@@ -217,6 +323,8 @@ Item 5 is open: the nine-point criterion of pawisssh/design-system#126 is not me
 | Accessible name | the Label |
 | Announced states | `disabled`, `aria-busy` on Loading |
 | Focus order | one stop |
+
+A subtitle is part of the name: the Label, then the Subtitle. It takes the Label's ink, so the Label's contrast pairs hold for it.
 
 A leading artwork is decorative: the Label names the button. Where the artwork carries data the Label doesn't say (a donut's split), the screen states it elsewhere. On Disabled it dims to 45%, with the label and icons (item 4).
 

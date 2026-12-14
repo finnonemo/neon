@@ -60,7 +60,7 @@ The floor every Core and Extension component spec meets and cites. The standard 
   - an error shows an icon and a message;
   - charts follow Chart tokens.
   - An inline link in running text is underlined: `link-primary` is 1.67:1 against `text-primary`. A standalone Link is not underlined, except in Breadcrumbs, where the underline is what tells a link from the current page.
-- **Colour-blind check**: Chart tokens' check is the rule for every categorical palette, in Core or an Extension. Domain sets pass through their aliases. Super sector aliases Primitives directly, so it runs the check on its own steps, adjacent pairs in slice order with the family boundaries and the wrap. Chart marks need 3:1 against `layer-01` and against any other surface the chart sits on, or else visible labels or a table view.
+- **Colour-blind check**: Chart tokens' check is the rule for every categorical palette, in Core or an Extension. Domain sets alias Primitives, so each runs the check on its own steps (charts.md); Super sector's covers adjacent pairs in slice order with the family boundaries and the wrap. Chart marks need 3:1 against `layer-01` and against any other surface the chart sits on, or else visible labels or a table view.
 - **Focus ring**: the indicator for keyboard and switch focus, on the web.
   - Geometry: 2 px `Focus/focus` outside the Container, with a 2 px gap that shows the surface. Its corners follow the Container's radius plus 4, so a Capsule's ring stays a Capsule.
   - Contrast: `Focus/focus` (Indigo/65) is 3.89:1 or more on every Base surface (Light 4.35 / 3.89, Dark 5.17 / 6.24 / 4.49). Inside a Container it would fail (1.88:1 on Dark `button-primary`), which is why it sits outside.

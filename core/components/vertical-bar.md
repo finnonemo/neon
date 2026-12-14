@@ -14,13 +14,13 @@
    └─ Navigation                      instance, `Layout=Rail`, `Items=5`, `Type=Search Role`, `Minimized` pinned by `Compression`; absolute, Stretch × Bottom; `Show Navigation`
 ```
 
-The Camera Punchout sits where the outer camera is: bottom in Outer Landscape, top in Outer Portrait, absent on the inner display (its camera is hidden until used). The Rail's bar is Navigation's own 48 × 270, or 48 × 108 at `Minimized=True` ([navigation.md](navigation.md)), at x 12 of the strip; this component places it, it does not redraw it. With the camera at the bottom the Rail ends 74 above the strip's foot (24 otherwise), and Back and the status bar are off, since 466 has no room for them beside the Rail (Build log).
+The Camera Punchout sits where the outer camera is: bottom in Outer Landscape, top in Outer Portrait, absent on the inner display (its camera is hidden until used). The Rail's bar is Navigation's own 48 × 270, or 48 × 108 at `Minimized=True` (navigation.md), at x 12 of the strip; this component places it, it does not redraw it. With the camera at the bottom the Rail ends 74 above the strip's foot (24 otherwise), and Back and the status bar are off, since 466 has no room for them beside the Rail (Build log).
 
 ## Axes
 
 | Axis | Values (default first) | Drives |
 | --- | --- | --- |
-| `Compression` | Toolbar compressed · Tab bar compressed | Toolbar compressed: `Overflow` shows, the Slot is hidden, Navigation `Minimized=False`. Tab bar compressed: the Slot shows, `Overflow` is hidden, Navigation `Minimized=True` |
+| `Compression` | Toolbar compressed · Tab bar compressed | Toolbar compressed: `Overflow` shows, the Slot is hidden, Tab Bar `Minimized=False`. Tab bar compressed: the Slot shows, `Overflow` is hidden, Tab Bar `Minimized=True` |
 | `Camera` | Bottom · Top · None | Where the `Camera Punchout` sits: Bottom (Outer Landscape), Top (Outer Portrait), None (Inner Landscape) |
 
 Properties: BOOLEAN `Show Back` (on, the owner's call), `Show Status Bar` (on), `Show Navigation` (on; off where a pose draws the floating Sidebar instead of the Rail), SLOT `Toolbar items`. 2 × 3 = **6 variants**.
@@ -31,7 +31,7 @@ The strip's height is Fill: each variant is drawn at its pose's `Display` height
 
 ## Component variables and Theme tokens
 
-`Components`: none of its own. The strip's 84 width, the 12 inset, the 8 gap and the Camera Punchout's 48 × 42 are raw, as the Rail's 24 padding is ([navigation.md](navigation.md)); they are the kit's, not Scale steps. `Theme`: none; the strip has no fill, and its parts bind the tokens they already have.
+`Components`: none of its own. The strip's 84 width, the 12 inset, the 8 gap and the Camera Punchout's 48 × 42 are raw, as the Rail's 24 padding is (navigation.md); they are the kit's, not Scale steps. `Theme`: none; the strip has no fill, and its parts bind the tokens they already have.
 
 ## Icon records
 
