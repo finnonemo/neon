@@ -25,7 +25,7 @@ const dirty = git('status', '--porcelain');
 if (dirty) { console.error('The checkout at ' + from + ' has uncommitted changes in what the Web compile reads, so no commit names what would be compiled:\\n' + dirty); process.exit(1); }
 cpSync(join(from, 'compiled'), out, { recursive: true });
 const count = readdirSync(out, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile()).length;
-console.log('Wrote ' + count + ' files to ' + out + ' from pawisssh/design-system ' + git('rev-parse', 'HEAD') + '.');
+console.log('Wrote ' + count + ' files to ' + out + ' from finnonemo/fds ' + git('rev-parse', 'HEAD') + '.');
 console.log('Look: iOS=False, text size Large.');
 const leftOut = existsSync(join(from, 'left-out.json')) ? JSON.parse(readFileSync(join(from, 'left-out.json'), 'utf8')) : {};
 for (const [standing, names] of Object.entries(leftOut)) console.log('Left out, ' + standing + ': ' + names.join(', ') + '.');
@@ -105,7 +105,7 @@ test('sync carries what Core\'s Web compile wrote, byte for byte, and adds the i
 test('sync records the repository, the commit and the look the compile names, and each file\'s hash', async t => {
   const { from, json, result } = await synced(t);
   const snapshot = await json('snapshot.json');
-  assert.deepEqual(snapshot.core, { repository: 'pawisssh/design-system', commit: git(from, 'rev-parse', 'HEAD') });
+  assert.deepEqual(snapshot.core, { repository: 'finnonemo/fds', commit: git(from, 'rev-parse', 'HEAD') });
   assert.deepEqual(snapshot.look, { iOS: false, textSize: 'Large' });
   assert.deepEqual(result.look, snapshot.look);
   assert.deepEqual(Object.keys(snapshot.files), [...Object.keys(COMPILED).map(path => path.slice('compiled/'.length)), 'index.json'].sort());
@@ -171,7 +171,7 @@ test('a Core commit older than the compile is compiled by another checkout\'s, a
   // The compiler's own `compiled/` is not what is written: the compile reads the checkout it is told to.
   const compiler = await coreCheckout(t, { ...CORE_FILES, 'compiled/components/alert.md': doc('Alert', 'The newer rule.') });
   const { json, read, result } = await synced(t, { from, compiler });
-  assert.deepEqual((await json('snapshot.json')).core, { repository: 'pawisssh/design-system', commit: git(from, 'rev-parse', 'HEAD'), compiler: git(compiler, 'rev-parse', 'HEAD') });
+  assert.deepEqual((await json('snapshot.json')).core, { repository: 'finnonemo/fds', commit: git(from, 'rev-parse', 'HEAD'), compiler: git(compiler, 'rev-parse', 'HEAD') });
   assert.equal(result.compiler, git(compiler, 'rev-parse', 'HEAD'));
   assert.equal(await read('components/alert.md'), COMPILED['compiled/components/alert.md']);
   await writeFile(join(compiler, COMPILE_PATH), `${compile}\n// A local change.\n`);
@@ -269,7 +269,7 @@ test('sync compiles the commit it is told to, in a worktree it removes, and leav
   const { json, read, result } = await synced(t, { from, at: first });
   assert.equal(result.commit, first);
   assert.equal(result.compiler, undefined);
-  assert.deepEqual((await json('snapshot.json')).core, { repository: 'pawisssh/design-system', commit: first });
+  assert.deepEqual((await json('snapshot.json')).core, { repository: 'finnonemo/fds', commit: first });
   assert.equal(await read('components/alert.md'), COMPILED['compiled/components/alert.md']);
   assert.equal(git(from, 'rev-parse', 'HEAD'), head);
   assert.equal(git(from, 'status', '--porcelain'), 'M compiled/components/menu.md');

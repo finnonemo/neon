@@ -1,12 +1,12 @@
 # Carbon MCP and the Carbon component checklist: what Neon and Core can adopt
 
-> 2026-11-14 · Sources: carbondesignsystem.com pages listed in each section (all read 2026-11-14); `carbon-design-system/carbon-mcp` at `c8af755` (main, 2026-10-30; latest release v1.14.0, 2026-09-30), whose Carbon Builder skill is v1.3.1; `carbon-design-system/carbon` at `fa75d78` (main, 2026-11-13); `carbon-design-system/carbon-website` at `5e9cd1d`; `carbon-design-system/Carbon-Monitor` at `4c254b6`; npm registry lookups for `carbon-mcp` and `@carbon/mcp` (2026-11-14). Ours: this repository at `4f523bf`, and Core (`pawisssh/design-system`, private) read from a checkout of its main line on 2026-11-14.
+> 2026-11-14 · Sources: carbondesignsystem.com pages listed in each section (all read 2026-11-14); `carbon-design-system/carbon-mcp` at `c8af755` (main, 2026-10-30; latest release v1.14.0, 2026-09-30), whose Carbon Builder skill is v1.3.1; `carbon-design-system/carbon` at `fa75d78` (main, 2026-11-13); `carbon-design-system/carbon-website` at `5e9cd1d`; `carbon-design-system/Carbon-Monitor` at `4c254b6`; npm registry lookups for `carbon-mcp` and `@carbon/mcp` (2026-11-14). Ours: this repository at `4f523bf`, and Core (`finnonemo/fds`, private) read from a checkout of its main line on 2026-11-14.
 
 The owner asked what Neon and Core can take from Carbon's MCP pages, its component checklist and related Carbon pages. Sections 1 to 6 are facts with citations. Opinion appears only in [section 7](#7-recommendations-opinion). The note is read-only: nothing else was changed, no issue was filed, and no Carbon account or token was created. So every statement about tool parameters and responses comes from Carbon's published skill files, not from calling the server.
 
 **Decided.** The owner answered on 2026-11-14 and 2026-11-15 ("Yes, add it" to open question 1, then "do the rest of the recommendations"): recommendations 1 to 6 are done, each marked below. Question 4 was answered by the Figma plan on 2026-11-16: recommendation 7 is blocked. On 2026-11-16 the owner said "5-7ต่อเลยน" (go ahead on 5 to 7): questions 5 to 7 are closed on the recommendations below, each with its evidence. Only open question 2's manual screen-reader passes stay open.
 
-Core is private and Neon is public, so this note links Core files by URL (readable only with access to `pawisssh/design-system`) and carries no Core Figma key or node id (ADR 0012). Core's own research already covers Carbon's token tiers and motion. This note links those notes and does not restate them: Core's [ds-foundations note][c-dsf] (section 2, "Carbon: token tiers and atomic layering") and its [ads-tokens note][c-ads] (Carbon motion, border width and layout packages).
+Core is private and Neon is public, so this note links Core files by URL (readable only with access to `finnonemo/fds`) and carries no Core Figma key or node id (ADR 0012). Core's own research already covers Carbon's token tiers and motion. This note links those notes and does not restate them: Core's [ds-foundations note][c-dsf] (section 2, "Carbon: token tiers and atomic layering") and its [ads-tokens note][c-ads] (Carbon motion, border width and layout packages).
 
 **Citation keys.**
 - `mcp <path>:<line>` is a file in `carbon-design-system/carbon-mcp` at `c8af75506de4`. For example, `mcp public/skills/carbon-builder/SKILL.md:35` is <https://github.com/carbon-design-system/carbon-mcp/blob/c8af75506de40846f0b0c3e42e068345776a43b7/public/skills/carbon-builder/SKILL.md#L35>.
@@ -181,8 +181,8 @@ Each idea is mapped to a place and checked against our rules.
 6. Is a "Preview" standing worth showing employees for the four items that keep CDS tuning or a draft Counterpart? **Closed 2026-11-16:** no; no Counterpart is a draft, see recommendation 9.
 7. Carbon's documented non-IBM route is Figma Make only. If anyone at Finnomena wants to try Carbon MCP for comparison, should that wait until IBM states which accounts may use it? **Closed 2026-11-16:** yes, it waits; see Don't adopt.
 
-[c-template]: https://github.com/pawisssh/design-system/blob/main/docs/components/_template.md
-[c-structure]: https://github.com/pawisssh/design-system/blob/main/docs/components/structure.md
-[c-arch]: https://github.com/pawisssh/design-system/blob/main/docs/architecture.md
-[c-dsf]: https://github.com/pawisssh/design-system/blob/main/docs/research/ds-foundations.md
-[c-ads]: https://github.com/pawisssh/design-system/blob/main/docs/research/ads-tokens.md
+[c-template]: https://github.com/finnonemo/fds/blob/main/docs/components/_template.md
+[c-structure]: https://github.com/finnonemo/fds/blob/main/docs/components/structure.md
+[c-arch]: https://github.com/finnonemo/fds/blob/main/docs/architecture.md
+[c-dsf]: https://github.com/finnonemo/fds/blob/main/docs/research/ds-foundations.md
+[c-ads]: https://github.com/finnonemo/fds/blob/main/docs/research/ads-tokens.md

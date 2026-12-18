@@ -19,7 +19,7 @@
 ## Consequences
 
 - A change to what the web form holds is a change in Core's repository. Neon asks for it there.
-- The resync workflow crosses two accounts: `finnonemo/neon` is public, and `pawisssh/design-system` and `pawisssh/block` are private. Whichever side opens the pull request, the owner creates the credential it uses.
+- The resync workflow crosses two accounts: `finnonemo/neon` is public, and `finnonemo/fds` and `pawisssh/block` are private. Whichever side opens the pull request, the owner creates the credential it uses.
 - Of the 903 values in `colors.json`, the 256 Core records today are equal by name and hex. The other 647 are compared on the first generated copy, and any that differ are reviewed before the merge.
 - `scripts/lib/core-snapshot.mjs` keeps the copy, the hashes and the repository check, and loses the reading of Core's Markdown.
 - A Core commit older than Core's compile script is compiled by a newer checkout's compiler, and the snapshot then records both commits.
