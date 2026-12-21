@@ -1,5 +1,5 @@
 // block-engine.mjs: the Block engine (Finnomena's Pattern builder) for Node: Patterns, composed Pages, the text
-// shaper and an SVG rasteriser. Built from Block (github.com/pawisssh/block) commit 6709336de87598a1bfa822ac53296eb50f8cab49
+// shaper and an SVG rasteriser. Built from Block (github.com/pawisssh/block) commit e0331435df7bc08841bd05fc3553c39563ceb405
 // by `npm run build:engine-bundle`. Do not edit: change Block and build again.
 //
 // Code: MIT License, Copyright (c) 2026 Pawish Gawinseth (Block's LICENSE). It bundles harfbuzzjs (MIT License,
@@ -6057,7 +6057,7 @@ function wideCandles(rng, cols, rows, slope, min) {
     band(rng, s2, cols - s2, h0 + h1, h2, Math.round(cols * 0.18), Math.round(cols * 0.34), rows)
   ];
 }
-function tallCandles(rng, cols, rows, slope, thin) {
+function tallCandles(rng, cols, rows, slope, thin, width) {
   const min = Math.max(thin, cols < 16 ? 1 : 2);
   const pct3 = (a, b) => Math.max(min, Math.round(rows * frac(rng, a, b)));
   const col = (a, b) => Math.round(cols * frac(rng, a, b));
@@ -6072,7 +6072,7 @@ function tallCandles(rng, cols, rows, slope, thin) {
     return heights.flatMap((hh) => {
       const lo = Math.max(min, Math.round(cols * 0.17), hh);
       const hi = Math.max(lo, Math.round(hh * 2.5), Math.round(cols * 0.3));
-      const row = band(rng, x0, w, y, hh, Math.min(lo, w), w >= 2 * lo ? Math.min(hi, w - lo) : hi, rows);
+      const row = width ? band(rng, x0, w, y, hh, width, width, rows) : band(rng, x0, w, y, hh, Math.min(lo, w), w >= 2 * lo ? Math.min(hi, w - lo) : hi, rows);
       y += hh;
       return row;
     });
@@ -6114,8 +6114,9 @@ function tallCandles(rng, cols, rows, slope, thin) {
   const e1 = Math.min(cols, s2 + int(rng, Math.round(cols * 0.15), Math.round(cols * 0.3)));
   return [candle(s0, w0, 0, h0), candle(s1, e1 - s1, h0, h1), candle(s2, cols - s2, h0 + h1, h2)];
 }
-function smallCandles(rng, cols, rows, slope, min) {
+function smallCandles(rng, cols, rows, slope, min, lift = false) {
   const flat = slope === "flat";
+  rows = lift ? rows - int(rng, 0, Math.max(0, rows - 3 * min)) : rows;
   const h0 = int(rng, min, rows - 2 * min);
   const h1 = int(rng, min, rows - h0 - min);
   const h2 = flat ? int(rng, min, rows - h0 - h1) : rows - h0 - h1;
@@ -6134,9 +6135,9 @@ function smallCandles(rng, cols, rows, slope, min) {
 function isWideCandleArea(cols, rows) {
   return rows / cols <= CANDLE_WIDE_UNDER;
 }
-function drawCandles(rng, cols, rows, slope, thin) {
-  if (cols < CANDLE_SMALL_UNDER) return smallCandles(rng, cols, rows, slope, Math.max(1, thin));
-  return isWideCandleArea(cols, rows) ? wideCandles(rng, cols, rows, slope, thin) : tallCandles(rng, cols, rows, slope, thin);
+function drawCandles(rng, cols, rows, slope, thin, width, lift = false) {
+  if (cols < CANDLE_SMALL_UNDER) return smallCandles(rng, cols, rows, slope, Math.max(1, thin), lift);
+  return isWideCandleArea(cols, rows) ? wideCandles(rng, cols, rows, slope, thin) : tallCandles(rng, cols, rows, slope, thin, width);
 }
 function hasLeftBlock(candles, cols, rows) {
   const blocks = candles.flat();
@@ -6160,6 +6161,23 @@ function candleProblem(candles, cols, rows, slope) {
   if (topLeft - middleLeft < Math.round(cols * 0.23) || cols - topLeft < Math.round(cols * 0.3)) return "step";
   const sizes = candles.flat().map(cells);
   return Math.max(...sizes) > 2.5 * median2(sizes) ? "slab" : null;
+}
+var EPSILON = 1e-9;
+var roundEdge = (x, mode) => mode === "nearest-up" ? Math.floor(x + 0.5 + EPSILON) : mode === "nearest-down" ? Math.ceil(x - 0.5 - EPSILON) : mode === "floor" ? Math.floor(x + EPSILON) : Math.ceil(x - EPSILON);
+function scaleCandles(candles, kx, ky, x, y, merge) {
+  return candles.map((candle) => {
+    const scaled = candle.map((b) => {
+      const col2 = roundEdge(b.col * kx, x);
+      const row2 = roundEdge(b.row * ky, y);
+      return { col: col2, row: row2, w: roundEdge((b.col + b.w) * kx, x) - col2, h: roundEdge((b.row + b.h) * ky, y) - row2 };
+    }).filter((b) => b.w > 0 && b.h > 0);
+    if (!merge || scaled.length < 2) return scaled;
+    const col = Math.min(...scaled.map((b) => b.col));
+    const row = Math.min(...scaled.map((b) => b.row));
+    const w = Math.max(...scaled.map((b) => b.col + b.w)) - col;
+    const h = Math.max(...scaled.map((b) => b.row + b.h)) - row;
+    return scaled.reduce((sum, b) => sum + cells(b), 0) === w * h ? [{ col, row, w, h }] : scaled;
+  });
 }
 
 // packages/core/src/freeShapeRanges.ts
@@ -7772,7 +7790,7 @@ function drawFitted(grid, colourway, rng, params, options) {
   const zone = options.textZone;
   let family = fitFamily(grid, zone, params.family ?? "auto");
   if (family === null) return null;
-  if (drawsCandles(grid, zone, params)) {
+  if (drawsCandles(grid, zone, params, options.brick)) {
     const candles = drawCandleFit(grid, zone, rng, params, options);
     if (candles) return candles;
   }
@@ -7834,11 +7852,11 @@ function drawFitted(grid, colourway, rng, params, options) {
   }
   return finish(best);
 }
-function drawsCandles(grid, zone, params) {
+function drawsCandles(grid, zone, params, brick = false) {
   if (!usesSet4Rules(params.referenceSet) || params.freeShape) return false;
   const family = fitFamily(grid, zone, params.family ?? "auto");
   if (family === null) return false;
-  if (!zone && (params.slope !== "75" || family !== "auto" && family !== "rising")) return false;
+  if (!zone && (params.slope !== "75" && !brick || family !== "auto" && family !== "rising")) return false;
   return params.guidance === DEFAULT_GUIDANCE && (params.variation ?? DEFAULT_VARIATION) === DEFAULT_VARIATION && params.blockCount === defaultBlockCountFor(grid) && Object.keys(params.shape ?? {}).length === 0;
 }
 function drawCandleFit(grid, zone, rng, params, options) {
@@ -7858,7 +7876,7 @@ function drawCandleFit(grid, zone, rng, params, options) {
   const thinCells = Math.ceil(thinMinFor(drawn) * Math.min(drawn.cols * drawn.cellW, drawn.rows * drawn.cellH) / Math.min(drawn.cellW, drawn.cellH) - 1e-9);
   const rules = blockRulesFor(params, options.density);
   for (let attempts = 1; attempts <= CANDLE_ATTEMPTS; attempts++) {
-    const candles = drawCandles(rng, at.cols, at.rows, params.slope, thinCells);
+    const candles = drawCandles(rng, at.cols, at.rows, params.slope, thinCells, options.brick ? options.candleWidth : void 0, options.brick);
     if (!candles || candleProblem(candles, at.cols, at.rows, params.slope)) continue;
     const inArea = candles.flat();
     if (inArea.some((b) => b.col < 0 || b.row < 0 || b.col + b.w > at.cols || b.row + b.h > at.rows || b.w < 1 || b.h < 1)) continue;
@@ -7875,7 +7893,12 @@ function drawCandleFit(grid, zone, rng, params, options) {
     if (cover < (steep ? CANDLE_COVER_MIN_75 : FIT_COVER_MIN)) continue;
     if (options.diagnostics) {
       const leftBlock = hasLeftBlock(candles, at.cols, at.rows);
-      Object.assign(options.diagnostics, { path: "candles", fit: { how: "area", family: "rising", region, attempts, thin, cover, leftBlock } });
+      let n = 0;
+      const byCandle = candles.map((candle) => {
+        const placed = candle.map((b) => ({ id: `block-${++n}`, col: b.col + at.col, row: b.row + at.row, w: b.w, h: b.h, tint: 0 }));
+        return half ? doubleBlocks(placed, grid) : placed;
+      });
+      Object.assign(options.diagnostics, { path: "candles", fit: { how: "area", family: "rising", region, attempts, thin, cover, leftBlock, candles: byCandle } });
     }
     return { blocks, flatFallback: false, family: "rising" };
   }
@@ -12111,19 +12134,30 @@ function keeperId(mask, taken = /* @__PURE__ */ new Set()) {
 // packages/core/src/preset.ts
 var PRESET_REFERENCE_SET = 4;
 var BRICK_FAMILY = "rising";
-var BRICK_SLOPE = "75";
+var RISK_LEVELS = ["low", "medium", "high"];
+var RISK_SLOPES = ["flat", "half", "75"];
+function slopeFor({ investmentStyle, risk }) {
+  const levels = typeof risk === "string" ? [risk] : risk;
+  const slope = RISK_SLOPES[Math.max(...levels.map((level) => RISK_LEVELS.indexOf(level)))];
+  return investmentStyle === "market-timing" && slope === "75" ? "half" : slope;
+}
+function brickSlope(side, strategy) {
+  const slope = slopeFor(strategy);
+  return side === 4 && slope === "flat" ? "half" : slope;
+}
 var STYLE_CORNER_MEETS = { "one-time": 0, "dollar-cost-average": 2, "market-timing": 1 };
 var SEEDS = Array.from({ length: 300 }, (_, n) => `preset-${n}`);
 var INITIAL_COST_STEPS = [1, 5e3, 2e4, 5e4, 5e5, 2e6, 1e7];
-var NARROW = {
-  4: { w: 1, h: [1, 2, 2, 3] },
-  8: { w: 1, h: [2, 3, 4, 5] },
-  16: { w: 2, h: [4, 6, 8, 10] }
+var COST_BANDS = {
+  4: [[1, 3], [3, 3], [3, 3], [3, 3], [3, 6], [6, 6], [6, 16]],
+  8: [[1, 6], [6, 6], [6, 9], [9, 12], [12, 15], [15, 15], [15, 64]],
+  16: [[1, 12], [12, 18], [18, 24], [24, 32], [32, 45], [45, 63], [63, 256]]
 };
-var WIDE = { 4: 2, 8: 2, 16: 4 };
+var THIN_CANDLE_WIDTH = 2;
 function distanceFromTarget(side, step, { w, h }) {
-  if (step <= 3) return Math.abs(w - NARROW[side].w) + Math.abs(h - NARROW[side].h[step]);
-  return Math.max(0, WIDE[side] - w) + Math.max(0, WIDE[side] - h);
+  const [from, to] = COST_BANDS[side][step];
+  const cells2 = w * h;
+  return cells2 < from ? from - cells2 : cells2 > to ? cells2 - to : 0;
 }
 function joinedByEdges(filled, side) {
   const reached = /* @__PURE__ */ new Set();
@@ -12139,19 +12173,149 @@ function joinedByEdges(filled, side) {
   }
   return reached.size === filled.filter(Boolean).length;
 }
-function search(side, cornerMeetLimit) {
+var ROUNDINGS = ["nearest-up", "nearest-down", "floor", "ceil"];
+var BRICK_SCALINGS = [true, false].flatMap(
+  (merge) => ROUNDINGS.flatMap((x) => ROUNDINGS.map((y) => ({ merge, x, y })))
+);
+function brickCandles(draw, side) {
+  const key = JSON.stringify([side, draw.family, draw.slope, draw.blockCount, draw.guidance, draw.cornerMeetLimit, draw.seed, draw.candleWidth ?? 0]);
+  if (!drawnCandles.has(key)) drawnCandles.set(key, drawCandles2(draw, side));
+  return drawnCandles.get(key);
+}
+var drawnCandles = /* @__PURE__ */ new Map();
+function drawCandles2(draw, side) {
+  const grid = { cols: side, rows: side, cellW: 1, cellH: 1 };
+  const diagnostics = {};
+  const { family, slope, blockCount, guidance, cornerMeetLimit, seed, candleWidth } = draw;
+  generatePatternDetailed(grid, getColourway(DEFAULT_COLOURWAY_ID), createRng(seed), { family, slope, blockCount, guidance, cornerMeetLimit, referenceSet: PRESET_REFERENCE_SET }, { diagnostics, brick: true, ...candleWidth ? { candleWidth } : {} });
+  return diagnostics.path === "candles" ? diagnostics.fit?.candles ?? null : null;
+}
+function scaledCandles(candles, from, cols, rows, scaling) {
+  const how = BRICK_SCALINGS[scaling];
+  if (!how) throw new Error(`Brick scaling ${scaling} is not one of 0 to ${BRICK_SCALINGS.length - 1}.`);
+  let n = 0;
+  return scaleCandles(candles, cols / from, rows / from, how.x, how.y, how.merge).map((candle) => candle.map((b) => ({ id: `block-${++n}`, ...b, tint: 0 })));
+}
+function drawScaledBrick(draw, from, grid, scaling) {
+  const candles = brickCandles(draw, from);
+  if (!candles) throw new Error(`Brick ${draw.seed}: the settings draw no candles on ${from}\xD7${from}, so there is nothing to make smaller.`);
+  return scaledCandles(candles, from, grid.cols, grid.rows, scaling).flat();
+}
+function filledCells(blocks, side) {
+  const filled = Array(side * side).fill(false);
+  for (const b of blocks)
+    for (let row = b.row; row < b.row + b.h; row++)
+      for (let col = b.col; col < b.col + b.w; col++) filled[row * side + col] = true;
+  return filled;
+}
+function keepsBrickRules(blocks, side, style) {
+  if (blocks.length === 0 || !checkPatternRules(blocks, { cols: side, rows: side, cellW: 1, cellH: 1 }).ok) return false;
+  if (countCornerMeets(blocks).length > STYLE_CORNER_MEETS[style]) return false;
+  const filled = filledCells(blocks, side);
+  if (!filled.some((on, cell) => on && cell % side === 0)) return false;
+  return style === "market-timing" || joinedByEdges(filled, side) === (style === "one-time");
+}
+var largestOf = (blocks) => {
+  const { w, h } = blocks.reduce((a, b) => b.w * b.h > a.w * a.h ? b : a);
+  return { w, h };
+};
+var SMALL_BRICK_STEEP_ABOVE = { 4: 31, 8: 36 };
+function cellsTrend(filled, side) {
+  const points = [];
+  filled.forEach((on, cell) => on && points.push([(cell % side + 0.5) / side, (side - Math.floor(cell / side) - 0.5) / side]));
+  return trendDegrees(points) ?? 0;
+}
+function scaledCandidates(side, style, step, larger) {
+  const found = /* @__PURE__ */ new Map();
+  const own = larger.brick.candleWidth;
+  const widths = [.../* @__PURE__ */ new Set([own, void 0, ...step <= 3 ? [THIN_CANDLE_WIDTH] : []])];
+  const ways = [larger.brick.seed, ...SEEDS.filter((s) => s !== larger.brick.seed)].flatMap((seed) => widths.map((candleWidth) => ({ seed, candleWidth })));
+  ways.sort((a, b) => Number(a.candleWidth !== own) - Number(b.candleWidth !== own));
+  for (const { seed, candleWidth } of ways) {
+    const { candleWidth: _, ...draw } = larger.brick;
+    const candles = brickCandles({ ...draw, seed, ...candleWidth ? { candleWidth } : {} }, larger.side);
+    if (!candles) continue;
+    for (let scaling = 0; scaling < BRICK_SCALINGS.length; scaling++) {
+      const scaled = scaledCandles(candles, larger.side, side, side, scaling);
+      if (scaled.some((candle) => candle.length === 0)) continue;
+      const blocks = scaled.flat();
+      if (!keepsBrickRules(blocks, side, style)) continue;
+      const filled = filledCells(blocks, side);
+      const cells2 = filled.map((on) => on ? "#" : ".").join("");
+      if (found.has(cells2)) continue;
+      found.set(cells2, {
+        seed,
+        candleWidth,
+        scaling,
+        cells: cells2,
+        blocks,
+        steep: Math.max(0, Math.round(cellsTrend(filled, side)) - (SMALL_BRICK_STEEP_ABOVE[side] ?? 90)),
+        largerLargest: largestOf(candles.flat()),
+        sample: patternMask(blocks, { cols: side, rows: side })
+      });
+    }
+  }
+  return [...found.values()];
+}
+function scaledOptions(side, style, step, larger, pools) {
+  const drawn = brickCandles(larger.brick, larger.side);
+  if (!drawn) return null;
+  const target = patternMask(drawn.flat(), { cols: larger.side, rows: larger.side });
+  const { family, slope, blockCount, guidance, cornerMeetLimit, seed, candleWidth } = larger.brick;
+  const key = [style, step <= 3, family, slope, blockCount, guidance, cornerMeetLimit, candleWidth ?? "", seed].join("|");
+  if (!pools.has(key)) pools.set(key, scaledCandidates(side, style, step, larger));
+  const candidates = pools.get(key);
+  const likeness = (candidate) => maskOverlap(candidate.sample, target);
+  let own = null;
+  for (const candidate of candidates)
+    if (candidate.seed === seed && candidate.candleWidth === candleWidth && (!own || likeness(candidate) > likeness(own))) own = candidate;
+  return { candidates, likeness, own };
+}
+function scaledDown(step, larger, options, uses, reservedByOther) {
+  const { family, slope, blockCount, guidance, cornerMeetLimit } = larger.brick;
+  let best = null;
+  for (const candidate2 of options.candidates) {
+    const ranks = [
+      -(uses.get(candidate2.cells) ?? 0),
+      reservedByOther(candidate2.cells) ? 0 : 1,
+      -candidate2.steep,
+      distanceFromTarget(larger.side, step, candidate2.largerLargest) === 0 ? 1 : 0,
+      candidate2 === options.own ? 1 : 0,
+      options.likeness(candidate2)
+    ];
+    const first = best ? ranks.findIndex((rank, i) => rank !== best.ranks[i]) : 0;
+    if (!best || first >= 0 && ranks[first] > best.ranks[first]) best = { candidate: candidate2, ranks };
+  }
+  if (!best) return null;
+  const { candidate } = best;
+  return {
+    brick: {
+      family,
+      slope,
+      blockCount,
+      guidance,
+      cornerMeetLimit,
+      seed: candidate.seed,
+      ...candidate.candleWidth ? { candleWidth: candidate.candleWidth } : {},
+      scaledFrom: larger.side,
+      scaling: candidate.scaling,
+      largestBlock: largestOf(candidate.blocks),
+      exact: best.ranks[3] === 1
+    },
+    cells: candidate.cells
+  };
+}
+function search(side, slope, cornerMeetLimit, candleWidth) {
   const grid = { cols: side, rows: side, cellW: 1, cellH: 1 };
   const colourway = getColourway(DEFAULT_COLOURWAY_ID);
   const found = /* @__PURE__ */ new Map();
-  const settings = { family: BRICK_FAMILY, slope: BRICK_SLOPE, blockCount: defaultBlockCountFor(grid), guidance: DEFAULT_GUIDANCE, cornerMeetLimit };
+  const settings = { family: BRICK_FAMILY, slope, blockCount: defaultBlockCountFor(grid), guidance: DEFAULT_GUIDANCE, cornerMeetLimit, ...candleWidth ? { candleWidth } : {} };
   for (const seed of SEEDS) {
     const diagnostics = {};
-    const { blocks } = generatePatternDetailed(grid, colourway, createRng(seed), { ...settings, referenceSet: PRESET_REFERENCE_SET }, { diagnostics });
+    const { blocks } = generatePatternDetailed(grid, colourway, createRng(seed), { ...settings, referenceSet: PRESET_REFERENCE_SET }, { diagnostics, brick: true, candleWidth });
     if (diagnostics.path !== "candles" || blocks.length === 0) continue;
-    const filled = Array(side * side).fill(false);
-    for (const b of blocks)
-      for (let row = b.row; row < b.row + b.h; row++)
-        for (let col = b.col; col < b.col + b.w; col++) filled[row * side + col] = true;
+    const filled = filledCells(blocks, side);
+    if (!filled.some((on, cell) => on && cell % side === 0)) continue;
     const cells2 = filled.map((on) => on ? "#" : ".").join("");
     const largest = blocks.reduce((a, b) => b.w * b.h > a.w * a.h ? b : a);
     const key = `${cells2}|${largest.w}x${largest.h}`;
@@ -12168,35 +12332,62 @@ function search(side, cornerMeetLimit) {
 }
 function presetBricks(side, entries) {
   const searched = /* @__PURE__ */ new Map();
-  const searchOnce = (cornerMeetLimit) => {
-    if (!searched.has(cornerMeetLimit)) searched.set(cornerMeetLimit, search(side, cornerMeetLimit));
-    return searched.get(cornerMeetLimit);
+  const searchOnce = (slope, cornerMeetLimit, candleWidth) => {
+    const key = `${slope}|${cornerMeetLimit}|${candleWidth ?? ""}`;
+    if (!searched.has(key)) searched.set(key, search(side, slope, cornerMeetLimit, candleWidth));
+    return searched.get(key);
   };
-  for (const { id, strategy, planCover } of entries) {
+  for (const { id, strategy, planCover, larger } of entries) {
     if (!INITIAL_COST_STEPS.includes(strategy.initialCost)) {
       throw new Error(`Preset entry "${id}": Initial Cost ${strategy.initialCost} is not one of the steps ${INITIAL_COST_STEPS.join(", ")}.`);
+    }
+    if (larger && larger.side <= side) {
+      throw new Error(`Preset entry "${id}": a larger Brick is on a Grid wider than ${side}\xD7${side}, not ${larger.side}\xD7${larger.side}.`);
     }
     if (planCover && (planCover.length !== REFERENCE_SIZE || planCover.some((row) => row.length !== REFERENCE_SIZE))) {
       throw new Error(`Preset entry "${id}": a Plan Cover is ${REFERENCE_SIZE} rows of ${REFERENCE_SIZE} cells.`);
     }
   }
-  const taken = /* @__PURE__ */ new Set();
-  return entries.map(({ id, strategy, planCover }) => {
+  const uses = /* @__PURE__ */ new Map();
+  const taken = { has: (cells2) => uses.has(cells2), add: (cells2) => uses.set(cells2, (uses.get(cells2) ?? 0) + 1) };
+  const pools = /* @__PURE__ */ new Map();
+  const options = entries.map(
+    ({ strategy, larger }) => larger ? scaledOptions(side, strategy.investmentStyle, INITIAL_COST_STEPS.indexOf(strategy.initialCost), larger, pools) : null
+  );
+  const reserved = /* @__PURE__ */ new Map();
+  options.forEach((option, i) => {
+    if (option?.own && option.own.steep === 0 && !reserved.has(option.own.cells)) reserved.set(option.own.cells, i);
+  });
+  return entries.map(({ id, strategy, planCover, larger }, i) => {
     const style = strategy.investmentStyle;
-    const allowed = searchOnce(STYLE_CORNER_MEETS[style]).filter((brick) => style === "market-timing" || brick.edgeJoined === (style === "one-time"));
     const step = INITIAL_COST_STEPS.indexOf(strategy.initialCost);
+    const option = options[i];
+    const scaled = larger && option ? scaledDown(step, larger, option, uses, (cells2) => (reserved.get(cells2) ?? i) !== i) : null;
+    if (scaled) {
+      taken.add(scaled.cells);
+      return { id, ...scaled.brick };
+    }
+    const slope = brickSlope(side, strategy);
+    const limit = STYLE_CORNER_MEETS[style];
+    const thin = step <= 3 && side === 16 ? searchOnce(slope, limit, THIN_CANDLE_WIDTH) : [];
+    const allowed = [...searchOnce(slope, limit), ...thin].filter((brick) => style === "market-timing" || brick.edgeJoined === (style === "one-time"));
     const cover = planCover?.flat();
+    const like = larger && brickCandles(larger.brick, larger.side);
+    const target = like ? patternMask(like.flat(), { cols: larger.side, rows: larger.side }) : null;
     let best = null;
     for (const brick of allowed) {
-      const distance = distanceFromTarget(side, step, brick.largestBlock);
-      const fresh = !taken.has(brick.cells);
-      const overlap = cover ? maskOverlap(brick.sample, cover) : 0;
-      const better = !best || distance < best.distance || distance === best.distance && (fresh !== best.fresh ? fresh : overlap > best.overlap);
-      if (better) best = { brick, distance, fresh, overlap };
+      const ranks = [
+        -distanceFromTarget(side, step, brick.largestBlock),
+        target ? maskOverlap(brick.sample, target) : 0,
+        taken.has(brick.cells) ? 0 : 1,
+        cover ? maskOverlap(brick.sample, cover) : 0
+      ];
+      const first = best ? ranks.findIndex((rank, i2) => rank !== best.ranks[i2]) : 0;
+      if (!best || first >= 0 && ranks[first] > best.ranks[first]) best = { brick, ranks };
     }
     if (!best) return null;
     taken.add(best.brick.cells);
-    return { id, ...best.brick.settings, largestBlock: best.brick.largestBlock, exact: best.distance === 0 };
+    return { id, ...best.brick.settings, largestBlock: best.brick.largestBlock, exact: best.ranks[0] === 0 };
   });
 }
 
@@ -12452,12 +12643,14 @@ export {
   BASE_BLOCK_SIZES,
   BRAND_COLOURS,
   BRAND_COLOUR_TABLE,
+  BRICK_SCALINGS,
   CANDIDATE_COUNT,
   CLEAR_ZONE_MAX_OVERLAP,
   CLEAR_ZONE_RING_DEPTH,
   COLOURWAYS,
   COLOURWAYS_LIST,
   CONTENT_SECONDARY_MAX_OF_SHORT,
+  COST_BANDS,
   COVERAGE_LIMIT,
   CURRENT_APP_NAME,
   CURRENT_SCHEMA_VERSION,
@@ -12523,6 +12716,7 @@ export {
   SHARE_LINK_MAX_LENGTH,
   SLOPES2 as SLOPES,
   SLOPE_TREND_BAND,
+  SMALL_BRICK_STEEP_ABOVE,
   SQUARE_FORMAT,
   TALL_PAGE_PASSED_OVER,
   TEXT_NAVY,
@@ -12545,6 +12739,7 @@ export {
   blockSettingRangesFor,
   blockThresholdsFor,
   breakUnits,
+  brickSlope,
   bringBlockSettingsInside,
   canRedo,
   canUndo,
@@ -12578,6 +12773,7 @@ export {
   densityLevelsFor,
   deserialize,
   disjointBlockTrend,
+  drawScaledBrick,
   drawsCandles,
   encodePng,
   encodeShareLink,
@@ -12676,6 +12872,7 @@ export {
   shapeRangeFor,
   shapeSettingsMoveNothing,
   shareLinkProblem,
+  slopeFor,
   slopeShapeProblem,
   staircaseSteps,
   stepEdgeCuts,
