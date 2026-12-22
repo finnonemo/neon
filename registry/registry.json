@@ -101,7 +101,8 @@
       "dependencies": ["radix-ui@^1.8.1"],
       "registryDependencies": ["@neon/utils"],
       "files": [
-        { "path": "ui/avatar.tsx", "type": "registry:ui", "target": "src/components/ui/avatar.tsx" }
+        { "path": "ui/avatar.tsx", "type": "registry:ui", "target": "src/components/ui/avatar.tsx" },
+        { "path": "lib/mark-ink.ts", "type": "registry:file", "target": "src/lib/mark-ink.ts" }
       ]
     },
     {

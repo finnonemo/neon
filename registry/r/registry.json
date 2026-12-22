@@ -201,6 +201,11 @@
           "path": "ui/avatar.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/avatar.tsx"
+        },
+        {
+          "path": "lib/mark-ink.ts",
+          "type": "registry:file",
+          "target": "src/lib/mark-ink.ts"
         }
       ]
     },
