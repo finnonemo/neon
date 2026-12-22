@@ -12,7 +12,11 @@
     "core": "alert"
   },
   "avatar": {
-    "core": "avatar"
+    "core": "avatar",
+    "why": "variant=\"mark\" fills the circle with any hex colour and picks white or dark initials by WCAG contrast (Core's Text/text-on-color or Black/85A); Core's Avatar fills only from its eight Colors.",
+    "notInCore": {
+      "variant": ["mark"]
+    }
   },
   "button": {
     "core": "button",
