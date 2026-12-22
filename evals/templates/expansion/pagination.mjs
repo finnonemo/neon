@@ -9,6 +9,8 @@ import { paginationCell } from '../core/pagination.mjs';
 // disabled pages.
 const nav = '[data-measure=pagination] [data-measure=pagination]';
 const neonItem = (n) => `${nav} [data-slot=pagination-item]:nth-child(${n}) > *`;
+const overflow = '[data-measure=pagination-overflow]';
+const menu = '[data-measure=pagination-menu]';
 const page = ['h', 'w', 'radius', 'border', 'bg', 'color', 'font', 'pad'];
 const control = ['h', 'w', 'radius', 'bg', 'opacity'];
 
@@ -27,6 +29,10 @@ export const screens = [
       next: { cds: `${nav} [data-testid=pagination-next]`, neon: neonItem(7), check: control },
       nextIcon: { cds: `${nav} [data-testid=pagination-next] [data-icon-name]`, neon: `${neonItem(7)} svg`, check: ['h', 'w', 'color'] },
       // Core's Selected and Disabled page, which the CDS fixture has none of.
+      // Core's Overflow type: the bar, the Range in Text/text-secondary and the Rows label in Text/text-primary.
+      overflowBar: { neon: `${overflow} [data-slot=pagination]`, check: ['pad', 'bg'], core: paginationCell('overflowBar') },
+      range: { neon: `${overflow} [data-slot=pagination-range]`, check: ['color'], core: paginationCell('range') },
+      rowsLabel: { neon: `${overflow} [data-slot=pagination-rows] > span`, check: ['color'], core: paginationCell('rowsLabel') },
       disabledCurrent: { neon: '[data-measure=pagination-disabled] [aria-current=page]', check: ['bg', 'color'], core: paginationCell('page', { Selected: true, State: 'Disabled' }) },
     },
     gaps: [
@@ -122,6 +128,57 @@ export function a11y({ test, expect, gotoExpansion, keyboardFocus, focusColor })
     const next = await box(page.locator(nav).getByRole('link', { name: 'หน้าถัดไป / Next page' }));
     expect(previous.x).toBeGreaterThanOrEqual(bar.x);
     expect(next.x + next.width).toBeLessThanOrEqual(bar.x + bar.width);
+  });
+
+  // Core's Overflow type: Rows per page and the page number are Selects, Previous and Next are
+  // Disabled at the ends, and the Range follows the page. 2,000 rows have no first or last page
+  // control in Core: the page Select is how a reader jumps.
+  test('overflow pagination jumps by its page select, follows rows per page and disables Previous and Next at the ends', async ({ page }) => {
+    await gotoExpansion(page);
+    const bar = page.locator(`${overflow} nav`);
+    const previous = bar.getByRole('button', { name: 'Previous' });
+    const next = bar.getByRole('button', { name: 'Next' });
+    const range = bar.locator('[data-slot=pagination-range]');
+    const pageSelect = bar.getByRole('combobox', { name: 'Page', exact: true });
+    await expect(range).toHaveText('1\u201310 of 2000 items');
+    await expect(bar).toContainText('of 200 pages');
+    await expect(previous).toBeDisabled();
+    await expect(next).toBeEnabled();
+
+    await pageSelect.click();
+    await page.getByRole('option', { name: '200', exact: true }).click();
+    await expect(pageSelect).toHaveText('200');
+    await expect(range).toHaveText('1991\u20132000 of 2000 items');
+    await expect(next).toBeDisabled();
+    await expect(previous).toBeEnabled();
+
+    await bar.getByRole('combobox', { name: 'Rows per page:' }).click();
+    await page.getByRole('option', { name: '50', exact: true }).click();
+    await expect(pageSelect).toHaveText('1');
+    await expect(range).toHaveText('1\u201350 of 2000 items');
+    await expect(bar).toContainText('of 40 pages');
+    await expect(bar.getByRole('button', { name: 'First page' })).toHaveCount(0);
+  });
+
+  // Core's Dividers BOOLEAN: a line between each pair of groups, Border/border-subtle.
+  test('overflow pagination draws a divider between its groups', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await gotoExpansion(page);
+    await expect(page.locator(`${overflow} [data-slot=separator]`)).toHaveCount(3);
+  });
+
+  // Core: the Slot's Ellipsis opens a Menu with the hidden pages.
+  test('the ellipsis is a control that opens a menu of the hidden pages', async ({ page }) => {
+    await gotoExpansion(page);
+    const ellipsis = page.locator(menu).getByRole('button', { name: 'หน้าที่ซ่อน / Hidden pages' });
+    await ellipsis.click();
+    const items = page.getByRole('menuitem');
+    await expect(items).toHaveCount(6);
+    await expect(items.first()).toHaveText('หน้า 4 / Page 4');
+    await items.nth(2).click();
+    await expect(page.getByTestId('pagination-menu-page')).toHaveText('6');
+    // The plain Ellipsis, with no hidden pages given, is still Core's glyph and no control.
+    await expect(page.locator(`${nav} [data-slot=pagination-ellipsis]`)).toHaveAttribute('aria-hidden', 'true');
   });
 
   for (const mode of ['light', 'dark']) test(`${mode}: a page reached from the keyboard draws Core's Focus ring round its box, and its target is 48px`, async ({ page }) => {
