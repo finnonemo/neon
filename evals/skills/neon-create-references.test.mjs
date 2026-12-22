@@ -170,3 +170,38 @@ test('neon-review judges a Campaign Page by its brand only', async () => {
   const skill = await readFile(new URL('../../skills/neon-review/SKILL.md', import.meta.url), 'utf8');
   assert.match(skill, /references\/review-checks\.md#campaign-pages/);
 });
+
+// A shadcn app on the Neon theme moves onto Neon items in place, not by Rebuild.
+test('the migration reference is reachable, covers every Neon item and states the handover', async () => {
+  const skill = await readFile(new URL('../../skills/neon-create/SKILL.md', import.meta.url), 'utf8');
+  const lines = skill.split('## Conditional references')[1].split('\n').filter(line => line.includes('(references/migrate-shadcn-items.md)'));
+  assert.equal(lines.length, 1);
+  assert.match(lines[0], /already on the Neon theme/);
+  assert.match(lines[0], /stock `ui\/\*` files/);
+  // Rebuild is the new-directory route; the two read conditions stay apart.
+  const rebuild = await readFile(`${references}rebuild.md`, 'utf8');
+  assert.match(rebuild.split('\n')[2], /into a new directory/);
+
+  const source = await readFile(`${references}migrate-shadcn-items.md`, 'utf8');
+  const table = source.split('\n## Items\n')[1].split('\n## ')[0];
+  const { items } = JSON.parse(await readFile(new URL('../../registry/registry.json', import.meta.url), 'utf8'));
+  // Every Neon component item is named in the table, so a new item cannot be left out.
+  for (const item of items.filter(item => item.type === 'registry:ui')) assert.match(table, new RegExp(`\\b${item.name}\\b`), item.name);
+  assert.match(table, /\| badge \| `tag` \|/);
+  assert.match(table, /no item: compose from Neon items and plain elements/);
+
+  // components.json: the Neon base item's style, and the installer's -b radix.
+  const base = items.find(item => item.name === 'neon-base');
+  assert.equal(base.config.style, 'radix-nova');
+  assert.match(source, /from `base-nova` to `radix-nova`/);
+  // --add keeps differing files, so stock files go first.
+  assert.match(source, /Change `components\.json`, then delete the stock files, then add the Neon items/);
+  assert.match(source, /Kept the app's own/);
+  for (const name of ['@base-ui/react', 'clsx', 'tailwind-merge', 'shadcn']) assert.match(source, new RegExp(`\`${name.replace('/', '\\/')}\``));
+  assert.match(source, /`\.dark \.x` becomes `\[data-theme="dark"\] \.x`/);
+  assert.match(source, /`AppRoot`/);
+  // The AppRoot facts it states are the file's.
+  const appRoot = await readFile(new URL('../../registry/base/app/AppRoot.tsx', import.meta.url), 'utf8');
+  assert.match(appRoot, /root\.dataset\.theme = colorScheme/);
+  assert.match(appRoot, /colorScheme = "light"/);
+});
