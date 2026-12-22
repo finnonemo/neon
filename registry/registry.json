@@ -176,7 +176,7 @@
       "name": "dropdown-menu",
       "type": "registry:ui",
       "title": "Dropdown menu",
-      "dependencies": ["radix-ui@^1.8.1"],
+      "dependencies": ["radix-ui@^1.8.1", "lucide-react@^1.66.0"],
       "registryDependencies": ["@neon/utils"],
       "files": [
         { "path": "ui/dropdown-menu.tsx", "type": "registry:ui", "target": "src/components/ui/dropdown-menu.tsx" }
