@@ -1,10 +1,14 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { createServer } from 'node:http';
 import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+
+import { SIDEBAR_HIDDEN_BELOW, expectedLeads, layoutLeads, neonLeads, reportLine } from '../../scripts/probe-page.mjs';
 
 const runner = join(import.meta.dirname, '../../scripts/probe-page.mjs');
 const notRun = /^Browser probe: not run; recheck at 375px and 1440px$/m;
@@ -192,4 +196,147 @@ test('screenshots are never written inside the app', () => {
   assert.equal(result.status, 2);
   assert.match(result.stderr, /Refusing --out shots: it is inside the current directory/);
   assert.deepEqual(readdirSync(app), []);
+});
+
+// A dev server's page: an HMR websocket that stays open, a fetch that never answers and a
+// price poll that repeats, so the page never goes network-idle.
+async function devServer() {
+  const html = `<!doctype html><title>Dev</title><p>Dashboard</p><script>
+    new WebSocket('ws://' + location.host + '/hmr');
+    fetch('/long-poll').catch(() => {});
+    setInterval(() => fetch('/price').catch(() => {}), 100);
+    if (location.search.includes('hang') && innerWidth > 1000) for (;;) {}
+  </script>`;
+  const server = createServer((request, response) => {
+    if (request.url.startsWith('/long-poll')) return response.writeHead(200, { 'content-type': 'text/plain' }).write('.');
+    if (request.url.startsWith('/price')) return response.writeHead(200, { 'content-type': 'text/plain' }).end('1');
+    response.writeHead(200, { 'content-type': 'text/html' }).end(html);
+  });
+  server.on('upgrade', (request, socket) => {
+    const accept = createHash('sha1').update(`${request.headers['sec-websocket-key']}258EAFA5-E914-47DA-95CA-C5AB0DC85B11`).digest('base64');
+    socket.write(`HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: ${accept}\r\n\r\n`);
+  });
+  await new Promise(done => server.listen(0, '127.0.0.1', done));
+  return { url: `http://127.0.0.1:${server.address().port}/`, close: () => { server.closeAllConnections(); server.close(); } };
+}
+
+// Async, because the dev server above answers in this process.
+const runProbe = args => new Promise(done => {
+  const temp = tempDir('neon-probe-test-tmp-');
+  const app = tempDir('neon-probe-test-app-');
+  writeFileSync(join(app, 'package.json'), '{}');
+  const child = spawn(process.execPath, [runner, ...args], { cwd: app, env: { ...process.env, TMPDIR: temp, CHROME_PATH: '' } });
+  let stdout = '';
+  let stderr = '';
+  child.stdout.on('data', chunk => { stdout += chunk; });
+  child.stderr.on('data', chunk => { stderr += chunk; });
+  child.on('close', status => done({ status, stdout, stderr, temp }));
+});
+
+test('a page that keeps a websocket and polls open still settles at every width', async t => {
+  const server = await devServer();
+  t.after(server.close);
+  const started = Date.now();
+  const result = await runProbe([server.url, '--widths', '375,1440', '--timeout', '30', '--json']);
+  const reason = result.stdout.match(/"notRun": "(.*)"/)?.[1];
+  if (reason && !/timed out/.test(reason)) return t.skip(reason);
+  assert.equal(result.status, 0, result.stderr);
+  const { measured, notRun, timedOut } = JSON.parse(result.stdout);
+  assert.deepEqual(measured.map(entry => entry.width), [375, 1440]);
+  assert.equal(notRun, null);
+  assert.deepEqual(timedOut, []);
+  assert.ok(Date.now() - started < 25000, `took ${Date.now() - started}ms`);
+});
+
+test('a width that times out is named, the widths that finished are still written, and the rest still run', async t => {
+  const server = await devServer();
+  t.after(server.close);
+  const out = join(tempDir('neon-probe-test-out-'), 'shots');
+  const result = await runProbe([`${server.url}?hang`, '--widths', '375,1440,320', '--timeout', '6', '--out', out]);
+  const reason = result.stdout.match(/^Not measured: (.*)$/m)?.[1];
+  if (reason && !/timed out/.test(reason)) return t.skip(reason);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /^Not measured \(only 375px, 320px finished\): 1440px timed out after 6s\. Browser checks stay unverified\.$/m);
+  assert.match(result.stdout, /^Browser probe: 375px .*; 1440px not run \(timed out\); 320px /m);
+  const written = JSON.parse(readFileSync(join(out, 'probe.json'), 'utf8'));
+  assert.deepEqual(written.measured.map(entry => entry.width), [375, 320]);
+  assert.deepEqual(written.timedOut, [1440]);
+  assert.equal(written.notRun, '1440px timed out after 6s');
+  assert.deepEqual(readdirSync(out).sort(), ['320.png', '375.png', 'probe.json']);
+});
+
+test('the Sidebar rule in probe-page.mjs is the layout breakpoint: hidden at the sm tier only', () => {
+  const config = readFileSync(join(import.meta.dirname, '../../registry/theme/breakpoints.config.ts'), 'utf8');
+  const tiers = [...config.matchAll(/name: "(\w+)", minWidth: (\d+), maxWidth: (\d+), sidebarWidth: (\d+)/g)].map(([, name, min, max, sidebar]) => ({ name, min: Number(min), max: Number(max), sidebar: Number(sidebar) }));
+  const hidden = tiers.filter(tier => tier.sidebar === 0);
+  assert.deepEqual(hidden.map(tier => tier.name), ['sm']);
+  assert.equal(hidden[0].max + 1, SIDEBAR_HIDDEN_BELOW);
+});
+
+// The probe result fields the leads read.
+const bare = (overrides = {}) => ({
+  viewportWidth: 375, documentScrollWidth: 375, horizontalOverflow: false,
+  overflowingElements: [], scrolledOnLoad: { page: 0, elements: [] }, sidewaysScrollers: [], widePanes: [],
+  darkBackgroundControls: [], lowContrastTextOnFill: [], sameAsParentFill: [], underlinedNavLinks: [], dialogs: [], serifSamples: [],
+  plexThai: { loadedFaces: ['400 normal Thai+Latin'], failedFaces: 0, thai: { notInPlex: [] }, latin: { notInPlex: [] } },
+  finnomenaLogo: { visible: [], hidden: [] }, sourceBrand: null,
+  layout: { functional: true, sidebarVisible: false },
+  ...overrides,
+});
+const tableScroll = { element: 'div#orders-scroll', scrollWidth: 900, clientWidth: 375, tableScrollBox: true };
+const tableCell = { element: 'td#cell "Wide table cell"', left: 0, right: 900, inTableScrollBox: true };
+const notLogo = line => !line.startsWith('no Finnomena');
+
+test('no Finnomena logo is expected, not a lead, where a functional layout hides the Sidebar', () => {
+  const hidden = bare();
+  assert.deepEqual(neonLeads(hidden), []);
+  assert.deepEqual(expectedLeads(hidden), ['no Finnomena logo: the layout hides the Sidebar below 500px']);
+  assert.match(reportLine([375], [{ width: 375, result: hidden }]), /^Browser probe: 375px clean$/);
+  // At 500 the Sidebar is back, so a missing logo is a lead again.
+  const wider = bare({ viewportWidth: 500 });
+  assert.deepEqual(neonLeads(wider), ['no Finnomena logo']);
+  assert.deepEqual(expectedLeads(wider), []);
+  assert.deepEqual(neonLeads(bare({ viewportWidth: 1440 })), ['no Finnomena logo']);
+  // Outside a functional layout, or with a Sidebar showing and no logo in it: a lead.
+  assert.deepEqual(neonLeads(bare({ layout: { functional: false, sidebarVisible: false } })), ['no Finnomena logo']);
+  assert.deepEqual(neonLeads(bare({ layout: { functional: true, sidebarVisible: true } })), ['no Finnomena logo']);
+  // A result from before the probe reported the layout keeps the lead.
+  const { layout, ...older } = bare();
+  assert.deepEqual(neonLeads(older), ['no Finnomena logo']);
+});
+
+test("a table's own sideways scroll is expected while the page does not overflow, and a page that overflows keeps the leads", () => {
+  const contained = bare({ sidewaysScrollers: [tableScroll], overflowingElements: [tableCell] });
+  assert.deepEqual(layoutLeads(contained), []);
+  assert.deepEqual(expectedLeads(contained).filter(notLogo), [
+    'overflowing inside a table scroll box td#cell "Wide table cell"',
+    'table scroll boxes scrolling sideways div#orders-scroll',
+  ]);
+  const overflowing = bare({ horizontalOverflow: true, documentScrollWidth: 900, sidewaysScrollers: [tableScroll], overflowingElements: [tableCell] });
+  assert.deepEqual(layoutLeads(overflowing), ['page overflow to 900px', 'overflowing td#cell "Wide table cell"', 'sideways scrollers div#orders-scroll']);
+  assert.deepEqual(expectedLeads(overflowing).filter(notLogo), []);
+  // A scroller that is not a table's box stays a lead.
+  const board = { element: 'section#board', scrollWidth: 900, clientWidth: 375, tableScrollBox: false };
+  assert.deepEqual(layoutLeads(bare({ sidewaysScrollers: [tableScroll, board] })), ['sideways scrollers section#board']);
+});
+
+test('on a rendered functional layout at 375, the logo and a table scroll box are expected; with the page overflowing they are leads', t => {
+  const fixtureUrl = fixture('probe-fixture-table-scroll.html');
+  const contained = probeWithChrome(t, [fixtureUrl, '--json']);
+  if (contained.skipped) return;
+  const { measured: [{ result, expected }], reportLine: containedLine } = JSON.parse(contained.stdout);
+  assert.equal(result.layout.functional, true);
+  assert.equal(result.horizontalOverflow, false);
+  assert.equal(result.sidewaysScrollers[0].tableScrollBox, true);
+  assert.ok(result.overflowingElements.length && result.overflowingElements.every(entry => entry.inTableScrollBox));
+  assert.doesNotMatch(containedLine, /overflow|sideways|Finnomena logo/);
+  assert.equal(expected.length, 3, expected.join(' | '));
+  const human = probeWithChrome(t, [fixtureUrl]);
+  assert.match(human.stdout, /^ {2}Finnomena logo: none found \(expected: the layout hides the Sidebar below 500px\)$/m);
+  assert.match(human.stdout, /^ {2}Expected, not leads: .*table scroll boxes scrolling sideways div#orders-scroll/m);
+  assert.doesNotMatch(human.stdout.match(/^ {2}Other leads: .*$/m)[0], /overflow|sideways/);
+
+  const real = probeWithChrome(t, [`${fixtureUrl}?overflow`, '--json']);
+  const { reportLine: realLine } = JSON.parse(real.stdout);
+  assert.match(realLine, /page overflow to 900px, overflowing table#orders.*sideways scrollers div#orders-scroll/);
 });

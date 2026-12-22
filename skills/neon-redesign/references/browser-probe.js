@@ -54,20 +54,31 @@
   const backgroundOf = element => composite(fillsUnder(element));
   const colorOf = element => composite([...fillsUnder(element), getComputedStyle(element).color]);
 
+  // A table's own scroll box: a sideways scroller whose content is a table, such as
+  // the Table item's `data-slot="table-container"`. The rules let it scroll sideways.
+  const scrollsSideways = element => /(auto|scroll)/.test(getComputedStyle(element).overflowX);
+  const isTableScrollBox = element => scrollsSideways(element)
+    && (element.matches('[data-slot="table-container"]') || [...element.children].some(child => child.matches('table, [role="table"], [role="grid"]')));
+  const inTableScrollBox = element => {
+    for (let node = element; node && node !== document.body; node = node.parentElement) {
+      if (scrollsSideways(node)) return isTableScrollBox(node);
+    }
+    return false;
+  };
   const overflowing = all
     .filter(element => getComputedStyle(element).position !== 'fixed')
     .filter(element => {
       const box = element.getBoundingClientRect();
       return box.right > width + 1 || box.left < -1;
     })
-    .map(element => ({ element: label(element), left: Math.round(element.getBoundingClientRect().left), right: Math.round(element.getBoundingClientRect().right) }));
+    .map(element => ({ element: label(element), left: Math.round(element.getBoundingClientRect().left), right: Math.round(element.getBoundingClientRect().right), inTableScrollBox: inTableScrollBox(element) }));
   // Content scrolled sideways at load hides its start, such as a board scrolled to its last column.
   const scrolled = all
     .filter(element => element.scrollLeft > 0)
     .map(element => ({ element: label(element), scrollLeft: Math.round(element.scrollLeft), scrollWidth: element.scrollWidth, clientWidth: element.clientWidth }));
   const sideways = all
-    .filter(element => /(auto|scroll)/.test(getComputedStyle(element).overflowX) && element.scrollWidth > element.clientWidth + 1)
-    .map(element => ({ element: label(element), scrollWidth: element.scrollWidth, clientWidth: element.clientWidth }));
+    .filter(element => scrollsSideways(element) && element.scrollWidth > element.clientWidth + 1)
+    .map(element => ({ element: label(element), scrollWidth: element.scrollWidth, clientWidth: element.clientWidth, tableScrollBox: isTableScrollBox(element) }));
 
   // A pane scrolls down and its content is wider than it, though nothing asked it to scroll sideways
   // (a shell that clips the page keeps the document at the viewport's width, so only the pane shows it).
@@ -265,6 +276,12 @@
     finnomenaLogo: {
       visible: logos.filter(({ element }) => visible(element)).map(({ element, by }) => ({ element: label(element), by })),
       hidden: logos.filter(({ element }) => !visible(element)).map(({ element }) => label(element)),
+    },
+    // What the layout allows: the functional layouts (`.neon-layout`, not the Immersive
+    // Layout's `.neon-immersive-content`) hide the Sidebar, and its logo, below 500.
+    layout: {
+      functional: Boolean(document.querySelector('.neon-layout')) && !document.querySelector('.neon-immersive-content'),
+      sidebarVisible: [...document.querySelectorAll('.neon-sidebar')].some(visible),
     },
     sourceBrand,
     textCountByFont: leafFonts,
