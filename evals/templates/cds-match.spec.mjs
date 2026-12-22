@@ -79,7 +79,9 @@ function differences(expected, actual) {
 /** What a case is held to: the CDS baseline, with the Core baseline in place on the Neon target for each target that names a Core cell. */
 const expectedFor = async (entry) => {
   // An overlay CDS has no trigger for is not in the CDS baseline: its targets are held to Core alone.
-  const cds = baseline?.[caseKey(entry)] ?? (baseline && entry.screen.open && !entry.screen.open.cds ? { elements: {}, gaps: {} } : undefined);
+  // A screen whose targets all lack a CDS element (a Neon-only item, such as skeleton) has no baseline case either.
+  const neonOnly = Object.values(entry.screen.targets).every((target) => !target.cds);
+  const cds = baseline?.[caseKey(entry)] ?? (baseline && ((entry.screen.open && !entry.screen.open.cds) || neonOnly) ? { elements: {}, gaps: {} } : undefined);
   return cds && withCoreBaseline(cds, entry.screen.targets, entry.mode);
 };
 
