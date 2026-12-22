@@ -344,6 +344,18 @@ export const screens = [
     },
     gaps: [],
   },
+  // Menu has Selection=True: the radio and checkbox items, and a plain row set in line with them.
+  {
+    name: 'menu-selection-open',
+    query: 'layout=extras',
+    open: { action: 'click', neon: '[data-measure=core-menu-selection] button' },
+    targets: {
+      selectionItem: { neon: '[data-slot=dropdown-menu-radio-item]:not([data-disabled])', check: ['h', 'pad', 'radius', 'font', 'color'], core: menuCell('selectionItem') },
+      selectionItemPlain: { neon: '[data-slot=dropdown-menu-item][data-inset]', check: ['h', 'pad', 'radius', 'font', 'color'], core: menuCell('selectionItem') },
+      checkmark: { neon: '[data-slot=dropdown-menu-radio-item][data-state=checked] [data-slot=dropdown-menu-item-indicator]', check: ['w', 'h', 'color'], core: menuCell('checkmark') },
+    },
+    gaps: [],
+  },
   // A popover of its own content. CDS has no popover of its own, so this is held to Core alone.
   {
     name: 'popover-open',

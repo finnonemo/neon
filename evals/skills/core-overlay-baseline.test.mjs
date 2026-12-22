@@ -88,6 +88,8 @@ test('a popover is Core\'s Popover at iOS=False: 352px on Layer/layer-01 with 12
 test('a dropdown menu is Core\'s Menu at iOS=False: 238px on Layer/layer-01 with 12px corners, 48px pill rows in Body', async () => {
   assert.deepEqual(await both(menuCell('surface')), inBoth((mode) => ({ w: 238, pad: [10, 0, 10, 0], radius: 12, bg: layer01[mode], border: { width: 0, color: 'rgba(0, 0, 0, 0)' } })));
   assert.deepEqual(await both(menuCell('item')), inBoth((mode) => ({ h: 48, pad: [12, 8, 12, 6], radius: 24, font: { size: 17, lineHeight: 24 }, color: ink[mode] })));
+  assert.deepEqual(await both(menuCell('selectionItem')), inBoth((mode) => ({ h: 48, pad: [12, 8, 12, 36], radius: 24, font: { size: 17, lineHeight: 24 }, color: ink[mode] })));
+  assert.deepEqual(await both(menuCell('checkmark')), inBoth((mode) => ({ w: 24, h: 24, color: ink[mode] })));
   assert.deepEqual(await both(menuCell('danger')), { light: { font: { size: 17, lineHeight: 24 }, color: 'rgb(157, 6, 6)' }, dark: { font: { size: 17, lineHeight: 24 }, color: 'rgb(251, 153, 153)' } });
   assert.deepEqual(await both(menuCell('disabled')), { light: { color: 'rgba(0, 0, 0, 0.451)', opacity: 1 }, dark: { color: 'rgba(255, 255, 255, 0.451)', opacity: 1 } });
   assert.deepEqual(await both(menuCell('sectionTitle')), { light: { h: 32, pad: [4, 8, 8, 8], font: { size: 13, lineHeight: 20 }, color: 'rgba(0, 0, 0, 0.651)' }, dark: { h: 32, pad: [4, 8, 8, 8], font: { size: 13, lineHeight: 20 }, color: 'rgba(255, 255, 255, 0.651)' } });
