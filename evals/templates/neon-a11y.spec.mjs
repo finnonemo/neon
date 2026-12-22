@@ -892,6 +892,7 @@ test('a selection menu marks its checked rows, announces them, and keeps an unma
   await expect(page.getByRole('menuitemradio', { name: 'ราคาล่าสุด' })).toHaveAttribute('aria-checked', 'true');
   await expect(page.getByRole('menuitemradio', { name: 'ชื่อ' })).toHaveAttribute('aria-checked', 'false');
   await page.getByRole('menuitemcheckbox', { name: 'แสดงกองทุนที่ปิดรับ' }).click();
+  await expect(page.getByRole('menu')).toBeHidden();
   await trigger.click();
   await expect(page.getByRole('menuitemcheckbox', { name: 'แสดงกองทุนที่ปิดรับ' })).toHaveAttribute('aria-checked', 'false');
 });
