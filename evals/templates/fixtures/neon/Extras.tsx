@@ -39,6 +39,7 @@ const november = new Date(2026, 10, 1)
 
 export function Extras() {
   const [type, setType] = useState<string>()
+  const [filter, setFilter] = useState("")
   const [date, setDate] = useState<Date>()
   const [picked, setPicked] = useState<Date | undefined>(new Date(2026, 9, 10))
   const [due, setDue] = useState<Date | undefined>(new Date(2026, 10, 17))
@@ -57,6 +58,20 @@ export function Extras() {
                 {types.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
               </SelectContent>
             </Select>
+          </div>
+        </Hook>
+        {/* A filter's "All" option is an item whose value is "": the caller holds and receives "", and the placeholder is the item's label (neon-base.md, Components). */}
+        <Hook name="all-filter">
+          <div className="flex w-64 flex-col gap-2">
+            <Label htmlFor="type-filter">กรองประเภท / Filter by type</Label>
+            <Select value={filter} onValueChange={setFilter}>
+              <SelectTrigger id="type-filter"><SelectValue placeholder="ทุกประเภท / All types" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="">ทุกประเภท / All types</SelectItem>
+                {types.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+              </SelectContent>
+            </Select>
+            <output data-filter-value>{JSON.stringify(filter)}</output>
           </div>
         </Hook>
         <Hook name="date">
