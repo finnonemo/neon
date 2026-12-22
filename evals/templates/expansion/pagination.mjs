@@ -161,10 +161,13 @@ export function a11y({ test, expect, gotoExpansion, keyboardFocus, focusColor })
   });
 
   // Core's Dividers BOOLEAN: a line between each pair of groups, Border/border-subtle.
-  test('overflow pagination draws a divider between its groups', async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
+  // They follow the boolean alone, at a phone's width as at a desktop's.
+  for (const width of [375, 1280]) test(`overflow pagination draws a divider between its groups at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
     await gotoExpansion(page);
-    await expect(page.locator(`${overflow} [data-slot=separator]`)).toHaveCount(3);
+    const dividers = page.locator(`${overflow} [data-slot=separator]`);
+    await expect(dividers).toHaveCount(3);
+    for (const divider of await dividers.all()) await expect(divider).toBeVisible();
   });
 
   // Core: the Slot's Ellipsis opens a Menu with the hidden pages.

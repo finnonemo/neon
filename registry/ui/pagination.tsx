@@ -224,8 +224,9 @@ type PaginationOverflowProps = Omit<React.ComponentProps<"nav">, "onChange"> & {
 // and Next as Core's Tertiary text buttons, Disabled at the ends. Divider instances in
 // Border/border-subtle sit between the groups (Dividers). Core says to leave out the Rows per
 // page group when there is no choice of rows: leave out its props. Core's Select has no size here
-// but the registry's one, 56px, as the bar's own height. The dividers are hidden under 640px,
-// where the groups wrap and a line would end up at a row's start.
+// but the registry's one, 56px, as the bar's own height. The dividers follow Core's Dividers
+// boolean alone: where the groups wrap, a divider can start a row, and Core does not say what
+// then (a question for Core).
 function PaginationOverflow({
   className,
   page,
@@ -251,7 +252,7 @@ function PaginationOverflow({
     (rowsPerPage && totalItems !== undefined
       ? rangeLabel(totalItems === 0 ? 0 : (page - 1) * rowsPerPage + 1, Math.min(page * rowsPerPage, totalItems), totalItems)
       : undefined)
-  const divider = () => dividers && <Separator orientation="vertical" className="hidden h-6 self-center sm:block" />
+  const divider = () => dividers && <Separator orientation="vertical" className="h-6 self-center" />
   return (
     <nav
       aria-label="pagination"
