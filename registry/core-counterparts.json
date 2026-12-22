@@ -106,6 +106,10 @@
     "core": "snackbar",
     "notInCorePassThrough": "sonner"
   },
+  "skeleton": {
+    "core": null,
+    "why": "Neon only: Core has no Skeleton doc yet (its Checkbox and Accordion docs draw a Skeleton line, and its Theme has the Skeleton tokens). Replace this item with Core's when Core adds one."
+  },
   "spinner": {
     "core": "progress-circle",
     "notInCore": {

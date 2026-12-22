@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "title": "Skeleton",
+  "registryDependencies": [
+    "@neon/utils"
+  ],
+  "files": [
+    {
+      "path": "ui/skeleton.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n// Neon only: Core has no Skeleton doc yet, so skeleton has no Counterpart\n// (registry/core-counterparts.json). Replace it with Core's when Core adds one.\n// What it takes from Core: the Skeleton line the Checkbox and Accordion docs\n// draw, 80 × 8 with radius 0, filled with Skeleton/skeleton-background\n// (--color-skeleton). Pass a size or a radius class (a circle is rounded-full)\n// for any other shape; className wins over the defaults.\n// Motion: foundations say a Skeleton shimmers and, under Reduce Motion, stops\n// and \"shows its static shape\". Core gives no duration, curve or keyframes, so\n// the pulse is Tailwind's animate-pulse, behind motion-safe: with\n// prefers-reduced-motion: reduce it is not applied at all.\n// Decorative: aria-hidden, so screen readers skip the shapes. Mark the region\n// that is loading aria-busy=\"true\" and give it a status that says so.\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      aria-hidden=\"true\"\n      className={cn(\"h-2 w-20 bg-skeleton motion-safe:animate-pulse\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Skeleton }\n",
+      "type": "registry:ui",
+      "target": "src/components/ui/skeleton.tsx"
+    }
+  ]
+}

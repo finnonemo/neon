@@ -25,8 +25,8 @@
  * text; the chosen segment is palette 75 on a track with no fill. The switch
  * is the action when on and the action at half strength when off, under a
  * thumb in on-action. The display items retuned to Core do the same: a
- * progress bar's and a spinner's track and a table's header row are palette
- * 75, the indicator, the arc and an avatar the action (its initial in
+ * progress bar's and a spinner's track, a skeleton and a table's header row are
+ * palette 75, the indicator, the arc and an avatar the action (its initial in
  * on-action), and a chevron the theme's text. A calendar's picked day is the
  * action under on-action, like the switch, and a range's band palette 75. The
  * fgPrimary role (a ghost input button) is the theme's text, or Ultra would
@@ -93,6 +93,7 @@
   --selection-tag-foreground: var(--immersive-on-palette-75);
   --selection-tag-border: var(--immersive-palette-75);
   --track: var(--immersive-palette-75);
+  --skeleton: var(--immersive-palette-75);
   --info: var(--immersive-action);
   --interactive: var(--immersive-action);
   --layer-02: var(--immersive-palette-75);

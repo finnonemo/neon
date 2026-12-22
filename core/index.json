@@ -111,6 +111,10 @@
     "counterpart": "Sheet",
     "doc": "components/sheet.md"
   },
+  "skeleton": {
+    "counterpart": null,
+    "why": "Neon only: Core has no Skeleton doc yet (its Checkbox and Accordion docs draw a Skeleton line, and its Theme has the Skeleton tokens). Replace this item with Core's when Core adds one."
+  },
   "spinner": {
     "counterpart": "Progress circle",
     "doc": "components/progress-circle.md",
