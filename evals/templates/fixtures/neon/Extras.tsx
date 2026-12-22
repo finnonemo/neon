@@ -9,7 +9,7 @@ import { Calendar } from "@/components/ui/calendar"
 import { Checkbox } from "@/components/ui/checkbox"
 import { DatePicker } from "@/components/ui/date-picker"
 import { Dialog, DialogBody, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { List, ListRow, ListRowContent, ListRowDescription, ListRowTitle } from "@/components/ui/list-row"
@@ -39,11 +39,14 @@ const november = new Date(2026, 10, 1)
 
 export function Extras() {
   const [type, setType] = useState<string>()
+  const [filter, setFilter] = useState("")
   const [date, setDate] = useState<Date>()
   const [picked, setPicked] = useState<Date | undefined>(new Date(2026, 9, 10))
   const [due, setDue] = useState<Date | undefined>(new Date(2026, 10, 17))
   const [range, setRange] = useState<DateRange | undefined>({ from: new Date(2026, 10, 17), to: new Date(2026, 10, 24) })
   const [sending, setSending] = useState(false)
+  const [sort, setSort] = useState("name")
+  const [showClosed, setShowClosed] = useState(true)
   return (
     <main className="flex min-h-svh flex-col gap-6 p-6">
       <Hook name="title"><h1 className="text-title2">Extras</h1></Hook>
@@ -57,6 +60,20 @@ export function Extras() {
                 {types.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
               </SelectContent>
             </Select>
+          </div>
+        </Hook>
+        {/* A filter's "All" option is an item whose value is "": the caller holds and receives "", and the placeholder is the item's label (neon-base.md, Components). */}
+        <Hook name="all-filter">
+          <div className="flex w-64 flex-col gap-2">
+            <Label htmlFor="type-filter">กรองประเภท / Filter by type</Label>
+            <Select value={filter} onValueChange={setFilter}>
+              <SelectTrigger id="type-filter"><SelectValue placeholder="ทุกประเภท / All types" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="">ทุกประเภท / All types</SelectItem>
+                {types.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+              </SelectContent>
+            </Select>
+            <output data-filter-value>{JSON.stringify(filter)}</output>
           </div>
         </Hook>
         <Hook name="date">
@@ -313,6 +330,22 @@ export function Extras() {
               <DropdownMenuItem disabled>ทำสำเนา</DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem variant="destructive">ลบ</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </Hook>
+        <Hook name="core-menu-selection">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild><Button variant="secondary" size="md">เรียงตาม</Button></DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              <DropdownMenuLabel>เรียงตาม / Sort by</DropdownMenuLabel>
+              <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
+                <DropdownMenuRadioItem value="name">ชื่อ</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="price">ราคาล่าสุด</DropdownMenuRadioItem>
+                <DropdownMenuRadioItem value="return" disabled>ผลตอบแทน 1 ปี</DropdownMenuRadioItem>
+              </DropdownMenuRadioGroup>
+              <DropdownMenuSeparator />
+              <DropdownMenuCheckboxItem checked={showClosed} onCheckedChange={setShowClosed}>แสดงกองทุนที่ปิดรับ</DropdownMenuCheckboxItem>
+              <DropdownMenuItem inset>รีเซ็ต</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </Hook>

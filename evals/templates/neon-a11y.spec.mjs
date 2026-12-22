@@ -253,6 +253,7 @@ const overlays = [
   ['popover', 'click', '[data-measure=core-popover] button', '[data-slot=popover-content]'],
   ['date picker', 'click', '[data-measure=date] [data-slot=date-picker]', '[data-slot=popover-content]'],
   ['menu', 'click', '[data-measure=core-menu] button', '[data-slot=dropdown-menu-content]'],
+  ['menu with selection', 'click', '[data-measure=core-menu-selection] button', '[data-slot=dropdown-menu-content]'],
   ['tooltip', 'focus', '[data-measure=help] button', '[data-slot=tooltip-content]'],
   ['toast', 'click', '[data-measure=toast-action] button', '[data-sonner-toast]'],
 ];
@@ -484,6 +485,24 @@ test('picking an option closes the select', async ({ page }) => {
   await page.getByRole('option', { name: 'ลาพักร้อน' }).click();
   await expect(page.getByRole('listbox')).toBeHidden();
   await expect(page.getByRole('combobox', { name: 'ประเภท / Type' })).toHaveText('ลาพักร้อน');
+});
+
+test("a select's All option is an item with value \"\": picked, it hands the caller \"\" and shows its own label", async ({ page }) => {
+  await page.goto('/?layout=extras');
+  const filter = page.getByRole('combobox', { name: 'กรองประเภท / Filter by type' });
+  const held = page.locator('[data-filter-value]');
+  await expect(filter).toHaveText('ทุกประเภท / All types');
+  await expect(held).toHaveText('""');
+  await filter.click();
+  await expect(page.getByRole('option', { name: 'ทุกประเภท / All types' })).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('option', { name: 'ลาพักร้อน' }).click();
+  await expect(filter).toHaveText('ลาพักร้อน');
+  await expect(held).toHaveText('"ลาพักร้อน"');
+  await filter.click();
+  await page.getByRole('option', { name: 'ทุกประเภท / All types' }).click();
+  await expect(page.getByRole('listbox')).toBeHidden();
+  await expect(filter).toHaveText('ทุกประเภท / All types');
+  await expect(held).toHaveText('""');
 });
 
 test('the toast is announced politely without a provider in the screen', async ({ page }) => {
@@ -866,3 +885,32 @@ test.describe('in a Thai browser', () => {
 
 // Each registry expansion item's behavior checks, from expansion/<item>.mjs.
 for (const item of expansionItems) if (item.a11y) test.describe(item.name, () => item.a11y({ test, expect, gotoExpansion, keyboardFocus, focusColor, computedColor: computed }));
+
+test('a selection menu marks its checked rows, announces them, and keeps an unmarked row\'s label in line', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  const trigger = page.locator('[data-measure=core-menu-selection] button');
+  await trigger.click();
+  const name = page.getByRole('menuitemradio', { name: 'ชื่อ' });
+  const price = page.getByRole('menuitemradio', { name: 'ราคาล่าสุด' });
+  const box = page.getByRole('menuitemcheckbox', { name: 'แสดงกองทุนที่ปิดรับ' });
+  await expect(name).toHaveAttribute('aria-checked', 'true');
+  await expect(price).toHaveAttribute('aria-checked', 'false');
+  await expect(box).toHaveAttribute('aria-checked', 'true');
+  // The 24px Frame holds the mark on a checked row and is empty on an unchecked one.
+  expect(await name.locator('svg').count()).toBe(1);
+  expect(await price.locator('svg').count()).toBe(0);
+  // Every row, marked or not, starts its label 36px in (Core's Menu/Submenu/Selection/Padding left).
+  for (const row of [name, price, box, page.getByRole('menuitem', { name: 'รีเซ็ต' })]) {
+    expect(await row.evaluate((el) => getComputedStyle(el).paddingLeft)).toBe('36px');
+  }
+  // A pick moves the mark and closes the menu; a checkbox toggles.
+  await price.click();
+  await expect(page.getByRole('menu')).toBeHidden();
+  await trigger.click();
+  await expect(page.getByRole('menuitemradio', { name: 'ราคาล่าสุด' })).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByRole('menuitemradio', { name: 'ชื่อ' })).toHaveAttribute('aria-checked', 'false');
+  await page.getByRole('menuitemcheckbox', { name: 'แสดงกองทุนที่ปิดรับ' }).click();
+  await expect(page.getByRole('menu')).toBeHidden();
+  await trigger.click();
+  await expect(page.getByRole('menuitemcheckbox', { name: 'แสดงกองทุนที่ปิดรับ' })).toHaveAttribute('aria-checked', 'false');
+});

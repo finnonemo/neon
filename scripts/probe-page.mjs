@@ -19,7 +19,16 @@
  * to --out, default a new directory under the OS temp dir; an --out inside the
  * current directory, the --serve build or the app holding it (its nearest
  * package.json) is refused. Chrome's profile is a temp directory
- * removed on exit. Chrome is found through --chrome, CHROME_PATH or the usual
+ * removed on exit. Each width has its own --timeout (seconds, default 60) and its
+ * own tab; a width that times out is named, the widths that finished are still
+ * written, and the remaining widths still run. A page counts as settled once its
+ * documents, scripts, styles, images and fonts have loaded and been quiet for half
+ * a second: open websockets (Vite HMR), event streams, requests that stay open
+ * (long polls) and fetches the page keeps repeating (polling) never hold it, and
+ * a page that stays busy is measured after at most ten seconds. Leads the layout
+ * or the rules allow are listed apart as "Expected", not as leads: the missing
+ * Finnomena logo where the layout hides the Sidebar (below 500px), and a table's
+ * own sideways scroll box while the page itself does not overflow. Chrome is found through --chrome, CHROME_PATH or the usual
  * install paths. Missing Chrome, a failed launch, a page that does not load or
  * a timeout prints `Browser probe: not run; …` and exits 0: the checks stay
  * unverified, and delivery is not blocked. Exits 2 on a usage error.
@@ -128,6 +137,12 @@ function launch(chromePath, profile) {
     event.catch(() => {});
     return event;
   };
+  // Every protocol event of one session, until the returned function is called.
+  const on = (sessionId, handler) => {
+    const listener = message => { if (message.sessionId === sessionId && message.method) handler(message); };
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  };
   const kill = () => {
     if (process.platform !== 'win32') {
       try {
@@ -136,19 +151,69 @@ function launch(chromePath, profile) {
     }
     if (child.exitCode === null && child.signalCode === null) child.kill('SIGKILL');
   };
-  return { child, send, once, kill };
+  return { child, send, once, on, kill };
 }
 
-async function measureWidth(chrome, sessionId, url, width, { scheme, brands, out, probe }) {
+class WidthTimeout extends Error {
+  constructor(width, seconds, attached) {
+    super(`${width}px timed out after ${seconds}s`);
+    this.width = width;
+    this.attached = attached;
+  }
+}
+
+// A page that stays busy is measured anyway after this long.
+const SETTLE_CEILING_MS = 10000;
+// A fetch still open after this long is a long poll, not page load.
+const LONG_POLL_MS = 2000;
+const QUIET_MS = 500;
+
+// Resolves when the page's own loading has been quiet for QUIET_MS. Websockets, event
+// streams, fetches open longer than LONG_POLL_MS and a fetch of a URL the page has
+// issued before (a poll) are ignored; everything else in flight holds it.
+async function settle(chrome, sessionId, ceilingMs) {
+  const inflight = new Map();
+  const issued = new Set();
+  const polls = new Set();
+  let quietSince = Date.now();
+  const off = chrome.on(sessionId, ({ method, params }) => {
+    if (method === 'Network.requestWillBeSent') {
+      if (['WebSocket', 'EventSource'].includes(params.type)) return;
+      const url = params.request.url;
+      if (['XHR', 'Fetch'].includes(params.type) && issued.has(url)) polls.add(url);
+      issued.add(url);
+      inflight.set(params.requestId, { url, type: params.type, start: Date.now() });
+    } else if (method === 'Network.loadingFinished' || method === 'Network.loadingFailed') {
+      inflight.delete(params.requestId);
+    }
+  });
+  try {
+    const started = Date.now();
+    while (Date.now() - started < ceilingMs) {
+      const now = Date.now();
+      const busy = [...inflight.values()].some(({ url, type, start }) => !(['XHR', 'Fetch'].includes(type) && (polls.has(url) || now - start > LONG_POLL_MS)));
+      if (busy) quietSince = now;
+      else if (now - quietSince >= QUIET_MS) return;
+      await new Promise(done => setTimeout(done, 50));
+    }
+  } finally {
+    off();
+  }
+}
+
+async function measureWidth(chrome, sessionId, url, width, { scheme, brands, out, probe, timeout }) {
   const { send, once } = chrome;
   await send('Emulation.setDeviceMetricsOverride', { width, height: width < 768 ? 812 : 900, deviceScaleFactor: 1, mobile: false }, sessionId);
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }] }, sessionId);
+  await send('Network.enable', {}, sessionId);
   const loaded = once('Page.loadEventFired', sessionId);
   const { errorText } = await send('Page.navigate', { url }, sessionId);
   if (errorText) throw new Unverified(`${url} did not load: ${errorText}`);
+  // Registered after navigate, so the wait covers the load event and what follows it.
   await loaded;
-  // Let a client-rendered app paint and its fonts load before measuring.
-  await send('Runtime.evaluate', { expression: 'new Promise(r => setTimeout(r, 500)).then(() => document.fonts.ready).then(() => new Promise(r => setTimeout(r, 200)))', awaitPromise: true }, sessionId);
+  await settle(chrome, sessionId, Math.min(SETTLE_CEILING_MS, timeout * 500));
+  // Let fonts load and a client-rendered app paint before measuring.
+  await send('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => new Promise(r => setTimeout(r, 200)))', awaitPromise: true }, sessionId);
   if (brands.length) await send('Runtime.evaluate', { expression: `window.neonProbeSourceBrands = ${JSON.stringify(brands)};` }, sessionId);
   const evaluated = await send('Runtime.evaluate', { expression: probe, returnByValue: true, awaitPromise: true }, sessionId);
   if (evaluated.exceptionDetails) throw new Unverified(`the probe threw: ${evaluated.exceptionDetails.exception?.description ?? evaluated.exceptionDetails.text}`);
@@ -158,36 +223,61 @@ async function measureWidth(chrome, sessionId, url, width, { scheme, brands, out
   mkdirSync(out, { recursive: true });
   const screenshot = join(out, `${width}.png`);
   writeFileSync(screenshot, Buffer.from(data, 'base64'));
-  return { width, result: evaluated.result.value, screenshot };
+  const entry = { width, result: evaluated.result.value, screenshot };
+  entry.expected = expectedLeads(entry.result);
+  return entry;
+}
+
+// One width in its own tab with its own clock; the tab is closed when it ends or times out.
+async function measureInTab(chrome, url, width, options) {
+  const state = { attached: false, targetId: null };
+  let timer;
+  const work = (async () => {
+    ({ targetId: state.targetId } = await chrome.send('Target.createTarget', { url: 'about:blank' }));
+    const { sessionId } = await chrome.send('Target.attachToTarget', { targetId: state.targetId, flatten: true });
+    state.attached = true;
+    await chrome.send('Page.enable', {}, sessionId);
+    return measureWidth(chrome, sessionId, url, width, options);
+  })();
+  work.catch(() => {});
+  const clock = new Promise((_, reject) => { timer = setTimeout(() => reject(new WidthTimeout(width, options.timeout, state.attached)), options.timeout * 1000); });
+  try {
+    return await Promise.race([work, clock]);
+  } finally {
+    clearTimeout(timer);
+    // A page stuck in a script still closes from the browser side; do not wait on it for long.
+    if (state.targetId) await Promise.race([chrome.send('Target.closeTarget', { targetId: state.targetId }).catch(() => {}), new Promise(done => setTimeout(done, 2000).unref())]);
+  }
 }
 
 /**
- * Probes `url` at each width. Resolves to { measured: [{ width, result,
- * screenshot }], notRun: reason | null }; never rejects for browser trouble.
+ * Probes `url` at each width, each with its own `timeout` (seconds). Resolves to
+ * { measured: [{ width, result, expected, screenshot }], notRun: reason | null,
+ * timedOut: [width] }; never rejects for browser trouble. A width that times out
+ * is named in `notRun` and `timedOut`; the widths that finished stay in `measured`.
  */
 export async function probePage(url, { widths = [375, 1440], brands = [], scheme = 'light', out, chrome: chromePath, timeout = 60 } = {}) {
   const probe = readFileSync(probePath, 'utf8');
   const found = findChrome(chromePath);
-  if (!found.path) return { measured: [], notRun: found.reason };
+  if (!found.path) return { measured: [], notRun: found.reason, timedOut: [] };
   const profile = mkdtempSync(join(tmpdir(), 'neon-probe-profile-'));
   const chrome = launch(found.path, profile);
   const measured = [];
-  let timer;
+  const timedOut = [];
   try {
-    const timedOut = new Promise((_, reject) => { timer = setTimeout(() => reject(new Unverified(`timed out after ${timeout}s`)), timeout * 1000); });
-    const run = (async () => {
-      const { targetId } = await chrome.send('Target.createTarget', { url: 'about:blank' });
-      const { sessionId } = await chrome.send('Target.attachToTarget', { targetId, flatten: true });
-      await chrome.send('Page.enable', {}, sessionId);
-      for (const width of widths) measured.push(await measureWidth(chrome, sessionId, url, width, { scheme, brands, out, probe }));
-    })();
-    run.catch(() => {});
-    await Promise.race([run, timedOut]);
-    return { measured, notRun: null };
+    for (const width of widths) {
+      try {
+        measured.push(await measureInTab(chrome, url, width, { scheme, brands, out, probe, timeout }));
+      } catch (error) {
+        // A tab that never opened means Chrome itself is stuck, so the other widths would be too.
+        if (!(error instanceof WidthTimeout) || !error.attached) throw error instanceof WidthTimeout ? new Unverified(`timed out after ${timeout}s`) : error;
+        timedOut.push({ width, message: error.message });
+      }
+    }
+    return { measured, notRun: timedOut.length ? timedOut.map(({ message }) => message).join('; ') : null, timedOut: timedOut.map(entry => entry.width) };
   } catch (error) {
-    return { measured, notRun: error instanceof Unverified ? error.message : `Chrome failed: ${error.message}` };
+    return { measured, notRun: error instanceof Unverified ? error.message : `Chrome failed: ${error.message}`, timedOut: timedOut.map(entry => entry.width) };
   } finally {
-    clearTimeout(timer);
     chrome.kill();
     await new Promise(done => (chrome.child.exitCode !== null || chrome.child.signalCode !== null ? done() : chrome.child.once('exit', done)));
     rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
@@ -202,14 +292,33 @@ const quoted = ({ element, text }) => (element.includes(text.slice(0, 40)) ? ele
 // Adds `name` and the first element names of `list` to `found` when the list is not empty.
 const adder = found => (name, list) => { if (list.length) found.push(`${name} ${namesOf(list)}`); };
 
+/**
+ * The viewport width below which the functional layouts hide the Sidebar, and with it
+ * its logo. registry/theme/breakpoints.config.ts gives the "sm" tier (maxWidth 499)
+ * a sidebarWidth of 0; probe-page.test.mjs checks this number against that file.
+ */
+export const SIDEBAR_HIDDEN_BELOW = 500;
+
+// Entries of a probe list that the rules allow: a table's own sideways scroll box, and what
+// it clips, while the page itself does not overflow. A page that overflows keeps every lead.
+const tableScrollAllowed = result => !result.horizontalOverflow;
+const splitTableScroll = (list, flag, result) => {
+  const allowed = tableScrollAllowed(result) ? list.filter(entry => entry[flag]) : [];
+  return { leads: list.filter(entry => !allowed.includes(entry)), allowed };
+};
+
+// Whether the layout hides the Sidebar, and its logo, at this result's width.
+const layoutHidesSidebar = result => Boolean(result.layout?.functional) && !result.layout.sidebarVisible && result.viewportWidth < SIDEBAR_HIDDEN_BELOW;
+const logoMissing = result => !result.finnomenaLogo.visible.length;
+
 /** The probe's general leads at one width (overflow, wide panes, contrast, fills, nav, dialogs, serif text), each naming its elements. */
 export function layoutLeads(result) {
   const found = [];
   const add = adder(found);
   if (result.horizontalOverflow) found.push(`page overflow to ${result.documentScrollWidth}px`);
-  add('overflowing', result.overflowingElements);
+  add('overflowing', splitTableScroll(result.overflowingElements, 'inTableScrollBox', result).leads);
   add('scrolled on load', result.scrolledOnLoad.elements);
-  add('sideways scrollers', result.sidewaysScrollers);
+  add('sideways scrollers', splitTableScroll(result.sidewaysScrollers, 'tableScrollBox', result).leads);
   add('pane content wider than its pane', result.widePanes ?? []);
   add('low contrast on dark fill', result.darkBackgroundControls.filter(entry => entry.contrast < 4.5));
   add('low contrast text on fill', result.lowContrastTextOnFill);
@@ -228,8 +337,18 @@ export function neonLeads(result) {
   if (result.plexThai.failedFaces) found.push(`${result.plexThai.failedFaces} IBM Plex Sans Thai faces failed to load`);
   add('Thai text not in IBM Plex Sans Thai', result.plexThai.thai.notInPlex);
   add('Latin text not in IBM Plex Sans Thai', result.plexThai.latin.notInPlex);
-  if (!result.finnomenaLogo.visible.length) found.push(result.finnomenaLogo.hidden.length ? `Finnomena logo hidden (${namesOf(result.finnomenaLogo.hidden)})` : 'no Finnomena logo');
+  if (logoMissing(result) && !layoutHidesSidebar(result)) found.push(result.finnomenaLogo.hidden.length ? `Finnomena logo hidden (${namesOf(result.finnomenaLogo.hidden)})` : 'no Finnomena logo');
   if (result.sourceBrand) add('source brand in', result.sourceBrand.found.map(quoted));
+  return found;
+}
+
+/** What the layout or the rules allow at one width, named like leads but not leads: listed apart, left out of the report line. */
+export function expectedLeads(result) {
+  const found = [];
+  const add = adder(found);
+  add('overflowing inside a table scroll box', splitTableScroll(result.overflowingElements, 'inTableScrollBox', result).allowed);
+  add('table scroll boxes scrolling sideways', splitTableScroll(result.sidewaysScrollers, 'tableScrollBox', result).allowed);
+  if (logoMissing(result) && layoutHidesSidebar(result)) found.push(`no Finnomena logo: the layout hides the Sidebar below ${SIDEBAR_HIDDEN_BELOW}px`);
   return found;
 }
 
@@ -237,11 +356,11 @@ export function neonLeads(result) {
 export const leads = result => [...layoutLeads(result), ...neonLeads(result)];
 
 /** The fixed report line from verification.md's item 5. */
-export function reportLine(widths, measured) {
+export function reportLine(widths, measured, timedOut = []) {
   if (!measured.length) return `Browser probe: not run; recheck at ${widths.map(width => `${width}px`).join(' and ')}`;
   return `Browser probe: ${widths.map(width => {
     const entry = measured.find(item => item.width === width);
-    if (!entry) return `${width}px not run`;
+    if (!entry) return `${width}px not run${timedOut.includes(width) ? ' (timed out)' : ''}`;
     const found = leads(entry.result);
     return `${width}px ${found.length ? found.join(', ') : 'clean'}`;
   }).join('; ')}`;
@@ -254,6 +373,7 @@ function neonRuleLines(result) {
   const logo = finnomenaLogo.visible.length
     ? finnomenaLogo.visible.map(entry => `${entry.element} (by ${entry.by.join(', ')})`).join('; ')
     : finnomenaLogo.hidden.length ? `hidden at this width: ${namesOf(finnomenaLogo.hidden)}` : 'none found';
+  const logoNote = !finnomenaLogo.visible.length && layoutHidesSidebar(result) ? ` (expected: the layout hides the Sidebar below ${SIDEBAR_HIDDEN_BELOW}px)` : '';
   let brand = 'not checked; pass --source-brand <name> for a Reference Design page';
   if (sourceBrand) {
     const { checked } = sourceBrand;
@@ -266,7 +386,7 @@ function neonRuleLines(result) {
     `  Font faces: ${plexThai.loadedFaces.length ? `IBM Plex Sans Thai loaded: ${plexThai.loadedFaces.join(', ')}` : 'no IBM Plex Sans Thai face loaded'}${plexThai.failedFaces ? `; ${plexThai.failedFaces} Plex faces failed to load` : ''}`,
     `  ${script('Thai', plexThai.thai)}`,
     `  ${script('Latin', plexThai.latin)}`,
-    `  Finnomena logo: ${logo}`,
+    `  Finnomena logo: ${logo}${logoNote}`,
     `  Source brand: ${brand}`,
   ];
 }
@@ -341,7 +461,7 @@ if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToP
   const { values, positionals } = options;
   const widths = values.widths.split(',').map(Number);
   if (positionals.length !== 1 && !(values.serve && positionals.length === 0) || widths.some(width => !Number.isInteger(width) || width <= 0) || !['light', 'dark'].includes(values.scheme)) {
-    console.error('Usage: node probe-page.mjs <url> | --serve <build dir> [<path>] [--widths 375,1440] [--source-brand <name>]... [--scheme light|dark] [--out <dir>] [--chrome <path>] [--timeout <seconds>] [--json]');
+    console.error('Usage: node probe-page.mjs <url> | --serve <build dir> [<path>] [--widths 375,1440] [--source-brand <name>]... [--scheme light|dark] [--out <dir>] [--chrome <path>] [--timeout <seconds per width>] [--json]');
     process.exit(2);
   }
   const refusal = values.out && outRefusal(values.out, { serve: values.serve });
@@ -352,15 +472,15 @@ if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToP
   const out = resolve(values.out ?? join(tmpdir(), `neon-probe-${Date.now()}-${process.pid}`));
   const server = values.serve ? await serve(resolve(values.serve)) : null;
   const url = server ? new URL(positionals[0] ?? '/', `http://127.0.0.1:${server.address().port}`).href : positionals[0];
-  const { measured, notRun } = await probePage(url, {
+  const { measured, notRun, timedOut } = await probePage(url, {
     widths, brands: values['source-brand'], scheme: values.scheme, out, chrome: values.chrome, timeout: Number(values.timeout),
   });
   server?.close();
-  const line = reportLine(widths, measured);
-  if (measured.length) writeFileSync(join(out, 'probe.json'), JSON.stringify({ measured, notRun, reportLine: line }, null, 2));
+  const line = reportLine(widths, measured, timedOut);
+  if (measured.length) writeFileSync(join(out, 'probe.json'), JSON.stringify({ measured, notRun, timedOut, reportLine: line }, null, 2));
   if (values.json) {
     // process.exit drops what a pipe has not taken yet, so wait for the write.
-    await new Promise(done => process.stdout.write(`${JSON.stringify({ measured, notRun, reportLine: line }, null, 2)}\n`, done));
+    await new Promise(done => process.stdout.write(`${JSON.stringify({ measured, notRun, timedOut, reportLine: line }, null, 2)}\n`, done));
     process.exit(0);
   }
   for (const { width, result, screenshot } of measured) {
@@ -368,8 +488,10 @@ if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToP
     console.log(neonRuleLines(result).join('\n'));
     const found = layoutLeads(result);
     console.log(`  Other leads: ${found.length ? found.join(', ') : 'none'}`);
+    const expected = expectedLeads(result);
+    if (expected.length) console.log(`  Expected, not leads: ${expected.join(', ')}`);
     console.log(`  Screenshot: ${screenshot}`);
   }
-  if (notRun) console.log(`Not measured${measured.length ? ` after ${measured.map(entry => `${entry.width}px`).join(', ')}` : ''}: ${notRun}. Browser checks stay unverified.`);
+  if (notRun) console.log(`Not measured${measured.length ? ` (only ${measured.map(entry => `${entry.width}px`).join(', ')} finished)` : ''}: ${notRun}. Browser checks stay unverified.`);
   console.log(line);
 }
