@@ -204,7 +204,7 @@
         },
         {
           "path": "lib/mark-ink.ts",
-          "type": "registry:lib",
+          "type": "registry:file",
           "target": "src/lib/mark-ink.ts"
         }
       ]
