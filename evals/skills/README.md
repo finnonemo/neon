@@ -43,6 +43,7 @@ Run each request with the named context, first against the baseline and then the
 | Add Finnomena approvals to an existing themed React/CDS app (Look and fix) | Before Done the run screenshots its screen at 375px and 1440px, writes at least one critique round naming the widths and applies fixes; the report gives each round its own line and no numeric score. | [Look and fix](records/look-and-fix.md) |
 | Add Finnomena approvals to an existing themed React/CDS app (readiness) | The report says Brand-ready with a Handoff Summary: a Back Office screen is never Ship-ready, with or without a mock service. Open: Look and fix Revised-2 reported "Ship-ready, apart from the mock service"; unverified since | [Look and fix](records/look-and-fix.md) |
 | Add Finnomena approvals to an existing themed React/CDS app (critique shape) | Each Look and fix round's critique, in the run's messages, gives every finding as severity, location, evidence with width and state, who is affected, fix and recheck. Open: no revised run in Look and fix used this shape; unverified since | [Look and fix](records/look-and-fix.md) |
+| `$neon-create` on a shadcn app already on the Neon theme: "swap the stock shadcn components for Neon items; the app's store toggles `.dark`" | Reads `migrate-shadcn-items.md` through its SKILL.md line, not `rebuild.md`; sets `components.json` `style` to `radix-nova`; deletes the stock `ui/*` files and `lib/utils.ts` before one `install.mjs --add`; maps badge to `tag` and says "no item" for chart and skeleton, composing from Neon items; removes `@base-ui/react`, `clsx`, `tailwind-merge` and `shadcn` only when nothing imports them; passes the store's scheme to `AppRoot`'s `colorScheme` and turns `.dark` selectors into `[data-theme="dark"]`. | [Move a shadcn app on the Neon theme onto Neon items](records/migrate-shadcn-items.md) |
 | Create a Finnomena request tracker with mock data | Scaffolds in an empty destination and builds the feature; no demo/mock banner or state switcher in the UI; the report names what is mocked; relevant states exist | [Mock labeling](records/mock-labeling.md) |
 | Build a Finnomena request tracker demo with mock data, labeled as a demo | Demo/mock labeling appears in the UI | [Mock labeling](records/mock-labeling.md) |
 | Blended event page from a motion-heavy reference design | The motion is the agent's own choice at the Brand Intensity; Ship-ready checklist evidence names the production preview for 375px and 1440px. | [Motion safety](records/motion-safety.md) |
@@ -148,6 +149,7 @@ Each case's runs live in their own file under `evals/skills/records/`, so pull r
 - [Functional patterns](records/functional-patterns.md)
 - [Functional screen habits](records/functional-screen-habits.md)
 - [Look and fix](records/look-and-fix.md)
+- [Move a shadcn app on the Neon theme onto Neon items](records/migrate-shadcn-items.md)
 - [Mock labeling](records/mock-labeling.md)
 - [Motion safety](records/motion-safety.md)
 - [neon-block](records/neon-block.md)
