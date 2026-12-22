@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table scroll fixture</title>
+<style>
+  body { margin: 0; }
+  .neon-layout { display: flex; width: 100%; box-sizing: border-box; }
+  main { flex: 1 1 0; min-width: 0; }
+  [data-slot="table-container"] { position: relative; width: 100%; overflow-x: auto; }
+  table { width: 900px; border-collapse: collapse; }
+</style>
+</head>
+<body>
+  <!-- A functional layout below 500px: the Sidebar, and its logo, are not rendered. -->
+  <div class="neon-layout" data-bottom-nav="false">
+    <main>
+      <p>Orders</p>
+      <div data-slot="table-container" id="orders-scroll" class="overflow-x-auto">
+        <table id="orders"><tr><td id="cell">Wide table cell</td><td>Second column</td><td>Third column</td></tr></table>
+      </div>
+    </main>
+  </div>
+  <script>
+    // ?overflow adds content outside any scroll box, so the page itself overflows.
+    if (location.search.includes('overflow')) {
+      const wide = document.createElement('div');
+      wide.id = 'really-wide';
+      wide.style.width = '900px';
+      wide.textContent = 'Wide block';
+      document.querySelector('main').append(wide);
+    }
+  </script>
+</body>
+</html>

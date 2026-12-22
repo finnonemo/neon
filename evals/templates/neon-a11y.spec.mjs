@@ -487,6 +487,24 @@ test('picking an option closes the select', async ({ page }) => {
   await expect(page.getByRole('combobox', { name: 'ประเภท / Type' })).toHaveText('ลาพักร้อน');
 });
 
+test("a select's All option is an item with value \"\": picked, it hands the caller \"\" and shows its own label", async ({ page }) => {
+  await page.goto('/?layout=extras');
+  const filter = page.getByRole('combobox', { name: 'กรองประเภท / Filter by type' });
+  const held = page.locator('[data-filter-value]');
+  await expect(filter).toHaveText('ทุกประเภท / All types');
+  await expect(held).toHaveText('""');
+  await filter.click();
+  await expect(page.getByRole('option', { name: 'ทุกประเภท / All types' })).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('option', { name: 'ลาพักร้อน' }).click();
+  await expect(filter).toHaveText('ลาพักร้อน');
+  await expect(held).toHaveText('"ลาพักร้อน"');
+  await filter.click();
+  await page.getByRole('option', { name: 'ทุกประเภท / All types' }).click();
+  await expect(page.getByRole('listbox')).toBeHidden();
+  await expect(filter).toHaveText('ทุกประเภท / All types');
+  await expect(held).toHaveText('""');
+});
+
 test('the toast is announced politely without a provider in the screen', async ({ page }) => {
   await page.goto('/?layout=extras');
   await page.getByRole('button', { name: 'บันทึก', exact: true }).click();
