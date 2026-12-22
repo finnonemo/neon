@@ -283,7 +283,7 @@ function PaginationOverflow({
       )}
       {rangeText !== undefined && (
         <>
-          <span data-slot="pagination-range" className="min-w-0 flex-1 text-muted-foreground">
+          <span data-slot="pagination-range" className="min-w-fit flex-1 text-muted-foreground">
             {rangeText}
           </span>
           {divider()}
