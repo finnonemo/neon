@@ -272,6 +272,15 @@
       ]
     },
     {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "registryDependencies": ["@neon/utils"],
+      "files": [
+        { "path": "ui/skeleton.tsx", "type": "registry:ui", "target": "src/components/ui/skeleton.tsx" }
+      ]
+    },
+    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",

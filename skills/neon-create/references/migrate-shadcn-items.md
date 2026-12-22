@@ -20,7 +20,7 @@ Names are shadcn's `ui` items. Neon items are the `registry:ui` items of `regist
 
 | Stock item | Neon item |
 | --- | --- |
-| accordion, alert, alert-dialog, avatar, button, button-group, calendar, checkbox, collapsible, dialog, dropdown-menu, field, input, input-group, label, pagination, popover, progress, radio-group, select, separator, sheet, sonner, spinner, switch, table, tabs, textarea, toggle-group, tooltip | the item of the same name |
+| accordion, alert, alert-dialog, avatar, button, button-group, calendar, checkbox, collapsible, dialog, dropdown-menu, field, input, input-group, label, pagination, popover, progress, radio-group, select, separator, sheet, skeleton, sonner, spinner, switch, table, tabs, textarea, toggle-group, tooltip | the item of the same name |
 | badge | `tag` |
 | card | `card`; for records and settings, `list-row` rows ([Neon base](neon-base.md#add-neon-items)) |
 | tabs used as a filter | `segmented-control` |

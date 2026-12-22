@@ -145,6 +145,8 @@
   --color-icon-muted: var(--icon-muted);
   --color-avatar: var(--avatar);
   --color-avatar-foreground: var(--avatar-foreground);
+  /* Skeleton/skeleton-background, the skeleton item's fill. */
+  --color-skeleton: var(--skeleton);
   /* Support/support-success, a finished progress bar's indicator; its Error is invalid. A status
    * color, so it keeps the app's role inside an Immersive Theme. */
   --color-success: var(--color-bgPositive);
@@ -257,6 +259,7 @@
   --icon-muted: var(--color-fgIconMuted);
   --avatar: var(--color-bgAvatar);
   --avatar-foreground: var(--color-fgOnColor);
+  --skeleton: var(--color-bgSkeleton);
   /* Disabled fills (spike trap 4), as CDS draws them: it blends a filled
    * control's color into the page background at 75%, raised for colors far
    * from the background in luminance (getBlendedColor), under 50% opacity.
