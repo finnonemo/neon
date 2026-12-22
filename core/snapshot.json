@@ -119,7 +119,7 @@
     "components/vertical-bar.md": "fe0bfbd310c855c4ba213db844b200b85be4a0ce41ce1d18875ad720d476e5cf",
     "foundations.md": "b7d8a44873d9b0265dd787a6432ac2f2888d58cb66e8b81693d4b5ba387f9882",
     "hierarchy.md": "6f89320050139bce8b67f3520ef7ec333126792a77881ed254b4a39827eeb10e",
-    "index.json": "392dcc2742f7b64389c34b50e8622289bf0b3cb61743849561efae69c0f3945a",
+    "index.json": "3d229fdecc62704975ef360815ba9549f785f27428dde80fd9656a176a581253",
     "motion.json": "54b2ee1ee80795a26efb45481a9e6fb6c278bf0615c5f66c9203551cc33e966d",
     "patterns/screen-templates.json": "350fad420cc1843c723d234eff520548cb3c3979b031de0e2b70c675a6b70daa",
     "patterns/screen-templates.md": "e3f70bd606df8c7f4ce6caea0917a73281daf2679a6afb679f228a203956b0b1",
@@ -128,5 +128,5 @@
     "theme.json": "694edcb7a9cd98d9b466a49fbb5bae37676d28081c433880dfc3cc5a71609a65"
   },
   "palette": "6450fd8e24da15c4c10ee29ea14d2cd9ce1422a67c256bb9ec75e7e428e2437f",
-  "seal": "5617cf1bebe62749ec2988e19aab6cabc4d16fabe301c4b82eac35bc26bc8fdb"
+  "seal": "aa59a2c33eeb9e9876a39d43c128a8b03dbb7a4d91cee538364ac18c731d8692"
 }

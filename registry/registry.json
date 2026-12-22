@@ -366,7 +366,7 @@
       "type": "registry:ui",
       "title": "Pagination",
       "dependencies": ["lucide-react@^1.66.0"],
-      "registryDependencies": ["@neon/utils", "@neon/button"],
+      "registryDependencies": ["@neon/utils", "@neon/button", "@neon/dropdown-menu", "@neon/select", "@neon/separator"],
       "files": [
         { "path": "ui/pagination.tsx", "type": "registry:ui", "target": "src/components/ui/pagination.tsx" }
       ]

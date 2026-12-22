@@ -693,7 +693,10 @@
       ],
       "registryDependencies": [
         "@neon/utils",
-        "@neon/button"
+        "@neon/button",
+        "@neon/dropdown-menu",
+        "@neon/select",
+        "@neon/separator"
       ],
       "files": [
         {
