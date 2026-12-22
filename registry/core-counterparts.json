@@ -49,7 +49,8 @@
     "why": "Core has one modal: dialog follows Alert at the web look (ADR 0009)."
   },
   "dropdown-menu": {
-    "core": "menu"
+    "core": "menu",
+    "why": "Menu at iOS=False; the radio and checkbox items are its Menu has Selection=True rows."
   },
   "field": {
     "core": "text-field",
@@ -73,7 +74,8 @@
     "core": "list-item"
   },
   "pagination": {
-    "core": "pagination"
+    "core": "pagination",
+    "why": "Pagination is Core's Numbered and Overflow types at Medium; its Ellipsis opens a Menu of the hidden pages. Core has no first or last page control: the Overflow type's page Select is how a reader jumps. The Small size and Skeleton state have no Neon prop."
   },
   "popover": {
     "core": "popover"

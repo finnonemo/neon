@@ -330,7 +330,8 @@
       "type": "registry:ui",
       "title": "Dropdown menu",
       "dependencies": [
-        "radix-ui@^1.8.1"
+        "radix-ui@^1.8.1",
+        "lucide-react@^1.66.0"
       ],
       "registryDependencies": [
         "@neon/utils"
@@ -707,7 +708,10 @@
       ],
       "registryDependencies": [
         "@neon/utils",
-        "@neon/button"
+        "@neon/button",
+        "@neon/dropdown-menu",
+        "@neon/select",
+        "@neon/separator"
       ],
       "files": [
         {

@@ -14,6 +14,7 @@ import { tableCell } from '../templates/core/table.mjs';
 import { tabCell } from '../templates/core/tabs.mjs';
 import { accordionCell } from '../templates/core/accordion.mjs';
 import { paginationCell } from '../templates/core/pagination.mjs';
+import { readFile } from 'node:fs/promises';
 
 const NONE = 'rgba(0, 0, 0, 0)';
 const both = async (cell, names) => ({ light: await coreBaseline(cell, 'light', names), dark: await coreBaseline(cell, 'dark', names) });
@@ -222,6 +223,30 @@ test('pagination is Core\'s Numbered bar at Medium: 56px on Layer/layer-01, each
     dark: { ...box, bg: 'rgb(255, 255, 255)', color: 'rgba(0, 0, 0, 0.851)' },
   });
   assert.deepEqual(await both(paginationCell('ellipsis')), { light: { color: 'rgba(0, 0, 0, 0.851)' }, dark: { color: 'rgb(255, 255, 255)' } });
+});
+
+// Pagination, Type=Overflow: the bar is the Numbered bar's size and fill; the Range is Text/text-secondary, the Rows
+// label and `of N pages` Text/text-primary, and the Dividers Border/border-subtle.
+test('pagination\'s Overflow type: Layer/layer-01 bar, a text-secondary Range, text-primary labels and border-subtle Dividers', async () => {
+  const bar = { h: 56, pad: [0, 16, 0, 16] };
+  assert.deepEqual(await both(paginationCell('overflowBar')), { light: { ...bar, bg: 'rgb(255, 255, 255)' }, dark: { ...bar, bg: 'rgb(26, 26, 26)' } });
+  assert.deepEqual(await both(paginationCell('range')), { light: { color: 'rgba(0, 0, 0, 0.651)' }, dark: { color: 'rgba(255, 255, 255, 0.651)' } });
+  for (const part of ['rowsLabel', 'totalPages']) {
+    assert.deepEqual(await both(paginationCell(part)), { light: { color: 'rgba(0, 0, 0, 0.851)' }, dark: { color: 'rgb(255, 255, 255)' } }, part);
+  }
+  assert.deepEqual(await both(paginationCell('divider')), { light: { bg: 'rgba(0, 0, 0, 0.122)' }, dark: { bg: 'rgba(255, 255, 255, 0.18)' } });
+});
+
+// Core has no first or last page control, so the item builds none; the item says changing page scrolls to the top.
+test('the pagination item builds Overflow and an Ellipsis control, no first or last page control, and says a page change scrolls to the top', async () => {
+  const source = await readFile(new URL('../../registry/ui/pagination.tsx', import.meta.url), 'utf8');
+  assert.match(source, /function PaginationOverflow/);
+  assert.match(source, /Core has no first or last page control/);
+  assert.match(source, /scrolls back to the top of the list/);
+  assert.doesNotMatch(source, /PaginationFirst|PaginationLast/);
+  assert.doesNotMatch(source, /Overflow type[^.]*have no prop|Core's Ellipsis[^.]*is not a control/);
+  const core = await readFile(new URL('../../core/components/pagination.md', import.meta.url), 'utf8');
+  assert.doesNotMatch(core, /first page|last page/i);
 });
 
 test('a page\'s states: Hover and Pressed fill it, Disabled greys its number, and a disabled selected page keeps a fill', async () => {
