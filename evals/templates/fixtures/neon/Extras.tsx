@@ -44,6 +44,8 @@ export function Extras() {
   const [due, setDue] = useState<Date | undefined>(new Date(2026, 10, 17))
   const [range, setRange] = useState<DateRange | undefined>({ from: new Date(2026, 10, 17), to: new Date(2026, 10, 24) })
   const [sending, setSending] = useState(false)
+  const [sort, setSort] = useState("name")
+  const [showClosed, setShowClosed] = useState(true)
   return (
     <main className="flex min-h-svh flex-col gap-6 p-6">
       <Hook name="title"><h1 className="text-title2">Extras</h1></Hook>
@@ -321,13 +323,13 @@ export function Extras() {
             <DropdownMenuTrigger asChild><Button variant="secondary" size="md">เรียงตาม</Button></DropdownMenuTrigger>
             <DropdownMenuContent align="start">
               <DropdownMenuLabel>เรียงตาม / Sort by</DropdownMenuLabel>
-              <DropdownMenuRadioGroup defaultValue="name">
+              <DropdownMenuRadioGroup value={sort} onValueChange={setSort}>
                 <DropdownMenuRadioItem value="name">ชื่อ</DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="price">ราคาล่าสุด</DropdownMenuRadioItem>
                 <DropdownMenuRadioItem value="return" disabled>ผลตอบแทน 1 ปี</DropdownMenuRadioItem>
               </DropdownMenuRadioGroup>
               <DropdownMenuSeparator />
-              <DropdownMenuCheckboxItem defaultChecked>แสดงกองทุนที่ปิดรับ</DropdownMenuCheckboxItem>
+              <DropdownMenuCheckboxItem checked={showClosed} onCheckedChange={setShowClosed}>แสดงกองทุนที่ปิดรับ</DropdownMenuCheckboxItem>
               <DropdownMenuItem inset>รีเซ็ต</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
