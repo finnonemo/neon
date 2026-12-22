@@ -162,3 +162,20 @@ test('a look or component no item has takes its Core doc\'s tokens, not a choice
   assert.equal(JSON.parse(await read('theme/css/core-roles.json')).bgLineStrong, 'Border/border-strong');
   assert.match(await read('registry/theme/neon.css'), /--line-strong: var\(--color-bgLineStrong\)/);
 });
+
+// #382: an empty or "All" option in a Select is an item with value "", not a sentinel and an
+// adapter at each use. Radix accepts it from the react-select that radix-ui 1.8.1 pulls in, so
+// the pattern holds only while the item's pin stays at or above that floor; the browser suite
+// runs it (`a select's All option` in neon-a11y.spec.mjs). Core's Select has no property for it.
+test('the Select item documents its empty option as value "" and holds the radix-ui floor that accepts it', async () => {
+  const base = await read('skills/neon-create/references/neon-base.md');
+  assert.match(base, /empty or "All" option is an item with `value=""`/);
+  assert.match(base, /no sentinel or adapter/);
+  assert.match(base, /Core's Select has no property for this, so Neon adds none/);
+  const select = JSON.parse(await read('registry/registry.json')).items.find(item => item.name === 'select');
+  const pin = select.dependencies.find(dependency => dependency.startsWith('radix-ui@'));
+  const [major, minor] = pin.match(/(\d+)\.(\d+)\.\d+$/).slice(1).map(Number);
+  assert.ok(major > 1 || (major === 1 && minor >= 8), `${pin}: the pin must stay at radix-ui 1.8.1 or above, whose Select accepts <SelectItem value="">`);
+  const select_item = await read('registry/ui/select.tsx');
+  assert.doesNotMatch(select_item, /sentinel/i, 'select.tsx adds no prop or adapter for the empty option');
+});
