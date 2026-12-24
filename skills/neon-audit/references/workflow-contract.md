@@ -62,7 +62,7 @@ type NeonContext = {
 };
 ```
 
-`referenceDesign` and `brandIntensity` apply to campaign pages only. `themeBrief` names the Theme Brief registry item a Campaign Page is built from; `referenceDesign` and `brandIntensity` stay unset on a brief-only page. Decide `readiness` with [readiness and handoff](readiness.md) before reporting.
+`brandIntensity` applies to campaign pages only; `referenceDesign` also records a reference that a functional screen takes its [layout](reference-design.md#scope) from. `themeBrief` names the Theme Brief registry item a Campaign Page is built from; `referenceDesign` and `brandIntensity` stay unset on a brief-only page. Decide `readiness` with [readiness and handoff](readiness.md) before reporting.
 
 `tier`: `colors` changes colors only, through CSS color variables or a component's own props and configuration; `visual-system` also uses brand typography, spacing and radius; `components` uses the base's real components and the Finnomena theme. Tier does not grant composition changes. Omit `surface` until known; do not guess it to fill a record. Unknown framework/rendering stays `unknown`; missing package manager stays `null`. Other unavailable evidence can remain empty with its uncertainty noted. Only investigate unknowns that affect the next action.
 
