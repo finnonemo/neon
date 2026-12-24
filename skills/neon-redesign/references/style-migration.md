@@ -31,6 +31,10 @@ Use `NeonContext.tier` from the contract, not a separate vocabulary:
 
 ## Chart and status colors
 
+These rules are for restyling a chart the app already has. One being built
+or rebuilt takes its series, axis, grid and tooltip colors from
+[Color a chart](../../neon-audit/references/core-rules.md#color-a-chart).
+
 Treat these as two separate categories, not one "colors in a chart"
 bucket:
 
