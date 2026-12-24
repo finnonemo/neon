@@ -41,8 +41,33 @@ Two cases need a doc's token tables as well as its Usage: the item lacks the val
 1. In the doc, read `## Axes` and `## Component variables and Theme tokens`, or the sections holding its axes and tokens where they are named otherwise (and the contrast table, which names a pair's background), for that value and `iOS=False` only. Take the fill, stroke, label, radius and state each row gives. Choose none of them.
 2. Turn each Core token into a Neon role with [the Role table](../../../theme/css/core-roles.json): the role that names the token, then the utility for that role in the app's `src/theme/neon.css` (`Border/border-strong` is `bgLineStrong`, `line-strong`). A near-looking role is not a match: `bg-card` does not stand for `Button/button-secondary`.
 3. Put the look in one app component that every screen imports, never in each screen.
-4. Where no role names the token but [Core's Theme](../../../core/theme.json) has it, use that token's Light and Dark values and report the missing role. Where no file gives a value (the `Categorical` chart colors) or two places in the doc disagree, ask which to use. When nobody can answer, use one value throughout, mark it unconfirmed and report the token: never a fixed hex presented as Core's.
+4. Where no role names the token but [Core's Theme](../../../core/theme.json) has it, use that token's Light and Dark values and report the missing role. A `Chart/chart-*` token is not in Core's Theme: its doc row names a palette step for Light and for Dark, so take their values from [the palette](../../../theme/tokens/colors.json), alpha included, and report it the same way. Where no file gives a value (the `Categorical` chart colors) or two places in the doc disagree, ask which to use. When nobody can answer, use one value throughout, mark it unconfirmed and report the token: never a fixed hex presented as Core's.
 5. Report each such component with the doc and the rows it took: "Core `segmented-control.md` › Item on `Floating=True`: selected fill `background-primary`, stroke `border-strong`". The source lint's `item-color` warning on it is kept with that citation.
+
+## Color a chart
+
+A chart being built or rebuilt, with any library or none, takes the colors of Core's [line chart](../../../core/components/line-chart.md), [bar chart](../../../core/components/bar-chart.md) and [donut](../../../core/components/donut.md). Neon has no chart item and no chart role. Each token reaches the app by steps 2 to 4 above.
+
+| Part | Core token | In the app |
+| --- | --- | --- |
+| One series over time: line and dot, by the period's change | `Chart/chart-positive`, `Chart/chart-negative`, `Chart/chart-neutral` | palette steps |
+| The area under that line | `Chart/chart-positive-area`, `Chart/chart-negative-area`; for neutral the line chart's `## Axes` names a twin its token table does not list | palette steps; for neutral, ask (step 4) |
+| Gain and loss bars | `Chart/chart-positive`, `Chart/chart-negative` | palette steps |
+| Categories in a Core domain set | `Chart/<set>/<member>` | [Core's Theme](../../../core/theme.json) |
+| Other categories | `Categorical/Full/01` to `08`, in order | no file gives a value: ask (step 4) |
+| A donut's remaining parts, as Other | `Chart/chart-other` | palette steps |
+| Gridlines and the scrubber's rule | `Chart/chart-gridline` | palette steps |
+| The base or zero line | `Chart/chart-axis` | palette steps |
+| A donut's track | `Chart/chart-empty` | palette steps |
+| Axis labels and the readout's date | `Text/text-secondary` | `fgMuted` |
+| Legend labels and the readout's value | `Text/text-primary` | `fg` |
+| The scrubber dot's ring, and the line between slices on a card | `Layer/layer-01` | `bgElevation1` |
+| Loading | `Skeleton/skeleton-background` | `bgSkeleton` |
+
+- **No near match.** `bgPositive`, `fgPositive` and `fgNegative` do not stand for `chart-positive` or `chart-negative`.
+- **Tooltip.** Core's charts draw no floating tooltip: a line chart has a readout in the page, and a bar chart shows none. Where the app must have one, take the colors of Core's [tooltip](../../../core/components/tooltip.md), `bgInverse` with `fgInverse`, and name the series in its text.
+- **Dark.** A role's variable (`var(--color-fgMuted)`) already switches. Declare each other value once in the app's stylesheet, not in the installed `neon.css`, as the app's own variable (`--chart-gridline`): Light on `:root`, Dark under `[data-theme="dark"]`. An app that sets no `data-theme` also repeats the Dark values under `prefers-color-scheme`, as `theme.css` does.
+- **Colors as JS props.** Pass the CSS variable, `var(--chart-gridline)`, never a copied hex. A canvas library cannot resolve `var()`: read the computed values in an effect, and again when the color scheme changes.
 
 ## Rules for every screen
 

@@ -30,6 +30,24 @@ test('each skill reaches the Core rules behind one read condition, outside its w
   }
 });
 
+test('a chart takes its colors from one section that covers every chart token', async () => {
+  const chart = section(await read('skills/neon-audit/references/core-rules.md'), 'Color a chart');
+  for (const name of ['line-chart', 'bar-chart', 'donut']) {
+    const tokens = (await read(`core/components/${name}.md`)).match(/Chart\/chart-[a-z-]*[a-z]/g);
+    assert.ok(tokens?.length, name);
+    for (const token of tokens) assert.ok(chart.includes(`\`${token}\``), `${name}: ${token}`);
+  }
+  assert.match(chart, /\[data-theme="dark"\]/);
+  assert.match(chart, /JS props/);
+  assert.match(chart, /Tooltip/);
+  assert.match(chart, /`Categorical\/Full\/01` to `08`[^\n]*ask/);
+  // Values stay in Core and the palette.
+  assert.doesNotMatch(chart, /#[0-9a-fA-F]{6}/);
+  for (const file of ['neon-create/references/migrate-shadcn-items.md', 'neon-redesign/references/style-migration.md', 'neon-audit/references/page-anatomy.md']) {
+    assert.match(await read(`skills/${file}`), /core-rules\.md#color-a-chart/, file);
+  }
+});
+
 test('colors-only and visual-system work reads no component doc', async () => {
   const rules = await read('skills/neon-audit/references/core-rules.md');
   assert.match(rules, /Colors-only and visual-system work reads no component doc/);
