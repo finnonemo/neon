@@ -136,6 +136,22 @@ for (const mode of ['light', 'dark']) {
   });
 }
 
+// The sections example (docs/design/examples/sections.md): its two pages and the board of every
+// option and state, in both modes; the page screenshots, 2000 tall, are its review captures.
+for (const [page, mode] of ['one', 'all', 'board'].flatMap((page) => ['light', 'dark'].map((mode) => [page, mode]))) {
+  test(`sections ${page} passes axe in ${mode}`, async ({ page: tab }) => {
+    for (const width of [375, 1440]) {
+      await tab.setViewportSize({ width, height: page === 'board' ? 900 : 2000 });
+      await tab.goto(`/?example=sections&page=${page}${mode === 'dark' ? '&mode=dark' : ''}`);
+      await tab.evaluate(() => document.fonts.ready);
+      await settled(tab);
+      const { violations } = await new AxeBuilder({ page: tab }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(violations.map((v) => `${width}px ${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+      await tab.screenshot({ path: test.info().outputPath(`sections-${page}-${mode}-${width}.png`), fullPage: page === 'board' });
+    }
+  });
+}
+
 // The screen-patterns example (docs/design/examples/screen-patterns.md): four approved patterns,
 // each in both modes at 375 and 1440; the screenshots, the whole page, are its review captures.
 for (const [p, mode] of ['P2', 'P5', 'P6', 'P12'].flatMap((p) => ['light', 'dark'].map((mode) => [p, mode]))) {

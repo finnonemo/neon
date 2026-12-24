@@ -1,0 +1,74 @@
+/* What the sections draw that Neon's theme has no role for yet. Each fixed color names the Core
+   token it is, or the palette step Core gives it, and evals/skills/sections.test.mjs checks it
+   against core/theme.json and theme/tokens/colors.json, so a sync that changes one fails there.
+   Replace a line with the theme's role when Neon gets one. Section code uses these names, never a color. */
+:root {
+  --asset-equity: #f26414; /* Domain/Asset allocation/equity */
+  --asset-fixed-income: #00a24b; /* Domain/Asset allocation/fixed-income */
+  --asset-gold: #919605; /* Domain/Asset allocation/gold */
+  --asset-cash: #006830; /* Domain/Asset allocation/cash */
+  --asset-other: #808b95; /* Domain/Asset allocation/miscellaneous */
+  --banner-caution-major: #ebecee; /* Notification/notification-caution-major-background */
+  --banner-caution-minor: #f7f8f9; /* Notification/notification-caution-minor-background */
+  --banner-icon-error: #d60808; /* Support/support-error */
+  --banner-icon-warning: #d3540c; /* Support/support-warning */
+  --banner-icon-info: #1817e7; /* Support/support-info */
+  --banner-icon-success: #009646; /* Support/support-success */
+  --banner-icon-caution-major: #000b16; /* Banner/Caution major/Secondary/icon */
+  --banner-icon-caution-minor: #000b16; /* Banner/Caution minor/Secondary/icon */
+  /* Core's chart tokens are not in its Theme: each is the palette step its doc names. */
+  --chart-positive: #009646; /* Green/135 */
+  --chart-negative: #d60808; /* Red/125 */
+  --chart-neutral: #737f8a; /* Navy/55 */
+  --chart-positive-area: #00e76b26; /* Green/15A */
+  --chart-negative-area: #f7323226; /* Red/15A */
+  --chart-gridline: #01172b1f; /* Navy/12A */
+  --chart-axis: #01172b40; /* Navy/25A */
+  --chart-empty: #ebecee; /* Navy/8 */
+  --chart-band-upside: #ccfae1; /* Green/20 */
+  --chart-band-normal: #66f1a6; /* Green/60 */
+  --chart-band-downside: #00d060; /* Green/110 */
+  --chart-median: #01172b; /* Navy/100 */
+}
+:root[data-theme="dark"] {
+  --asset-equity: #f26414; /* Domain/Asset allocation/equity */
+  --asset-fixed-income: #00e76b; /* Domain/Asset allocation/fixed-income */
+  --asset-gold: #f4fa59; /* Domain/Asset allocation/gold */
+  --asset-cash: #00ad50; /* Domain/Asset allocation/cash */
+  --asset-other: #999999; /* Domain/Asset allocation/miscellaneous */
+  --banner-caution-major: #a6bfcc26; /* Notification/notification-caution-major-background */
+  --banner-caution-minor: #a6bfcc14; /* Notification/notification-caution-minor-background */
+  --banner-icon-error: #f30909; /* Support/support-error */
+  --banner-icon-warning: #f26414; /* Support/support-warning */
+  --banner-icon-info: #8c8bf3; /* Support/support-info */
+  --banner-icon-success: #00c45b; /* Support/support-success */
+  --banner-icon-caution-major: #a6aeb5; /* Banner/Caution major/Secondary/icon */
+  --banner-icon-caution-minor: #808b95; /* Banner/Caution minor/Secondary/icon */
+  /* Core's chart tokens are not in its Theme: each is the palette step its doc names. */
+  --chart-positive: #00c45b; /* Green/115 */
+  --chart-negative: #f30909; /* Red/115 */
+  --chart-neutral: #808080; /* Grey/50 */
+  --chart-positive-area: #00e76b40; /* Green/25A */
+  --chart-negative-area: #f7323240; /* Red/25A */
+  --chart-gridline: #ffffff26; /* White/15A */
+  --chart-axis: #ffffff40; /* White/25A */
+  --chart-empty: #333333; /* Grey/80 */
+  --chart-band-upside: #003a1b; /* Green/175 */
+  --chart-band-normal: #005c2b; /* Green/160 */
+  --chart-band-downside: #007f3b; /* Green/145 */
+  --chart-median: #ffffff; /* White/100 */
+}
+
+/* A chart's line takes the sign of its period's change. Core names no value for the area under
+   a neutral line, so none is drawn. */
+.section-chart { --chart-series: var(--chart-neutral); --chart-area: transparent; }
+.section-chart[data-tone="positive"] { --chart-series: var(--chart-positive); --chart-area: var(--chart-positive-area); }
+.section-chart[data-tone="negative"] { --chart-series: var(--chart-negative); --chart-area: var(--chart-negative-area); }
+
+/* Core's Large Title, 34/48: Neon has no type role between title1 and the display roles. */
+.section-figure { font-size: 34px; line-height: 48px; }
+.section-figure[data-fit="small"] { font-size: var(--text-title1); line-height: var(--text-title1--line-height); }
+
+/* A control Core draws under 48px keeps its look and takes a press in a 48px band. */
+.section-target { position: relative; }
+.section-target::after { content: ""; position: absolute; inset: calc((100% - 48px) / 2) 0; }

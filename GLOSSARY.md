@@ -132,6 +132,14 @@ _Avoid_: design file (names the file, not the concept), Reference Design, templa
 A maintainer's reusable choice for one part of a Theme Brief: its occasion or its imagery. A Theme Brief combines one of each with an Immersive Theme.
 _Avoid_: Tailwind preset, Reference Design (which an employee brings), template
 
+**Section**:
+One part of a page about what a customer holds, such as its value header or holdings list, with fixed options that give the same part every time. The app holds its code; the registry has no section item.
+_Avoid_: block, preset, widget
+
+**Set**:
+A named order of Sections and their options that an employee saved in their app's `neon.sections.json`.
+_Avoid_: preset, template
+
 **Brand Pattern**:
 Finnomena artwork made by Block's generator from a locked seed, which a Campaign Page may carry as its illustration.
 _Avoid_: texture, background, Page (Block's full composition)

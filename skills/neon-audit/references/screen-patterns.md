@@ -28,7 +28,7 @@ Simple layout. An alert with its action first when the queue needs attention. St
 
 ## See where things stand (overview of figures)
 
-Content layout. The title names the scope; the main figure first, its chart and the range under it. An alert with its action. A verdict as a heading ("2 of 3 targets met") with each criterion under its figure. A share chart whose legend is a list, each row ending in its own action or status. Tabs over a table that becomes two-line rows on narrow. Action rows in the Inspector with an icon and their state. A balance page without an Inspector puts its action row (one primary, then secondaries) right under the figure.
+Content layout. The title names the scope; the main figure first, its chart and the range under it. An alert with its action. A verdict as a heading ("2 of 3 targets met") with each criterion under its figure. A share chart whose legend is a list, each row ending in its own action or status. Tabs over a table that becomes two-line rows on narrow. Action rows in the Inspector with an icon and their state. A balance page without an Inspector puts its action row (one primary, then secondaries) right under the figure. A page about what a customer holds is built from [sections](../../neon-create/references/sections.md) instead.
 
 ## Change how something works (settings)
 

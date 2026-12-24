@@ -40,6 +40,7 @@ If the app already has a working Finnomena theme on the Neon base, start with th
 - New or adapted functional screen with lists, overlays, mobile actions or empty states: [functional patterns](../neon-audit/references/functional-patterns.md).
 - A whole new functional page in an app with a shell (which layout, what each pane holds, the order of its regions): [page anatomy](../neon-audit/references/page-anatomy.md).
 - A screen whose task is a form, a sequence, a record list and its detail, a work queue, an overview, settings, a dialog or browsing (the groups inside its panes): [screen patterns](../neon-audit/references/screen-patterns.md).
+- A page about what a customer holds (a portfolio, all portfolios, a plan's value), a named section or saved set, or an app with `neon.sections.json`: [sections](references/sections.md), which replaces page anatomy where the two differ.
 - Font, mode, migration or installer conflict: the matching section of [theme integration](../neon-audit/references/theme-integration.md).
 
 ## Done

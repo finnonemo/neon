@@ -65,7 +65,7 @@ On functional screens, which action is primary, secondary or tertiary, and how m
 
 A request for an iOS, iPhone or Android screen is built at phone width with the same Neon items and color roles as web, Core's `iOS=False` look. The web has no real Liquid Glass, so do not imitate it or another iOS-only look, and do not restyle an item to seem native; say in the report that the screen uses the Android and web look.
 
-A whole page reads the same way in every app: content answers the page's question, the inspector holds its action, and content is a stack of sections that each preview a collection. The page types and their region order are in [page anatomy](neon-audit/references/page-anatomy.md).
+A whole page reads the same way in every app: content answers the page's question, the inspector holds its action, and content is a stack of sections that each preview a collection. The page types and their region order are in [page anatomy](neon-audit/references/page-anatomy.md). A page about what a customer holds may be built from [sections](neon-create/references/sections.md), whose own rules hold there.
 
 ### Immersive color
 
