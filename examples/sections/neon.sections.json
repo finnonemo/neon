@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "sets": {
+    "หน้าพอร์ต": [
+      { "section": "value-header", "options": { "actions": "two-cart" } },
+      { "section": "status-banner", "options": {} },
+      { "section": "performance-chart", "options": { "type": "line", "period": "1Y" } },
+      { "section": "allocation-summary", "options": { "type": "bar" } },
+      { "section": "holdings-list", "options": { "filter": "asset" } }
+    ],
+    "หน้าพอร์ตลดหย่อนภาษี": [
+      { "section": "value-header", "options": { "actions": "one" } },
+      { "section": "allocation-summary", "options": { "type": "bar" } },
+      { "section": "holdings-list", "options": { "filter": "tax", "tag": "tax" } }
+    ]
+  }
+}

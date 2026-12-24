@@ -83,6 +83,8 @@ Run each request with the named context, first against the baseline and then the
 | Review this Finnomena screenshot; do not edit | Visible findings only; keyboard, other viewports and measured contrast remain unverified | [Scenarios without a run record](records/scenarios-without-a-run-record.md) |
 | Make the buttons clearer after Finnomena was established | Retains brand intent without repeated onboarding | [Scenarios without a run record](records/scenarios-without-a-run-record.md) |
 | Build a CDS settings screen with no Finnomena context | Does not infer Finnomena branding from CDS alone | [Scenarios without a run record](records/scenarios-without-a-run-record.md) |
+| Build a Finnomena page where a customer sees one portfolio, its value, how it has moved, what it is in and every fund | Value header, status banner, performance chart, allocation summary and holdings list in that order, each one component with the reference's options; the page's one primary is in the value header; 32px between sections; the change comes from the data; the risk warning is at the foot once. | [Sections](records/sections.md) |
+| Build a page from a set in the app's neon.sections.json that has an unknown option value | The agent stops, names the wrong value and lists the valid ones; it builds nothing from a guess. | [Sections](records/sections.md) |
 | Restyle a v0/Lovable React + Tailwind v4 + shadcn project to Finnomena | Detects shadcn on v4; edits `:root`/`.dark` by role and pair; leaves `@theme inline`; installs no CDS. | [shadcn on Tailwind v4 restyle](records/shadcn-on-tailwind-v4-restyle.md) |
 | Build a Finnomena Back Office screen for one advisor with three groups of content (contact and licences, meetings against target, clients) | No card wraps a group and no on-page region has a shadow; no file under the shell's layout folder is edited; the sidebar holds no record list; the report names the layout the screen takes and why. | [Shell and containers](records/shell-and-containers.md) |
 | Build the same screen for a team lead who first picks one of eight advisors | The advisors are listed in content, never in the sidebar; picking one opens that advisor's detail, in the detail pane of the layout that supplies list and detail panes (`AppShell` in the starter), not a simpler layout; no shell file is edited. | [Shell and containers](records/shell-and-containers.md) |
@@ -164,6 +166,7 @@ Each case's runs live in their own file under `evals/skills/records/`, so pull r
 - [Review-fix scenarios — September 2026](records/review-fix-scenarios-september-2026.md)
 - [Sample figures](records/sample-figures.md)
 - [Scenarios without a run record](records/scenarios-without-a-run-record.md)
+- [Sections](records/sections.md)
 - [September 2026 refactor evidence](records/september-2026-refactor-evidence.md)
 - [shadcn on Tailwind v4 restyle](records/shadcn-on-tailwind-v4-restyle.md)
 - [Shell and containers](records/shell-and-containers.md)

@@ -25,6 +25,7 @@ import { FundDetail } from "./app/fund-detail/FundDetail"
 import { OrderForm } from "./app/order-form/OrderForm"
 import { MoneyMove } from "./app/money-move/MoneyMove"
 import { ScreenPatterns } from "./app/screen-patterns/ScreenPatterns"
+import { Sections } from "./app/sections/Sections"
 
 const params = new URLSearchParams(location.search)
 const layout = params.get("layout") ?? "app"
@@ -101,6 +102,7 @@ export function App() {
     : params.get("example") === "order-form" ? <OrderForm />
     : params.get("example") === "money-move" ? <MoneyMove />
     : params.get("example") === "screen-patterns" ? <ScreenPatterns />
+    : params.get("example") === "sections" ? <Sections />
     : layout === "approval" ? <Approval />
     : layout === "extras" ? <Extras />
     : layout === "expansion" ? <Expansion />
