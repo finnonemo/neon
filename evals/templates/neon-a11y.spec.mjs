@@ -565,6 +565,29 @@ for (const mode of ['light', 'dark']) test(`${mode}: a button reached from the k
   await expect(save).toHaveCSS('background-color', await computed(page, 'var(--color-bgButtonSecondaryHover)'));
 });
 
+// Core's Interactive/<Size>: a Small or XSmall button keeps its look and takes a press in a 48px square or more.
+test('a small button takes a press across a 48px target and keeps its size', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  for (const [size, height] of [['sm', 36], ['xs', 28]]) {
+    const button = page.locator(`[data-measure=core-buttons] [data-size=${size}]:enabled`).first();
+    await button.scrollIntoViewIfNeeded();
+    const reach = await button.evaluate((el) => {
+      // Alone on the page, so a neighbor's own target can't answer for it.
+      const alone = el.cloneNode(true);
+      Object.assign(alone.style, { position: 'fixed', top: '100px', left: '100px', zIndex: '9999' });
+      document.body.append(alone);
+      const { left, top, width, height } = alone.getBoundingClientRect();
+      const x = left + width / 2, y = top + height / 2;
+      const hit = (dx, dy) => alone.contains(document.elementFromPoint(x + dx, y + dy));
+      const half = Math.max(width, 48) / 2 - 1;
+      const result = { height, above: hit(0, -23), below: hit(0, 23), start: hit(-half, 0), end: hit(half, 0), past: hit(0, -26) || hit(0, 26) };
+      alone.remove();
+      return result;
+    });
+    expect(reach, size).toEqual({ height, above: true, below: true, start: true, end: true, past: false });
+  }
+});
+
 // Core's Checkbox: the Focus ring is square, Focus/focus 2px wide, its outer edge 4px out from the Box.
 for (const mode of ['light', 'dark']) test(`${mode}: a checkbox reached from the keyboard draws Core's square Focus ring`, async ({ page }) => {
   await page.goto(`/?layout=extras${mode === 'dark' ? '&mode=dark' : ''}`);
