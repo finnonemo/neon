@@ -51,7 +51,7 @@ A chart being built or rebuilt, with any library or none, takes the colors of Co
 | Part | Core token | In the app |
 | --- | --- | --- |
 | One series over time: line and dot, by the period's change | `Chart/chart-positive`, `Chart/chart-negative`, `Chart/chart-neutral` | palette steps |
-| The area under that line | `Chart/chart-positive-area`, `Chart/chart-negative-area`; none is given for neutral, so draw none and report it | palette steps |
+| The area under that line | `Chart/chart-positive-area`, `Chart/chart-negative-area`; for neutral the line chart's `## Axes` names a twin its token table does not list | palette steps; for neutral, ask (step 4) |
 | Gain and loss bars | `Chart/chart-positive`, `Chart/chart-negative` | palette steps |
 | Categories in a Core domain set | `Chart/<set>/<member>` | [Core's Theme](../../../core/theme.json) |
 | Other categories | `Categorical/Full/01` to `08`, in order | no file gives a value: ask (step 4) |
