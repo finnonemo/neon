@@ -18,10 +18,14 @@ import { cn } from "@/lib/utils"
 // (core/components/icon-button.md): Disabled it has no fill and its glyph is
 // Icon/icon-disabled, where a Tertiary Button with a label keeps the fill.
 // Sizes: default is Large (56), md Medium (48), sm Small (36), xs XSmall (28).
+// sm and xs take a press in Core's 48px target (Interactive/<Size>): an unseen
+// box centred on the button, so its look and its place in a row stay.
 // Below Large the label is Core's Subheadline or Footnote in Medium, which no
 // type role holds: text-button-md and text-button-xs (theme/neon.css).
 // Core's icon is a glyph at the label's size; an svg shows that glyph size
 // drawn 1.2× as large (20, 18, 16).
+const target = "after:absolute after:top-1/2 after:left-1/2 after:h-12 after:w-full after:min-w-12 after:-translate-1/2"
+
 const buttonVariants = cva(
   "relative inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-headline whitespace-nowrap transition-[color,background-color,box-shadow] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none aria-invalid:ring-[3px] aria-invalid:ring-destructive/20 aria-busy:[-webkit-text-fill-color:transparent] aria-busy:[&>:not([data-slot=button-spinner])]:opacity-0 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
   {
@@ -45,8 +49,8 @@ const buttonVariants = cva(
       size: {
         default: "h-14 px-6 py-4",
         md: "h-12 px-6 py-3 text-button-md [&_svg:not([class*='size-'])]:size-4.5",
-        sm: "h-9 gap-1 px-4 py-1.5 text-button-md [&_svg:not([class*='size-'])]:size-4.5",
-        xs: "h-7 gap-1 px-3 py-1 text-button-xs [&_svg:not([class*='size-'])]:size-4",
+        sm: `h-9 gap-1 px-4 py-1.5 text-button-md [&_svg:not([class*='size-'])]:size-4.5 ${target}`,
+        xs: `h-7 gap-1 px-3 py-1 text-button-xs [&_svg:not([class*='size-'])]:size-4 ${target}`,
         icon: "size-10",
         "icon-sm": "size-8",
       },

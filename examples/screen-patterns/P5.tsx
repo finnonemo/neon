@@ -107,7 +107,7 @@ export function P5() {
         <Tabs value={tab} onValueChange={pick} className="min-h-full gap-0">
           <div className="sticky top-0 z-10 bg-background">
             <TabsList aria-label="คำสั่ง">{[["open", "กำลังดำเนินการ"], ["past", "ประวัติ"]].map(([v, l]) => <TabsTrigger key={v} value={v} className="flex-1">{l} <span className="text-muted-foreground tabular-nums">{inTab(v).length}</span></TabsTrigger>)}</TabsList>
-            <div className="flex items-center gap-2 overflow-x-auto px-4 pt-4 pb-1 [scrollbar-width:none]">
+            <div className="flex items-center gap-2 overflow-x-auto px-4 pt-4 pb-1.5 [scrollbar-width:none]">
               <Chip label="ประเภท" value={side} options={["ซื้อ", "ขาย"]} onPick={setSide} />
               {tab === "past" && <Chip label="ผลลัพธ์" value={result} options={["สำเร็จ", "ไม่สำเร็จ"]} onPick={setResult} />}
               <Button variant="secondary" size="icon" className="size-9 shrink-0" aria-label="ค้นหา" aria-expanded={search} onClick={() => { setSearch(!search); setQ("") }}><Search /></Button>
