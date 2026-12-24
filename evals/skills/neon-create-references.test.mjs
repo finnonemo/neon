@@ -205,3 +205,20 @@ test('the migration reference is reachable, covers every Neon item and states th
   assert.match(appRoot, /root\.dataset\.theme = colorScheme/);
   assert.match(appRoot, /colorScheme = "light"/);
 });
+
+test('layout from a reference with Neon\'s look is stated once and reached from neon-create (#386)', async () => {
+  const read = file => readFile(new URL(`../../skills/${file}`, import.meta.url), 'utf8');
+  const design = await read('neon-audit/references/reference-design.md');
+  const scope = design.split('## Scope')[1].split('\n## ')[0];
+  assert.match(scope, /reference's layout with Neon's look/);
+  assert.match(scope, /Components, color, type, radius and surfaces come from Neon, even where the reference differs/);
+  assert.match(scope, /shell, its panes, widths and breakpoints stay Neon's/);
+  assert.match(scope, /leave `brandIntensity` unset/);
+  const instruction = await read('INSTRUCTION.md');
+  assert.match(instruction, /reference-design\.md#scope/);
+  // The default stays; the request for the reference's layout is the stated exception.
+  assert.match(scope, /By default take at most section structure/);
+  assert.match(instruction, /unless the employee asks for the reference's layout with Neon's look, take at most section structure/);
+  assert.match(await read('neon-audit/references/workflow-contract.md'), /`referenceDesign` also records a reference that a functional screen takes/);
+  assert.match(await read('neon-create/SKILL.md'), /back office or product screen asked for with a reference app's positions/);
+});

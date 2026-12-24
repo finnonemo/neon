@@ -163,7 +163,7 @@ _Avoid_: option, variant, draft
 ### Reference designs
 
 **Reference Design**:
-An outside style description of another product, brought by the employee (for example from Refero Styles), that shapes a Campaign Page's look while Finnomena keeps ownership of its brand.
+An outside style description of another product, brought by the employee (for example from Refero Styles), that shapes a Campaign Page's look while Finnomena keeps ownership of its brand. On a functional screen it lends only composition (order, placement and density).
 _Avoid_: template, theme, inspiration, Theme Brief (which Finnomena writes)
 
 **Brand Contract**:

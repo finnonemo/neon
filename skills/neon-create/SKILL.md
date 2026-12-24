@@ -34,7 +34,7 @@ If the app already has a working Finnomena theme on the Neon base, start with th
 - A shadcn app already on the Neon theme taking Neon items in place of its stock `ui/*` files: [migrate to Neon items](references/migrate-shadcn-items.md).
 - About to choose a Neon item or one of its prop values (which component fits, its hierarchy, states or usage), or to draw a look or component no item has: [Core rules](../neon-audit/references/core-rules.md), for that item's Core doc only. Colors-only work reads none.
 - A Theme Brief the employee names or asks for, or a file headed `… — Theme Brief`: [Theme Briefs](references/theme-brief.md).
-- Any supplied reference design or outside style file that is not a recognised Theme Brief: [reference design](../neon-audit/references/reference-design.md).
+- Any supplied reference design or outside style file that is not a recognised Theme Brief: [reference design](../neon-audit/references/reference-design.md). That includes a back office or product screen asked for with a reference app's positions and Neon's look.
 - Building a new or rebuilt Campaign Page, theming it, or a note that it looks plain: [campaign direction](references/campaign-direction.md).
 - Complex feature states, mock figures or a comparison table on a functional screen, or existing-app integration: [new UI workflow](references/new-ui-workflow.md).
 - New or adapted functional screen with lists, overlays, mobile actions or empty states: [functional patterns](../neon-audit/references/functional-patterns.md).

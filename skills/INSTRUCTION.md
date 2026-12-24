@@ -87,7 +87,7 @@ Write each stop as its `theme/tokens/colors.json` hex, or as an existing theme v
 
 ## Reference designs and Brand Intensity
 
-A reference design is an outside style description (for example from Refero Styles) that the employee supplies for a campaign or landing page. Brand Intensity decides how much of it survives. It applies to campaign and landing pages only; functional screens use this contract and take at most section structure from a reference.
+A reference design is an outside style description (for example from Refero Styles) that the employee supplies for a campaign or landing page. Brand Intensity decides how much of it survives. It applies to campaign and landing pages only; functional screens use this contract and, unless the employee asks for the reference's layout with Neon's look, take at most section structure from a reference ([scope](neon-audit/references/reference-design.md#scope)).
 
 | Brand Intensity | Reference design keeps | Finnomena supplies |
 | --- | --- | --- |

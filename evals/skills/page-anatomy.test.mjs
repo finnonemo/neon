@@ -42,3 +42,15 @@ test('the reference states the pane, section and narrow-tier rules', async () =>
   assert.match(source, /moving it does not demote it/);
   for (const type of ['Overview', 'Collection', 'Item page', 'Balance or status page', 'Activity', 'Settings']) assert.match(source, new RegExp(`\\| ${type} \\|`));
 });
+
+test('a narrow pane header keeps the title and the primary, and collapses the rest into one menu (#384)', async () => {
+  const source = await read('neon-audit/references/page-anatomy.md');
+  const rule = source.split('\n').find(line => line.startsWith('- **The pane header at narrow breakpoints.**')) ?? '';
+  assert.match(rule, /title stays whole/);
+  assert.match(rule, /other header actions.*collapse into one menu/);
+  assert.match(rule, /primary action does not go in the menu/);
+  assert.match(rule, /bottom dock/);
+  assert.match(rule, /layout files do not change/);
+  // An existing app's header fix opens functional patterns (mobile actions), not page anatomy.
+  assert.match(await read('neon-audit/references/functional-patterns.md'), /pane header at narrow breakpoints follows \[page anatomy\]\(page-anatomy\.md#what-each-pane-holds\)/);
+});
