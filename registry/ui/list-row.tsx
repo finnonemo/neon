@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 // Core's List item at Medium. A row is Core's Main table cell: at least 48px tall, 12px corners,
-// 8px padding and gaps, on Layer/layer-01, set 8px in from the list's sides, so its text starts
+// 8px padding and gaps, with no fill of its own, set 8px in from the list's sides, so its text starts
 // 16px in. The text beside it is at least 56px with 14px above and below: one line is 56px, a
 // title and a description 72px. Rows touch, with a 1px Divider under each but the last; the
 // Divider hides while its row is pressed or has keyboard focus. Pressing fills the row
@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
 //
 // The selected row, the record a detail pane shows, keeps Core's Active fill as
 // Layer/layer-selected-01 (the same Navy 8A, White 12A in dark) and carries aria-current; a
-// disabled row keeps Layer/layer-01 whether selected or not. It
+// disabled row has no fill, whether selected or not. It
 // shows no Checkmark: the owner's call, a deliberate step from Core's List item, which marks a
 // selected row with a trailing Checkmark. A pick among options is a Radio or Checkbox, not a row.
 //
@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils"
 // and it sits inside the row, after the text, never beside the row. The row's fill then spans the
 // action too; the action stays a button of its own, outside the row's button.
 const rowFill = (selected: boolean) =>
-  selected ? "bg-card enabled:bg-layer-selected" : "bg-card hover:bg-layer-hover active:bg-layer-active"
+  selected ? "enabled:bg-layer-selected" : "hover:bg-layer-hover active:bg-layer-active"
 
 const rowButton =
   "flex min-h-12 w-full items-center gap-2 rounded-lg px-2 text-left text-body text-foreground outline-2 -outline-offset-2 outline-transparent transition-colors focus-visible:outline-ring disabled:pointer-events-none disabled:text-disabled-foreground"
@@ -56,7 +56,7 @@ function ListRow({
             "flex items-center gap-2 rounded-lg pe-2 transition-colors",
             selected
               ? "bg-layer-selected"
-              : "bg-card has-[[data-slot=list-row]:hover]:bg-layer-hover has-[[data-slot=list-row]:active]:bg-layer-active"
+              : "has-[[data-slot=list-row]:hover]:bg-layer-hover has-[[data-slot=list-row]:active]:bg-layer-active"
           )}
         >
           {button}

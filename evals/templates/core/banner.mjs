@@ -20,7 +20,7 @@ export default {
   parts: {
     box: part({ h: container('minHeight'), pad: padding(container), radius: container('cornerRadius'), bg: container('fills.0') }),
     icon: part({ color: { layer: 'Container / Leading Icon', property: 'fills.0' } }),
-    title: text('Title'),
+    title: text('Title row / Title'),
     message: text('Description'),
   },
 };

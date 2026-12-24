@@ -62,6 +62,11 @@
       "name": "Description text",
       "type": "TEXT",
       "default": "Description"
+    },
+    {
+      "name": "Link",
+      "type": "BOOLEAN",
+      "default": false
     }
   ],
   "variables": {
@@ -109,7 +114,8 @@
     "Banner/Contextual/Label/Description/Type emphasis": "Regular",
     "Banner/Contextual/Label/Description/Align horizontal": "Left",
     "Banner/Contextual/Label/Description/Align vertical": "Center",
-    "Banner/Contextual/Label/Description/Decoration": "-"
+    "Banner/Contextual/Label/Description/Decoration": "-",
+    "Link/Container/Medium/Layout height": 32
   },
   "bindings": [
     {"layer":"Container","property":"layoutMode","when":"{{Status=*}}","value":"VERTICAL","literal":true},
@@ -166,7 +172,18 @@
     {"layer":"Container / Content / Action / Toggle","property":"visible","when":"{{Action=Toggle}}","value":"true","literal":true},
     {"layer":"Container / Content / Action / Toggle","property":"componentProperties.Style","when":"{{Action=Toggle}}","value":"Toggle only","literal":true},
     {"layer":"Container / Content / Action / Toggle","property":"layoutSizingHorizontal","when":"{{Action=Toggle}}","value":"HUG","literal":true},
-    {"layer":"Container / Content / Action / Toggle","property":"layoutSizingVertical","when":"{{Action=Toggle}}","value":"HUG","literal":true}
+    {"layer":"Container / Content / Action / Toggle","property":"layoutSizingVertical","when":"{{Action=Toggle}}","value":"HUG","literal":true},
+    {"layer":"Container / Content / Title and Description / Link row","property":"layoutSizingHorizontal","when":"{{Status=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Content / Title and Description / Link row","property":"layoutSizingVertical","when":"{{Status=*}}","value":"FIXED","literal":true},
+    {"layer":"Container / Content / Title and Description / Link row","property":"minHeight","when":"{{Status=*}}","value":"Components/Link/Container/Medium/Layout height"},
+    {"layer":"Container / Content / Title and Description / Link row","property":"height","when":"{{Status=*}}","value":24,"literal":true},
+    {"layer":"Container / Content / Title and Description / Link row / Link","property":"isExposedInstance","when":"{{Status=*}}","value":"true","literal":true},
+    {"layer":"Container / Content / Title and Description / Link row / Link","property":"componentProperties.Style","when":"{{Hierarchy=Primary}}","value":"Primary","literal":true},
+    {"layer":"Container / Content / Title and Description / Link row / Link","property":"componentProperties.Style","when":"{{Hierarchy=Secondary}}","value":"Highlight","literal":true},
+    {"layer":"Container / Content / Title and Description / Link row / Link","property":"componentProperties.State","when":"{{Status=*}}","value":"Enabled","literal":true},
+    {"layer":"Container / Content / Title and Description / Link row / Link","property":"componentProperties.Size","when":"{{Status=*}}","value":"Medium","literal":true},
+    {"layer":"Container / Content / Title and Description / Link row / Link","property":"componentProperties.Trailing icon","when":"{{Status=*}}","value":"false","literal":true},
+    {"layer":"Container / Content / Title and Description / Link row / Link / Container / Link","property":"textStyleId","when":"{{Status=*}}","value":"Body/Subheadline underline"}
   ]
 }
 ]

@@ -113,13 +113,13 @@ test('an avatar is Core\'s round Avatar: 36 with a Headline initial, 48 with a T
   assert.throws(() => avatarCell('circle', { Size: 'Large' }), /no size/);
 });
 
-// List item: the row min 48, padding 0 · 8, radius 12, Layer/layer-01, stroke 2 inside (Transparent, Focus/focus on Focus);
+// List item: the row min 48, padding 0 · 8, radius 12, no fill, stroke 2 inside (Transparent, Focus/focus on Focus);
 // Label + Subtitle padding 14 · 0; two lines 72; Title Headline, Subtitle Footnote in Text/text-secondary.
-test('a list row is Core\'s List item: a 72px two-line row with 12px corners on Layer/layer-01', async () => {
+test('a list row is Core\'s List item: a 72px two-line row with 12px corners and no fill', async () => {
   const box = { h: 72, pad: [0, 8, 0, 8], radius: 12 };
   assert.deepEqual(await both(listCell('row')), {
-    light: { ...box, bg: 'rgb(255, 255, 255)', border: { width: 2, color: 'rgba(255, 255, 255, 0)' } },
-    dark: { ...box, bg: 'rgb(26, 26, 26)', border: { width: 2, color: 'rgba(255, 255, 255, 0)' } },
+    light: { ...box, bg: 'rgba(0, 0, 0, 0)', border: { width: 2, color: 'rgba(255, 255, 255, 0)' } },
+    dark: { ...box, bg: 'rgba(0, 0, 0, 0)', border: { width: 2, color: 'rgba(255, 255, 255, 0)' } },
   });
   assert.deepEqual(await coreBaseline(listCell('text'), 'light'), { pad: [14, 0, 14, 0] });
   assert.deepEqual(await both(listCell('title')), {
@@ -184,7 +184,7 @@ test('a tab\'s states: Active fills it, Focus strokes it, Disabled greys its lab
   assert.throws(() => tabCell('tab', { State: 'Skeleton' }), /no Skeleton state/);
 });
 
-// Accordion header: row padding 0 · 8, radius 12, Layer/layer-01, stroke 2 inside; Label block padding 14, Medium 56 tall;
+// Accordion header: row padding 0 · 8, radius 12, no fill, stroke 2 inside; Label block padding 14, Medium 56 tall;
 // Label Headings/Headline in Text/text-primary; chevron in a 24 × 24 box in Icon/icon-secondary.
 test('an accordion header is Core\'s _Accordion header at Medium: 56px on Layer/layer-01, a Headline title and a 24px chevron box', async () => {
   const box = { h: 56, pad: [14, 8, 14, 8], radius: 12, border: { width: 2, color: 'rgba(255, 255, 255, 0)' } };
@@ -209,7 +209,7 @@ test('an accordion header\'s states: Active fills it, Focus strokes it, Disabled
 });
 
 // Pagination: bar min height 56, padding 16 at the sides, Layer/layer-01; a page item's Container 36 × 36, radius 8,
-// Text/text-primary; Selected is Background/background-inverse with Text/text-inverse.
+// Text/text-primary; Selected keeps that ink on Button/button-secondary.
 test('pagination is Core\'s Numbered bar at Medium: 56px on Layer/layer-01, each page a 36px box with 8px corners', async () => {
   const bar = { h: 56, pad: [0, 16, 0, 16] };
   assert.deepEqual(await both(paginationCell('bar')), { light: { ...bar, bg: 'rgb(255, 255, 255)' }, dark: { ...bar, bg: 'rgb(26, 26, 26)' } });
@@ -219,8 +219,8 @@ test('pagination is Core\'s Numbered bar at Medium: 56px on Layer/layer-01, each
     dark: { ...box, bg: 'rgba(255, 255, 255, 0)', color: 'rgb(255, 255, 255)' },
   });
   assert.deepEqual(await both(paginationCell('page', { Selected: true })), {
-    light: { ...box, bg: 'rgb(0, 0, 0)', color: 'rgb(255, 255, 255)' },
-    dark: { ...box, bg: 'rgb(255, 255, 255)', color: 'rgba(0, 0, 0, 0.851)' },
+    light: { ...box, bg: 'rgba(1, 23, 43, 0.102)', color: 'rgba(0, 0, 0, 0.851)' },
+    dark: { ...box, bg: 'rgba(255, 255, 255, 0.122)', color: 'rgb(255, 255, 255)' },
   });
   assert.deepEqual(await both(paginationCell('ellipsis')), { light: { color: 'rgba(0, 0, 0, 0.851)' }, dark: { color: 'rgb(255, 255, 255)' } });
 });
@@ -246,7 +246,8 @@ test('the pagination item builds Overflow and an Ellipsis control, no first or l
   assert.doesNotMatch(source, /PaginationFirst|PaginationLast/);
   assert.doesNotMatch(source, /Overflow type[^.]*have no prop|Core's Ellipsis[^.]*is not a control/);
   const core = await readFile(new URL('../../core/components/pagination.md', import.meta.url), 'utf8');
-  assert.doesNotMatch(core, /first page|last page/i);
+  assert.match(core, /^1\. \*\*Previous\*\*/m);
+  assert.doesNotMatch(core, /^\d+\. \*\*(First|Last)/m);
 });
 
 test('a page\'s states: Hover and Pressed fill it, Disabled greys its number, and a disabled selected page keeps a fill', async () => {

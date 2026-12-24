@@ -571,7 +571,7 @@
       "hex": "#1817E740"
     }
   },
-  "Notifications/notification-success-background": {
+  "Notification/notification-success-background": {
     "light": {
       "primitive": "Green/10",
       "hex": "#E6FDF0FF"
@@ -581,7 +581,7 @@
       "hex": "#00E76B26"
     }
   },
-  "Notifications/support-success border": {
+  "Notification/support-success-border": {
     "light": {
       "primitive": "Green/10",
       "hex": "#E6FDF0FF"
@@ -591,7 +591,7 @@
       "hex": "#00E76B26"
     }
   },
-  "Notifications/notification-warning-background": {
+  "Notification/notification-warning-background": {
     "light": {
       "primitive": "Orange/5",
       "hex": "#FEF7F3FF"
@@ -601,7 +601,7 @@
       "hex": "#F2641426"
     }
   },
-  "Notifications/support-warning border": {
+  "Notification/support-warning-border": {
     "light": {
       "primitive": "Orange/5",
       "hex": "#FEF7F3FF"
@@ -611,7 +611,7 @@
       "hex": "#F2641426"
     }
   },
-  "Notifications/notification-error-background": {
+  "Notification/notification-error-background": {
     "light": {
       "primitive": "Red/5",
       "hex": "#FFF5F5FF"
@@ -621,7 +621,7 @@
       "hex": "#F7323226"
     }
   },
-  "Notifications/support-error border": {
+  "Notification/support-error-border": {
     "light": {
       "primitive": "Red/5",
       "hex": "#FFF5F5FF"
@@ -631,7 +631,7 @@
       "hex": "#F7323226"
     }
   },
-  "Notifications/notification-info-background": {
+  "Notification/notification-info-background": {
     "light": {
       "primitive": "Indigo/5",
       "hex": "#F3F3FEFF"
@@ -641,7 +641,7 @@
       "hex": "#1817E740"
     }
   },
-  "Notifications/support-info border": {
+  "Notification/support-info-border": {
     "light": {
       "primitive": "Indigo/5",
       "hex": "#F3F3FEFF"
@@ -651,7 +651,7 @@
       "hex": "#1817E740"
     }
   },
-  "Notifications/notification-caution-major-background": {
+  "Notification/notification-caution-major-background": {
     "light": {
       "primitive": "Navy/8",
       "hex": "#EBECEEFF"
@@ -661,7 +661,7 @@
       "hex": "#A6BFCC26"
     }
   },
-  "Notifications/support-caution-major border": {
+  "Notification/support-caution-major-border": {
     "light": {
       "primitive": "Navy/8",
       "hex": "#EBECEEFF"
@@ -671,7 +671,7 @@
       "hex": "#A6BFCC26"
     }
   },
-  "Notifications/notification-caution-minor-background": {
+  "Notification/notification-caution-minor-background": {
     "light": {
       "primitive": "Navy/3",
       "hex": "#F7F8F9FF"
@@ -681,7 +681,7 @@
       "hex": "#A6BFCC14"
     }
   },
-  "Notifications/support-caution-minor border": {
+  "Notification/support-caution-minor-border": {
     "light": {
       "primitive": "Navy/3",
       "hex": "#F7F8F9FF"
@@ -689,6 +689,16 @@
     "dark": {
       "primitive": "Light Grey/8A",
       "hex": "#A6BFCC14"
+    }
+  },
+  "Notification/notification-undefined-background": {
+    "light": {
+      "primitive": "Violet/5",
+      "hex": "#F8F6FCFF"
+    },
+    "dark": {
+      "primitive": "Purple/15A",
+      "hex": "#AA46C326"
     }
   },
   "Link/link-primary": {
@@ -731,7 +741,7 @@
       "hex": "#D1D1FAFF"
     }
   },
-  "Link/link-visted": {
+  "Link/link-visited": {
     "light": {
       "primitive": "Violet/100",
       "hex": "#6B46C3FF"
@@ -3405,7 +3415,7 @@
       "hex": "#000000FF"
     }
   },
-  "Accents/Yellow/100": {
+  "Accent/Yellow/100": {
     "light": {
       "primitive": "Yellow/100",
       "hex": "#F2F93CFF"
@@ -3415,7 +3425,7 @@
       "hex": "#F2F93CFF"
     }
   },
-  "Accents/Yellow/75": {
+  "Accent/Yellow/75": {
     "light": {
       "primitive": "Yellow/75",
       "hex": "#F5FB6DFF"
@@ -3425,7 +3435,7 @@
       "hex": "#F5FB6DFF"
     }
   },
-  "Accents/Yellow/50": {
+  "Accent/Yellow/50": {
     "light": {
       "primitive": "Yellow/50",
       "hex": "#F9FC9EFF"
@@ -3435,7 +3445,7 @@
       "hex": "#F9FC9EFF"
     }
   },
-  "Accents/Yellow/25": {
+  "Accent/Yellow/25": {
     "light": {
       "primitive": "Yellow/25",
       "hex": "#FCFECEFF"
@@ -3445,7 +3455,7 @@
       "hex": "#FCFECEFF"
     }
   },
-  "Accents/Navy/100": {
+  "Accent/Navy/100": {
     "light": {
       "primitive": "Navy/100",
       "hex": "#01172BFF"
@@ -3455,7 +3465,7 @@
       "hex": "#01172BFF"
     }
   },
-  "Accents/Navy/75": {
+  "Accent/Navy/75": {
     "light": {
       "primitive": "Navy/75",
       "hex": "#415160FF"
@@ -3465,7 +3475,7 @@
       "hex": "#415160FF"
     }
   },
-  "Accents/Navy/50": {
+  "Accent/Navy/50": {
     "light": {
       "primitive": "Navy/50",
       "hex": "#808B95FF"
@@ -3475,7 +3485,7 @@
       "hex": "#808B95FF"
     }
   },
-  "Accents/Navy/25": {
+  "Accent/Navy/25": {
     "light": {
       "primitive": "Navy/25",
       "hex": "#C0C5CAFF"
@@ -3485,7 +3495,7 @@
       "hex": "#C0C5CAFF"
     }
   },
-  "Accents/Light Grey/100": {
+  "Accent/Light Grey/100": {
     "light": {
       "primitive": "Light Grey/100",
       "hex": "#A6BFCCFF"
@@ -3495,7 +3505,7 @@
       "hex": "#A6BFCCFF"
     }
   },
-  "Accents/Light Grey/75": {
+  "Accent/Light Grey/75": {
     "light": {
       "primitive": "Light Grey/75",
       "hex": "#BCCFD9FF"
@@ -3505,7 +3515,7 @@
       "hex": "#BCCFD9FF"
     }
   },
-  "Accents/Light Grey/50": {
+  "Accent/Light Grey/50": {
     "light": {
       "primitive": "Light Grey/50",
       "hex": "#D3DFE6FF"
@@ -3515,7 +3525,7 @@
       "hex": "#D3DFE6FF"
     }
   },
-  "Accents/Light Grey/25": {
+  "Accent/Light Grey/25": {
     "light": {
       "primitive": "Light Grey/25",
       "hex": "#E9EFF2FF"
@@ -3525,7 +3535,7 @@
       "hex": "#E9EFF2FF"
     }
   },
-  "Accents/Green/100": {
+  "Accent/Green/100": {
     "light": {
       "primitive": "Green/100",
       "hex": "#00E76BFF"
@@ -3535,7 +3545,7 @@
       "hex": "#00E76BFF"
     }
   },
-  "Accents/Green/75": {
+  "Accent/Green/75": {
     "light": {
       "primitive": "Green/75",
       "hex": "#40ED90FF"
@@ -3545,7 +3555,7 @@
       "hex": "#40ED90FF"
     }
   },
-  "Accents/Green/50": {
+  "Accent/Green/50": {
     "light": {
       "primitive": "Green/50",
       "hex": "#80F3B5FF"
@@ -3555,7 +3565,7 @@
       "hex": "#80F3B5FF"
     }
   },
-  "Accents/Green/25": {
+  "Accent/Green/25": {
     "light": {
       "primitive": "Green/25",
       "hex": "#BFF9DAFF"
@@ -3565,7 +3575,7 @@
       "hex": "#BFF9DAFF"
     }
   },
-  "Accents/Blue/100": {
+  "Accent/Blue/100": {
     "light": {
       "primitive": "Blue/100",
       "hex": "#50CFFFFF"
@@ -3575,7 +3585,7 @@
       "hex": "#50CFFFFF"
     }
   },
-  "Accents/Blue/75": {
+  "Accent/Blue/75": {
     "light": {
       "primitive": "Blue/75",
       "hex": "#7CDBFFFF"
@@ -3585,7 +3595,7 @@
       "hex": "#7CDBFFFF"
     }
   },
-  "Accents/Blue/50": {
+  "Accent/Blue/50": {
     "light": {
       "primitive": "Blue/50",
       "hex": "#A8E7FFFF"
@@ -3595,7 +3605,7 @@
       "hex": "#A8E7FFFF"
     }
   },
-  "Accents/Blue/25": {
+  "Accent/Blue/25": {
     "light": {
       "primitive": "Blue/25",
       "hex": "#D3F3FFFF"
@@ -3605,7 +3615,7 @@
       "hex": "#D3F3FFFF"
     }
   },
-  "Accents/Purple/100": {
+  "Accent/Purple/100": {
     "light": {
       "primitive": "Purple/100",
       "hex": "#AA46C3FF"
@@ -3615,7 +3625,7 @@
       "hex": "#AA46C3FF"
     }
   },
-  "Accents/Purple/75": {
+  "Accent/Purple/75": {
     "light": {
       "primitive": "Purple/75",
       "hex": "#BF74D2FF"
@@ -3625,7 +3635,7 @@
       "hex": "#BF74D2FF"
     }
   },
-  "Accents/Purple/50": {
+  "Accent/Purple/50": {
     "light": {
       "primitive": "Purple/50",
       "hex": "#D5A3E1FF"
@@ -3635,7 +3645,7 @@
       "hex": "#D5A3E1FF"
     }
   },
-  "Accents/Purple/25": {
+  "Accent/Purple/25": {
     "light": {
       "primitive": "Purple/25",
       "hex": "#EAD1F0FF"
@@ -3645,7 +3655,7 @@
       "hex": "#EAD1F0FF"
     }
   },
-  "Accents/Red/100": {
+  "Accent/Red/100": {
     "light": {
       "primitive": "Red/100",
       "hex": "#F73232FF"
@@ -3655,7 +3665,7 @@
       "hex": "#F73232FF"
     }
   },
-  "Accents/Red/75": {
+  "Accent/Red/75": {
     "light": {
       "primitive": "Red/75",
       "hex": "#F96565FF"
@@ -3665,7 +3675,7 @@
       "hex": "#F96565FF"
     }
   },
-  "Accents/Red/50": {
+  "Accent/Red/50": {
     "light": {
       "primitive": "Red/50",
       "hex": "#FB9999FF"
@@ -3675,7 +3685,7 @@
       "hex": "#FB9999FF"
     }
   },
-  "Accents/Red/25": {
+  "Accent/Red/25": {
     "light": {
       "primitive": "Red/25",
       "hex": "#FDCCCCFF"
@@ -3685,7 +3695,7 @@
       "hex": "#FDCCCCFF"
     }
   },
-  "Accents/Orange/100": {
+  "Accent/Orange/100": {
     "light": {
       "primitive": "Orange/100",
       "hex": "#F26414FF"
@@ -3695,7 +3705,7 @@
       "hex": "#F26414FF"
     }
   },
-  "Accents/Orange/75": {
+  "Accent/Orange/75": {
     "light": {
       "primitive": "Orange/75",
       "hex": "#F58B4FFF"
@@ -3705,7 +3715,7 @@
       "hex": "#F58B4FFF"
     }
   },
-  "Accents/Orange/50": {
+  "Accent/Orange/50": {
     "light": {
       "primitive": "Orange/50",
       "hex": "#F9B28AFF"
@@ -3715,7 +3725,7 @@
       "hex": "#F9B28AFF"
     }
   },
-  "Accents/Orange/25": {
+  "Accent/Orange/25": {
     "light": {
       "primitive": "Orange/25",
       "hex": "#FCD8C4FF"
@@ -3817,19 +3827,19 @@
   },
   "Banner/Success/Primary/background": {
     "light": {
-      "via": "Notifications/notification-success-background",
+      "via": "Notification/notification-success-background",
       "primitive": "Green/10",
       "hex": "#E6FDF0FF"
     },
     "dark": {
-      "via": "Notifications/notification-success-background",
+      "via": "Notification/notification-success-background",
       "primitive": "Green/15A",
       "hex": "#00E76B26"
     }
   },
   "Banner/Success/Primary/border": {
     "light": {
-      "via": "Notifications/notification-success-background",
+      "via": "Notification/notification-success-background",
       "primitive": "Green/10",
       "hex": "#E6FDF0FF"
     },
@@ -3912,19 +3922,19 @@
   },
   "Banner/Warning/Primary/background": {
     "light": {
-      "via": "Notifications/notification-warning-background",
+      "via": "Notification/notification-warning-background",
       "primitive": "Orange/5",
       "hex": "#FEF7F3FF"
     },
     "dark": {
-      "via": "Notifications/notification-warning-background",
+      "via": "Notification/notification-warning-background",
       "primitive": "Orange/15A",
       "hex": "#F2641426"
     }
   },
   "Banner/Warning/Primary/border": {
     "light": {
-      "via": "Notifications/notification-warning-background",
+      "via": "Notification/notification-warning-background",
       "primitive": "Orange/5",
       "hex": "#FEF7F3FF"
     },
@@ -4007,31 +4017,31 @@
   },
   "Banner/Error/Primary/background": {
     "light": {
-      "via": "Notifications/notification-error-background",
+      "via": "Notification/notification-error-background",
       "primitive": "Red/5",
       "hex": "#FFF5F5FF"
     },
     "dark": {
-      "via": "Notifications/notification-error-background",
+      "via": "Notification/notification-error-background",
       "primitive": "Red/15A",
       "hex": "#F7323226"
     }
   },
   "Banner/Info/Primary/background": {
     "light": {
-      "via": "Notifications/notification-info-background",
+      "via": "Notification/notification-info-background",
       "primitive": "Indigo/5",
       "hex": "#F3F3FEFF"
     },
     "dark": {
-      "via": "Notifications/notification-info-background",
+      "via": "Notification/notification-info-background",
       "primitive": "Indigo/25A",
       "hex": "#1817E740"
     }
   },
   "Banner/Info/Primary/border": {
     "light": {
-      "via": "Notifications/notification-info-background",
+      "via": "Notification/notification-info-background",
       "primitive": "Indigo/5",
       "hex": "#F3F3FEFF"
     },
@@ -4114,7 +4124,7 @@
   },
   "Banner/Error/Primary/border": {
     "light": {
-      "via": "Notifications/notification-error-background",
+      "via": "Notification/notification-error-background",
       "primitive": "Red/5",
       "hex": "#FFF5F5FF"
     },
@@ -4197,19 +4207,19 @@
   },
   "Banner/Caution major/Primary/background": {
     "light": {
-      "via": "Notifications/notification-caution-major-background",
+      "via": "Notification/notification-caution-major-background",
       "primitive": "Navy/8",
       "hex": "#EBECEEFF"
     },
     "dark": {
-      "via": "Notifications/notification-caution-major-background",
+      "via": "Notification/notification-caution-major-background",
       "primitive": "Light Grey/15A",
       "hex": "#A6BFCC26"
     }
   },
   "Banner/Caution major/Primary/border": {
     "light": {
-      "via": "Notifications/notification-caution-major-background",
+      "via": "Notification/notification-caution-major-background",
       "primitive": "Navy/8",
       "hex": "#EBECEEFF"
     },
@@ -4292,19 +4302,19 @@
   },
   "Banner/Caution minor/Primary/background": {
     "light": {
-      "via": "Notifications/notification-caution-minor-background",
+      "via": "Notification/notification-caution-minor-background",
       "primitive": "Navy/3",
       "hex": "#F7F8F9FF"
     },
     "dark": {
-      "via": "Notifications/notification-caution-minor-background",
+      "via": "Notification/notification-caution-minor-background",
       "primitive": "Light Grey/8A",
       "hex": "#A6BFCC14"
     }
   },
   "Banner/Caution minor/Primary/border": {
     "light": {
-      "via": "Notifications/notification-caution-minor-background",
+      "via": "Notification/notification-caution-minor-background",
       "primitive": "Navy/3",
       "hex": "#F7F8F9FF"
     },
@@ -4394,7 +4404,7 @@
       "hex": "#FFFFFF08"
     }
   },
-  "Chart/Asset allocation/equity": {
+  "Domain/Asset allocation/equity": {
     "light": {
       "primitive": "Orange/100",
       "hex": "#F26414FF"
@@ -4404,7 +4414,7 @@
       "hex": "#F26414FF"
     }
   },
-  "Chart/Asset allocation/fixed-income": {
+  "Domain/Asset allocation/fixed-income": {
     "light": {
       "primitive": "Green/130",
       "hex": "#00A24BFF"
@@ -4414,17 +4424,17 @@
       "hex": "#00E76BFF"
     }
   },
-  "Chart/Asset allocation/gold": {
+  "Domain/Asset allocation/gold": {
     "light": {
-      "primitive": "Yellow/160",
-      "hex": "#747804FF"
+      "primitive": "Yellow/150",
+      "hex": "#919605FF"
     },
     "dark": {
       "primitive": "Yellow/85",
       "hex": "#F4FA59FF"
     }
   },
-  "Chart/Asset allocation/cash": {
+  "Domain/Asset allocation/cash": {
     "light": {
       "primitive": "Green/155",
       "hex": "#006830FF"
@@ -4434,7 +4444,7 @@
       "hex": "#00AD50FF"
     }
   },
-  "Chart/Asset allocation/government-bond": {
+  "Domain/Asset allocation/government-bond": {
     "light": {
       "primitive": "Blue/135",
       "hex": "#009EDAFF"
@@ -4444,17 +4454,17 @@
       "hex": "#50CFFFFF"
     }
   },
-  "Chart/Asset allocation/unit-trust": {
+  "Domain/Asset allocation/unit-trust": {
     "light": {
-      "primitive": "Yellow/150",
-      "hex": "#919605FF"
+      "primitive": "Yellow/130",
+      "hex": "#CAD206FF"
     },
     "dark": {
       "primitive": "Yellow/100",
       "hex": "#F2F93CFF"
     }
   },
-  "Chart/Asset allocation/derivatives": {
+  "Domain/Asset allocation/derivatives": {
     "light": {
       "primitive": "Red/145",
       "hex": "#9D0606FF"
@@ -4464,7 +4474,7 @@
       "hex": "#F73232FF"
     }
   },
-  "Chart/Asset allocation/warrant": {
+  "Domain/Asset allocation/warrant": {
     "light": {
       "primitive": "Purple/100",
       "hex": "#AA46C3FF"
@@ -4474,7 +4484,7 @@
       "hex": "#AA46C3FF"
     }
   },
-  "Chart/Asset allocation/miscellaneous": {
+  "Domain/Asset allocation/miscellaneous": {
     "light": {
       "primitive": "Navy/50",
       "hex": "#808B95FF"
@@ -4484,7 +4494,7 @@
       "hex": "#999999FF"
     }
   },
-  "Chart/Multi-asset/equity": {
+  "Domain/Multi-asset/equity": {
     "light": {
       "primitive": "Purple/100",
       "hex": "#AA46C3FF"
@@ -4494,7 +4504,7 @@
       "hex": "#AA46C3FF"
     }
   },
-  "Chart/Multi-asset/thai-equity": {
+  "Domain/Multi-asset/thai-equity": {
     "light": {
       "primitive": "Indigo/100",
       "hex": "#1817E7FF"
@@ -4504,17 +4514,17 @@
       "hex": "#5251EDFF"
     }
   },
-  "Chart/Multi-asset/gold": {
+  "Domain/Multi-asset/gold": {
     "light": {
-      "primitive": "Yellow/150",
-      "hex": "#919605FF"
+      "primitive": "Yellow/120",
+      "hex": "#E7F007FF"
     },
     "dark": {
       "primitive": "Yellow/100",
       "hex": "#F2F93CFF"
     }
   },
-  "Chart/Multi-asset/cash": {
+  "Domain/Multi-asset/cash": {
     "light": {
       "primitive": "Green/150",
       "hex": "#007435FF"
@@ -4524,7 +4534,7 @@
       "hex": "#00D060FF"
     }
   },
-  "Chart/Multi-asset/mutual-fund": {
+  "Domain/Multi-asset/mutual-fund": {
     "light": {
       "primitive": "Navy/100",
       "hex": "#01172BFF"
@@ -4534,7 +4544,7 @@
       "hex": "#5A6875FF"
     }
   },
-  "Chart/Multi-asset/tax-saving": {
+  "Domain/Multi-asset/tax-saving": {
     "light": {
       "primitive": "Blue/135",
       "hex": "#009EDAFF"
@@ -4544,7 +4554,7 @@
       "hex": "#50CFFFFF"
     }
   },
-  "Chart/Multi-asset/esavings": {
+  "Domain/Multi-asset/esavings": {
     "light": {
       "primitive": "Green/130",
       "hex": "#00A24BFF"
@@ -4554,7 +4564,7 @@
       "hex": "#00E76BFF"
     }
   },
-  "Chart/Multi-asset/cryptocurrency": {
+  "Domain/Multi-asset/cryptocurrency": {
     "light": {
       "primitive": "Red/135",
       "hex": "#BA0707FF"
@@ -4564,7 +4574,7 @@
       "hex": "#F61515FF"
     }
   },
-  "Chart/Multi-asset/crowdfunding": {
+  "Domain/Multi-asset/crowdfunding": {
     "light": {
       "primitive": "Red/100",
       "hex": "#F73232FF"
@@ -4574,7 +4584,7 @@
       "hex": "#F73232FF"
     }
   },
-  "Chart/Multi-asset/p2p-lending": {
+  "Domain/Multi-asset/p2p-lending": {
     "light": {
       "primitive": "Orange/100",
       "hex": "#F26414FF"
@@ -4584,7 +4594,7 @@
       "hex": "#F26414FF"
     }
   },
-  "Chart/Mutual fund/equity": {
+  "Domain/Mutual fund/equity": {
     "light": {
       "primitive": "Purple/100",
       "hex": "#AA46C3FF"
@@ -4594,7 +4604,7 @@
       "hex": "#AA46C3FF"
     }
   },
-  "Chart/Mutual fund/fixed-income": {
+  "Domain/Mutual fund/fixed-income": {
     "light": {
       "primitive": "Green/130",
       "hex": "#00A24BFF"
@@ -4604,7 +4614,7 @@
       "hex": "#00E76BFF"
     }
   },
-  "Chart/Mutual fund/balanced": {
+  "Domain/Mutual fund/balanced": {
     "light": {
       "primitive": "Navy/100",
       "hex": "#01172BFF"
@@ -4614,7 +4624,7 @@
       "hex": "#5A6875FF"
     }
   },
-  "Chart/Mutual fund/reits": {
+  "Domain/Mutual fund/reits": {
     "light": {
       "primitive": "Blue/135",
       "hex": "#009EDAFF"
@@ -4624,17 +4634,17 @@
       "hex": "#50CFFFFF"
     }
   },
-  "Chart/Mutual fund/commodities": {
+  "Domain/Mutual fund/commodities": {
     "light": {
-      "primitive": "Yellow/150",
-      "hex": "#919605FF"
+      "primitive": "Yellow/120",
+      "hex": "#E7F007FF"
     },
     "dark": {
       "primitive": "Yellow/100",
       "hex": "#F2F93CFF"
     }
   },
-  "Chart/Tax saving/ssf": {
+  "Domain/Tax saving/ssf": {
     "light": {
       "primitive": "Blue/135",
       "hex": "#009EDAFF"
@@ -4644,7 +4654,7 @@
       "hex": "#50CFFFFF"
     }
   },
-  "Chart/Tax saving/rmf": {
+  "Domain/Tax saving/rmf": {
     "light": {
       "primitive": "Purple/115",
       "hex": "#9337AAFF"
@@ -4654,7 +4664,7 @@
       "hex": "#AA46C3FF"
     }
   },
-  "Chart/Tax saving/thaiesg": {
+  "Domain/Tax saving/thaiesg": {
     "light": {
       "primitive": "Green/130",
       "hex": "#00A24BFF"
@@ -4664,7 +4674,7 @@
       "hex": "#00E76BFF"
     }
   },
-  "Chart/Tax saving/thaiesgx": {
+  "Domain/Tax saving/thaiesgx": {
     "light": {
       "primitive": "Green/135",
       "hex": "#009646FF"
@@ -4674,7 +4684,7 @@
       "hex": "#00D060FF"
     }
   },
-  "Chart/Tax saving/ltf": {
+  "Domain/Tax saving/ltf": {
     "light": {
       "primitive": "Navy/100",
       "hex": "#01172BFF"
@@ -4684,7 +4694,7 @@
       "hex": "#5A6875FF"
     }
   },
-  "Chart/Super sector/Cyclical/basic-materials": {
+  "Domain/Super sector/Cyclical/basic-materials": {
     "light": {
       "primitive": "Purple/80",
       "hex": "#BB6BCFFF"
@@ -4694,7 +4704,7 @@
       "hex": "#CC90DBFF"
     }
   },
-  "Chart/Super sector/Cyclical/consumer-cyclical": {
+  "Domain/Super sector/Cyclical/consumer-cyclical": {
     "light": {
       "primitive": "Purple/120",
       "hex": "#8A34A0FF"
@@ -4704,7 +4714,7 @@
       "hex": "#AA46C3FF"
     }
   },
-  "Chart/Super sector/Cyclical/financial-services": {
+  "Domain/Super sector/Cyclical/financial-services": {
     "light": {
       "primitive": "Purple/75",
       "hex": "#BF74D2FF"
@@ -4714,7 +4724,7 @@
       "hex": "#D099DEFF"
     }
   },
-  "Chart/Super sector/Cyclical/real-estate": {
+  "Domain/Super sector/Cyclical/real-estate": {
     "light": {
       "primitive": "Purple/115",
       "hex": "#9337AAFF"
@@ -4724,7 +4734,7 @@
       "hex": "#B359C9FF"
     }
   },
-  "Chart/Super sector/Sensitive/consumer-services": {
+  "Domain/Super sector/Sensitive/consumer-services": {
     "light": {
       "primitive": "Blue/140",
       "hex": "#0092C9FF"
@@ -4734,7 +4744,7 @@
       "hex": "#50CFFFFF"
     }
   },
-  "Chart/Super sector/Sensitive/energy": {
+  "Domain/Super sector/Sensitive/energy": {
     "light": {
       "primitive": "Blue/160",
       "hex": "#006186FF"
@@ -4744,7 +4754,7 @@
       "hex": "#0092C9FF"
     }
   },
-  "Chart/Super sector/Sensitive/industrials": {
+  "Domain/Super sector/Sensitive/industrials": {
     "light": {
       "primitive": "Blue/135",
       "hex": "#009EDAFF"
@@ -4754,7 +4764,7 @@
       "hex": "#7CDBFFFF"
     }
   },
-  "Chart/Super sector/Sensitive/technology": {
+  "Domain/Super sector/Sensitive/technology": {
     "light": {
       "primitive": "Blue/155",
       "hex": "#006D97FF"
@@ -4764,7 +4774,7 @@
       "hex": "#00AAEBFF"
     }
   },
-  "Chart/Super sector/Defensive/consumer-defensive": {
+  "Domain/Super sector/Defensive/consumer-defensive": {
     "light": {
       "primitive": "Green/135",
       "hex": "#009646FF"
@@ -4774,7 +4784,7 @@
       "hex": "#00E76BFF"
     }
   },
-  "Chart/Super sector/Defensive/healthcare": {
+  "Domain/Super sector/Defensive/healthcare": {
     "light": {
       "primitive": "Green/165",
       "hex": "#005125FF"
@@ -4784,7 +4794,7 @@
       "hex": "#00AD50FF"
     }
   },
-  "Chart/Super sector/Defensive/utilities": {
+  "Domain/Super sector/Defensive/utilities": {
     "light": {
       "primitive": "Green/130",
       "hex": "#00A24BFF"
@@ -4794,7 +4804,7 @@
       "hex": "#40ED90FF"
     }
   },
-  "Chart/Super sector/Defensive/medical": {
+  "Domain/Super sector/Defensive/medical": {
     "light": {
       "primitive": "Green/155",
       "hex": "#006830FF"
@@ -4812,6 +4822,246 @@
     "dark": {
       "primitive": "White/25A",
       "hex": "#FFFFFF40"
+    }
+  },
+  "Risk/Suitability/suitability-01": {
+    "light": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    },
+    "dark": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    }
+  },
+  "Risk/Suitability/suitability-02": {
+    "light": {
+      "primitive": "Green/100",
+      "hex": "#00E76BFF"
+    },
+    "dark": {
+      "primitive": "Green/100",
+      "hex": "#00E76BFF"
+    }
+  },
+  "Risk/Suitability/suitability-03": {
+    "light": {
+      "primitive": "Yellow/120",
+      "hex": "#E7F007FF"
+    },
+    "dark": {
+      "primitive": "Yellow/100",
+      "hex": "#F2F93CFF"
+    }
+  },
+  "Risk/Suitability/suitability-04": {
+    "light": {
+      "primitive": "Orange/100",
+      "hex": "#F26414FF"
+    },
+    "dark": {
+      "primitive": "Orange/75",
+      "hex": "#F58B4FFF"
+    }
+  },
+  "Risk/Suitability/suitability-05": {
+    "light": {
+      "primitive": "Red/130",
+      "hex": "#C80808FF"
+    },
+    "dark": {
+      "primitive": "Red/100",
+      "hex": "#F73232FF"
+    }
+  },
+  "Risk/Fund/fund-risk-01": {
+    "light": {
+      "primitive": "Green/155",
+      "hex": "#006830FF"
+    },
+    "dark": {
+      "primitive": "Green/145",
+      "hex": "#007F3BFF"
+    }
+  },
+  "Risk/Fund/fund-risk-02": {
+    "light": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    },
+    "dark": {
+      "primitive": "Green/125",
+      "hex": "#00AD50FF"
+    }
+  },
+  "Risk/Fund/fund-risk-03": {
+    "light": {
+      "primitive": "Green/115",
+      "hex": "#00C45BFF"
+    },
+    "dark": {
+      "primitive": "Green/105",
+      "hex": "#00DB66FF"
+    }
+  },
+  "Risk/Fund/fund-risk-04": {
+    "light": {
+      "primitive": "Green/100",
+      "hex": "#00E76BFF"
+    },
+    "dark": {
+      "primitive": "Green/50",
+      "hex": "#80F3B5FF"
+    }
+  },
+  "Risk/Fund/fund-risk-05": {
+    "light": {
+      "primitive": "Yellow/120",
+      "hex": "#E7F007FF"
+    },
+    "dark": {
+      "primitive": "Yellow/100",
+      "hex": "#F2F93CFF"
+    }
+  },
+  "Risk/Fund/fund-risk-06": {
+    "light": {
+      "primitive": "Orange/90",
+      "hex": "#F3742BFF"
+    },
+    "dark": {
+      "primitive": "Orange/60",
+      "hex": "#F7A272FF"
+    }
+  },
+  "Risk/Fund/fund-risk-07": {
+    "light": {
+      "primitive": "Orange/120",
+      "hex": "#C74F0BFF"
+    },
+    "dark": {
+      "primitive": "Orange/100",
+      "hex": "#F26414FF"
+    }
+  },
+  "Risk/Fund/fund-risk-08": {
+    "light": {
+      "primitive": "Red/130",
+      "hex": "#C80808FF"
+    },
+    "dark": {
+      "primitive": "Red/125",
+      "hex": "#D60808FF"
+    }
+  },
+  "Risk/Credit rating/credit-aaa": {
+    "light": {
+      "primitive": "Green/155",
+      "hex": "#006830FF"
+    },
+    "dark": {
+      "primitive": "Green/145",
+      "hex": "#007F3BFF"
+    }
+  },
+  "Risk/Credit rating/credit-aa-plus": {
+    "light": {
+      "primitive": "Green/145",
+      "hex": "#007F3BFF"
+    },
+    "dark": {
+      "primitive": "Green/135",
+      "hex": "#009646FF"
+    }
+  },
+  "Risk/Credit rating/credit-aa": {
+    "light": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    },
+    "dark": {
+      "primitive": "Green/125",
+      "hex": "#00AD50FF"
+    }
+  },
+  "Risk/Credit rating/credit-aa-minus": {
+    "light": {
+      "primitive": "Green/115",
+      "hex": "#00C45BFF"
+    },
+    "dark": {
+      "primitive": "Green/110",
+      "hex": "#00D060FF"
+    }
+  },
+  "Risk/Credit rating/credit-a-plus": {
+    "light": {
+      "primitive": "Green/100",
+      "hex": "#00E76BFF"
+    },
+    "dark": {
+      "primitive": "Green/90",
+      "hex": "#19E97AFF"
+    }
+  },
+  "Risk/Credit rating/credit-a": {
+    "light": {
+      "primitive": "Green/50",
+      "hex": "#80F3B5FF"
+    },
+    "dark": {
+      "primitive": "Green/50",
+      "hex": "#80F3B5FF"
+    }
+  },
+  "Risk/Credit rating/credit-a-minus": {
+    "light": {
+      "primitive": "Yellow/120",
+      "hex": "#E7F007FF"
+    },
+    "dark": {
+      "primitive": "Yellow/100",
+      "hex": "#F2F93CFF"
+    }
+  },
+  "Risk/Credit rating/credit-bbb-plus": {
+    "light": {
+      "primitive": "Orange/65",
+      "hex": "#F79A66FF"
+    },
+    "dark": {
+      "primitive": "Orange/45",
+      "hex": "#F9B995FF"
+    }
+  },
+  "Risk/Credit rating/credit-bbb": {
+    "light": {
+      "primitive": "Orange/100",
+      "hex": "#F26414FF"
+    },
+    "dark": {
+      "primitive": "Orange/75",
+      "hex": "#F58B4FFF"
+    }
+  },
+  "Risk/Credit rating/credit-bbb-minus": {
+    "light": {
+      "primitive": "Orange/125",
+      "hex": "#BA4A0AFF"
+    },
+    "dark": {
+      "primitive": "Orange/105",
+      "hex": "#EC5D0DFF"
+    }
+  },
+  "Risk/Credit rating/credit-other": {
+    "light": {
+      "primitive": "Navy/25",
+      "hex": "#C0C5CAFF"
+    },
+    "dark": {
+      "primitive": "Grey/50",
+      "hex": "#808080FF"
     }
   }
 }

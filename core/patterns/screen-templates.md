@@ -9,12 +9,13 @@ Every template has the same tree. An Area that a breakpoint doesn't use is hidde
 ```
 <Device or breakpoint>            frame, the screen size
 └─ Screen                         HORIZONTAL
-   ├─ Sidebar View                spacer: the width Navigation's Sidebar draws over
+   ├─ Sidebar View                spacer: the width the Sidebar draws over
    ├─ Content View                the main column
    │  └─ Content  ▸ Toolbar · Content Area · Bottom Navigation (a 96-high spacer)
    ├─ Inspector View              the detail column
    │  └─ Inspector ▸ Toolbar · Content Area
-   └─ Navigation                  absolute, over Screen: Bottom, Sidebar, Top or Rail by mode
+   ├─ Compact navigation          absolute, over Screen, shown by `Tab Bar/Show` (SM): the Tab Bar, Layout=Bottom
+   └─ Regular navigation          absolute, over Screen, shown by `Sidebar/Show` (MD and wider): the Sidebar
 ```
 
 | Area | Holds | Filled by |
@@ -26,6 +27,8 @@ Every template has the same tree. An Area that a breakpoint doesn't use is hidde
 | Content ▸ Bottom Navigation | room for the tab bar at Compact width (a spacer, Fill × 96, no fill) |  |
 | Inspector ▸ Toolbar | title and actions of the detail column | Toolbar - Top |
 | Inspector ▸ Content Area | **a second page component**: the detail of what Content lists |  |
+| Compact navigation | the tab bar at Compact width |  |
+| Regular navigation | the Sidebar at Regular width |  |
 
 ## Width class
 
@@ -50,4 +53,4 @@ Five layouts, one web section each. A layout says which Areas the screen uses an
 | Max 1920 · 2560 · 3840 | Sidebar 320 · Content | Sidebar 320 · Content · Inspector 560 | Sidebar 360 · Content 560 · Inspector | Sidebar 320 · Content 3480 | Content, max 1440 |
 
 - **Simple**: one page. **Content**: a list in Content, its detail in Inspector from LG. **Detailed**: the detail is the main page (Inspector), its list joins from LG. **Multi-column**: Content scrolls sideways (a board or wide table). **Immersive**: no navigation from MD (a flow, a full-screen chart).
-- **Readable width**: on Simple, Content and Detailed the `Content` and `Inspector` columns stop at 980 (`Layout/Readable max-width`) and their View centres them, so a wider screen shows an empty band each side. Immersive and Multi-column's board have none.
+- **Readable width**: the `Content` and `Inspector` columns stop at `Layout/Readable max-width`: Simple 700, Content 960 and Detailed 980. Their View centres them, so a wider screen shows an empty band each side. Immersive and Multi-column's board have none.

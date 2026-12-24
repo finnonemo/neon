@@ -1,5 +1,5 @@
 // pagination → Core's Pagination (core/pagination.mjs), beside CDS Pagination: the bar,
-// each page a 36px box (the current page on the inverse fill), the ellipsis, and icon-only
+// each page a 36px box (the current page on the secondary button's fill), the ellipsis, and icon-only
 // previous and next buttons, previous disabled on the first page. Previous and Next are
 // Buttons, and a page's type has no Neon type role (Core's Callout): both stay on the CDS
 // baseline, as do the distances.

@@ -46,15 +46,17 @@ Two cases need a doc's token tables as well as its Usage: the item lacks the val
 
 ## Color a chart
 
-A chart being built or rebuilt, with any library or none, takes the colors of Core's [line chart](../../../core/components/line-chart.md), [bar chart](../../../core/components/bar-chart.md) and [donut](../../../core/components/donut.md). Neon has no chart item and no chart role. Each token reaches the app by steps 2 to 4 above.
+A chart being built or rebuilt, with any library or none, takes the colors of Core's [line chart](../../../core/components/line-chart.md), [bar chart](../../../core/components/bar-chart.md), [donut](../../../core/components/donut.md), [area chart](../../../core/components/area-chart.md) and [range area chart](../../../core/components/range-area-chart.md). Neon has no chart item and no chart role. Each token reaches the app by steps 2 to 4 above.
 
 | Part | Core token | In the app |
 | --- | --- | --- |
 | One series over time: line and dot, by the period's change | `Chart/chart-positive`, `Chart/chart-negative`, `Chart/chart-neutral` | palette steps |
 | The area under that line | `Chart/chart-positive-area`, `Chart/chart-negative-area`; for neutral the line chart's `## Axes` names a twin its token table does not list | palette steps; for neutral, ask (step 4) |
 | Gain and loss bars | `Chart/chart-positive`, `Chart/chart-negative` | palette steps |
-| Categories in a Core domain set | `Chart/<set>/<member>` | [Core's Theme](../../../core/theme.json) |
-| Other categories | `Categorical/Full/01` to `08`, in order | no file gives a value: ask (step 4) |
+| Categories in a Core domain set | `Domain/<set>/<member>` | [Core's Theme](../../../core/theme.json) |
+| Other categories | `Categorical/Full/01` to `08`, in order, each an alias of a `Chart/chart-line` token (`-01` to `-08`) | no file gives a value: ask (step 4) |
+| A forecast's bands: better, usual and worse than usual | `Chart/chart-band-upside`, `Chart/chart-band-normal`, `Chart/chart-band-downside` | palette steps |
+| A forecast's median line; its worst case is `Chart/chart-neutral` | `Chart/chart-median` | palette steps |
 | A donut's remaining parts, as Other | `Chart/chart-other` | palette steps |
 | Gridlines and the scrubber's rule | `Chart/chart-gridline` | palette steps |
 | The base or zero line | `Chart/chart-axis` | palette steps |

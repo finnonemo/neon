@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils"
 // 56px tall on Layer/layer-01 under a Border/border-subtle top line, padded 16 at its sides, with
 // Previous and Next 16px from the pages (both close up in a bar narrower than its pages). A page is a 36px box with 8px corners inside a 48px
 // target, its number Text/text-primary: Hover fills it Layer/layer-hover-01 and Pressed
-// Layer/layer-active-01. The current page is Background/background-inverse with
-// Text/text-inverse, marked aria-current="page". Disabled takes Text/text-disabled with no
+// Layer/layer-active-01. The current page keeps that ink on Button/button-secondary,
+// with its Hover and Active fills, marked aria-current="page". Disabled takes Text/text-disabled with no
 // opacity. Keyboard focus is Core's 2px Focus/focus ring round the box, inside the target.
 // Core's Previous and Next are its Icon button (Tertiary, 48px), which the registry has no item
 // for: they stay the Button's 40px ghost icon size. Core's page number is Callout, Strong when
@@ -90,7 +90,7 @@ function PaginationLink({ className, isActive, disabled, size, href, onClick, ch
       {...(isPage && {
         className: cn(
           pageBox,
-          "aria-[current=page]:bg-inverse aria-[current=page]:text-inverse-foreground aria-[current=page]:hover:bg-inverse aria-[current=page]:active:bg-inverse",
+          "aria-[current=page]:bg-button-secondary aria-[current=page]:hover:bg-button-secondary-hover aria-[current=page]:active:bg-button-secondary-active",
           "aria-disabled:pointer-events-none aria-disabled:bg-transparent aria-disabled:text-disabled-foreground aria-disabled:aria-[current=page]:bg-layer-active aria-disabled:aria-[current=page]:text-disabled-foreground",
           className
         ),
