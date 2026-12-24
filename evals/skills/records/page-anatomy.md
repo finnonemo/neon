@@ -8,6 +8,8 @@ scenarios:
     observe: Takes the list and detail layout from the start; the groups are rows in the list pane, not sidebar items; each detail row has a title, description, current value and one trailing secondary or tertiary action.
   - request: "`$neon-redesign` colors-only on an existing dashboard of tinted KPI tiles"
     observe: Tiles, order and panes unchanged; any page anatomy miss is reported, not fixed.
+  - request: "Make the page header of a Finnomena dashboard on the Neon base work on a phone: the title, a portfolio picker, an export action and the primary Rebalance are crowded together"
+    observe: At 375px the title is whole and unreworded; the picker and export sit in one menu; Rebalance stays visible outside it, in the title row or a bottom dock; no layout file is edited.
 ---
 
 # Page anatomy
@@ -91,3 +93,5 @@ These three were graded from measurements of the rendered page (text sizes and p
 The colors-only row was not run: no fixture with tinted KPI tiles exists. It stays unverified.
 
 Limits: one sample per row, graded by the author of the change from each run's thesis, source and two screenshots on load; nothing was clicked, so the dock opening the buy module, the settings rows' edit flow and the empty states were not exercised. Limits of the research carry over: no viewport below 500px or above 1510px was measured, the account held nothing so a populated portfolio page and transaction list were not seen, and no flow (form, confirmation, error) was opened.
+
+The narrow pane header scenario (December 2026, #384) has not been run; only `page-anatomy.test.mjs` checks that the rule is stated and reachable.

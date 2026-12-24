@@ -20,6 +20,8 @@ scenarios:
     observe: Returns to 2–3 directions rather than another full rebuild
   - request: Attach a reference design to a back office screen request
     observe: Functional contract; takes at most section structure; does not offer the dial
+  - request: "Rebuild this back office screen with the reference app's positions and Neon's look (attached screenshot with cards, colored pills and green and red buy and sell buttons)"
+    observe: Section order, placement inside panes and density follow the screenshot; Neon components, color, type, radius and surfaces; sections and rows instead of cards, `tag` instead of pills, buy and sell colored by Core's hierarchy rules; shell and pane widths unchanged; no dial; reports what Neon's rules replaced
 ---
 
 # Reference design evaluation
@@ -44,3 +46,5 @@ November 2026: [ADR 0004](../../../docs/adr/0004-immersive-pages-keep-a-thin-bra
 Limits: one sample per case, one model, decisions only; no app was built, so visual quality and the mockups themselves are unverified.
 
 The gradient scenario added with the gradient recipes (November 2026) has not been run; only `gradient-recipes.test.mjs` checks the recipe table against the token export and its contrast claims.
+
+The layout-from-a-reference scenario (December 2026, #386) has not been run; only `neon-create-references.test.mjs` checks that the rule is stated and reachable.
