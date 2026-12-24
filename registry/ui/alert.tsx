@@ -8,10 +8,10 @@ import { cn } from "@/lib/utils"
 // Text/text-primary and its icon in Icon/icon-primary whatever the Status. The icon is Core's
 // Large glyph, drawn 20px in a 24px box as the Button's is, 16px before the text; the label1 Title sits on the label2 Description
 // with no gap. Each variant is a Status:
-//   informational  Info     Notifications/notification-info-background
-//   success        Success  Notifications/notification-success-background
-//   warning        Warning  Notifications/notification-warning-background
-//   error          Error    Notifications/notification-error-background
+//   informational  Info     Notification/notification-info-background
+//   success        Success  Notification/notification-success-background
+//   warning        Warning  Notification/notification-warning-background
+//   error          Error    Notification/notification-error-background
 // promotional has no Status in Core: it keeps its brand wash (PROVISIONAL: no Core token) and is not chosen for new work.
 // Core's border is the fill's own color in light and clear in dark, so none is drawn. Core's
 // Secondary hierarchy, Caution statuses, Badge artwork and its Button and Toggle actions have no

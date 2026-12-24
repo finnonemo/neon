@@ -323,13 +323,13 @@
         "prefix": "color"
       }
     },
-    "Notifications": {
+    "Notification": {
       "notification-success-background": {
         "value": "{Green.10}",
         "type": "color",
         "prefix": "color"
       },
-      "support-success border": {
+      "support-success-border": {
         "value": "{Green.10}",
         "type": "color",
         "prefix": "color"
@@ -339,7 +339,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-warning border": {
+      "support-warning-border": {
         "value": "{Orange.5}",
         "type": "color",
         "prefix": "color"
@@ -349,7 +349,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-error border": {
+      "support-error-border": {
         "value": "{Red.5}",
         "type": "color",
         "prefix": "color"
@@ -359,7 +359,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-info border": {
+      "support-info-border": {
         "value": "{Indigo.5}",
         "type": "color",
         "prefix": "color"
@@ -369,7 +369,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-caution-major border": {
+      "support-caution-major-border": {
         "value": "{Navy.8}",
         "type": "color",
         "prefix": "color"
@@ -379,8 +379,13 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-caution-minor border": {
+      "support-caution-minor-border": {
         "value": "{Navy.3}",
+        "type": "color",
+        "prefix": "color"
+      },
+      "notification-undefined-background": {
+        "value": "{Violet.5}",
         "type": "color",
         "prefix": "color"
       }
@@ -406,7 +411,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "link-visted": {
+      "link-visited": {
         "value": "{Violet.100}",
         "type": "color",
         "prefix": "color"
@@ -1790,7 +1795,7 @@
         "prefix": "color"
       }
     },
-    "Accents": {
+    "Accent": {
       "Yellow": {
         "25": {
           "value": "{Yellow.25}",
@@ -2251,7 +2256,7 @@
         }
       }
     },
-    "Chart": {
+    "Domain": {
       "Asset allocation": {
         "equity": {
           "value": "{Orange.100}",
@@ -2264,7 +2269,7 @@
           "prefix": "color"
         },
         "gold": {
-          "value": "{Yellow.160}",
+          "value": "{Yellow.150}",
           "type": "color",
           "prefix": "color"
         },
@@ -2279,7 +2284,7 @@
           "prefix": "color"
         },
         "unit-trust": {
-          "value": "{Yellow.150}",
+          "value": "{Yellow.130}",
           "type": "color",
           "prefix": "color"
         },
@@ -2311,7 +2316,7 @@
           "prefix": "color"
         },
         "gold": {
-          "value": "{Yellow.150}",
+          "value": "{Yellow.120}",
           "type": "color",
           "prefix": "color"
         },
@@ -2373,7 +2378,7 @@
           "prefix": "color"
         },
         "commodities": {
-          "value": "{Yellow.150}",
+          "value": "{Yellow.120}",
           "type": "color",
           "prefix": "color"
         }
@@ -2471,6 +2476,134 @@
             "type": "color",
             "prefix": "color"
           }
+        }
+      }
+    },
+    "Risk": {
+      "Suitability": {
+        "suitability-01": {
+          "value": "{Green.130}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-02": {
+          "value": "{Green.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-03": {
+          "value": "{Yellow.120}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-04": {
+          "value": "{Orange.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-05": {
+          "value": "{Red.130}",
+          "type": "color",
+          "prefix": "color"
+        }
+      },
+      "Fund": {
+        "fund-risk-01": {
+          "value": "{Green.155}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-02": {
+          "value": "{Green.130}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-03": {
+          "value": "{Green.115}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-04": {
+          "value": "{Green.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-05": {
+          "value": "{Yellow.120}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-06": {
+          "value": "{Orange.90}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-07": {
+          "value": "{Orange.120}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-08": {
+          "value": "{Red.130}",
+          "type": "color",
+          "prefix": "color"
+        }
+      },
+      "Credit rating": {
+        "credit-aaa": {
+          "value": "{Green.155}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-aa-plus": {
+          "value": "{Green.145}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-aa": {
+          "value": "{Green.130}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-aa-minus": {
+          "value": "{Green.115}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-a-plus": {
+          "value": "{Green.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-a": {
+          "value": "{Green.50}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-a-minus": {
+          "value": "{Yellow.120}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-bbb-plus": {
+          "value": "{Orange.65}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-bbb": {
+          "value": "{Orange.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-bbb-minus": {
+          "value": "{Orange.125}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-other": {
+          "value": "{Navy.25}",
+          "type": "color",
+          "prefix": "color"
         }
       }
     }
@@ -2799,13 +2932,13 @@
         "prefix": "color"
       }
     },
-    "Notifications": {
+    "Notification": {
       "notification-success-background": {
         "value": "{Green.15A}",
         "type": "color",
         "prefix": "color"
       },
-      "support-success border": {
+      "support-success-border": {
         "value": "{Green.15A}",
         "type": "color",
         "prefix": "color"
@@ -2815,7 +2948,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-warning border": {
+      "support-warning-border": {
         "value": "{Orange.15A}",
         "type": "color",
         "prefix": "color"
@@ -2825,7 +2958,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-error border": {
+      "support-error-border": {
         "value": "{Red.15A}",
         "type": "color",
         "prefix": "color"
@@ -2835,7 +2968,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-info border": {
+      "support-info-border": {
         "value": "{Indigo.25A}",
         "type": "color",
         "prefix": "color"
@@ -2845,7 +2978,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-caution-major border": {
+      "support-caution-major-border": {
         "value": "{Light Grey.15A}",
         "type": "color",
         "prefix": "color"
@@ -2855,8 +2988,13 @@
         "type": "color",
         "prefix": "color"
       },
-      "support-caution-minor border": {
+      "support-caution-minor-border": {
         "value": "{Light Grey.8A}",
+        "type": "color",
+        "prefix": "color"
+      },
+      "notification-undefined-background": {
+        "value": "{Purple.15A}",
         "type": "color",
         "prefix": "color"
       }
@@ -2882,7 +3020,7 @@
         "type": "color",
         "prefix": "color"
       },
-      "link-visted": {
+      "link-visited": {
         "value": "{Purple.75}",
         "type": "color",
         "prefix": "color"
@@ -4266,7 +4404,7 @@
         "prefix": "color"
       }
     },
-    "Accents": {
+    "Accent": {
       "Yellow": {
         "25": {
           "value": "{Yellow.25}",
@@ -4727,7 +4865,7 @@
         }
       }
     },
-    "Chart": {
+    "Domain": {
       "Asset allocation": {
         "equity": {
           "value": "{Orange.100}",
@@ -4947,6 +5085,134 @@
             "type": "color",
             "prefix": "color"
           }
+        }
+      }
+    },
+    "Risk": {
+      "Suitability": {
+        "suitability-01": {
+          "value": "{Green.130}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-02": {
+          "value": "{Green.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-03": {
+          "value": "{Yellow.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-04": {
+          "value": "{Orange.75}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "suitability-05": {
+          "value": "{Red.100}",
+          "type": "color",
+          "prefix": "color"
+        }
+      },
+      "Fund": {
+        "fund-risk-01": {
+          "value": "{Green.145}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-02": {
+          "value": "{Green.125}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-03": {
+          "value": "{Green.105}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-04": {
+          "value": "{Green.50}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-05": {
+          "value": "{Yellow.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-06": {
+          "value": "{Orange.60}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-07": {
+          "value": "{Orange.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "fund-risk-08": {
+          "value": "{Red.125}",
+          "type": "color",
+          "prefix": "color"
+        }
+      },
+      "Credit rating": {
+        "credit-aaa": {
+          "value": "{Green.145}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-aa-plus": {
+          "value": "{Green.135}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-aa": {
+          "value": "{Green.125}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-aa-minus": {
+          "value": "{Green.110}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-a-plus": {
+          "value": "{Green.90}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-a": {
+          "value": "{Green.50}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-a-minus": {
+          "value": "{Yellow.100}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-bbb-plus": {
+          "value": "{Orange.45}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-bbb": {
+          "value": "{Orange.75}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-bbb-minus": {
+          "value": "{Orange.105}",
+          "type": "color",
+          "prefix": "color"
+        },
+        "credit-other": {
+          "value": "{Grey.50}",
+          "type": "color",
+          "prefix": "color"
         }
       }
     }

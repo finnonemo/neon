@@ -89,13 +89,12 @@ File upload (variant root)       Fill × Hug, no fill, no padding, no min size (
 └─ Container                     VERTICAL, Fill × Hug, gap 8 (File upload/Container/<State>/Gap vertical)
    │  ├─ Title                   TEXT, Fill × Hug, wraps; BOOLEAN "Title" (on); Text field's Title
    │  └─ Description             TEXT, Fill × Hug, wraps; BOOLEAN "Description" (off)
-   │  ├─ Helper Text             TEXT the constraints, centred, wraps; hidden on `List=Single`'s Uploading
    │  ├─ Artwork                 56 × 56, centred, radius 8 (File upload/Artwork/Uploaded/Radius), fill Layer/layer-02; hidden on Skeleton
    │  │  └─ Upload icon          Icons XLarge `file-arrow-up`, Icon/icon-secondary (Text/text-disabled on Disabled)
    │  ├─ Texts                   VERTICAL, Fill × Hug, gap 4 (File upload/Content/Standard/Gap vertical), left-aligned; hidden on Skeleton
    │  │  ├─ Title                TEXT, Headings/Headline, Text/text-primary, one line ENDING; `Title text`; hidden on Drag over
    │  │  ├─ Prompt               TEXT "Drop the file to upload", Headings/Headline, Text/text-primary, one line ENDING; Drag over only
-   │  │  └─ Description          TEXT, Body/Subheadline, Text/text-helper, one line ENDING; `Helper text`
+   │  │  └─ Description          TEXT, Body/Subheadline, Text/text-helper, one line ENDING; `Helper text`; BOOLEAN "Show helper text" (on, Enabled, Drag over and Disabled)
    │  └─ Button                  Icon button, exposed, Hierarchy=Primary, Type=Inverse (Secondary, Default on Disabled), Size=Small, `plus`, {{iOS=*}}, State Enabled | Disabled; hidden on Skeleton (the owner's change, 2026-11-17)
    │  └─ _File media item        instance, Fill × Fill, exposed; State Uploaded; {{iOS=*}}; its Container radius Preview/<State>/Radius
    │  ├─ Error glyph             TEXT ligature `circle-exclamation`, `fa-sharp fa-solid/Medium`, Support/support-error
@@ -117,7 +116,7 @@ Uber Base's File list item (owner, 2026-11-05: "เช็คกับเว็�
 ```
 _File item (variant root)        Fill × Hug, VERTICAL, no fill, no padding
 └─ Container                     HORIZONTAL, Fill × Hug, centred; padding, gap and radius by Type; fill Layer/layer-01 (Skeleton: Skeleton/skeleton-background); stroke Focus/focus, weight Focus ring/<State> (Focus 2, `Sizing/focus-ring = 2`)
-   ├─ Artwork                    56 × 56, VERTICAL, centred, radius 8, clips; Standard; Compact only for Artwork=Icon (Uploaded, Uploading, Success, Focus, Disabled): 24 × 28, no fill; fill Layer/layer-02 (Error: Notifications/notification-error-background, stroke 2 Support/support-error; Skeleton: Skeleton/skeleton-element); Disabled 40%
+   ├─ Artwork                    56 × 56, VERTICAL, centred, radius 8, clips; Standard; Compact only for Artwork=Icon (Uploaded, Uploading, Success, Focus, Disabled): 24 × 28, no fill; fill Layer/layer-02 (Error: Notification/notification-error-background, stroke 2 Support/support-error; Skeleton: Skeleton/skeleton-element); Disabled 40%
    │  ├─ File icon               Icons instance XLarge, Icon/icon-secondary, fixed 24; exposed; Artwork=Icon on Uploaded, Uploading (`file`), Success, Focus, Disabled
    │  └─ Image                   RECTANGLE, absolute, fills the tile, image fill (FILL); Artwork=Image on Uploaded, Success, Focus, Disabled
    ├─ Texts                      VERTICAL, Fill × Hug, gap Content/<Type> (Standard 4, Compact 0)
@@ -159,7 +158,7 @@ _File media item (variant root)  80 × 80, VERTICAL, no fill
 
 - Base's States map as on `_File item`: Enabled → Uploaded, Loading → Uploading, Preloading → Skeleton; Focus, Error and Disabled keep their names. Hover, Pressed (4% / 8% overlays, Web only) and Active (3 `borderSelected`) are left to code.
 - Base's trash button is opaque `backgroundTertiary`. Core's Icon button Secondary is `button-secondary` (10% navy) and vanishes on a photo, and no Hierarchy has an opaque light fill, so the `Backplate` disc sits under it while an image shows.
-- Uploading: Base puts its button in a progress circle. The Icon button's own Loading spinner stands in until Progress circle (pawisssh/design-system#302) is built; Base's `borderTransparent` outline is `Border/border-subtle`.
+- Uploading: Base puts its button in a progress circle. The Icon button's own Loading spinner stands in until Progress circle (finnonemo/fds#302) is built; Base's `borderTransparent` outline is `Border/border-subtle`.
 - The image is the designer's: set Image's fill on an instance. In code the image's alt is the file name; Remove reads "ลบ <file name>", as on `_File item`.
 
 ## Axes
@@ -174,7 +173,7 @@ _File media item (variant root)  80 × 80, VERTICAL, no fill
 
 Grid (Grid order): rows `State`; columns `Size` (Medium, Small) × `List` (Item, Media, Single) × `iOS` (False, True) (owner, 2026-11-05: "มันควรเป็น ios=false แล้วตามด้วย column ios=true"); 7 × 12, gaps 20, 30 holes (Small × Item and Media, and Drag over × Medium × Single); `MANUAL`; a Fill grid: the set Fixed 4376, columns FLEX, roots Fill × Hug. `_File item`: rows `State`, columns `Type` × `iOS` (7 × 4). `_File media item`: rows `State`, columns `iOS` (6 × 2). Ids for `grid-args.mjs`: set `File upload`, set `_File item`, set `_File media item`.
 
-Properties: `Title` (BOOLEAN, on), `Description` (BOOLEAN, off), `Zone` (BOOLEAN, on; the Small zone too), `Show File list` (BOOLEAN, on), `Title text` = "Name-change certificate", `Description text` = "(Bank account name matching the new full name)", `Helper text` = "Files up to 5 MB" and "(.jpg / .jpeg, .png, .pdf)" on a second line (on Small, the Description's one line shows the first), `Error text` = "Please upload a document"; the nested Button exposed for its label. `Title text` also drives the Small zone's Title, `Helper text` its Description.
+Properties: `Title` (BOOLEAN, on), `Description` (BOOLEAN, off), `Zone` (BOOLEAN, on; the Small zone too), `Show File list` (BOOLEAN, on), `Show helper text` (BOOLEAN, on; the Small zone's Description, and Medium's Helper Text in its idle States), `Title text` = "Name-change certificate", `Description text` = "(Bank account name matching the new full name)", `Helper text` = "Files up to 5 MB" and "(.jpg / .jpeg, .png, .pdf)" on a second line (on Small, the Description's one line shows the first), `Error text` = "Please upload a document"; the nested Button exposed for its label. `Title text` also drives the Small zone's Title, `Helper text` its Description.
 
 The screen breaks its constraints line with a U+2028 line separator. The generator writes a plain `\n`: U+2028 in a `use_figma` result breaks the MCP stream.
 
@@ -214,7 +213,7 @@ No properties: the image is the Image layer's fill. **12 variants**, State rows 
 | `File upload/Item` | item `Type` | Padding top, Padding right, Padding bottom, Padding left, Gap horizontal, Radius | Standard 12 all round (→ `spacing-04`), gap 12; Compact 0 · 8 · 0 · 16 (→ `spacing-03`, `spacing-05`), gap 8 (→ `spacing-03`); radius 12 |
 | `File upload/Content` | item `Type` | Gap vertical | Standard 4 (→ `spacing-02`), Compact 0 |
 | `File upload/Message` | item `Type` | Gap horizontal | 4 (→ `spacing-02`) |
-| `File upload/Focus ring` | item `State` | Stroke weight | 0 (Focus 2, `Sizing/focus-ring = 2`; 3 until pawisssh/design-system#810) |
+| `File upload/Focus ring` | item `State` | Stroke weight | 0 (Focus 2, `Sizing/focus-ring = 2`; 3 until finnonemo/fds#810) |
 | `File upload/Artwork` | item `State` | Radius, Stroke weight | 8 (→ `radius-sm`), 0 (Error 2) |
 | `File upload/Media` | media item `State` | Radius, Stroke weight | 8 (→ `radius-sm`), 0 (Uploading, Focus, Error 3) |
 | `File upload/Label` | role: `Title` · `Description` · `Prompt` · `Helper` · `Error` · `Small title` · `File name` · `File size` · `Uploading` · `Success` | Type token, Type emphasis, Align horizontal, Align vertical, Decoration | see Text styles |
@@ -240,7 +239,7 @@ Templates: `Components/File upload/<Group>/{{State=*}}/<Property>`, `Components/
 | `Icon/icon-negative` | item and media Error glyph, on `layer-01` | 8.53 (`Red/145` since 2026-11-09) | 8.39 (`Red/50` since 2026-11-09; 5.87 on `Red/75`, 4.02 before) | `non-text` |
 | `Focus/focus` | item and media Focus outline (Base's `borderAccent`), on `layer-01` | 4.35 | 4.00 | `non-text` |
 | `Support/support-error` | Artwork Error outline, on `notification-error-background` | 5.04 | 3.06–4.36 | `non-text` |
-| `Notifications/notification-error-background` | Artwork Error fill (Base's `backgroundLightNegative`) | — | — | decorative: the outline, glyph and text carry Error |
+| `Notification/notification-error-background` | Artwork Error fill (Base's `backgroundLightNegative`) | — | — | decorative: the outline, glyph and text carry Error |
 | `Icon/icon-secondary` | File icon | 6.73–7.00 | 7.22–8.63 | `non-text` |
 | `Text/text-primary` | Small zone Title and Prompt, on `Field/field` and `Field/field-hover` | 11.30–12.82 | 9.44–16.48 | `text`; measured 2026-11-17 |
 | `Text/text-helper` | Small zone Description, on `Field/field` and `Field/field-hover` | 6.06–6.42 | 5.13–7.69 | `text` |
@@ -314,7 +313,7 @@ Add the row to Motion and haptics' per-component table when the set is built. Th
 - [ ] 2. Error stroke and glyphs pass 3:1 (`support-error` Dark 4.02 on `layer-01` is the lowest). The zone's fill is decorative; it has no stroke.
 - [ ] 3. The zone is identified by its texts and Button, not by its fill. Drag over is told by the fill only (1.29–1.60 against the page): the drag itself is the cue, and the drop handler announces the target (H2).
 - [ ] 4. An error is a glyph, a stroke and a message, never the red alone. Uploading is a progress bar plus "Uploading…". Drag over changes only the fill.
-- [x] 5. `_File item` State=Focus draws its own 2 `Focus/focus` outline (3 until pawisssh/design-system#810, now `Sizing/focus-ring`) on the item (4.35 Light, 4.00 Dark on the page, past 3:1). The zone's Focus ring is the nested Button's; Remove and Retry keep their Icon button's.
+- [x] 5. `_File item` State=Focus draws its own 2 `Focus/focus` outline (3 until finnonemo/fds#810, now `Sizing/focus-ring`) on the item (4.35 Light, 4.00 Dark on the page, past 3:1). The zone's Focus ring is the nested Button's; Remove and Retry keep their Icon button's.
 - [ ] 6. the file name stays one line and truncates; the row grows. On `Size=Small` the zone's Title and Description stay one line and truncate.
 - [ ] 7. Smallest text 15.
 - [ ] 8. Motion table above.

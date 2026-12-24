@@ -8,7 +8,7 @@ import { coreValue, readCoreItem } from '../../scripts/lib/core-cell.mjs';
 import { coreBaseline, withCoreBaseline } from '../templates/core-baseline.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
-const button = (Hierarchy, Type, Size, State) => ({ item: 'button', cell: { Hierarchy, Type, Size, State } });
+const button = (Hierarchy, Type, Size, State) => ({ item: 'button', cell: { Hierarchy, Type, Size, State, Subtitle: 'False' } });
 
 // A small Counterpart: one set whose Container has a fill that a more specific rule overrides.
 const VALUES = {

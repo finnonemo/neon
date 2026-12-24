@@ -59,9 +59,19 @@
       "default": "Title"
     },
     {
+      "name": "Tag",
+      "type": "BOOLEAN",
+      "default": false
+    },
+    {
       "name": "Description text",
       "type": "TEXT",
       "default": "Description"
+    },
+    {
+      "name": "Link",
+      "type": "BOOLEAN",
+      "default": false
     }
   ],
   "variables": {
@@ -128,19 +138,21 @@
     "Banner/In-line/Label/Description/Align horizontal": "Left",
     "Banner/In-line/Label/Description/Align vertical": "Center",
     "Banner/In-line/Label/Description/Decoration": "-",
+    "Banner/In-line/Label/Title/Gap horizontal": 8,
+    "Banner/In-line/Label/Description/Gap horizontal": 8,
     "Banner/Success/Primary/background": {
       "light": {
-        "ref": "Notifications/notification-success-background",
+        "ref": "Notification/notification-success-background",
         "hex": "#E6FDF0FF"
       },
       "dark": {
-        "ref": "Notifications/notification-success-background",
+        "ref": "Notification/notification-success-background",
         "hex": "#00E76B26"
       }
     },
     "Banner/Success/Primary/border": {
       "light": {
-        "ref": "Notifications/notification-success-background",
+        "ref": "Notification/notification-success-background",
         "hex": "#E6FDF0FF"
       },
       "dark": {
@@ -210,17 +222,17 @@
     },
     "Banner/Warning/Primary/background": {
       "light": {
-        "ref": "Notifications/notification-warning-background",
+        "ref": "Notification/notification-warning-background",
         "hex": "#FEF7F3FF"
       },
       "dark": {
-        "ref": "Notifications/notification-warning-background",
+        "ref": "Notification/notification-warning-background",
         "hex": "#F2641426"
       }
     },
     "Banner/Warning/Primary/border": {
       "light": {
-        "ref": "Notifications/notification-warning-background",
+        "ref": "Notification/notification-warning-background",
         "hex": "#FEF7F3FF"
       },
       "dark": {
@@ -290,17 +302,17 @@
     },
     "Banner/Error/Primary/background": {
       "light": {
-        "ref": "Notifications/notification-error-background",
+        "ref": "Notification/notification-error-background",
         "hex": "#FFF5F5FF"
       },
       "dark": {
-        "ref": "Notifications/notification-error-background",
+        "ref": "Notification/notification-error-background",
         "hex": "#F7323226"
       }
     },
     "Banner/Error/Primary/border": {
       "light": {
-        "ref": "Notifications/notification-error-background",
+        "ref": "Notification/notification-error-background",
         "hex": "#FFF5F5FF"
       },
       "dark": {
@@ -370,17 +382,17 @@
     },
     "Banner/Info/Primary/background": {
       "light": {
-        "ref": "Notifications/notification-info-background",
+        "ref": "Notification/notification-info-background",
         "hex": "#F3F3FEFF"
       },
       "dark": {
-        "ref": "Notifications/notification-info-background",
+        "ref": "Notification/notification-info-background",
         "hex": "#1817E740"
       }
     },
     "Banner/Info/Primary/border": {
       "light": {
-        "ref": "Notifications/notification-info-background",
+        "ref": "Notification/notification-info-background",
         "hex": "#F3F3FEFF"
       },
       "dark": {
@@ -450,17 +462,17 @@
     },
     "Banner/Caution major/Primary/background": {
       "light": {
-        "ref": "Notifications/notification-caution-major-background",
+        "ref": "Notification/notification-caution-major-background",
         "hex": "#EBECEEFF"
       },
       "dark": {
-        "ref": "Notifications/notification-caution-major-background",
+        "ref": "Notification/notification-caution-major-background",
         "hex": "#A6BFCC26"
       }
     },
     "Banner/Caution major/Primary/border": {
       "light": {
-        "ref": "Notifications/notification-caution-major-background",
+        "ref": "Notification/notification-caution-major-background",
         "hex": "#EBECEEFF"
       },
       "dark": {
@@ -530,17 +542,17 @@
     },
     "Banner/Caution minor/Primary/background": {
       "light": {
-        "ref": "Notifications/notification-caution-minor-background",
+        "ref": "Notification/notification-caution-minor-background",
         "hex": "#F7F8F9FF"
       },
       "dark": {
-        "ref": "Notifications/notification-caution-minor-background",
+        "ref": "Notification/notification-caution-minor-background",
         "hex": "#A6BFCC14"
       }
     },
     "Banner/Caution minor/Primary/border": {
       "light": {
-        "ref": "Notifications/notification-caution-minor-background",
+        "ref": "Notification/notification-caution-minor-background",
         "hex": "#F7F8F9FF"
       },
       "dark": {
@@ -607,7 +619,8 @@
         "ref": "Support/support-caution-minor",
         "hex": "#808B95FF"
       }
-    }
+    },
+    "Link/Container/Medium/Layout height": 32
   },
   "bindings": [
     {"layer":"Container","property":"fills.0","when":"{{Status=*}}","value":"Theme/Banner/{{Status=*}}/{{Hierarchy=*}}/background"},
@@ -631,7 +644,10 @@
     {"layer":"Container / Leading Icon","property":"characters","when":"{{Status=Caution major}}","value":"circle-check","literal":true},
     {"layer":"Container / Leading Icon","property":"characters","when":"{{Status=Caution minor}}","value":"circle-check","literal":true},
     {"layer":"Container / Leading Icon","property":"fills.0","when":"{{Status=*}}","value":"Theme/Banner/{{Status=*}}/{{Hierarchy=*}}/icon"},
-    {"layer":"Container / Title and Description / Title","property":"fills.0","when":"{{Status=*}}","value":"Theme/Banner/{{Status=*}}/{{Hierarchy=*}}/text"},
+    {"layer":"Container / Title and Description / Title row / Title","property":"fills.0","when":"{{Status=*}}","value":"Theme/Banner/{{Status=*}}/{{Hierarchy=*}}/text"},
+    {"layer":"Container / Title and Description / Title row / Title","property":"layoutSizingHorizontal","when":"{{Status=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Title and Description / Title row / Title","property":"textAutoResize","when":"{{Status=*}}","value":"WIDTH_AND_HEIGHT","literal":true},
+    {"layer":"Container / Title and Description / Title row / Title","property":"layoutSizingVertical","when":"{{Status=*}}","value":"HUG","literal":true},
     {"layer":"Container / Title and Description / Description","property":"fills.0","when":"{{Status=*}}","value":"Theme/Banner/{{Status=*}}/{{Hierarchy=*}}/text"},
     {"layer":"Container / Icon button","property":"visible","when":"{{Status=*}}","value":"true","literal":true},
     {"layer":"Container / Icon button","property":"visible","when":"{{Action=None, Button, 2 Icon Buttons, Toggle}}","value":"false","literal":true},
@@ -652,7 +668,26 @@
     {"layer":"Container / Icon Buttons / Icon button","property":"componentProperties.Type","when":"{{Action=2 Icon Buttons}}","value":"Default","literal":true},
     {"layer":"Container / Action / Toggle","property":"visible","when":"{{Status=*}}","value":"false","literal":true},
     {"layer":"Container / Action / Toggle","property":"visible","when":"{{Action=Toggle}}","value":"true","literal":true},
-    {"layer":"Container / Action / Toggle","property":"componentProperties.Style","when":"{{Action=Toggle}}","value":"Toggle only","literal":true}
+    {"layer":"Container / Action / Toggle","property":"componentProperties.Style","when":"{{Action=Toggle}}","value":"Toggle only","literal":true},
+    {"layer":"Container / Title and Description / Title row","property":"itemSpacing","when":"{{Status=*}}","value":"Components/Banner/In-line/Label/Title/Gap horizontal"},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"isExposedInstance","when":"{{Status=*}}","value":"true","literal":true},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"componentProperties.Size","when":"{{Status=*}}","value":"XSmall","literal":true},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"componentProperties.Hierarchy","when":"{{Status=*}}","value":"Tertiary","literal":true},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"componentProperties.Color","when":"{{Status=*}}","value":"Light Grey","literal":true},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"componentProperties.State","when":"{{Status=*}}","value":"Enabled","literal":true},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"componentProperties.Leading Icon","when":"{{Status=*}}","value":"false","literal":true},
+    {"layer":"Container / Title and Description / Title row / Display tag","property":"componentProperties.Trailing Icon","when":"{{Status=*}}","value":"false","literal":true},
+    {"layer":"Container / Title and Description / Link row","property":"layoutSizingHorizontal","when":"{{Status=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Title and Description / Link row","property":"layoutSizingVertical","when":"{{Status=*}}","value":"FIXED","literal":true},
+    {"layer":"Container / Title and Description / Link row","property":"minHeight","when":"{{Status=*}}","value":"Components/Link/Container/Medium/Layout height"},
+    {"layer":"Container / Title and Description / Link row","property":"height","when":"{{Status=*}}","value":24,"literal":true},
+    {"layer":"Container / Title and Description / Link row / Link","property":"isExposedInstance","when":"{{Status=*}}","value":"true","literal":true},
+    {"layer":"Container / Title and Description / Link row / Link","property":"componentProperties.Style","when":"{{Hierarchy=Primary}}","value":"Primary","literal":true},
+    {"layer":"Container / Title and Description / Link row / Link","property":"componentProperties.Style","when":"{{Hierarchy=Secondary}}","value":"Highlight","literal":true},
+    {"layer":"Container / Title and Description / Link row / Link","property":"componentProperties.State","when":"{{Status=*}}","value":"Enabled","literal":true},
+    {"layer":"Container / Title and Description / Link row / Link","property":"componentProperties.Size","when":"{{Status=*}}","value":"Medium","literal":true},
+    {"layer":"Container / Title and Description / Link row / Link","property":"componentProperties.Trailing icon","when":"{{Status=*}}","value":"false","literal":true},
+    {"layer":"Container / Title and Description / Link row / Link / Container / Link","property":"textStyleId","when":"{{Status=*}}","value":"Body/Subheadline underline"}
   ]
 }
 ]

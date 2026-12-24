@@ -32,7 +32,7 @@ test('each skill reaches the Core rules behind one read condition, outside its w
 
 test('a chart takes its colors from one section that covers every chart token', async () => {
   const chart = section(await read('skills/neon-audit/references/core-rules.md'), 'Color a chart');
-  for (const name of ['line-chart', 'bar-chart', 'donut']) {
+  for (const name of ['line-chart', 'bar-chart', 'donut', 'area-chart', 'range-area-chart']) {
     const tokens = (await read(`core/components/${name}.md`)).match(/Chart\/chart-[a-z-]*[a-z]/g);
     assert.ok(tokens?.length, name);
     for (const token of tokens) assert.ok(chart.includes(`\`${token}\``), `${name}: ${token}`);
@@ -152,8 +152,8 @@ test('where the patterns differed from Core, they link Core', async () => {
   assert.doesNotMatch(patterns, /largest shipped radius|side panel or dialog/);
   // Core's Alert is not for a form, its Sheet not for a menu of actions, and its empty state takes one or two sentences.
   assert.doesNotMatch(patterns, /centered dialog|a record's actions|one short sentence/);
-  assert.match(await read('core/components/alert.md'), /^- Not for: a form, long content or several steps/m);
-  assert.match(await read('core/components/sheet.md'), /^- Not for: .*a menu of actions/m);
+  assert.match(await read('core/components/alert.md'), /^\| a form, more than a short paragraph, scrolling, several steps[^|]*\| \[Sheet\]/m);
+  assert.match(await read('core/components/sheet.md'), /^- A list of actions: an \[Action Sheet\]/m);
   assert.match(patterns, /\]\(\.\.\/\.\.\/\.\.\/core\/components\/sheet\.md#usage\)/);
   assert.match(patterns, /\]\(\.\.\/\.\.\/\.\.\/core\/components\/popover\.md#usage\)/);
   assert.match(patterns, /\]\(\.\.\/\.\.\/\.\.\/core\/hierarchy\.md\)/);

@@ -8,7 +8,7 @@
     { "name": "XXXL", "min": 1440, "max": 1919, "widthClass": "Regular" },
     { "name": "Max", "min": 1920, "frames": [1920, 2560, 3840], "widthClass": "Regular" }
   ],
-  "readableWidth": { "maxWidth": 980, "layouts": ["Simple", "Content", "Detailed"] },
+  "readableWidth": { "Simple": 700, "Content": 960, "Detailed": 980 },
   "layouts": {
     "Simple": {
       "SM": [{ "area": "Content" }, { "area": "Bottom Navigation" }],

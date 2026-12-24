@@ -1,0 +1,190 @@
+{
+"component": "Legend",
+"sets": [
+{
+  "name": "Legend",
+  "axes": [
+    {
+      "name": "Layout",
+      "values": [
+        "Inline",
+        "Column",
+        "List"
+      ]
+    }
+  ],
+  "exclude": [],
+  "properties": [
+    {
+      "name": "Inline items",
+      "type": "SLOT"
+    },
+    {
+      "name": "Column items",
+      "type": "SLOT"
+    },
+    {
+      "name": "Rows",
+      "type": "SLOT"
+    }
+  ],
+  "variables": {
+    "Legend/Container/Inline/Gap horizontal": 16,
+    "Legend/Container/Inline/Gap vertical": 8,
+    "Legend/Container/Column/Gap horizontal": 8,
+    "Legend/Container/Column/Gap vertical": 0,
+    "Legend/Container/List/Gap horizontal": 0,
+    "Legend/Container/List/Gap vertical": 0
+  },
+  "bindings": [
+    {"layer":"Container","property":"layoutSizingHorizontal","when":"{{Layout=*}}","value":"FILL","literal":true},
+    {"layer":"Container","property":"layoutSizingVertical","when":"{{Layout=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Inline items","property":"visible","when":"{{Layout=*}}","value":"false","literal":true},
+    {"layer":"Container / Inline items","property":"visible","when":"{{Layout=Inline}}","value":"true","literal":true},
+    {"layer":"Container / Inline items","property":"layoutSizingHorizontal","when":"{{Layout=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Inline items","property":"layoutSizingVertical","when":"{{Layout=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Inline items","property":"itemSpacing","when":"{{Layout=*}}","value":"Components/Legend/Container/Inline/Gap horizontal"},
+    {"layer":"Container / Column items","property":"visible","when":"{{Layout=*}}","value":"false","literal":true},
+    {"layer":"Container / Column items","property":"visible","when":"{{Layout=Column}}","value":"true","literal":true},
+    {"layer":"Container / Column items","property":"layoutSizingHorizontal","when":"{{Layout=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Column items","property":"layoutSizingVertical","when":"{{Layout=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Column items","property":"itemSpacing","when":"{{Layout=*}}","value":"Components/Legend/Container/Column/Gap horizontal"},
+    {"layer":"Container / Rows","property":"visible","when":"{{Layout=*}}","value":"false","literal":true},
+    {"layer":"Container / Rows","property":"visible","when":"{{Layout=List}}","value":"true","literal":true},
+    {"layer":"Container / Rows","property":"layoutSizingHorizontal","when":"{{Layout=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Rows","property":"layoutSizingVertical","when":"{{Layout=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Rows","property":"itemSpacing","when":"{{Layout=*}}","value":"Components/Legend/Container/List/Gap horizontal"}
+  ]
+},
+{
+  "name": "Legend item",
+  "axes": [
+    {
+      "name": "Series",
+      "values": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "Other"
+      ]
+    },
+    {
+      "name": "Mark",
+      "values": [
+        "Square",
+        "Pill",
+        "Line"
+      ]
+    },
+    {
+      "name": "State",
+      "values": [
+        "Default",
+        "Selected",
+        "Dimmed"
+      ]
+    }
+  ],
+  "exclude": [],
+  "properties": [
+    {
+      "name": "Label",
+      "type": "TEXT",
+      "default": "Label"
+    },
+    {
+      "name": "Show label",
+      "type": "BOOLEAN",
+      "default": true
+    },
+    {
+      "name": "Value",
+      "type": "TEXT",
+      "default": "12.5%"
+    },
+    {
+      "name": "Show value",
+      "type": "BOOLEAN",
+      "default": false
+    }
+  ],
+  "variables": {
+    "Legend item/Container/Default/Gap horizontal": 8,
+    "Legend item/Item/Default/Layout min-width": 12,
+    "Legend item/Item/Default/Layout width": 6,
+    "Legend item/Item/Default/Layout height": 20,
+    "Legend item/Item/Default/Radius": 0
+  },
+  "bindings": [
+    {"layer":"Container","property":"layoutSizingHorizontal","when":"{{Series=*}}","value":"HUG","literal":true},
+    {"layer":"Container","property":"layoutSizingVertical","when":"{{Series=*}}","value":"HUG","literal":true},
+    {"layer":"Container","property":"itemSpacing","when":"{{Series=*}}","value":"Components/Legend item/Container/Default/Gap horizontal"},
+    {"layer":"Container / Icon","property":"visible","when":"{{Series=*}}","value":"true","literal":true},
+    {"layer":"Container / Icon","property":"visible","when":"{{Mark=Pill}}","value":"false","literal":true},
+    {"layer":"Container / Icon","property":"minWidth","when":"{{Series=*}}","value":"12","literal":true},
+    {"layer":"Container / Icon","property":"textAutoResize","when":"{{Series=*}}","value":"WIDTH_AND_HEIGHT","literal":true},
+    {"layer":"Container / Icon","property":"textAlignHorizontal","when":"{{Series=*}}","value":"CENTER","literal":true},
+    {"layer":"Container / Icon","property":"opacity","when":"{{Series=*}}","value":"1","literal":true},
+    {"layer":"Container / Icon","property":"opacity","when":"{{State=Dimmed}}","value":"0.3","literal":true},
+    {"layer":"Container / Icon","property":"characters","when":"{{Mark=Square}}","value":"square-small","literal":true},
+    {"layer":"Container / Icon","property":"characters","when":"{{Mark=Line}}","value":"minus","literal":true},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=01}}","value":"Categorical/Full/01"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=02}}","value":"Categorical/Full/02"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=03}}","value":"Categorical/Full/03"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=04}}","value":"Categorical/Full/04"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=05}}","value":"Categorical/Full/05"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=06}}","value":"Categorical/Full/06"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=07}}","value":"Categorical/Full/07"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=08}}","value":"Categorical/Full/08"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=09}}","value":"Categorical/Full/09"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=10}}","value":"Categorical/Full/10"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Square}}{{Series=Other}}","value":"Chart/chart-other"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=01}}","value":"Chart/chart-line-01"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=02}}","value":"Chart/chart-line-02"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=03}}","value":"Chart/chart-line-03"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=04}}","value":"Chart/chart-line-04"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=05}}","value":"Chart/chart-line-05"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=06}}","value":"Chart/chart-line-06"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=07}}","value":"Chart/chart-line-07"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=08}}","value":"Chart/chart-line-08"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=09}}","value":"Chart/chart-line-09"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=10}}","value":"Chart/chart-line-10"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{Mark=Line}}{{Series=Other}}","value":"Chart/chart-other"},
+    {"layer":"Container / Pill box","property":"visible","when":"{{Series=*}}","value":"false","literal":true},
+    {"layer":"Container / Pill box","property":"visible","when":"{{Mark=Pill}}","value":"true","literal":true},
+    {"layer":"Container / Pill box","property":"width","when":"{{Series=*}}","value":"Components/Legend item/Item/Default/Layout min-width"},
+    {"layer":"Container / Pill box / Pill","property":"opacity","when":"{{Series=*}}","value":"1","literal":true},
+    {"layer":"Container / Pill box / Pill","property":"opacity","when":"{{State=Dimmed}}","value":"0.3","literal":true},
+    {"layer":"Container / Pill box / Pill","property":"width","when":"{{Series=*}}","value":"Components/Legend item/Item/Default/Layout width"},
+    {"layer":"Container / Pill box / Pill","property":"height","when":"{{Series=*}}","value":"Components/Legend item/Item/Default/Layout height"},
+    {"layer":"Container / Pill box / Pill","property":"cornerRadius","when":"{{Series=*}}","value":"Components/Legend item/Item/Default/Radius"},
+    {"layer":"Container / Pill box / Pill","property":"fills.0","when":"{{Series=01}}","value":"Categorical/Full/01"},
+    {"layer":"Container / Pill box / Pill","property":"fills.0","when":"{{Series=02}}","value":"Categorical/Full/02"},
+    {"layer":"Container / Pill box / Pill","property":"fills.0","when":"{{Series=03}}","value":"Categorical/Full/03"},
+    {"layer":"Container / Pill box / Pill","property":"fills.0","when":"{{Series=04}}","value":"Categorical/Full/04"},
+    {"layer":"Container / Pill box / Pill","property":"fills.0","when":"{{Series=05}}","value":"Categorical/Full/05"},
+    {"layer":"Container / Pill box / Pill","property":"fills.0","when":"{{Series=06}}","value":"Categorical/Full/06"},
+    {"layer":"Container / Pill box / Pill","property":"fills.0","when":"{{Series=07}}","value":"Categorical/Full/07"},
+    {"layer":"Container / Pill box / Pill","property":"fills.0","when":"{{Series=08}}","value":"Categorical/Full/08"},
+    {"layer":"Container / Pill box / Pill","property":"fills.0","when":"{{Series=09}}","value":"Categorical/Full/09"},
+    {"layer":"Container / Pill box / Pill","property":"fills.0","when":"{{Series=10}}","value":"Categorical/Full/10"},
+    {"layer":"Container / Pill box / Pill","property":"fills.0","when":"{{Series=Other}}","value":"Chart/chart-other"},
+    {"layer":"Container / Label text","property":"textTruncation","when":"{{Series=*}}","value":"DISABLED","literal":true},
+    {"layer":"Container / Label text","property":"maxWidth","when":"{{Series=*}}","value":"280","literal":true},
+    {"layer":"Container / Label text","property":"explicitMode.Type Emphasis","when":"{{Series=*}}","value":"none","literal":true},
+    {"layer":"Container / Label text","property":"explicitMode.Type Emphasis","when":"{{State=Selected}}","value":"Strong","literal":true},
+    {"layer":"Container / Label text","property":"fills.0","when":"{{Series=*}}","value":"Theme/Text/text-primary"},
+    {"layer":"Container / Label text","property":"fills.0","when":"{{State=Dimmed}}","value":"Theme/Text/text-secondary"},
+    {"layer":"Container / Value text","property":"fills.0","when":"{{Series=*}}","value":"Theme/Text/text-primary"},
+    {"layer":"Container / Value text","property":"fills.0","when":"{{State=Dimmed}}","value":"Theme/Text/text-secondary"}
+  ]
+}
+]
+}
