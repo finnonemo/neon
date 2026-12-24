@@ -27,10 +27,10 @@ Names are shadcn's `ui` items. Neon items are the `registry:ui` items of `regist
 | toast | `sonner` (`AppRoot` holds the one `Toaster`) |
 | toggle | none alone: it installs with `toggle-group`, as a Supporting item (`meta.supporting`) |
 | sidebar | no item: the `layouts` item's shell (`AppShell`'s `sidebar` and `navigation`, [scaffold](scaffold.md#starter-layouts)) |
-| chart | no item: delete `ui/chart.tsx`; the chart library may stay ([Rebuild](rebuild.md#build)), colored by [chart and status colors](../../neon-redesign/references/style-migration.md#chart-and-status-colors) |
+| chart | no item: delete `ui/chart.tsx`; the chart library may stay ([Rebuild](rebuild.md#build)), colored per [Color a chart](../../neon-audit/references/core-rules.md#color-a-chart) |
 | combobox | no item: deferred, its shadcn item depends on `@base-ui/react` (ADR 0008) |
 | form | no item: `field` holds the label, helper and error text; the form library stays the app's |
-| aspect-ratio, breadcrumb, carousel, command, context-menu, drawer, empty, hover-card, input-otp, item, kbd, menubar, native-select, navigation-menu, resizable, scroll-area, skeleton, slider, direction, and the chat items (attachment, bubble, message-scroller, questionnaire, marker, trace, code-block, message) | no item: compose from Neon items and plain elements |
+| aspect-ratio, breadcrumb, carousel, command, context-menu, drawer, empty, hover-card, input-otp, item, kbd, menubar, native-select, navigation-menu, resizable, scroll-area, slider, direction, and the chat items (attachment, bubble, message-scroller, questionnaire, marker, trace, code-block, message) | no item: compose from Neon items and plain elements |
 
 Neon has items with no stock name: `date-picker`, `list-row`, `segmented-control`, `tag`, `logo`, `layouts` and `immersive-themes`. Each import path stays `@/components/ui/<item>`, but props and exports are Neon's: inspect the installed file, as [Neon base](neon-base.md#add-neon-items) says, instead of keeping the stock call sites.
 
