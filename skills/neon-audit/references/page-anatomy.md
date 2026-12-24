@@ -36,7 +36,7 @@ An item page reached from a collection carries a back control and the item's nam
 
 A content pane is a stack of sections, not a grid of boxes.
 
-- **One header row per section:** a heading, at most one line of description, and at most one trailing control, which opens the full collection. Every section on a page uses the same header row.
+- **One header row per section:** a heading, at most one line of description, and at most one trailing control, which opens the full collection. Every section on a page uses the same header row. Core's [Section heading](../../../core/components/section-heading.md) gives its type roles, spacing and trailing controls; Neon has no item for it yet, so draw it in the app.
 - **The gutter is inside the section.** Text in every section, and the pane header's title, share one left edge. A hairline between sections and a chart may run the pane's full width; text never does.
 - **Sections separate by a hairline, groups inside a section by space.** Rows sit directly on the page with no border and no card around them, as [lists before cards](functional-patterns.md#lists-before-cards) says. A filled container is for a thing that is an object in itself (a promotional item, an account summary) and has no border and no shadow.
 - **A section previews; the full collection is one step away.** On an overview a section shows a short, fixed number of rows (five at most) and ends in one full-width secondary action that opens the whole collection. Every section of an overview ends in that action, including one whose collection fits in the preview today. It goes to the collection's own page or view; it never expands the section in place. The page stays about two viewports tall at the widest breakpoint; a longer one means a section should be its own page.
@@ -47,7 +47,7 @@ A content pane is a stack of sections, not a grid of boxes.
 - A chart comes straight after the figure it explains, runs the full width of the content pane and keeps one height at every breakpoint. Its range control sits beneath it, inside the gutter. Its colors, in light and dark, are [Color a chart](core-rules.md#color-a-chart).
 - The figure is the chart's read-out. Pointing at the chart, or moving along it by arrow keys, shows that day's value in the figure and its change from the range's first day, with the day in the figure's label; leaving the chart restores the latest. No floating tooltip and no value axis. The chart is a focusable slider whose value text names the day and the value.
 - The reviewed [fund detail](../../../examples/fund-detail/README.md) example shows an Item page in full: identity, figure, chart, range, then about, facts and similar items, with the Inspector's one primary.
-- Supporting figures are labelled text in one band or a small grid of label over value, not a row of tinted tiles. When a list already carries the totals, add no band, per [one question, first screen](../../neon-create/references/new-ui-workflow.md#one-question-first-screen).
+- Supporting figures are labelled text in one band or a small grid of label over value, not a row of tinted tiles. The band is a `dl` in a flex row that wraps, as the reviewed [pane grids](../../../examples/pane-grids/README.md) example draws it. When a list already carries the totals, add no band, per [one question, first screen](../../neon-create/references/new-ui-workflow.md#one-question-first-screen).
 
 ## Filters and narrow breakpoints
 
