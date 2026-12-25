@@ -119,7 +119,7 @@ Picture: `The current destination stays selected`.
 
 ### Shown by default
 
-- **Shown when the screen opens**, at every Regular width; the Footer's ย่อเมนู collapses it, and on iPad the toolbar's `sidebar` button too (HIG: "avoid hiding the sidebar by default"; Port's Footer). Never behind a menu button at Regular width: that is Carbon's small-screen panel, and at Compact width the Tab Bar is shown instead. R7.
+- **Shown when the screen opens**, at every Regular width; the Footer's ย่อเมนู collapses it, and on iPad the toolbar's `sidebar` button too (HIG: "avoid hiding the sidebar by default"; a product's Footer). Never behind a menu button at Regular width: that is Carbon's small-screen panel, and at Compact width the Tab Bar is shown instead. R7.
 
 - **Do**: Shown when the screen opens; ย่อเมนู at its foot collapses it.
 - **Don't**: Hidden behind a menu button on a wide screen: the user has to find it first.
@@ -232,7 +232,7 @@ The row's min height binds `Interactive/Medium/Interactive min-height` (48), the
 | Theme token | Light | Dark | Paired with |
 | --- | --- | --- | --- |
 | `Text/text-primary` | `Black/85A` | `White/100` | Title, on `Background/background-primary` and on the Capsules |
-| `Icon/icon-primary` | `Black/85A` | `White/100` | Symbol; the ` Finnomena` mark (finnonemo/fds#1026) |
+| `Icon/icon-primary` | `Black/85A` | `White/100` | Symbol; the ` Finnomena` mark |
 | `Text/text-secondary` | `Black/65A` | `White/65A` | Subtitle, Detail, Section Header |
 | `Icon/icon-secondary` | `Black/65A` | `White/65A` | the Disclosure chevron |
 | `Link/link-primary` | as `theme.json` | as `theme.json` | Checkmark, Info, Trailing symbol |
@@ -250,7 +250,7 @@ No Theme token of its own. Contrast: Title, Subtitle and Section Header pass 4.5
 
 | Layer | Record |
 | --- | --- |
-| Symbol | `fa-sharp fa-regular/Large`, 28 wide fixed, centred; `fa-sharp fa-solid/Large` on `Selected=True` (Port's); default `house` |
+| Symbol | `fa-sharp fa-regular/Large`, 28 wide fixed, centred; `fa-sharp fa-solid/Large` on `Selected=True` (a product's); default `house` |
 | Disclosure | `fa-sharp fa-solid/Medium` `chevron-right`, `chevron-down` when the group is open |
 | Trailing symbol, Info | `fa-sharp fa-regular/Large` (`star`, `circle-info`) |
 | Checkmark | `fa-sharp fa-solid/Large` `check` |

@@ -13,7 +13,7 @@ A toggletip explains the one thing beside it, and stays open until the user clos
 ### When to use
 
 - **A term or a rule the user may not know**, beside it: "ราคา NAV", "ยกเลิกคำสั่งได้ก่อน 11.00 น." (Base, Popover: informational popovers "teach users what a feature is"; Carbon, Overview).
-- **A short status list** that a row only summarises, such as an order's steps on Port's status row: Progress steps in the Slot (Samples).
+- **A short status list** that a row only summarises, such as an order's steps on a product's status row: Progress steps in the Slot (Samples).
 - **A tip that leads on**: a Link to read more, or a Primary to close it, in its Footer (Carbon, When to use: "an interactive element must be placed within the open toggletip").
 - **On a phone, wherever a web page would use a Tooltip** to explain something: a phone has no hover ([Tooltip](tooltip.md)).
 
@@ -66,7 +66,7 @@ Picture: `Triggers: ⓘ beside a label, or an underlined term`.
 The placement calls stand (Q4, Q5; R7):
 
 - The set is its trigger: a Pattern places the `Toggletip` instance **where the trigger goes**, beside what it explains, and the tip overflows it **over the screen**, never pushing content down. The tip meets the trigger's 48 box, 12 from the ⓘ glyph, and its caret points at the trigger's centre (24 in at Start and End).
-- **Bottom by default** (Carbon on mobile); **Top** when there is no room below, as on Port's status row near the bottom of a Tile. Left and Right wait for Regular width (Base: Leading and Trailing on wide screens only).
+- **Bottom by default** (Carbon on mobile); **Top** when there is no room below, as on a product's status row near the bottom of a Tile. Left and Right wait for Regular width (Base: Leading and Trailing on wide screens only).
 - **Alignment keeps the tip 16 or more from the screen's edges**: Start for a trigger near the left edge, End near the right, Center otherwise (Carbon, Alignment; Base, Pointer origin). Never cut off by the screen.
 - **The tip never covers its trigger**, nor the words on either side of a Definition term (Carbon, Tooltip › Placement; the Samples' Don't).
 
@@ -175,7 +175,7 @@ _Toggletip caret (part)             Direction Up · Down
 
 - **One caret.** Position moves it (`itemIndex` 0 at Bottom, 1 at Top) and turns it (`Direction` Up · Down on the `_Toggletip caret` part, Carbon's `_Tooltip caret item`). Alignment is Container's `counterAxisAlignItems`: the Caret hugs, so Start and End put the pointer 16 in, and the shape needs no per-variant `x`.
 - **Caret over the border.** The Caret overlaps the Surface by 1 (gap −1) and draws above it, so its fill covers the Surface's border where they meet. Container draws its first child on top at Bottom and its last at Top: the engine's `itemReverseZIndex` literal rule (added for this, spec-format.md). A 3-point POLYGON puts its corners on the box's inscribed ellipse, so `Shape` is 20.78 × 12: the triangle is 16 wide where the Pointer cuts it at 8, and the clip hides the shape's own base stroke. Checked by eye at 6× at Bottom and Top, Light and Dark (2026-11-05).
-- **Content** is a SLOT (figma-instances.md), added after the build. Its default content is the Title and Description. A Pattern replaces them with a Link, Progress steps or other text. The Port sample on the bases frame puts a Title over a Progress steps sample. Figma refuses a property link on a layer inside a Slot, so Title and Description have no properties: designers edit or hide them in the slot (owner, 2026-11-05: "Keep Slot, drop 3 props").
+- **Content** is a SLOT (figma-instances.md), added after the build. Its default content is the Title and Description. A Pattern replaces them with a Link, Progress steps or other text. The product sample on the bases frame puts a Title over a Progress steps sample. Figma refuses a property link on a layer inside a Slot, so Title and Description have no properties: designers edit or hide them in the slot (owner, 2026-11-05: "Keep Slot, drop 3 props").
 - **Footer** is a nested `_Toggletip actions`, Carbon Native Mobile's `_Actions`, outside the Slot so its BOOLEAN links, 16 under the Content (Carbon's `Body` gap). Its `Action` is Carbon's `Type` (Primary · Ghost+Primary · Ghost) in Core's names: Carbon's Ghost is Button's `Hierarchy=Tertiary`, and the axis is `Action` because Core's `Type` is a colour role (GLOSSARY), as Contextual banner's `Action` is. Each action takes half the row; with one, a `Spacer` holds the end half, so the lone one sits at the start as Carbon's does. The Tertiary is a Link since the owner's swap (below): a Fill `Left` frame takes the half and the Link hugs at its start. Carbon's Large (48) is Core's Medium, kept over Small (36) by the owner (2026-11-05: "Keep Medium"). The part and its Buttons are exposed, so a Toggletip instance shows `Action` and both labels. On by default; turn it off for a tip with no action. A tip with a Footer is 157 against 93 without.
 - **Footer reversed** (owner, 2026-11-05: "Toggletip footer → _Actions"): the Link + Button row (Link Medium at the start, Button XSmall Primary at the end, SPACE_BETWEEN) is replaced by the part. The footer Link is now a Tertiary Button; a Link still goes in the Slot (reversed by the owner, 2026-11-05: the Tertiary is a Link again, `Link` Highlight · Large in a Fill `Left` frame, with 16 at the Container's start).
 - **Not in the set**: the anchor (Q3), a close ✕ (Q10), and ~~a footer Button~~ or pagination (the map: never a form, menu or navigation) (reversed by the owner 2026-11-05: Footer Link + Button, on by default; then `_Toggletip actions`, the same day).
@@ -258,7 +258,7 @@ The Motion and haptics row for Toggletip:
 | Open (fades and scales from the anchor) | `moderate-02 · entrance · scale-in` | crossfade | None |
 | Close (tap outside, the anchor again, Esc) | `fast-02 · exit · scale-in` | crossfade | None |
 
-Movement from Motion and haptics, the owner's D6 (ads-tokens.md § 5), edited in place at the owner's word ("Edit directly", finnonemo/fds#811, 2026-11-11).
+Movement from Motion and haptics, the owner's D6 (ads-tokens.md § 5), edited in place at the owner's word ("Edit directly", 2026-11-11).
 
 ## Accessibility
 

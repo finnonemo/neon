@@ -10,7 +10,7 @@ The first part of File upload's Guidelines (ADR 0022).
 
 Draft (2026-11-17), put together from the rules this doc already held; the two "when" lists are not yet approved.
 
-- For a form that asks the user for a document or an image from their device, as E-KYC Self-Edit's document sheet does.
+- For a form that asks the user for a document or an image from their device, as a product's document sheet does.
 - One slot for one document, named by its Title.
 - `List`: Item for documents, Media for images, Single where the slot takes one file and the file replaces the action zone to save height.
 - `Size=Small` for a slot in a dense form: an 80 row that takes one file.
@@ -26,10 +26,10 @@ Draft (2026-11-17), put together from the rules this doc already held; the two "
 
 ### Placement
 
-R1: one uploader per screen; several only when each has its own Title and Description, as the E-KYC sheet's two slots (Uber's Caution). On a phone the action is the Button; the drop zone and drag prompt are web only (`Platform=Web`). Uploaded files list under the zone; a media grid is at most 3 across on a phone, or a carousel peeking 16. `List=Single` replaces the action zone with its file to save height.
+R1: one uploader per screen; several only when each has its own Title and Description, as the product sheet's two slots (Uber's Caution). On a phone the action is the Button; the drop zone and drag prompt are web only (`Platform=Web`). Uploaded files list under the zone; a media grid is at most 3 across on a phone, or a carousel peeking 16. `List=Single` replaces the action zone with its file to save height.
 
 Picture: `Documents`.
-The E-KYC sheet's slots on `background-primary`: "ใบเปลี่ยนชื่อ" and "สำเนาสมุดบัญชีธนาคาร" with its Description, one empty, one with an Uploaded file and the zone hidden (Q10).
+The product sheet's slots on `background-primary`: "ใบเปลี่ยนชื่อ" and "สำเนาสมุดบัญชีธนาคาร" with its Description, one empty, one with an Uploaded file and the zone hidden (Q10).
 
 Picture: `Uploading`.
 A slot with two files: one Uploaded, one Uploading.
@@ -58,7 +58,7 @@ Which `Hierarchy` and `Type` its nested buttons take, and why. The rules (1–6)
 
 |  | Call | Recommendation | Status |
 | --- | --- | --- | --- |
-| FU1 | **The zone Button on `Primary · Inverse`.** The owner asked for a white button, and Primary · Inverse is the white look. But it counts toward rule 1, and E-KYC has two upload zones and a Button dock on one screen: three Primaries. Toolbar - Top's white Icon buttons have the same cause ([toolbars.md](toolbars.md) TB1). | Say that `Primary · Inverse` is Uber's Background safe look and doesn't take the screen's main action, so it doesn't count toward rule 1. That needs a new call in hierarchy.md from the owner (became H6). Option: `Secondary · Default`, rule 3, and drop the white look | decided by the owner 2026-11-09 ("Surface look, not counted"): H6; stays as built |
+| FU1 | **The zone Button on `Primary · Inverse`.** The owner asked for a white button, and Primary · Inverse is the white look. But it counts toward rule 1, and a product has two upload zones and a Button dock on one screen: three Primaries. Toolbar - Top's white Icon buttons have the same cause ([toolbars.md](toolbars.md) TB1). | Say that `Primary · Inverse` is Uber's Background safe look and doesn't take the screen's main action, so it doesn't count toward rule 1. That needs a new call in hierarchy.md from the owner (became H6). Option: `Secondary · Default`, rule 3, and drop the white look | decided by the owner 2026-11-09 ("Surface look, not counted"): H6; stays as built |
 | FU2 | **Cancel on `Primary · Inverse`.** "Cancel" during upload is a way out. | `Tertiary · Default` (rule 4); `Tertiary · Inverse` if the zone keeps a dark fill | decided by the owner 2026-11-09 ("Surface look, not counted"): H6; stays as built |
 
 ### Content
@@ -104,7 +104,7 @@ File upload (variant root)       Fill × Hug, no fill, no padding, no min size (
 ```
 
 - One Slot per `List` value: `File list` of `_File item`s, `Media list` of `_File media item`s (Variant axes "Slot or axis": any number of files). The set's values don't depend on it.
-- The constraints sit in the zone, as on the E-KYC screen, so `Detail` under the zone carries only the error, as Text field's does. A file's own error goes on its `_File item`, not here.
+- The constraints sit in the zone, as on the product screen, so `Detail` under the zone carries only the error, as Text field's does. A file's own error goes on its `_File item`, not here.
 - Title and Detail are Text field's, under the same layer names and tokens, so a form of fields and an upload reads as one form. `Description` is Carbon's (`Desc. text`) and the screen's second line.
 - The `Zone` boolean lets a one-document slot hide the zone once its file is in (Q10). One BOOLEAN drives both zones: `Zone` on Medium, `Small zone` on Small.
 - **Small**: In-line banner's row (artwork, texts, action) in `_File item` Standard's box, so the zone and a row stand one height (12 + 56 + 12 = 80). The Title moves into the zone; `Title text` and `Helper text` drive the Small Title and Description too. Small is `List=Single` only and takes one file: Enabled, Drag over, Disabled and Skeleton are the Small zone; once picked, Uploading, Uploaded and Error are the file's `_File item` under the Title, in `Item frame`, Tile Selection's border. The frame clips, so its stroke draws over the item's own `Layer/layer-01` fill (a frame that doesn't clip draws its stroke under its children).
@@ -158,7 +158,7 @@ _File media item (variant root)  80 × 80, VERTICAL, no fill
 
 - Base's States map as on `_File item`: Enabled → Uploaded, Loading → Uploading, Preloading → Skeleton; Focus, Error and Disabled keep their names. Hover, Pressed (4% / 8% overlays, Web only) and Active (3 `borderSelected`) are left to code.
 - Base's trash button is opaque `backgroundTertiary`. Core's Icon button Secondary is `button-secondary` (10% navy) and vanishes on a photo, and no Hierarchy has an opaque light fill, so the `Backplate` disc sits under it while an image shows.
-- Uploading: Base puts its button in a progress circle. The Icon button's own Loading spinner stands in until Progress circle (finnonemo/fds#302) is built; Base's `borderTransparent` outline is `Border/border-subtle`.
+- Uploading: Base puts its button in a progress circle. The Icon button's own Loading spinner stands in until Progress circle is built; Base's `borderTransparent` outline is `Border/border-subtle`.
 - The image is the designer's: set Image's fill on an instance. In code the image's alt is the file name; Remove reads "ลบ <file name>", as on `_File item`.
 
 ## Axes
@@ -213,7 +213,7 @@ No properties: the image is the Image layer's fill. **12 variants**, State rows 
 | `File upload/Item` | item `Type` | Padding top, Padding right, Padding bottom, Padding left, Gap horizontal, Radius | Standard 12 all round (→ `spacing-04`), gap 12; Compact 0 · 8 · 0 · 16 (→ `spacing-03`, `spacing-05`), gap 8 (→ `spacing-03`); radius 12 |
 | `File upload/Content` | item `Type` | Gap vertical | Standard 4 (→ `spacing-02`), Compact 0 |
 | `File upload/Message` | item `Type` | Gap horizontal | 4 (→ `spacing-02`) |
-| `File upload/Focus ring` | item `State` | Stroke weight | 0 (Focus 2, `Sizing/focus-ring = 2`; 3 until finnonemo/fds#810) |
+| `File upload/Focus ring` | item `State` | Stroke weight | 0 (Focus 2, `Sizing/focus-ring = 2`; 3 until an issue in Core) |
 | `File upload/Artwork` | item `State` | Radius, Stroke weight | 8 (→ `radius-sm`), 0 (Error 2) |
 | `File upload/Media` | media item `State` | Radius, Stroke weight | 8 (→ `radius-sm`), 0 (Uploading, Focus, Error 3) |
 | `File upload/Label` | role: `Title` · `Description` · `Prompt` · `Helper` · `Error` · `Small title` · `File name` · `File size` · `Uploading` · `Success` | Type token, Type emphasis, Align horizontal, Align vertical, Decoration | see Text styles |
@@ -313,7 +313,7 @@ Add the row to Motion and haptics' per-component table when the set is built. Th
 - [ ] 2. Error stroke and glyphs pass 3:1 (`support-error` Dark 4.02 on `layer-01` is the lowest). The zone's fill is decorative; it has no stroke.
 - [ ] 3. The zone is identified by its texts and Button, not by its fill. Drag over is told by the fill only (1.29–1.60 against the page): the drag itself is the cue, and the drop handler announces the target (H2).
 - [ ] 4. An error is a glyph, a stroke and a message, never the red alone. Uploading is a progress bar plus "Uploading…". Drag over changes only the fill.
-- [x] 5. `_File item` State=Focus draws its own 2 `Focus/focus` outline (3 until finnonemo/fds#810, now `Sizing/focus-ring`) on the item (4.35 Light, 4.00 Dark on the page, past 3:1). The zone's Focus ring is the nested Button's; Remove and Retry keep their Icon button's.
+- [x] 5. `_File item` State=Focus draws its own 2 `Focus/focus` outline (3 until an issue in Core, now `Sizing/focus-ring`) on the item (4.35 Light, 4.00 Dark on the page, past 3:1). The zone's Focus ring is the nested Button's; Remove and Retry keep their Icon button's.
 - [ ] 6. the file name stays one line and truncates; the row grows. On `Size=Small` the zone's Title and Description stay one line and truncate.
 - [ ] 7. Smallest text 15.
 - [ ] 8. Motion table above.

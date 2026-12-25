@@ -32,7 +32,7 @@ A Message card looks like a campaign, so a message about the user's own account 
 | something the user must answer or acknowledge before going on | [Alert](alert.md) | an Alert stops the task and needs an answer; a card can be scrolled past or closed |
 | options to choose between, or content that stays: plans, payment schedules, a group of actions | [Tile](tile.md) (Selection tile or Action tile) | Carbon, Tile: options for selection, related groupings; a Message card is a single campaign |
 
-Core has no System banner (Base's global message, "No connection"): a message for the whole app is an In-line banner at the top of the screen ([In-line banner](banner.md)).
+A message for the whole app, such as upcoming maintenance or a lost connection, is neither a Message card nor a banner ([In-line banner](banner.md)): that is Base's System banner, which Core doesn't have (R1). Maintenance that stops the app is an [Empty state](empty-state.md) over the whole page; something the user must acknowledge before going on is an [Alert](alert.md).
 
 - **Do**: a payment that failed is the state of the page: an In-line banner, where the user is.
 - **Don't**: a Message card for it: it looks like an offer, and the user may skip it as one.
@@ -63,7 +63,7 @@ The layers are in Anatomy and layer tree.
 ### Placement
 
 - **In the page's scrolling content, full width in the screen's column**, 16 from each edge on a phone, in a feed or under a [Section heading](section-heading.md) (the approved Usage; Base, Breakpoints: compact layouts).
-- **Several cards: a Carousel** (finnonemo/fds#665), cards 16 apart, all with the same `Artwork` (the approved Usage; Base, Carousels; R2).
+- **Several cards: a Carousel**, cards 16 apart, all with the same `Artwork` (the approved Usage; Base, Carousels; R2).
 
 - **Do**: one card across the screen's column, 16 from each edge.
 - **Don't**: two cards side by side on a phone: the text breaks into short lines.

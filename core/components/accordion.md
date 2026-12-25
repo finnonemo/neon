@@ -107,7 +107,7 @@ Picture: `Indicator: angle-down at the end`.
 
 ### Inside the panel
 
-`Size=Small` [List items](list-item.md), `Trailing=Label` for a term and its value, `Bottom border` off on the last (R1); never Detail rows (R2, deprecated). A row that does nothing renders as text in code, not a button (R4). **Content in a Screenflow Plan**: the Plan names the rows in the item's `slots.Content`, one `{ set: "List item", props }` each (`Size=Small, Trailing=Label` with its `Label text` and `Detail text`), as many as the content needs: the build fills Core's three rows in order, appends the rest and hides the ones left over. Each row sets `Bottom border`, off on the last, as Core's third row is (finnonemo/fds#1137).
+`Size=Small` [List items](list-item.md), `Trailing=Label` for a term and its value, `Bottom border` off on the last (R1); never Detail rows (R2, deprecated). A row that does nothing renders as text in code, not a button (R4). **Content in a Screenflow Plan**: the Plan names the rows in the item's `slots.Content`, one `{ set: "List item", props }` each (`Size=Small, Trailing=Label` with its `Label text` and `Detail text`), as many as the content needs: the build fills Core's three rows in order, appends the rest and hides the ones left over. Each row sets `Bottom border`, off on the last, as Core's third row is.
 
 ### Summary
 
@@ -143,7 +143,7 @@ Drawn on: `Size=Medium` `Expanded=False`
 
 ### Samples
 
-- **Order detail**: Port's Order History Detail in Thai. Five Accordions stacked full-bleed on `background-primary`: `ประเภทคำสั่ง` with summary `ซื้อ`; `สถานะคำสั่ง` with `Value icon` `clock` and `รอส่งคำสั่ง`; `วันที่` with a date; `การชำระเงิน` with `•••• 1234` and `credit-card`; `มูลค่า` with `250,000.00 ฿`, expanded over three `Size=Small` List items, the total `ยอดรวม` a plain `Trailing=Value` row, no Bold (R3 (a)). The last Accordion has `Bottom border` off.
+- **Order detail**: a product's Order History Detail in Thai. Five Accordions stacked full-bleed on `background-primary`: `ประเภทคำสั่ง` with summary `ซื้อ`; `สถานะคำสั่ง` with `Value icon` `clock` and `รอส่งคำสั่ง`; `วันที่` with a date; `การชำระเงิน` with `•••• 1234` and `credit-card`; `มูลค่า` with `250,000.00 ฿`, expanded over three `Size=Small` List items, the total `ยอดรวม` a plain `Trailing=Value` row, no Bold (R3 (a)). The last Accordion has `Bottom border` off.
 - **Default open**: a stack with the first open.
 - **Focus**: the ring once, on a collapsed header.
 - **Skeleton**: a stack in `State=Skeleton`.
@@ -178,7 +178,7 @@ _Accordion header (variant root)    Fill × Hug, no fill, no padding, min width 
 - **Label block**: frame `Label + Subtitle`, title `Label`, description `Subtitle` (`$footnote`, Large only). The Skeleton bar is `Label line`. The spec declares these as `labelBlock`.
 - **Summary**:
   - `Value` and the chevron sit in `Right content`, so the title takes the remaining width and wraps.
-  - The summary is text, not a nested Value instance. Port's right sides are a date, a status with an icon, a masked card number and an amount: all one line, some with an icon. sets it in Body, as a Content row's List item `Detail`.
+  - The summary is text, not a nested Value instance. A product's right sides are a date, a status with an icon, a masked card number and an amount: all one line, some with an icon. sets it in Body, as a Content row's List item `Detail`.
   - An amount in the summary stays plain text. The figure styling of Core's Value is the content rows' job (Assumptions).
 - **Expanded**: the public set shows `Content` and pins the header's chevron up. Collapsed hides `Content`. `Bottom border` follows `Content` when it shows.
 
@@ -206,7 +206,7 @@ Properties: TEXT `Title text` ("Title") and `Value text` ("Value"), the same pla
 
 Properties: BOOLEAN `Bottom border` (on), SLOT `Content`, and the header's `Title text`, `Value text`, `Value`, `Value icon`, `Subtitle`, `Subtitle text` and `Leading artwork`. These reach the public set as the nested instance's exposed properties, so a designer sets them on the Accordion. 3 × 5 × 2 × 5 = **150 variants**. Grid: the header's.
 
-- **`Size`**: Table's and Detail row's values and heights. Port's one header height, 48, is Small's.
+- **`Size`**: Table's and Detail row's values and heights. A product's one header height, 48, is Small's.
 - **No `iOS` axis**: Q3.
 - **`Expanded` order**: False comes first because Base's default view is collapsed (Assumptions). The map writes it as `True / False`.
 
@@ -250,14 +250,14 @@ Properties: BOOLEAN `Bottom border` (on), SLOT `Content`, and the header's `Titl
 
 - Label, Subtitle and Value on `layer-01` and `layer-active-01`, in both modes.
 - The chevron at 3:1 on the same backgrounds: it carries the expanded state, beside the announced state.
-- The `Value icon` at 3:1 where it carries status, as Port's clock and xmark.
+- The `Value icon` at 3:1 where it carries status, as a product's clock and xmark.
 - The Bottom border is decorative: no contrast pair.
 
 ## Icon records
 
 - **Chevron**: `Accordion header/Icon/Large/Type token = fa-sharp fa-solid/Large`. It sits beside the Headline title, which pairs with Large (17) (Icons).
   - The glyph is `angle-down` (`Expanded=False`) and `angle-up` (`True`), solid (Q4).
-  - It sits in a fixed 24 × 24 `Icon box`, so the swap doesn't move the summary. This is finnonemo/fds#109's fixed-width rule where glyphs swap.
+  - It sits in a fixed 24 × 24 `Icon box`, so the swap doesn't move the summary. This is an issue in Core's fixed-width rule where glyphs swap.
 - **Value icon**: `Accordion header/Icon/Large/Type token = fa-sharp fa-solid/Large`. It sits beside Body, which pairs with Large (17/24), as List item's `Detail icon`.
   - Its box is 24 × 24 on `Accordion header/Icon/Large/*`, the chevron's. It was Small in a 16 box.
   - The glyph is the designer's, e.g. `clock`, `circle-xmark` or `credit-card`; the default is `clock`.
@@ -293,7 +293,7 @@ Properties: BOOLEAN `Bottom border` (on), SLOT `Content`, and the header's `Titl
 | Content expands and collapses; the chevron turns down / up | `moderate-01 · standard · expand` | content appears, chevron swaps | None |
 | Active fill in and out | `fast-01 · standard` | kept (colour only) | None |
 
-Movement from Motion and haptics, the owner's D6 (ads-tokens.md § 5), edited in place at the owner's word ("Edit directly", finnonemo/fds#811, 2026-11-11). `expand` grows the content from height 0 with opacity, and collapses in reverse; the chevron turns and names none.
+Movement from Motion and haptics, the owner's D6 (ads-tokens.md § 5), edited in place at the owner's word ("Edit directly", 2026-11-11). `expand` grows the content from height 0 with opacity, and collapses in reverse; the chevron turns and names none.
 
 ## Accessibility
 

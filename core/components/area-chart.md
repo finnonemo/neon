@@ -48,7 +48,7 @@ Area chart (variant root)           Fill × Hug, no fill, no padding
    ├─ Plot row                      HORIZONTAL, Fill × Hug, gap Content/Default/Gap horizontal
    │  ├─ Plot column                VERTICAL, Fill × Hug, gap Content/Default/Gap vertical
    │  │  ├─ Plot                    FRAME, Fill × Fixed (Content/Default/Plot height), clip content
-   │  │  │  ├─ Gridlines            top and middle dotted 2 `0 4`, base solid 1 (the Line chart's)
+   │  │  │  ├─ Gridlines            top and middle dotted 2, dash `0 4` in Figma and `4 4` in code, base solid 1 (the Line chart's)
    │  │  │  ├─ Series               SLOT, Fill × Fill; one `_Area series`
    │  │  │  ├─ Reference line       nested instance, ABSOLUTE, STRETCH × STRETCH, `Label position=Left`; shown by `Reference line`
    │  │  │  ├─ _Scrubber            rule (dotted 2) and a dot with a ring; State=Scrubbing
@@ -90,7 +90,7 @@ In the Extension's local `Components` collection. With no `Size`, the key is `De
 | `Area chart/Item` | `Default` | Dot size, Stroke weight (the lines) | `spacing-04` (12), `stroke-selected` (2) |
 | `Area chart/Label` | role: `Readout date`, `Readout value`, `Axis` | Type token, Type emphasis, Align horizontal, Align vertical, Decoration | `$footnote` Regular · `$headline` Strong · `$caption1` Regular; `Left`, `Top`, `-` |
 
-22 variables, the Range area chart's own, under the group name `Area chart` (free: the Range area chart's variables are `Range area chart/…`; Call 9). Template: `Components/Area chart/<Group>/Default/<Property>`. Literals as the Line chart's: the dash `0 4`, the rule's 2, the dot's ring 2. `Legend` and `Reference line` bring their own. No Component-scoped token, and no new colour: every one below exists.
+22 variables, the Range area chart's own, under the group name `Area chart` (free: the Range area chart's variables are `Range area chart/…`; Call 9). Template: `Components/Area chart/<Group>/Default/<Property>`. Literals as the Line chart's: the dash (`0 4` in Figma, `4 4` in code), the rule's 2, the dot's ring 2. `Legend` and `Reference line` bring their own. No Component-scoped token, and no new colour: every one below exists.
 
 | Theme token | Light | Dark | Paired with |
 | --- | --- | --- | --- |
@@ -151,7 +151,7 @@ As the Range area chart's: `Date` `$footnote` one line; `Value` `$headline` Stro
 - [ ] 3. N/A: no field.
 - [ ] 4. **Positive and negative never relies on colour**: the baseline is a drawn line with a label, the area sits above or below it, and the readout's value carries `+` or `-`. Stacked's legend names each series, in the stack's order, and the accessible name gives the figures. A stacked segment is matched to its legend square by shade only; the accessible name and the screen's table carry every figure.
 - [ ] 5. Not checked in Figma: the `Plot` is one focus stop, with the Focus ring on its outline (code's).
-- [ ] 6. the `Readout` does not wrap (`Date` touches `Value`, which runs past the edge): left to PR finnonemo/fds#1546.
+- [ ] 6. the `Readout` does not wrap (`Date` touches `Value`, which runs past the edge): left to a change in Core.
 - [x] 7. No text under 11 pt: the smallest is 12.
 - [x] 8. See Motion.
 - [ ] 9. Role, accessible name, announced states and focus order:

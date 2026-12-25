@@ -269,7 +269,7 @@ Side by side, each button is half the width less 4: about 167 on a 375 screen. A
 
 ## Motion
 
-None (finnonemo/fds#161). The dock is pinned and doesn't move; the scroll edge effect is the system's own and the buttons keep their press motion.
+None. The dock is pinned and doesn't move; the scroll edge effect is the system's own and the buttons keep their press motion.
 
 | Transition | Token | Reduced form | Haptic |
 | --- | --- | --- | --- |

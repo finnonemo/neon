@@ -11,9 +11,9 @@ Line chart (variant root)          Fill × Hug, no fill, no padding
    │  ├─ Date                      one line, $footnote, Text/text-secondary
    │  └─ Value                     one line, $headline Strong, Text/text-primary
    ├─ Plot                         FRAME, Fill × Fixed 160 · 96 (Content/<Size>/Plot height), clip content
-   │  ├─ Gridlines                 top and middle: LINEs, 2 dotted `0 4` round, chart-gridline; the base a solid 1 FRAME, chart-axis; padding top 1
+   │  ├─ Gridlines                 top and middle: LINEs, 2 dotted round, dash `0 4` in Figma and `4 4` in code, chart-gridline; the base a solid 1 FRAME, chart-axis; padding top 1
    │  ├─ Series                    SLOT, Fill × Fill; each child a `_Line series`
-   │  ├─ _Scrubber                 ABSOLUTE; a rule (vector), 2 dotted `0 4` round × the plot's height (chart-gridline) and a dot (Item/<Size>/Dot size) with a 2 ring in layer-01, filled by Style; shown when State=Scrubbing
+   │  ├─ _Scrubber                 ABSOLUTE; a rule (vector), 2 dotted round, dash `0 4` in Figma and `4 4` in code, × the plot's height (chart-gridline) and a dot (Item/<Size>/Dot size) with a 2 ring in layer-01, filled by Style; shown when State=Scrubbing
    │  └─ Empty text                centred, $subhead, Text/text-secondary; shown when State=Empty
    ├─ X axis                       HORIZONTAL, space between, Fill × Hug: three labels, $caption1, Text/text-secondary
    └─ Period                       SLOT, Fill × Hug; a Segmented control instance, Size=Small, nine items; shown when Period=Below
@@ -25,7 +25,7 @@ _Line series                       Fill × Fill, clip: `Area` (vector, a linear 
 - The readout follows the rule and is clamped to the plot's edges, like a Tooltip. In Figma it sits at the scrubber's x in a sample; in code it moves with the finger.
 - **The line is a vector, so Figma draws one illustrative path per `Style` and a sample replaces it** (Q1). The Positive path rises, the Negative falls and the Neutral stays flat, so the default instance reads true. A sample puts its own `_Line series` in the Slot, with a path drawn from real data by script and the same token bound to its stroke and area; code draws the line from data and never reads these paths.
 - The drag indicator is a part of the plot, not a separate set: it has no state of its own other than shown and hidden, so it is `State=Scrubbing` on the chart rather than an axis of a part.
-- Gridlines are solid hairlines (Carbon's), not Investment Call's dashes: a dash pattern is not a bindable variable and a gridline carries no meaning. (reversed: dotted 2, `0 4`, round, CDS's; the dash is a logged literal)
+- Gridlines are solid hairlines (Carbon's), not a product's dashes: a dash pattern is not a bindable variable and a gridline carries no meaning. (reversed: dotted 2, `0 4`, round, CDS's; the dash is a logged literal. Code draws it `4 4`, the look Figma shows)
 - No Y-axis labels (Q9): the readout carries the value the finger is on, and the X axis names the span. A reference line's value is in its own label, so the chart gains no axis for it.
 - **The reference line** sits above `Series` and under `_Scrubber`, so the scrubber's rule crosses it. The label sits above the line at the plot's right end; the line is `Padding top` + 22 from the plot's top, set on the instance's nested `Container` (reference-line.md Call 12). The variants default to 31 Medium · 10 Small (the line at 53 of 160 · 32 of 96), and code places it from the value. In `State=Empty` and `Skeleton` it is hidden and its boolean is not linked.
 
@@ -37,7 +37,7 @@ _Line series                       Fill × Fill, clip: `Area` (vector, a linear 
 | `Style` | Positive · Negative · Neutral | the line, the area and the dot: `chart-positive` · `chart-negative` · `chart-neutral` and their `-area` twins. Positive when the period ends higher than it began, Negative lower, Neutral when level or unknown |
 | `State` | Data · Scrubbing · Empty · Skeleton | Data: the line. Scrubbing: the line with the drag indicator and the readout. Empty: the gridlines and the `Empty text`, no line. Skeleton: the plot in `skeleton-background`, no gridlines or axis labels |
 | `Show Period` | Below · None | whether the period selector shows under the X axis (Q2). None where the host picks the span elsewhere |
-| `Size` | Medium · Small | the plot's height, 160 · 96. Medium is Investment Call's chart; Small fits a card |
+| `Size` | Medium · Small | the plot's height, 160 · 96. Medium is a product's chart; Small fits a card |
 
 Properties: `Series` (SLOT), `Period` (SLOT), `Reference line` (BOOLEAN, default off; linked in Data and Scrubbing only), with the nested part's `Label` (TEXT, `Target`) and `Show label` exposed on the chart instance, `Empty text` (TEXT, English default), `Readout date` and `Readout value` (TEXT), `X label 1`, `X label 2`, `X label 3` (TEXT). 3 × 4 × 2 × 2 = **48 variants** on the chart, 3 on `_Line series`. `State=Scrubbing` with `Style` or `Size` does not multiply: each combination is a real case. `Style` is not a state of the data: the host sets it from the sign of the period's change, and it can change when the period does.
 
@@ -132,7 +132,7 @@ The draw-in is an app behaviour, not a Figma variant. Haptics are the architectu
 ## Usage
 
 - Both modes, Light and its Dark twin, with Thai copy (Localisation). The Focus ring on one sample was planned; **reversed by the build**: Segmented control's `State` is Enabled · Disabled · Skeleton and has no Focus value, so no sample shows a ring beyond the selected item's own outline.
-- **Investment Call's case** (`Subscription Chart`): the Positive and Negative charts with the nine-label selector under them, the 1Y or 3M label selected, and the X axis in Thai months (`ก.ค.`, `พ.ย.`, `มี.ค.`; a day chart `09.30 น.`, `12.30 น.`, `16.30 น.`).
+- **A product's case** (`Subscription Chart`): the Positive and Negative charts with the nine-label selector under them, the 1Y or 3M label selected, and the X axis in Thai months (`ก.ค.`, `พ.ย.`, `มี.ค.`; a day chart `09.30 น.`, `12.30 น.`, `16.30 น.`).
 - **Dragging**: Positive and Negative in `State=Scrubbing`, the readout `30 ก.ย. 69` and `12.40 ฿`, the rule and dot at about two thirds of the plot.
 - **Empty and Skeleton**: `ไม่มีข้อมูลในช่วงนี้` over the gridlines, then the skeleton plot.
 - **A compact card**: `Size=Small`, `Period=None`, Neutral, beside a host header.
@@ -143,8 +143,8 @@ Samples on Usage, twelve in `Light` and their twins in `Dark` (the last three Co
 
 | Sample | Variant | Content |
 | --- | --- | --- |
-| Investment Call, Positive | `Positive · Data · Below · Medium` | a rising 1Y path drawn from data (40 points, in a detached `_Line series`), selected `1Y`, X `ก.ค.` `พ.ย.` `มี.ค.` |
-| Investment Call, Negative | `Negative · Data · Below · Medium` | a falling 3M path drawn from data, selected `3M`, X `ส.ค.` `ก.ย.` `ต.ค.` |
+| A product, Positive | `Positive · Data · Below · Medium` | a rising 1Y path drawn from data (40 points, in a detached `_Line series`), selected `1Y`, X `ก.ค.` `พ.ย.` `มี.ค.` |
+| A product, Negative | `Negative · Data · Below · Medium` | a falling 3M path drawn from data, selected `3M`, X `ส.ค.` `ก.ย.` `ต.ค.` |
 | A day | `Neutral · Data · Below · Medium` | the illustrative flat path, selected `1D`, X `09.30 น.` `12.30 น.` `16.30 น.` |
 | Dragging, Positive | `Positive · Scrubbing · Below · Medium` | readout `30 ก.ย. 69`, `12.40 ฿`, selected `1Y` |
 | Dragging, Negative | `Negative · Scrubbing · Below · Medium` | readout `15 ต.ค. 69`, `9.87 ฿`, selected `3M` |

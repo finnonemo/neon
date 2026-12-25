@@ -109,7 +109,7 @@ Picture: `Largest first, อื่นๆ last`.
 
 Picture: `One part, one colour on every chart`.
 
-- **Not the colours of gain and loss** (`chart-positive`, `chart-negative`): a green or red part would read as good or bad (Carbon keeps its alert palette for status; Uber keeps colours with a meaning out of charts). Nor a product's accent: Port's purple and blue are not chart colours; a Pattern may wrap the bar for one product (Q5).
+- **Not the colours of gain and loss** (`chart-positive`, `chart-negative`): a green or red part would read as good or bad (Carbon keeps its alert palette for status; Uber keeps colours with a meaning out of charts). Nor a product's accent: a product's purple and blue are not chart colours; a Pattern may wrap the bar for one product (Q5).
 - **Never colour alone**: each part has its name in the legend, or a label from the host (Accessibility).
 
 ### The legend
@@ -127,9 +127,9 @@ Picture: `The legend: figures or names`.
 
 ### States
 
-- **Nothing to show yet**: `State=Data` with the `Segments` slot emptied, so the bare track shows over the legend rows at `0.00 ฿` (Port's case). `State=Empty` is the track alone, its legend hidden, for a host that labels it elsewhere.
+- **Nothing to show yet**: `State=Data` with the `Segments` slot emptied, so the bare track shows over the legend rows at `0.00 ฿` (a product's case). `State=Empty` is the track alone, its legend hidden, for a host that labels it elsewhere.
 - **A part at zero** takes no segment, as in the [Donut](donut.md); its List row may stay, at 0.00 (CDS draws nothing at zero). R6.
-- **The figures failed to load**: the bare track, and each row's value reads `-- ฿` (Port's case).
+- **The figures failed to load**: the bare track, and each row's value reads `-- ฿` (a product's case).
 - **Loading**: `State=Skeleton`, the track in the skeleton colour with no legend, at Data's height.
 - No Focus ring: the bar takes no focus.
 
@@ -153,9 +153,9 @@ a sample sets the Segments slot and the nested legend's items (a share per segme
 
 | Sample | Variant | Content |
 | --- | --- | --- |
-| Port's allocation | `List · Medium · Data` | `มูลค่าสินทรัพย์` `250,000.00 ฿` (`chart-categorical-01`, share 250), `มูลค่าเงินสดในบัญชี` `50,000.00 ฿` (`chart-other`, share 50) |
-| Port's empty | same | Segments slot left empty (the bare track), rows `0.00 ฿` |
-| Port's error | same | Segments slot left empty, rows `-- ฿` |
+| A product's allocation | `List · Medium · Data` | `มูลค่าสินทรัพย์` `250,000.00 ฿` (`chart-categorical-01`, share 250), `มูลค่าเงินสดในบัญชี` `50,000.00 ฿` (`chart-other`, share 50) |
+| A product's empty | same | Segments slot left empty (the bare track), rows `0.00 ฿` |
+| A product's error | same | Segments slot left empty, rows `-- ฿` |
 | Asset allocation, Inline | `Inline · Medium · Data` | six parts from `Domain/Asset allocation/*`: หุ้น 35 · ตราสารหนี้ 25 · ทองคำ 15 · เงินสด 10 · พันธบัตรรัฐบาล 10 · อื่นๆ 5 |
 | Asset allocation, List | `List · Medium · Data` | the same parts, rows in percent (35.00 … 5.00, sum 100.00) |
 | Loading | `List · Medium · Skeleton` | the bare track in the skeleton colour, no legend |
@@ -184,9 +184,9 @@ _Allocation segment              Fill × Fill (grow = its share), min width 4, r
 
 | Axis | Values (default first) | Drives |
 | --- | --- | --- |
-| `Legend` | List · Inline · None | which legend shows: List item rows (Port, with amounts), a wrapping mark-and-label row (Carbon, no amounts), or none (the host labels it) |
+| `Legend` | List · Inline · None | which legend shows: List item rows (a product, with amounts), a wrapping mark-and-label row (Carbon, no amounts), or none (the host labels it) |
 | `Size` | Medium · Small | the bar's height, 16 · 8 |
-| `State` | Data · Empty · Skeleton | Data: segments. Empty: the bare track, as Port's `Value = False`. Skeleton: the track pulses, no legend |
+| `State` | Data · Empty · Skeleton | Data: segments. Empty: the bare track, as a product's `Value = False`. Skeleton: the track pulses, no legend |
 
 `_Allocation segment`: `Series` = 01 · 02 · 03 · 04 · 05 · 06 · 07 · 08 · Other (9). The legend is the nested [Legend](legend.md) set, whose `Legend item` axes are documented there.
 
@@ -204,7 +204,7 @@ Properties: none on the bar; the segments and legend rows are content (Slots). 3
 | `Allocation bar/Label` | role: `Legend` | Type token, Type emphasis, Align horizontal, Align vertical, Decoration | `$subhead`, `Regular`, `Left`, `Top`, `-` |
 | `Allocation bar/Icon` | `Small` | Type token | `fa-sharp fa-solid/Small` (`square-small`) |
 
-Templates: `Components/Allocation bar/<Group>/{{Size=*}}/<Property>`. Every value aliases a Scale step, or is `None`. The legend's gaps are [Legend](legend.md)'s; the old `Allocation bar/Content` gap variables are still in the file, unused since finnonemo/fds#1490 and not yet removed. `Legend`'s List rows still bind `Allocation bar/Item/Medium/Padding left|right`.
+Templates: `Components/Allocation bar/<Group>/{{Size=*}}/<Property>`. Every value aliases a Scale step, or is `None`. The legend's gaps are [Legend](legend.md)'s; the old `Allocation bar/Content` gap variables are still in the file, unused since an issue in Core and not yet removed. `Legend`'s List rows still bind `Allocation bar/Item/Medium/Padding left|right`.
 
 `Theme`: no Component-scoped token. Every colour is an Extension `Chart/*` or Core `Domain/*` token, so the file has no colour collection:
 
@@ -217,7 +217,7 @@ Templates: `Components/Allocation bar/<Group>/{{Size=*}}/<Property>`. Every valu
 
 ## Icon records
 
-`Allocation bar/Icon/Small/Type token = fa-sharp fa-solid/Small`, the record `Legend item`'s mark uses ([legend.md](legend.md)). In the List legend the swatch is List item's own `square` Icon, as built in finnonemo/fds#170.
+`Allocation bar/Icon/Small/Type token = fa-sharp fa-solid/Small`, the record `Legend item`'s mark uses ([legend.md](legend.md)). In the List legend the swatch is List item's own `square` Icon, as built in an issue in Core.
 
 ## Text styles, wrapping and truncation
 

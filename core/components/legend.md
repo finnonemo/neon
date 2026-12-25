@@ -8,7 +8,7 @@
 
 - **Naming the series of a chart that shows two or more**, by colour or shape: what a mark's position doesn't say (HIG, Charts: Anatomy). The label stays, since colour alone must not tell series apart (HIG, Charts: Color).
 - **A layout for what each series carries** (R2): `Layout=Inline`, names in a wrapping row; `Layout=Column`, one per line, for beside a chart or for long names; `Layout=List`, List item rows with an amount each.
-- **A mark for what it names**: `Mark=Line` for lines on one plot (owner 2026-11-30, finnonemo/fds#1468), `Mark=Square`, the default, otherwise; `Mark=Pill` is offered (R3), with no rule for when.
+- **A mark for what it names**: `Mark=Line` for lines on one plot (owner 2026-11-30), `Mark=Square`, the default, otherwise; `Mark=Pill` is offered (R3), with no rule for when.
 - **A tappable legend** (R5): the tapped series takes `State=Selected` and the others `State=Dimmed`. The host sets the row gap to 24 so the 48 targets don't overlap (V2). That gap is an override, so no sample shows it.
 - **A value while scrubbing** (R4): `Show value` on, set from the scrubbed point. It is extra detail: nothing a reader must know waits for a touch (HIG, Charts: Best practices); amounts that matter go in `Layout=List`.
 - **Loading and Focus**: no Skeleton, the host hides the legend while its chart loads. No sample shows a Focus ring: `Legend item` has no focus state; on the Web the ring goes round a tappable item.

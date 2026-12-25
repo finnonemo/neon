@@ -21,7 +21,7 @@ Breadcrumbs is the path from the top of a web product down to the page the user 
 
 Picture: `Deep paths, not top-level pages`.
 
-Port's Plan Detail (`พอร์ตลงทุน / Definit Global Select`, every web breakpoint from 320 to 1584, Q8) is two levels deep; R1 asks whether it stays.
+A product's Plan Detail (`พอร์ตลงทุน / Global Select`, every web breakpoint from 320 to 1584, Q8) is two levels deep; R1 asks whether it stays.
 
 ### When not to use
 
@@ -63,7 +63,7 @@ Picture: `Anatomy`.
 
 ### Placement
 
-- **Top left of the page**, under the top bar ([Toolbar - Top](toolbars.md), which Top navigation bar folded into on 2026-11-08) and above the page title, on one line (Carbon, Placement; Regular width). Port's Plan Detail draws it first in its header block.
+- **Top left of the page**, under the top bar ([Toolbar - Top](toolbars.md), which Top navigation bar folded into on 2026-11-08) and above the page title, on one line (Carbon, Placement; Regular width). A product's Plan Detail draws it first in its header block.
 - **With the product's other navigation**: under the top bar, beside a Sidebar at Regular width (Base: "combined with other navigation components").
 
 - **Do**: Top left, under the top bar and above the page title.
@@ -102,14 +102,14 @@ One line, always: Breadcrumbs never wraps to a second line (Carbon, Overflow con
 
 Picture: `A long path: the first link, ⋯ and the last two`.
 
-- **A narrow screen** (under 600, Port's 320 and 500 breakpoints): the Overflow item first, then the page one level up and the current page: `⋯ / แผนลงทุน / แผนเกษียณ` (Carbon, Truncation: "start with the overflow first, followed by one breadcrumb"). R4.
+- **A narrow screen** (under 600, a product's 320 and 500 breakpoints): the Overflow item first, then the page one level up and the current page: `⋯ / แผนลงทุน / แผนเกษียณ` (Carbon, Truncation: "start with the overflow first, followed by one breadcrumb"). R4.
 
 - **Do**: On a narrow screen: ⋯, the page above, then this page.
 - **Don't**: The wide-screen path on a narrow screen: it's cut off.
 
 Picture: `A narrow screen: ⋯, the page above, this page`.
 
-- **The Overflow item in product**: it opens a Menu (`iOS=False`), which is built ([menu.md](menu.md)). Products can use it (R5). Port's paths are two levels and never collapse.
+- **The Overflow item in product**: it opens a Menu (`iOS=False`), which is built ([menu.md](menu.md)). Products can use it (R5). A product's paths are two levels and never collapse.
 
 ### Loading
 
@@ -126,15 +126,15 @@ Picture: `Loading: Skeleton items`.
 
 What a link and the current page say (R6). The rules every component keeps are in content.md. Sources: Carbon [Breadcrumb, Content](https://carbondesignsystem.com/components/breadcrumb/usage/) and Uber Base [Breadcrumbs, Usage](https://base.uber.com/6d2425e9f/p/335df2-breadcrumbs), read 2026-12-01, in our words with our own Thai examples; a Why with no source is ours. Base's Breadcrumbs page has no Content tab.
 
-Drawn on: `Item 1 › Label=หน้าแรก` `Item 2 › Label=หุ้นโลก` `Item 3=false` `Current › Current label=Definit Global Select`
+Drawn on: `Item 1 › Label=หน้าแรก` `Item 2 › Label=หุ้นโลก` `Item 3=false` `Current › Current label=Global Select`
 
 | Part | Rule | Do | Don't | Why |
 | --- | --- | --- | --- | --- |
 | Label | The page it opens, named as that page's title names it, in a word or two | กองทุน | ไปที่หน้ารวมกองทุนทั้งหมด | A path is scanned left to right as places; a link reads as where it goes (Carbon: short, reflecting the location) |
 | Label | A noun for the place, never an instruction | หน้าแรก | กลับหน้าแรก | Every item is a place; a verb on one reads as a different kind of control |
-| Current | The page's own title, as its heading says it | Definit Global Select | รายละเอียดกองทุน | The user matches the last item to the title under it (Carbon: reflects the location) |
+| Current | The page's own title, as its heading says it | Global Select | รายละเอียดกองทุน | The user matches the last item to the title under it (Carbon: reflects the location) |
 
-- Carbon's sentence-case rule is English only: Thai has no case. A fund or plan name keeps its own spelling (Definit Global Select), as the product's other copy does.
+- Carbon's sentence-case rule is English only: Thai has no case. A fund or plan name keeps its own spelling (Global Select), as the product's other copy does.
 
 ## Anatomy and layer tree
 
@@ -228,8 +228,8 @@ No text under 13 (Localisation). Breadcrumbs never wraps to a second line (Carbo
 
 ## Hit target and Skeleton
 
-- **Hit target**: each link 48 tall and at least 48 wide (Q3). Link's Root reads 36 with no min size, so the item's Root takes `Interactive/Small/Interactive min-height` (48) as min width and min height, Container centred. With its chevron inside, a Link item is wider than 48 already ("พอร์ต" + 8 + chevron ≈ 55), so the min width binds only on a short Overflow or Current. The bar comes out 48 tall against Base's 52 (16 · 0 padding around 20 text): a Pattern that wants Base's air pads the bar. Overflow's Icon button brings its own 48 Root (reversed: Overflow is drawn, and the item's min size makes it 48 × 48, R7). Done 2026-11-05: Link has its own 48 since finnonemo/fds#356 PR 2, and the item dropped its min size, so Current is 24 tall and the Skeletons 20 (Link) and 8 (Current); a bar holding one Link or Overflow stays 48. (R7) the item binds the min size again in every variant: Link 103 × 48 with the default label, Overflow 48 × 48, Current and Skeleton 48 tall.
-- **Skeleton**: `State=Skeleton` on Link and Current (Q7): a plan name arrives with the plan, so Port's Plan Detail can show the bar before its data.
+- **Hit target**: each link 48 tall and at least 48 wide (Q3). Link's Root reads 36 with no min size, so the item's Root takes `Interactive/Small/Interactive min-height` (48) as min width and min height, Container centred. With its chevron inside, a Link item is wider than 48 already ("พอร์ต" + 8 + chevron ≈ 55), so the min width binds only on a short Overflow or Current. The bar comes out 48 tall against Base's 52 (16 · 0 padding around 20 text): a Pattern that wants Base's air pads the bar. Overflow's Icon button brings its own 48 Root (reversed: Overflow is drawn, and the item's min size makes it 48 × 48, R7). Done 2026-11-05: Link has its own 48 since a change in Core, and the item dropped its min size, so Current is 24 tall and the Skeletons 20 (Link) and 8 (Current); a bar holding one Link or Overflow stays 48. (R7) the item binds the min size again in every variant: Link 103 × 48 with the default label, Overflow 48 × 48, Current and Skeleton 48 tall.
+- **Skeleton**: `State=Skeleton` on Link and Current (Q7): a plan name arrives with the plan, so a product's Plan Detail can show the bar before its data.
 
 ## Motion
 
@@ -248,7 +248,7 @@ No text under 13 (Localisation). Breadcrumbs never wraps to a second line (Carbo
 - [x] 6. `Text` 32 · 40 · 60 and `Overflow` 32 · 42 · 66, so Hover's fill and the Focus ring grow with the text.
   - Link and Current run past a 343 column with the check's long unspaced phrase; at Large they fit. `Separator` is pushed out by the `Label` before it. A Link label is never cut (Q6), and Current cuts only when a designer sets it Fill, which the check doesn't. So this is the one-line rule meeting a phrase longer than the column, which Overflow (Q5) handles in product.
   - With a short Thai label (a probe, same day), nothing overflows at any size. fixed by the min height (owner, 2026-11-06: "Yes, min height").
-  - The 42 a 2026-11-22 run counted (finnonemo/fds#1343) came from the check, which turned the "/" into the Thai phrase; finnonemo/fds#910's change isn't the cause (the same 42 with and without it). The check now leaves a mark that no TEXT property sets.
+  - The 42 a 2026-11-22 run counted came from the check, which turned the "/" into the Thai phrase; an issue in Core's change isn't the cause (the same 42 with and without it). The check now leaves a mark that no TEXT property sets.
   - The Link and Icon button notes of 2026-11-05 are gone: nothing is nested.
 - [x] 7. No text under 11: 15 and 13.
 - [x] 8. Motion part above.

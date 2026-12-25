@@ -12,9 +12,9 @@ Bar chart (variant root)            Fill × Hug, no fill, no padding
    │  ├─ Y axis                     VERTICAL, space between, Hug × Fixed (the plot's height); three labels, right-aligned, $caption1, Text/text-secondary; shown by `Y axis`
    │  └─ Plot column                VERTICAL, gap Content/<Size>/Gap vertical (4), Fill × Hug
    │     ├─ Plot                    FRAME, Fill × Fixed 160 · 96 (Content/<Size>/Plot height)
-   │     │  ├─ Gridlines            ABSOLUTE; top, middle and base: a gridline is a LINE, 2 dotted `0 4` round, chart-gridline; on Gain/loss the middle one is the zero line, a solid 1 FRAME in chart-axis, and on the others the base is
+   │     │  ├─ Gridlines            ABSOLUTE; top, middle and base: a gridline is a LINE, 2 dotted round, dash `0 4` in Figma and `4 4` in code, chart-gridline; on Gain/loss the middle one is the zero line, a solid 1 FRAME in chart-axis, and on the others the base is
    │     │  ├─ Bars                 SLOT, HORIZONTAL, gap Item/<Size>/Gap horizontal, Fill × Fill; `Column 1` … `Column 6`, each a `_Bar column`; shown when State=Data or Scrubbing
-│     │  ├─ _Scrubber            ABSOLUTE, 2 wide, stretch × scale, at column 4's centre; one `Rule` (a vector, 2 dotted `0 4` round, chart-gridline, stretching with the plot); shown when State=Scrubbing; no dot
+│     │  ├─ _Scrubber            ABSOLUTE, 2 wide, stretch × scale, at column 4's centre; one `Rule` (a vector, 2 dotted round, dash `0 4` in Figma and `4 4` in code, chart-gridline, stretching with the plot); shown when State=Scrubbing; no dot
    │     │  └─ Empty text           centred, $subhead, Text/text-secondary; shown when State=Empty
    │     └─ X axis                  HORIZONTAL, gap Item/<Size>/Gap horizontal, Fill × Hug; one label per column, FILL, centred, $caption1, Text/text-secondary
    └─ Legend                        the nested Legend set, Layout=Inline (legend.md R7), Fill × Hug, exposed; its Legend items sit in its Slot; only in variants where Legend=Inline shows it
@@ -54,9 +54,9 @@ Properties: `Y axis` (BOOLEAN, default off: Q9), `Reference line` (BOOLEAN, defa
 | `Bar chart/Item` | `Size` | Gap horizontal (between columns) | `spacing-03` (8) · `spacing-02` (4) |
 | `Bar chart/Label` | role: `Readout label`, `Readout value`, `Axis`, `Empty text` | Type token, Type emphasis, Align horizontal, Align vertical, Decoration | `$footnote` Regular · `$headline` Strong · `$caption1` Regular · `$subhead` Regular; `Left`, `Left`, `Center`, `Center`; `Top`, `-` |
 
-The legend's gaps are [Legend](legend.md)'s. The old `Bar chart/Legend` gap variables are still in the file, unused since finnonemo/fds#1490 and not yet removed.
+The legend's gaps are [Legend](legend.md)'s. The old `Bar chart/Legend` gap variables are still in the file, unused since an issue in Core and not yet removed.
 
-Templates: `Components/Bar chart/<Group>/{{Size=*}}/<Property>`. **Literals**: the zero-line height (1), the gridlines' `0 4` dash and round cap and the Gridlines frame's 1 inset, as in the Line chart; the per-corner radius 4 (Theme's `Radius/4px` step, which a rule can't bind to two corners) and its 60% smoothing, set on the base; the illustrative bar heights. The bar minimum (1) is code's, not a Figma value.
+Templates: `Components/Bar chart/<Group>/{{Size=*}}/<Property>`. **Literals**: the zero-line height (1), the gridlines' dash (`0 4` in Figma, `4 4` in code) and round cap and the Gridlines frame's 1 inset, as in the Line chart; the per-corner radius 4 (Theme's `Radius/4px` step, which a rule can't bind to two corners) and its 60% smoothing, set on the base; the illustrative bar heights. The bar minimum (1) is code's, not a Figma value.
 
 `Theme`: no Component-scoped token.
 

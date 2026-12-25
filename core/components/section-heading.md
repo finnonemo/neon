@@ -14,7 +14,7 @@ A Section heading starts a group of related content, such as list rows, cards or
 
 - A screen with more than one group of rows, cards or tiles, where people need to tell the groups apart: a heading over each one (Base, When to use; HIG: the grouped style separates groups with headers; R1). A settings screen: `บัญชี` and `การแจ้งเตือน`, Tertiary, `Trailing=None`, at the list's width.
 - A group with a way to see all of it: `กองทุนแนะนำ`, Primary, `Trailing=Link` `ดูทั้งหมด` (Trailing).
-- Rows of figures under named columns: Investment Call's holdings, `Trailing=Column labels` with `กองทุน` (Start, Fill), `กำไร/ขาดทุน` and `มูลค่า` (End, at the rows' figure widths), above List item rows (Column labels).
+- Rows of figures under named columns: a product's holdings, `Trailing=Column labels` with `กองทุน` (Start, Fill), `กำไร/ขาดทุน` and `มูลค่า` (End, at the rows' figure widths), above List item rows (Column labels).
 
 - **Do**: A heading over each group: the user sees what each group holds and finds a setting fast.
 - **Don't**: A line alone between the groups: it shows where a group ends, but not what it holds.
@@ -119,7 +119,7 @@ Picture: `A short action`.
 
 ### Column labels
 
-`Trailing=Column labels` labels the columns of the rows under it, with no title: a heading above it is a second Section heading (call 3). Each label sits over its column: `Alignment=Start` over the names, `Alignment=End` over figures, at the figures' width (Investment Call's header; R4). A label is a noun or a short noun phrase for what the column holds, with no ending punctuation and no unit the figures already carry: `มูลค่า`, not `มูลค่าปัจจุบัน (บาท)` (HIG: column headings; Carbon, Structured list: one or two words).
+`Trailing=Column labels` labels the columns of the rows under it, with no title: a heading above it is a second Section heading (call 3). Each label sits over its column: `Alignment=Start` over the names, `Alignment=End` over figures, at the figures' width (a product's header; R4). A label is a noun or a short noun phrase for what the column holds, with no ending punctuation and no unit the figures already carry: `มูลค่า`, not `มูลค่าปัจจุบัน (บาท)` (HIG: column headings; Carbon, Structured list: one or two words).
 
 - **Do**: Column labels over rows of figures: each label sits over its column.
 - **Don't**: Column labels over rows with no columns: they label nothing.
@@ -179,7 +179,7 @@ _Column label (variant root)     Fixed 92 × Hug (a Hug root can't wrap its Fill
 ```
 
 - The text starts 16 in, where a List item's title starts (8 + 8), when the heading takes the list's width (question 5; the Grouped list it was written against is deprecated, 2026-11-12).
-- Column labels follow the Inventory bullet: a case of Section heading, not a set; the Pattern that pairs the heading with its rows sets the label widths, since the columns belong to the rows. Investment Call's header is `กองทุน` (`Alignment=Start`, Fill) and two `Alignment=End` labels at the figures' width. A four-column grid was tried on 2026-11-05 and dropped, because a SLOT can't be GRID: the labels set their own widths again (owner: "Start Fill, End 92").
+- Column labels follow the Inventory bullet: a case of Section heading, not a set; the Pattern that pairs the heading with its rows sets the label widths, since the columns belong to the rows. A product's header is `กองทุน` (`Alignment=Start`, Fill) and two `Alignment=End` labels at the figures' width. A four-column grid was tried on 2026-11-05 and dropped, because a SLOT can't be GRID: the labels set their own widths again (owner: "Start Fill, End 92").
 - No Divider: the list's own rows or a Divider below draw the line.
 
 ## Axes
@@ -205,12 +205,12 @@ The AC's "trailing Slot for a Link or one to three `_Column label`" becomes the 
 | `Section heading/Label/Primary`, `/Secondary`, `/Tertiary` | `Hierarchy` | Type token, Type emphasis, Align horizontal, Align vertical, Decoration | `$title2` · `$title3` · `$headline`, `Strong` · `Strong` · `Regular` (question 4), `Left`, `Top`, `-` |
 | `Section heading/Label/Description` | role | Type token, Type emphasis, Align horizontal, Align vertical, Decoration | `$subhead`, `Regular`, `Left`, `Top`, `-` |
 | `Section heading/Label/Detail` (on `Disclosure › Detail`) | role | Type token, Type emphasis, Align horizontal, Align vertical, Decoration | `$body`, `Regular`, `Right`, `Top`, `-` |
-| `Section heading/Field/Default` (on the `Column labels` Slot, and `Disclosure`'s gap) | none varies | Layout horizontal, Layout vertical, Gap horizontal | `Fill container`, `Hug contents`, 8 (`spacing-03`), Investment Call's gap |
+| `Section heading/Field/Default` (on the `Column labels` Slot, and `Disclosure`'s gap) | none varies | Layout horizontal, Layout vertical, Gap horizontal | `Fill container`, `Hug contents`, 8 (`spacing-03`), a product's gap |
 | `Section heading/Icon/Large` (on `Disclosure › Chevron`) | none varies | Type token | `fa-sharp fa-solid/Large`, List item's |
 | `Section heading/Artwork/Default` (on `Image`) | none varies | Layout width, Layout height, Radius | 48 (`spacing-09`), 48, 8 (`Radius/8px (radius-sm)`), Tile's Artwork custom |
 | `Section heading/Label/End`, `/Start` (on `_Column label › Label`) | `Alignment` | Type token, Type emphasis, Align horizontal, Align vertical, Decoration | `$footnote`, `Regular`, `Right` · `Left`, `Top`, `-` |
 
-`_Column label`'s values sit under `Section heading/*`, as `_PIN cell`'s under `PIN code/*`. `Text`'s gap 0 never varies and gets no group. Heights: Primary 64 (24 + 32 + 8, Base's), Secondary 60, Tertiary 56 with no description; `Trailing=Link` is 16 + the taller of the Title and Link's Root, 48 since Link finnonemo/fds#356 PR 2, so 64 at every `Hierarchy` (question 7; measured 2026-11-10, finnonemo/fds#730); Disclosure 16 + the Title, 48 / 44 / 40; Image and Button 16 + 48, so 64, Base's height. 74 variables in the spec.
+`_Column label`'s values sit under `Section heading/*`, as `_PIN cell`'s under `PIN code/*`. `Text`'s gap 0 never varies and gets no group. Heights: Primary 64 (24 + 32 + 8, Base's), Secondary 60, Tertiary 56 with no description; `Trailing=Link` is 16 + the taller of the Title and Link's Root, 48 since Link a change in Core, so 64 at every `Hierarchy` (question 7; measured 2026-11-10); Disclosure 16 + the Title, 48 / 44 / 40; Image and Button 16 + 48, so 64, Base's height. 74 variables in the spec.
 
 `Theme`: the Semantic tokens Carbon binds; none minted.
 
@@ -243,7 +243,7 @@ Link and Icon button draw their own.
 
 ## Hit target and Skeleton
 
-- **Hit target**: None on the heading itself. The nested Link brings its own 48 Root (since Link finnonemo/fds#356 PR 2; it was 36, Sizing) and Icon button its 48 Root. `Disclosure` is drawn, not an instance: the Pattern makes it (or the whole heading) the tap target, at least 48 tall, in code.
+- **Hit target**: None on the heading itself. The nested Link brings its own 48 Root (since Link a change in Core; it was 36, Sizing) and Icon button its 48 Root. `Disclosure` is drawn, not an instance: the Pattern makes it (or the whole heading) the tap target, at least 48 tall, in code.
 - **Skeleton**: None (question 6): the heading's copy is static and on screen before the rows' data; the rows show Skeleton.
 
 ## Motion

@@ -229,7 +229,7 @@ Snackbar (variant root)        Fill × Hug, no fill, no padding, VERTICAL
   - By Status: Info `circle-info`, Success `circle-check`, Warning `triangle-exclamation`, Error `circle-exclamation` (v2 Snackbar's glyphs).
   - Colour `icon-inverse` for every Status: the glyph tells them apart.
   - Other glyphs are the designer's text, e.g. v2's `circle-xmark` (Failure) or `trash-can` (Deleted), keeping the Status that sets the announcement.
-- **Icon box**: fixed 24 × 24, so the glyph and the 24 `_Loading` swap without moving the text. This is finnonemo/fds#109's fixed-width rule where glyphs swap.
+- **Icon box**: fixed 24 × 24, so the glyph and the 24 `_Loading` swap without moving the text. This is an issue in Core's fixed-width rule where glyphs swap.
 - **Close**: the Icon button's own record (`xmark`, Medium, `fa-sharp fa-solid/Large`).
 
 ## Text styles, wrapping and truncation
@@ -239,13 +239,13 @@ Snackbar (variant root)        Fill × Hug, no fill, no padding, VERTICAL
 | `Description` | `Body/Callout` (`$callout`, 16/24 Regular, Uber's Paragraph Medium 16) | wraps, no line limit | `Description text` |
 | Action label | the Button's (Medium) | one line | `Label Text` |
 
-- **One text line, no title**: Uber, v2 Snackbar and every Port toast carry one message (Q6).
+- **One text line, no title**: Uber, v2 Snackbar and every product toast carry one message (Q6).
 - **Width**: the text fills; the buttons hug and push it.
 - **Thai floors**: 16 wrapping passes the 13 floor.
 
 ## Hit target and Skeleton
 
-- **Hit target**: the nested Button and Icon button bring their own 48 on their Root (ADR 0003). The Snackbar body is not a target; a tap on it does nothing. finnonemo/fds#109's "Hit target inside a box under 48": N/A, the Container is 56.
+- **Hit target**: the nested Button and Icon button bring their own 48 on their Root (ADR 0003). The Snackbar body is not a target; a tap on it does nothing. An issue in Core's "Hit target inside a box under 48": N/A, the Container is 56.
 - **Skeleton**: none. Feedback appears on an event (Visuals).
 
 ## Motion
@@ -258,7 +258,7 @@ Snackbar (variant root)        Fill × Hug, no fill, no padding, VERTICAL
 | The next Snackbar in the queue | enters after the current one has left | crossfade | None |
 
 - **Haptic**: none on appearing. An outcome's `Success` or `Error` haptic is the Pattern's.
-- **Movement**: `slide-full`, the Snackbar's own height down from the top edge, with its fade. Movement from Motion and haptics, the owner's D6 (ads-tokens.md § 5), edited in place at the owner's word ("Edit directly", finnonemo/fds#811, 2026-11-11).
+- **Movement**: `slide-full`, the Snackbar's own height down from the top edge, with its fade. Movement from Motion and haptics, the owner's D6 (ads-tokens.md § 5), edited in place at the owner's word ("Edit directly", 2026-11-11).
 - **Direction**: from the top edge, where Usage places it: it enters sliding down and leaves sliding up (over).
 - **Not Uber's 1000 ms quintic ease-out**: Core's motion is Carbon's six durations and productive easings, the longest `slow-02`, 700 ms (Motion). On iOS `moderate-02` stands for a `.smooth` spring.
 

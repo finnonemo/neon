@@ -29,7 +29,7 @@ Android and web take iOS=False`.
 
 What goes in the bar, and what goes elsewhere (R1):
 
-- **In the bar**: back or close at the leading end; the title; **at most two** trailing actions, each an [Icon button](icon-button.md) (or one short text [Button](button.md), Base's `Icon leading + text button trailing`); a Search row under it (`Show Search`). Past two, the rest go behind `ellipsis-vertical`, which opens a [Menu](menu.md) (Base, Anatomy: "a leading action, and up to two additional trailing actions"; HIG: "avoid overcrowding" and "add a More menu"). So a bar holds three buttons at most, back and the overflow included, as [Icon button](icon-button.md)'s proposed rule for any bar says (finnonemo/fds#1459, not yet approved).
+- **In the bar**: back or close at the leading end; the title; **at most two** trailing actions, each an [Icon button](icon-button.md) (or one short text [Button](button.md), Base's `Icon leading + text button trailing`); a Search row under it (`Show Search`). Past two, the rest go behind `ellipsis-vertical`, which opens a [Menu](menu.md) (Base, Anatomy: "a leading action, and up to two additional trailing actions"; HIG: "avoid overcrowding" and "add a More menu"). So a bar holds three buttons at most, back and the overflow included, as [Icon button](icon-button.md)'s proposed rule for any bar says (not yet approved).
 - **Elsewhere**:
   - **Moving between the app's areas**: the [Tab bar](tab-bar.md) on a phone, Navigation on iPad and the web; never the toolbar (HIG: "a tab bar is specifically for navigating between areas").
   - **A section's title further down the page**: a [Section heading](section-heading.md), not a second toolbar. A screen has one top bar. R7.
@@ -99,7 +99,7 @@ Which `Hierarchy` and `Type` its nested buttons take, and why. The rules (1–6)
 
 The bar's rules, from these pins:
 
-- **One Primary at most, at the trailing end**: the screen's main action, such as `add` on a top-level list (H1; HIG: "Only specify one primary action, and put it on the trailing side"). One exception, approved for Port's content bar on 2026-11-08 (Top navigation bar's R4): a filter Icon button turns `Hierarchy=Primary` while a filter is on, a state shown on the button, not a second main action. R5.
+- **One Primary at most, at the trailing end**: the screen's main action, such as `add` on a top-level list (H1; HIG: "Only specify one primary action, and put it on the trailing side"). One exception, approved for a product's content bar on 2026-11-08 (Top navigation bar's R4): a filter Icon button turns `Hierarchy=Primary` while a filter is on, a state shown on the button, not a second main action. R5.
 
 - **Do**: One Primary, the screen’s main action, at the trailing end; back stays white.
 - **Don't**: Two Primaries in one bar: neither reads as the main action.
@@ -172,7 +172,7 @@ Every set's variant root holds its size only, and the layout, padding, gap, fill
 
 Top - iPad: in Title 2 Line, Title 2 Line Left and Compact Large, Leading and Trailing hug, the title sits in the row between them, Fill, and the row's gap is 12 (`spacing-04`). Title 2 Line centres its title in the room left; the others start it at the leading end. 58 tall as before.
 
-Window controls: every `Toolbar - Top - iPad` variant's `Leading` Slot starts with a hidden `Frame` (51 × 22 shown, padding 10 · 0) holding `Window Controls`, an instance of the kit's `_Window Controls` (`Window State=Active`). A windowed iPad app shows that Frame on the leftmost bar's instance, as Screen Template's iPad Window does; an overlay of the kit's controls doubles them (finnonemo/fds#630). In a script, find it by that layer name, `Window Controls`, not the kit's `_Window Controls`.
+Window controls: every `Toolbar - Top - iPad` variant's `Leading` Slot starts with a hidden `Frame` (51 × 22 shown, padding 10 · 0) holding `Window Controls`, an instance of the kit's `_Window Controls` (`Window State=Active`). A windowed iPad app shows that Frame on the leftmost bar's instance, as Screen Template's iPad Window does; an overlay of the kit's controls doubles them. In a script, find it by that layer name, `Window Controls`, not the kit's `_Window Controls`.
 
 Title Button, in place of the title:
 

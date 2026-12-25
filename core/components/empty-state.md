@@ -8,7 +8,7 @@ The first part of Empty state's Guidelines (ADR 0022), laid out as Carbon's [Emp
 
 ### Overview
 
-An Empty state fills a region that has no content to show: a page, a section of a page, a sheet or a list. It says why the region is empty and what the user can do next, so they keep going rather than wonder whether the app has failed (Base: "keep the user moving confidently forward"; Carbon: "keep a user informed, supported, and on a productive path"). It holds an optional glyph (`Artwork`), a title, a description and an optional Button. Each case in a product (first use, nothing found, 403, 4xx, 5xx, Maintenance) is a Pattern component over one Empty state (`<Context> Empty state / <Case>`, finnonemo/fds#73), not a new variant.
+An Empty state fills a region that has no content to show: a page, a section of a page, a sheet or a list. It says why the region is empty and what the user can do next, so they keep going rather than wonder whether the app has failed (Base: "keep the user moving confidently forward"; Carbon: "keep a user informed, supported, and on a productive path"). It holds an optional glyph (`Artwork`), a title, a description and an optional Button. Each case in a product (first use, nothing found, 403, 4xx, 5xx, Maintenance) is a Pattern component over one Empty state (`<Context> Empty state / <Case>`), not a new variant.
 
 ### When to use
 
@@ -31,12 +31,13 @@ Picture: `Say what will show here`.
 | The screen needs | Use | Why |
 | --- | --- | --- |
 | a region with no content to show, after it has loaded | **Empty state** | it takes the content's place and says why it's empty (Base; Carbon) |
-| content that is still loading | Skeleton (the host's rows, `State=Skeleton`) | an Empty state before the data arrives tells the user they have nothing (finnonemo/fds#162) |
-| a condition or notice about content that is still there: a closed market, a pending KYC, maintenance coming tonight | an [In-line banner](banner.md), or a [Contextual banner](contextual-banner.md) for a longer action | Base: don't use an empty state for system messaging ("System maintenance coming up") |
+| content that is still loading | Skeleton (the host's rows, `State=Skeleton`) | an Empty state before the data arrives tells the user they have nothing |
+| a condition or notice about content that is still there: a closed market, a pending KYC | an [In-line banner](banner.md), or a [Contextual banner](contextual-banner.md) for a longer action | a banner is for the state of the page, and sits beside its content |
+| a message for the whole app: maintenance coming tonight, a lost connection | nothing in Core: not an Empty state, and not a banner ([In-line banner](banner.md)) | Base: don't use an empty state for system messaging ("System maintenance coming up"); it is Base's System banner, which Core doesn't have (R1) |
 | feedback after an action: saved, added, copied | a [Snackbar](snackbar.md) | Base: don't use an empty state for feedback messaging ("Your address was saved to Favorites") |
 | a decision the user must make before going on | an [Alert](alert.md) | an Empty state never interrupts; an Alert is modal |
 
-- An account's `MAINTENANCE` status card is a Contextual banner or a Tile Pattern, not an Empty state. A Maintenance *page*, shown while maintenance runs and the page can't be used, is an Empty state; the notice beforehand is a banner.
+- An account's `MAINTENANCE` status card is a Contextual banner or a Tile Pattern, not an Empty state. A Maintenance *page*, shown while maintenance runs and the page can't be used, is an Empty state. A notice to the whole app beforehand is neither.
 
 - **Do**: While the funds load, the rows show Skeleton.
 - **Don't**: An Empty state before the data has come back: the user reads that they hold nothing.
@@ -234,7 +235,7 @@ Contrast (`contrast.mjs`, 2026-11-06), lowest across the Base surfaces: `text-pr
 
 ## Motion
 
-None (finnonemo/fds#162). Base's fade from a Progress circle to the Empty state is a screen transition, so it belongs to the host. The Button's state change is the Button's own (`fast-01 · standard`, Motion and haptics).
+None. Base's fade from a Progress circle to the Empty state is a screen transition, so it belongs to the host. The Button's state change is the Button's own (`fast-01 · standard`, Motion and haptics).
 
 | Transition | Token | Reduced form | Haptic |
 | --- | --- | --- | --- |

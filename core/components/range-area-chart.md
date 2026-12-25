@@ -48,7 +48,7 @@ Range area chart (variant root)           Fill × Hug, no fill, no padding
    ├─ Plot row                      HORIZONTAL, Fill × Hug, gap Content/Default/Gap horizontal
    │  ├─ Plot column                VERTICAL, Fill × Hug, gap Content/Default/Gap vertical
    │  │  ├─ Plot                    FRAME, Fill × Fixed (Content/Default/Plot height), clip content
-   │  │  │  ├─ Gridlines            top and middle dotted 2 `0 4`, base solid 1 (Line chart's)
+   │  │  │  ├─ Gridlines            top and middle dotted 2, dash `0 4` in Figma and `4 4` in code, base solid 1 (Line chart's)
    │  │  │  ├─ Series               SLOT, Fill × Fill; one `_Range area series`
    │  │  │  ├─ Reference line       nested instance, ABSOLUTE, STRETCH × STRETCH, `Label position=Left`; shown by `Reference line`
    │  │  │  ├─ _Scrubber            rule (dotted 2) and a dot on the median line; State=Scrubbing
@@ -66,9 +66,9 @@ _Range area series                        Fill × Fill, clip; five vectors, back
 
 ### Y axis
 
-`Y axis` is a column to the right of `Plot`, as wide as its longest label, 8 from the plot, its labels left-aligned so they start at one x. CDS puts a Y axis on the right by default (`position`), gaps its labels 8 from the plot and left-aligns them there. CDS fixes the width at 44; ours hugs, because a baht label's width changes with the amount. finnonemo/fds#1469's proposed (PR finnonemo/fds#1488) puts the same column in the same place with the same gap and text style. The differences are below.
+`Y axis` is a column to the right of `Plot`, as wide as its longest label, 8 from the plot, its labels left-aligned so they start at one x. CDS puts a Y axis on the right by default (`position`), gaps its labels 8 from the plot and left-aligns them there. CDS fixes the width at 44; ours hugs, because a baht label's width changes with the amount. An issue in Core's proposed (a change in Core) puts the same column in the same place with the same gap and text style. The differences are below.
 
-|  | Range area chart | Line chart comparison (PR finnonemo/fds#1488) | Bar chart (built) |
+|  | Range area chart | Line chart comparison (a change in Core) | Bar chart (built) |
 | --- | --- | --- | --- |
 | Side | right | right | left |
 | Alignment | left | not stated there; take left | right |
@@ -98,7 +98,7 @@ In the Extension's local `Components` collection. With no `Size`, the key is `De
 | `Range area chart/Item` | `Default` | Dot size, Stroke weight (`Median`, `Worst case`) | `spacing-04` (12), `stroke-selected` (2) |
 | `Range area chart/Label` | role: `Readout date`, `Readout value`, `Axis` | Type token, Type emphasis, Align horizontal, Align vertical, Decoration | `$footnote` Regular · `$headline` Strong · `$caption1` Regular; `Left`, `Top`, `-` |
 
-22 variables. Template: `Components/Range area chart/<Group>/Default/<Property>`. Literals, as the Line chart's: the dash `0 4`, the scrubber rule's 2, the dot's ring 2 and the gridlines' 1 of top padding; and the nested `Reference line`'s `Container` `Padding top` 58 (the target at the middle gridline). `Legend` and `Reference line` bring their own.
+22 variables. Template: `Components/Range area chart/<Group>/Default/<Property>`. Literals, as the Line chart's: the dash (`0 4` in Figma, `4 4` in code), the scrubber rule's 2, the dot's ring 2 and the gridlines' 1 of top padding; and the nested `Reference line`'s `Container` `Padding top` 58 (the target at the middle gridline). `Legend` and `Reference line` bring their own.
 
 No Component-scoped token, and no new colour: every one exists.
 

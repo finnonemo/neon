@@ -158,7 +158,7 @@ Contrast from the Theme snapshot (`docs/theme/theme.json`) with `skills/build-co
 | The `Neutral` fill against the four surfaces (decorative); the ring against it | 1.23–1.24; 1.24–1.38 | 1.27–1.46; 1.27–2.04 |
 | Without the ring: the Dot on `Neutral` over the four surfaces, 2026-11-16 | 4.05–4.52 | 3.49–5.57 |
 | Not taken: white on `Indigo/65`, Base's nearest step | 4.35 | 4.35 |
-| Not taken: finnonemo/fds#134's `text-secondary` on `Layer/layer-02`; `layer-02` against the four surfaces | 7.00; 1.00 / 1.12 / 1.00 / 1.00 | 7.22; 1.39 / 1.39 / 1.15 / 1.00 |
+| Not taken: an issue in Core's `text-secondary` on `Layer/layer-02`; `layer-02` against the four surfaces | 7.00; 1.00 / 1.12 / 1.00 / 1.00 | 7.22; 1.39 / 1.39 / 1.15 / 1.00 |
 
 The spec's contrast list: Label `text` on `[Container]` where `{{Artwork=Initials}}`; Container and Icon `decorative`.
 

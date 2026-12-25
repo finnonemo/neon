@@ -90,7 +90,7 @@ Picture: `An Action tile is one target`.
 
 The placement call stands (R1), from Base's Breakpoints and Horizontal scroll; HIG has no tile:
 
-- **In the page's flow** at the content's width, in a column 8 apart (Port's plan actions), or in a grid.
+- **In the page's flow** at the content's width, in a column 8 apart (a product's plan actions), or in a grid.
 - **A grid** 2 or 3 across on a phone, 8 between tiles; 16 for one column or a wide grid (Base, Mobile grids and Web grids). Never more than 3 across on a phone, so labels fit without truncating or breaking inside a word (Base).
 
 - **Do**: Two or three across on a phone, 8 between: each label fits.
@@ -138,7 +138,7 @@ Picture: `The same leading content in a group`.
 ### Layout
 
 - **`Stacked`**, the default: the leading and trailing content on a row above the Label block, as Base's and Carbon's tiles. For a grid, and for a choice with a description.
-- **`Inline`**: one row, 72 with a description, 48 with a title alone, for a column of actions at the content's width, 8 apart, as Port's plan actions. It leaves out a leading `Label` and a trailing `Label`, `Checkbox` and `Radio`: an amount or a picker on one row is a List item's.
+- **`Inline`**: one row, 72 with a description, 48 with a title alone, for a column of actions at the content's width, 8 apart, as a product's plan actions. It leaves out a leading `Label` and a trailing `Label`, `Checkbox` and `Radio`: an amount or a picker on one row is a List item's.
 
 ### States
 
