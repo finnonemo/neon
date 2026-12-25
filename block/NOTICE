@@ -1,6 +1,6 @@
 Block snapshot
 
-Built from Block (github.com/pawisssh/block), Finnomena's Pattern builder, at commit 6709336de87598a1bfa822ac53296eb50f8cab49
+Built from Block (github.com/pawisssh/block), Finnomena's Pattern builder, at commit e0331435df7bc08841bd05fc3553c39563ceb405
 by scripts/sync-block.mjs. Do not edit these files: change Block and sync again.
 
 Code: MIT License
