@@ -170,7 +170,7 @@ The variant root is the trigger's 48 × 48, and the open menu is drawn past it f
 
 ```
 Menu (variant)                         Fixed 48 × 48, VERTICAL, sizing only (the 48 is R3's trigger)
-└─ Container                           Fill × Fill, no fill, clip off, no auto-layout [new, finnonemo/fds#1239]
+└─ Container                           Fill × Fill, no fill, clip off, no auto-layout [new, an issue in Core]
    ├─ Trigger                          Expand=False only; exposed instance, x 0 y 0
    └─ Menu                             Expand=True only; 238 × Hug, top 0; Top right: x −190, constraints Right × Top; Top left: x 0, Left × Top
 ```
@@ -326,7 +326,7 @@ These use our local Typography styles (Localisation), the same in both looks. Li
 - `iOS=False`:
   - Opening: fades and scales from its `Anchor` corner, over the button, `moderate-02 · entrance · scale-in`.
   - Closing: `moderate-01 · exit · scale-in`.
-  - Movement from Motion and haptics, the owner's D6 (ads-tokens.md § 5), edited in place at the owner's word ("Edit directly", finnonemo/fds#811, 2026-11-11).
+  - Movement from Motion and haptics, the owner's D6 (ads-tokens.md § 5), edited in place at the owner's word ("Edit directly", 2026-11-11).
   - Reduced motion: a crossfade.
   - Haptic: none.
   - Items change state with `fast-01 · standard`, kept under reduced motion.

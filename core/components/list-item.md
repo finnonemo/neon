@@ -128,7 +128,7 @@ Picture: `Info: details, not navigation`.
 Picture: `One trailing indicator per row`.
 
 - **Detail** is the row's current value (`ภาษา` · `ไทย`), one line; a date never truncates. **Pop-up** shows the chosen option and opens the choice in place (iOS's pop-up button). **Button** is a Link for a second action beside the row's own.
-- **A title menu and a copy button**: Port's Plan header, `Leading=Custom` with the plan's mark, the plan name as Label with `Title icon` on (the row opens the plan menu), the Product as Subtitle with `Subtitle button` on to copy the ID, `Trailing=None`. The glyph and the button sit at the text column's end (R2(a)); the Subtitle's text is Port's call (R11).
+- **A title menu and a copy button**: a product's Plan header, `Leading=Custom` with the plan's mark, the plan name as Label with `Title icon` on (the row opens the plan menu), the Product as Subtitle with `Subtitle button` on to copy the ID, `Trailing=None`. The glyph and the button sit at the text column's end (R2(a)); the Subtitle's text is a product's call (R11).
 
 ### Controls and selection
 
@@ -152,7 +152,7 @@ Picture: `A choice of one: Radio rows`.
 
 Picture: `Holdings: Change beside short names only`.
 
-- One figure in the Change column: `Change` on and `Change percent` off, so `Change value` stands alone on the title's line, as Port's Rebalance weight row shows a Holding weight beside the Model weight. Set `Change value`'s `Unit` and `Change` for the figure: `Unit=Percent, Change=None` for a weight.
+- One figure in the Change column: `Change` on and `Change percent` off, so `Change value` stands alone on the title's line, as a product's Rebalance weight row shows a Holding weight beside the Model weight. Set `Change value`'s `Unit` and `Change` for the figure: `Unit=Percent, Change=None` for a weight.
 - A chart legend: the slice name as Label, `Trailing=Value` with the exposed Value at `Unit=Percent`, `Change=None`; `Size=Small` beside a chart, one row per slice in the chart's order, a folded slice last on `Chart/chart-other`, the last row's `Bottom border` off. `Chevron` only when the row opens the slice; a legend that does nothing is text in code.
 
 ### Unread
@@ -263,7 +263,7 @@ Right content
    ├─ Checkbox | Radio          List item control: Checkbox · Radio Type=Icon only (Trailing = Checkbox · Radio)
    ├─ Disclosure                TEXT `angle-right`, fa-sharp fa-solid/Large, icon-secondary (Trailing = Disclosure)
    ├─ Pop-up · Pop-up icon      TEXT Body/Body, text-secondary · TEXT `angles-up-down`, Large, icon-secondary (Trailing = Pop-up)
-   ├─ Button                    Link instance, Style=Primary, Size=Large, its `Label` "Button" and `Trailing icon` off (finnonemo/fds#729) (Trailing = Button)
+   ├─ Button                    Link instance, Style=Primary, Size=Large, its `Label` "Button" and `Trailing icon` off (Trailing = Button)
    ├─ Stepper                   List item control: HORIZONTAL (Trailing = Stepper): Decrement · Divider (1 × 24, border-subtle) · Increment,
    │                            Icon button Tertiary Small `minus` · `plus`, {{iOS=*}}
    ├─ Picker                    HORIZONTAL, gap 8 (Trailing = Picker - Date · Time · Date and Time)
@@ -408,5 +408,5 @@ Contrast list: Label, Subtitle and Detail on the surface behind the row and on `
 | Focus order | same |
 | Reorder | Move up and Move down buttons in the row's menu (WCAG 2.5.7) |
 
-- **Title icon and Subtitle button** (R13): a row with `Title icon` is a menu button (iOS `Menu`, button trait, a hint such as "Shows plans"; Android `Button`, its `contentDescription` ending "menu"; web `<button aria-haspopup="menu" aria-expanded>`); the glyph is decorative. `Subtitle button` is its own stop after the row, named from what it copies ("Copy Port ID"), and confirms with a [Snackbar](snackbar.md) "Copied", announced. Focus order: row, copy button, next row. At most one glyph per line.
+- **Title icon and Subtitle button** (R13): a row with `Title icon` is a menu button (iOS `Menu`, button trait, a hint such as "Shows plans"; Android `Button`, its `contentDescription` ending "menu"; web `<button aria-haspopup="menu" aria-expanded>`); the glyph is decorative. `Subtitle button` is its own stop after the row, named from what it copies ("Copy ID"), and confirms with a [Snackbar](snackbar.md) "Copied", announced. Focus order: row, copy button, next row. At most one glyph per line.
 - **Rows that do nothing** (Accordion, R4; everywhere since Detail row's deprecation, 2026-11-09): a List item with no action, such as a term and its detail on an order screen, keeps the Hit target, Active and Focus in Figma, but code renders it as text, not a button or link: no button role, not a focus stop, so a screen reader doesn't announce a read-only value as a button.

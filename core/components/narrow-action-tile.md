@@ -230,7 +230,7 @@ The image's ratio and `Content trailing`'s 16 offsets are not variables: the off
 | Description | not Skeleton | `Text/text-secondary` | `layer-02` 6.73 / 7.22:1; Active 6.31 / 5.46:1 |
 | Highlight | not Skeleton | `Text/text-positive` (`Green/155` · `Green/110`) | `layer-02` 6.25 / 7.34:1; Active 5.34 / 5.03:1 |
 | Icon | Artwork medium, large | `Icon/icon-primary` | decorative beside the title |
-| Content leading fill, Artwork fill 1, Media fill 1, Title line | Skeleton | `Skeleton/skeleton-background` (`Navy/10` · `Grey/85`) | `layer-02` 1.11 / 1.00:1: blank in Dark, as on Action tile (finnonemo/fds#1398, G3) |
+| Content leading fill, Artwork fill 1, Media fill 1, Title line | Skeleton | `Skeleton/skeleton-background` (`Navy/10` · `Grey/85`) | `layer-02` 1.11 / 1.00:1: blank in Dark, as on Action tile (G3) |
 | Focus ring stroke | Focus | `Focus/focus` | as Tile's |
 | Badge, Display tag |  | their own |  |
 

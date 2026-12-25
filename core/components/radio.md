@@ -4,7 +4,7 @@
 
 ## Usage
 
-Radio's Guidelines (ADR 0022), laid out as Carbon's Radio button guidelines are and drawn as Uber Base's are. Each picture is a small screen in grey placeholders with real `Radio` instances and Thai copy, tagged Do or Don't, with the tag's caption written above its `Picture:` line. Until finnonemo/fds#1420 gives Inset Checkbox's Fill chain, Inset's group label squeezes to 37 wide, so the pictures draw a group as Full-bleed rows under the screen's grey heading bars. Sources: Uber Base [Radio, Usage](https://base.uber.com/6d2425e9f/p/0982fd-radio/b/0223ca) and [Content](https://base.uber.com/6d2425e9f/p/0982fd-radio/b/60e336), Carbon [Radio button, Guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/radio-button/guidelines), read 2026-11-27; and Uber Base 2.0 [Radio button, Usage](https://base.uber.com/6d2425e9f/p/329056-radio-button/b/097822) and [Accessibility](https://base.uber.com/6d2425e9f/p/329056-radio-button/b/526ce1), read 2026-12-22 for how a group opens.
+Radio's Guidelines (ADR 0022), laid out as Carbon's Radio button guidelines are and drawn as Uber Base's are. Each picture is a small screen in grey placeholders with real `Radio` instances and Thai copy, tagged Do or Don't, with the tag's caption written above its `Picture:` line. Until an issue in Core gives Inset Checkbox's Fill chain, Inset's group label squeezes to 37 wide, so the pictures draw a group as Full-bleed rows under the screen's grey heading bars. Sources: Uber Base [Radio, Usage](https://base.uber.com/6d2425e9f/p/0982fd-radio/b/0223ca) and [Content](https://base.uber.com/6d2425e9f/p/0982fd-radio/b/60e336), Carbon [Radio button, Guidelines](https://www.carbondesignsystem.com/building-blocks/core/components/radio-button/guidelines), read 2026-11-27; and Uber Base 2.0 [Radio button, Usage](https://base.uber.com/6d2425e9f/p/329056-radio-button/b/097822) and [Accessibility](https://base.uber.com/6d2425e9f/p/329056-radio-button/b/526ce1), read 2026-12-22 for how a group opens.
 
 ### Overview
 
@@ -47,7 +47,7 @@ A Radio is a round input and its value; a group adds a group label above it (Car
 3. **Subtitle**: Full-bleed's `Description`, a second line for more detail.
 4. **Row**: the radio and its text together, the touch target (Touch target).
 
-A group label (Inset's `Label`, optional) says what the options are for (Content); it isn't drawn here until finnonemo/fds#1420.
+A group label (Inset's `Label`, optional) says what the options are for (Content); it isn't drawn here until an issue in Core.
 
 Picture: `Anatomy`.
 
@@ -60,7 +60,7 @@ Picture: `Anatomy`.
 | Icon only | the radio alone in a 48 × 48 target, nested in a List item, a Selection tile or a Table row that owns the tap and the accessible name |
 
 - **Alignment** (R4): `Left`, the radio at the leading end and the value after it, as Carbon and Base place them, in a form and a settings sheet. `Right`, the radio at the trailing end, for a plain list of options, as Checkbox's (the owner's call in [List item](list-item.md), 2026-11-02). Inset and Icon only are Left only.
-- Inset wraps its value only once finnonemo/fds#1420 is built; until then a long value or group label belongs in Full-bleed.
+- Inset wraps its value only once an issue in Core is built; until then a long value or group label belongs in Full-bleed.
 
 Full-bleed rows in a list, an Inset group in a form, and Icon only inside Selection tiles.
 

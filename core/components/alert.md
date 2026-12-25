@@ -32,7 +32,8 @@ Which overlay to use (HIG: Alerts, Action sheets; Base, Dialog versus sheet?):
 | choices that follow an action the user just took ("ออกจากหน้านี้?": บันทึกเป็นร่าง, ทิ้ง, ยกเลิก) | [Action Sheet](action-sheet.md) | HIG: an action sheet, not an alert, for choices about an intentional action; it rises from the bottom |
 | a form, more than a short paragraph, scrolling, several steps, or the screen behind kept in view | [Sheet](sheet.md) (`Sheet - iPad` at Regular width) | Base: a sheet for more content, for referencing the surface behind and for several steps |
 | news the user only needs to see: saved, sent, copied | [Snackbar](snackbar.md) | HIG: avoid an alert that is informative but not actionable; Carbon: a toast for non-critical messages |
-| a condition that stays on the screen until fixed, such as no connection | a [Banner](banner.md) on the screen | HIG: an indicator people can choose to learn more |
+| a condition of the page that stays until fixed, such as a form to correct | a [Banner](banner.md) on the page | HIG: an indicator people can choose to learn more |
+| a condition of the whole app, such as no connection | nothing in Core: not a banner ([In-line banner](banner.md)) | Base's System banner, which Core doesn't have (R1) |
 | a list of actions from a button | [Menu](menu.md) | an alert isn't a menu |
 
 - **Do**: a Snackbar for news the user only needs to see.
@@ -218,7 +219,7 @@ The Button labels and Text field values are theirs: a control label is one line 
 
 The first two rows are Motion and haptics' Alert row; the exit row is Menu's (assumption). An outcome's haptic (Success, Error) belongs to the Pattern that opens the alert.
 
-Movement from Motion and haptics, the owner's D6 (ads-tokens.md § 5), edited in place at the owner's word ("Edit directly", finnonemo/fds#811, 2026-11-11). The scale was 0.95 before; the scrim moves nothing and names no Movement.
+Movement from Motion and haptics, the owner's D6 (ads-tokens.md § 5), edited in place at the owner's word ("Edit directly", 2026-11-11). The scale was 0.95 before; the scrim moves nothing and names no Movement.
 
 ## Accessibility
 

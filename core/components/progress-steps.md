@@ -275,7 +275,7 @@ Nothing truncates. Horizontal's labels share the row: four steps in 343 leave ab
 
 ## Hit target and Skeleton
 
-- **Hit target**: None: not interactive. Where the row opens a Toggletip (Port's order card), the anchor's target is the Pattern's or Toggletip's (Inventory).
+- **Hit target**: None: not interactive. Where the row opens a Toggletip (a product's order card), the anchor's target is the Pattern's or Toggletip's (Inventory).
 - **Skeleton**: a `State` value (Carbon's, IC's Loading): the Marker empty in `skeleton-background`, the text swapped for one 80 × 8 bar (56 on Horizontal), the Line `layer-03`.
 
 ## Motion

@@ -40,7 +40,7 @@ Reference line (variant root)   no fill, no padding. Fixed 360 × 160 in the mai
 └─ Container                    VERTICAL, gap Container/Default/Gap vertical (4), Fill × Hug, padding top 31 (a literal; the line's place, see below)
    ├─ Label row                 HORIZONTAL, Fill × Hug, 4 of padding on the label's side (Label/<Label position>/Padding right or left); shown when `Show label` is on
    │  └─ Label                  TEXT, Fill × Hug, aligned to its Label position, $caption1, Text/text-secondary, one line; its text is the `Label` property
-   └─ Line                      LINE, Fill wide, height 0: stroke 2 dotted `0 4`, round cap and join, Chart/chart-axis
+   └─ Line                      LINE, Fill wide, height 0: stroke 2 dotted, dash `0 4` in Figma and `4 4` in code, round cap and join, Chart/chart-axis
 ```
 
 In a chart's `Plot`:
@@ -88,7 +88,7 @@ Names: `Reference line/Container/Default/Gap vertical`, `Reference line/Item/Def
 
 - **Gap vertical 4** is CDS's label offset (`labelDy` -4 in the Data Values example) and the Bar chart's label-to-plot gap, `spacing-02`.
 - **Stroke weight 2** is CDS `DottedLine` `strokeWidth` and the chart's gridlines'; it aliases `stroke-selected`, as `Line chart/Item/<Size>/Stroke weight` does.
-- **Literals**, logged as the gridlines' are: the dash `0 4` and the round cap and join (a dash pattern can't be bound), and the line's zero height.
+- **Literals**, logged as the gridlines' are: the dash (`0 4` in Figma, `4 4` in code) and the round cap and join (a dash pattern can't be bound), and the line's zero height.
 
 `Theme`: no Component-scoped token. Every colour is an Extension `Chart/*` or Core `Text/*` token:
 

@@ -95,7 +95,7 @@ None: no `Hierarchy` axis and no nested button. Which segment is selected is the
 ### Segments and Sizes
 
 - **Two to five segments**, equal widths, one line each (Base, Anatomy; HIG, about five on iPhone; call 1). The widths are the track's less its padding, over the number of segments; Core has no intrinsic widths (call 9).
-- **The period selector** is the one exception: nine Latin labels, `1D 1W 1M 3M 6M YTD 1Y 3Y MAX`, on `Size=Small`, at 375 (call 9; open call D7). The labels keep the market's Latin convention (finnonemo/fds#1321).
+- **The period selector** is the one exception: nine Latin labels, `1D 1W 1M 3M 6M YTD 1Y 3Y MAX`, on `Size=Small`, at 375 (call 9; open call D7). The labels keep the market's Latin convention.
 - **Sizes**: Medium 48 is the default; Small 36 for the period selector and dense rows; Large 56 with `Body/Body` labels. Every segment keeps a 48 target (56 on Large).
 - **Slot content isn't pinned**: set each segment's `Size`, `Floating` and `iOS` to the control's, and `Selected` on one segment (call 7).
 
@@ -143,7 +143,7 @@ Drawn on: `Size=Medium` `State=Enabled` `Floating=False` `iOS=False` `Item 2 ›
 | --- | --- | --- | --- | --- |
 | Label | One or two words: a noun for the view the segment shows, not a verb | ทั้งหมด | ดูทั้งหมด | A segment changes the view; a verb reads as a button that does something (Carbon; HIG) |
 | Label | Short enough to fit one line at standard sizes, and close in length to the others | รายปี `Item 2 › Label=รายเดือน` `Item 3 › Label=รายวัน` | ผลตอบแทนย้อนหลังรายปี `Item 2 › Label=รายเดือน` `Item 3 › Label=รายวัน` | The segments are equal widths: a long label wraps or crowds its neighbours (HIG; Carbon, two to three words) |
-| Label | Periods keep the market's Latin abbreviations | 1Y `Size=Small` `Item 2 › Label=3Y` `Item 3 › Label=MAX` | 1 ปี `Size=Small` `Item 2 › Label=3 ปี` `Item 3 › Label=ทั้งหมด` | Nine Thai labels don't fit at 375, and the abbreviations are the market's convention (call 9; finnonemo/fds#1321) |
+| Label | Periods keep the market's Latin abbreviations | 1Y `Size=Small` `Item 2 › Label=3Y` `Item 3 › Label=MAX` | 1 ปี `Size=Small` `Item 2 › Label=3 ปี` `Item 3 › Label=ทั้งหมด` | Nine Thai labels don't fit at 375, and the abbreviations are the market's convention (call 9) |
 
 - No introductory text is needed above a control whose labels name its views (HIG); a form's choice keeps the field title it sets.
 - Base's and Carbon's sentence case and HIG's title case are English only: Thai has no case. Ours: no polite particle (ครับ, ค่ะ) and no "กรุณา" in a Label, as Button's; both are open calls in content.md (C1, C2).
@@ -164,7 +164,7 @@ Segmented control (variant root)     Fill × Hug, no fill, no padding; min heigh
 - **Equal widths by layout**: `Segments` is Fill and every item is Fill wide, so the widths are equal and come from the track, not from the labels. The item's side padding is only the floor where the labels nearly fill a segment (call 9).
 - **Selected indicator**: in Figma it is the selected item's own fill. The slide between segments happens in code (call 12, Motion).
 - The Slot defaults to three items: the first is `Selected=True`, and the labels are `Option 1`, `Option 2` and `Option 3` (English defaults, owner 2026-11-04).
-- `Segments` is a Slot (`Segments#1907:0`, seen 2026-11-05), made by hand after the first build. Since finnonemo/fds#357 the spec lists it (SLOT `Segments`), so `build` links it and `verify` checks it (12 of 12 linked, read 2026-11-05). Its settings have `allowPreferredValuesOnly` on and no preferred values, so whether a designer can insert `_Segmented control item` from the UI is to be checked: the Item may need to be its preferred value (call 7 expects designers to add Items).
+- `Segments` is a Slot (`Segments#1907:0`, seen 2026-11-05), made by hand after the first build. Since an issue in Core the spec lists it (SLOT `Segments`), so `build` links it and `verify` checks it (12 of 12 linked, read 2026-11-05). Its settings have `allowPreferredValuesOnly` on and no preferred values, so whether a designer can insert `_Segmented control item` from the UI is to be checked: the Item may need to be its preferred value (call 7 expects designers to add Items).
 
 ## Axes
 

@@ -226,7 +226,7 @@ Components/Interactive/Medium/Interactive min-height
 | Track, on | `iOS=False`: `Layer/layer-selected-inverse` (Grey/100 · Grey/0) | `iOS=False`: `Button/button-disabled` | as off | `Skeleton/skeleton-element` |
 | Thumb | `iOS=False`: `Icon/icon-inverse` (White/100 · Black/85A) | `iOS=False`: `Icon/icon-on-color-disabled` | `Icon/icon-primary` | `Skeleton/skeleton-element` |
 
-what follows is how it got there. The kit's own faint off track and `Accents/Green` on track failed 3:1, so the owner chose Carbon's tokens with a darker off track for both looks (finnonemo/fds#128, option c). `iOS=False` went black and white to reach 3:1 (R1 (a)): no white thumb passes in Dark on an on track that passes on the surface, so its thumb is `icon-inverse`, dark in Dark.
+what follows is how it got there. The kit's own faint off track and `Accents/Green` on track failed 3:1, so the owner chose Carbon's tokens with a darker off track for both looks (option c). `iOS=False` went black and white to reach 3:1 (R1 (a)): no white thumb passes in Dark on an on track that passes on the surface, so its thumb is `icon-inverse`, dark in Dark.
 
 Pairs (the spec's `contrast` list): Title and Detail on the Base surfaces; the track (non-text) on the surfaces; the thumb (non-text) on the track; Read-only's hairline (decorative); the Focus colour.
 
@@ -255,7 +255,7 @@ None: no icon.
 
 ## Accessibility
 
-Item 2 is not met (finnonemo/fds#198); met items 5 and 6. Item 2: `iOS=False` passes;
+Item 2 is not met; met items 5 and 6. Item 2: `iOS=False` passes;
 
 - [x] 1. Title (`text-secondary`) and Detail (`text-primary`) pass on the Base surfaces, both modes (the contrast lint, 2026-11-01).
 - [ ] 2. Non-text: `iOS=False` passes;

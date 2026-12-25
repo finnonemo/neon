@@ -176,7 +176,7 @@ Text field (variant root)          Fill × Hug, no fill, no padding, no min size
       └─ Helper Text | Error message | Success message | Warning message, with its glyph on Error / Success
 ```
 
-No trailing action: Clear, its `Action slot` (finnonemo/fds#191) and `_Text field action` were removed 2026-11-02 (owner). Password field's eye is a plain Icons instance last in its `Field` ([password-field.md](password-field.md)).
+No trailing action: Clear, its `Action slot` and `_Text field action` were removed 2026-11-02 (owner). Password field's eye is a plain Icons instance last in its `Field` ([password-field.md](password-field.md)).
 
 ## Axes
 
@@ -192,7 +192,7 @@ Password is its own set, [Password field](password-field.md), since 2026-11-01: 
 
 ## Component variables and Theme tokens
 
-`Components`, Tag's three-level shape. The six old `Text field/Text input/<Size>/*` vars were renamed in place to `Field`; 21 hand-made vars (`Text content`, `Trailing icon`, `Hint`, `Container/<Size>/Gap vertical`, `Stroke weight subtle`) were deleted after `usage.js` found no layer bound to them in Core or Port.
+`Components`, Tag's three-level shape. The six old `Text field/Text input/<Size>/*` vars were renamed in place to `Field`; 21 hand-made vars (`Text content`, `Trailing icon`, `Hint`, `Container/<Size>/Gap vertical`, `Stroke weight subtle`) were deleted after `usage.js` found no layer bound to them in Core or a product.
 
 | Group | Keyed by | Properties | Values |
 | --- | --- | --- | --- |
@@ -245,11 +245,11 @@ Pairs (the spec's `contrast` list): Title and the Detail lines on the Base surfa
 | --- | --- | --- | --- |
 | `Title` | `Headings/Headline` · `Body/Callout` · `Body/Subheadline` | wraps (auto height) | none yet |
 | `Input text` | `Body/Body` · `Body/Callout` · `Body/Subheadline` | one line: Hug, auto width, `ENDING`, `maxLines` 1 (owner, 2026-11-02) | none yet |
-| `Placeholder text` | as Input text | one line: Fill, auto height, `ENDING`, `maxLines` 1 (finnonemo/fds#191) | none yet |
+| `Placeholder text` | as Input text | one line: Fill, auto height, `ENDING`, `maxLines` 1 | none yet |
 | `_Unit suffix` › `Unit` | as Input text | one line, never cut | the Utility's `Unit` |
 | `Helper Text` · `Error message` · `Success message` · `Warning message` | `Body/Subheadline` | wraps, never truncates | none yet |
 
-Height growth from finnonemo/fds#115's Thai line heights: 114 · 105 · 92 → **120 · 112 · 100** (Large · Medium · Small, measured on Active, Error and Loading variants, 2026-11-01).
+Height growth from an issue in Core's Thai line heights: 114 · 105 · 92 → **120 · 112 · 100** (Large · Medium · Small, measured on Active, Error and Loading variants, 2026-11-01).
 
 ## Hit target and Skeleton
 
