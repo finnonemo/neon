@@ -91,6 +91,22 @@ export function a11y({ test, expect, gotoExpansion, focusColor }) {
     }
   });
 
+  test('the overlay covers the page until a closing sheet has left', async ({ page }) => {
+    await gotoExpansion(page);
+    for (const pin of sides) {
+      const sheet = await open(page, pin);
+      // Let the opening finish: closing before that is another animation.
+      await sheet.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)));
+      await page.keyboard.press('Escape');
+      const exits = await page.evaluate(() => ['overlay', 'content'].map((part) => {
+        const [exit] = document.querySelector(`[data-slot=sheet-${part}][data-state=closed]`).getAnimations();
+        return exit.effect.getTiming().duration;
+      }));
+      expect(exits[0], pin).toBe(exits[1]);
+      await expect(sheet).toBeHidden();
+    }
+  });
+
   test('a sheet has no border in light or dark, and a bottom sheet\'s grabber is a 96 by 48px target at its top that shows keyboard focus', async ({ page }) => {
     for (const mode of ['light', 'dark']) {
       await gotoExpansion(page, mode);
