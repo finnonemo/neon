@@ -58,6 +58,15 @@ const known = {
   'dark label on bgPositive': 'white on Support/support-success (Green/115) is 2.32:1',
   'dark bgSecondary on bgElevation1': 'Background/background-secondary and Layer/layer-01 are both Grey/90',
   'dark bgAlternate on bgElevation1': 'Background/background-secondary and Layer/layer-01 are both Grey/90',
+  'ash fgWarning on *': 'Support/support-warning (Orange/85) as text is 3.4–4.2:1 on a surface; Core has no warning text token',
+  'ash label on bgPositive': 'white on Support/support-success (Green/115) is 2.32:1',
+  'onyx label on bgPositive': 'white on Support/support-success (Green/115) is 2.32:1',
+  'ash bgSecondary on bgElevation1': 'Background/background-secondary and Layer/layer-01 are both Grey/70',
+  'ash bgAlternate on bgElevation1': 'Background/background-secondary and Layer/layer-01 are both Grey/70',
+  'onyx bgSecondary on bgElevation1': 'Background/background-secondary and Layer/layer-01 are both Grey/85',
+  'onyx bgAlternate on bgElevation1': 'Background/background-secondary and Layer/layer-01 are both Grey/85',
+  // Not Core's: a CDS value, which Onyx takes from Dark until Core has a brand wash (ADR 0022).
+  'onyx bgPrimaryWash on bg': 'the navy wash is as light as the page, Grey/95: only its hue sets it apart',
 };
 
 function failures() {
