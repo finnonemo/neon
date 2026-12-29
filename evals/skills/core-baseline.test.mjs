@@ -1,13 +1,19 @@
+// Expectations read from the repository's snapshot name colors by their Core Theme token; the
+// tokens' values are held by core/theme.json. The synthetic fixtures below keep their own values.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { cssColor } from '../../scripts/lib/colors.mjs';
 import { coreValue, readCoreItem } from '../../scripts/lib/core-cell.mjs';
 import { coreBaseline, withCoreBaseline } from '../templates/core-baseline.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
+const theme = JSON.parse(await readFile(new URL('../../core/theme.json', import.meta.url), 'utf8'));
+const css = (token, mode) => cssColor(theme[token][mode].hex);
+const tokens = (cell, names) => coreBaseline(cell, 'token', names);
 const button = (Hierarchy, Type, Size, State) => ({ item: 'button', cell: { Hierarchy, Type, Size, State, Subtitle: 'False' } });
 
 // A small Counterpart: one set whose Container has a fill that a more specific rule overrides.
@@ -132,8 +138,7 @@ test('a Counterpart built from another Core component reads that component\'s se
 test('the button baseline is Core\'s Primary Default at Large', async () => {
   const cell = button('Primary', 'Default', 'Large', 'Enabled');
   const size = { h: 56, pad: [16, 24, 16, 24], radius: 28, font: { size: 17, lineHeight: 24, weight: 500 }, opacity: 1 };
-  assert.deepEqual(await coreBaseline(cell, 'light'), { ...size, bg: 'rgb(1, 23, 43)', color: 'rgb(255, 255, 255)' });
-  assert.deepEqual(await coreBaseline(cell, 'dark'), { ...size, bg: 'rgb(65, 81, 96)', color: 'rgb(255, 255, 255)' });
+  assert.deepEqual(await tokens(cell), { ...size, bg: 'Button/button-primary', color: 'Text/text-on-color' });
 });
 
 test('the button baseline follows Size: XSmall 28, Small 36, Medium 48', async () => {
@@ -143,26 +148,21 @@ test('the button baseline follows Size: XSmall 28, Small 36, Medium 48', async (
   assert.deepEqual(await at('Medium'), { h: 48, pad: [12, 24, 12, 24], radius: 24, font: { size: 15, lineHeight: 24, weight: 500 } });
 });
 
-test('the button baseline follows Hierarchy and Type in both modes', async () => {
-  const colors = async (cell, mode) => { const { bg, color } = await coreBaseline(cell, mode); return { bg, color }; };
+test('the button baseline follows Hierarchy and Type', async () => {
+  const colors = async (cell) => { const { bg, color } = await tokens(cell); return { bg, color }; };
   const secondary = button('Secondary', 'Default', 'Large', 'Enabled');
-  assert.deepEqual(await colors(secondary, 'light'), { bg: 'rgba(1, 23, 43, 0.102)', color: 'rgba(0, 0, 0, 0.851)' });
-  assert.deepEqual(await colors(secondary, 'dark'), { bg: 'rgba(255, 255, 255, 0.122)', color: 'rgb(255, 255, 255)' });
+  assert.deepEqual(await colors(secondary), { bg: 'Button/button-secondary', color: 'Text/text-primary' });
   const danger = button('Primary', 'Danger', 'Large', 'Enabled');
-  assert.deepEqual(await colors(danger, 'light'), { bg: 'rgb(214, 8, 8)', color: 'rgb(255, 255, 255)' });
-  assert.deepEqual(await colors(danger, 'dark'), { bg: 'rgb(214, 8, 8)', color: 'rgb(255, 255, 255)' });
+  assert.deepEqual(await colors(danger), { bg: 'Button/button-danger', color: 'Text/text-on-color' });
   const brand = button('Primary', 'Brand', 'Large', 'Enabled');
-  assert.deepEqual(await colors(brand, 'light'), { bg: 'rgb(242, 249, 60)', color: 'rgba(0, 0, 0, 0.851)' });
-  assert.deepEqual(await colors(brand, 'dark'), { bg: 'rgb(217, 225, 7)', color: 'rgba(0, 0, 0, 0.851)' });
+  assert.deepEqual(await colors(brand), { bg: 'Button/button-highlight', color: 'Text/text-on-brand' });
 });
 
 test('a Tertiary button has no fill, and a Disabled one takes Core\'s disabled tokens at full opacity', async () => {
-  const tertiary = await coreBaseline(button('Tertiary', 'Default', 'Large', 'Enabled'), 'light');
+  const tertiary = await tokens(button('Tertiary', 'Default', 'Large', 'Enabled'));
   assert.equal(tertiary.bg, 'rgba(0, 0, 0, 0)');
-  const disabled = button('Primary', 'Default', 'Large', 'Disabled');
-  const look = async mode => { const { bg, color, opacity } = await coreBaseline(disabled, mode); return { bg, color, opacity }; };
-  assert.deepEqual(await look('light'), { bg: 'rgba(1, 23, 43, 0.102)', color: 'rgba(0, 0, 0, 0.451)', opacity: 1 });
-  assert.deepEqual(await look('dark'), { bg: 'rgba(255, 255, 255, 0.102)', color: 'rgba(255, 255, 255, 0.451)', opacity: 1 });
+  const { bg, color, opacity } = await tokens(button('Primary', 'Default', 'Large', 'Disabled'));
+  assert.deepEqual({ bg, color, opacity }, { bg: 'Button/button-disabled', color: 'Text/text-disabled', opacity: 1 });
 });
 
 test('an item with no property table is refused', async () => {
@@ -190,7 +190,7 @@ const TARGETS = {
 test('a target with a Core cell takes Core\'s value for each property it checks; the rest keeps the CDS baseline', async () => {
   const expected = await withCoreBaseline(CASE, TARGETS, 'dark');
   assert.deepEqual(expected.elements.approve, {
-    font: { size: 17, lineHeight: 24, weight: 500 }, color: 'rgb(255, 255, 255)', bg: 'rgb(65, 81, 96)', h: 56, pad: [16, 24, 16, 24], radius: 28,
+    font: { size: 17, lineHeight: 24, weight: 500 }, color: css('Text/text-on-color', 'dark'), bg: css('Button/button-primary', 'dark'), h: 56, pad: [16, 24, 16, 24], radius: 28,
   });
   assert.deepEqual(expected.elements.sized, { h: 56, w: 129 });
   assert.deepEqual(expected.elements.title, CASE.elements.title);
@@ -203,7 +203,7 @@ test('a target with a Core cell and no CDS element is held to Core for every pro
   const targets = { ...TARGETS, brandMedium: { check: ['font', 'color', 'bg', 'h', 'pad', 'radius'], core: button('Primary', 'Brand', 'Medium', 'Enabled') } };
   const expected = await withCoreBaseline(CASE, targets, 'light');
   assert.deepEqual(expected.elements.brandMedium, {
-    font: { size: 15, lineHeight: 24, weight: 500 }, color: 'rgba(0, 0, 0, 0.851)', bg: 'rgb(242, 249, 60)', h: 48, pad: [12, 24, 12, 24], radius: 24,
+    font: { size: 15, lineHeight: 24, weight: 500 }, color: css('Text/text-on-brand', 'light'), bg: css('Button/button-highlight', 'light'), h: 48, pad: [12, 24, 12, 24], radius: 24,
   });
   assert.equal(expected.elements.absent, null, 'an element the CDS baseline holds as not rendered stays so');
 });
@@ -217,7 +217,7 @@ test('a target with no CDS element cannot check a property Core\'s table leaves 
 test('a target checks only the properties Core binds in its cell: Loading keeps the Enabled fill', async () => {
   const targets = { saving: { check: ['bg', 'opacity'], core: button('Primary', 'Default', 'Large', 'Loading') } };
   const expected = await withCoreBaseline({ elements: {}, gaps: {} }, targets, 'light');
-  assert.deepEqual(expected.elements.saving, { bg: 'rgb(1, 23, 43)', opacity: 1 });
+  assert.deepEqual(expected.elements.saving, { bg: css('Button/button-primary', 'light'), opacity: 1 });
   const tall = { saving: { check: ['bg', 'h'], core: button('Primary', 'Default', 'Large', 'Loading') } };
   await assert.rejects(withCoreBaseline({ elements: {}, gaps: {} }, tall, 'light'), /binds no Container minHeight for h/);
 });
