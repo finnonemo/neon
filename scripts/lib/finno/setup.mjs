@@ -74,23 +74,39 @@ function desktopOpen({ run, platform = process.platform }) {
 /** The command that registers the tools with Claude Desktop alone, for the employee to run once the app is quit. */
 const desktopAgain = published => `${published ? `npx -y ${NPM_PACKAGE}@latest` : `node ${join(NEON_ROOT, 'scripts/finno.mjs')}`} setup --agent claude-desktop --yes`;
 
-/** What is on this computer: which agents, and what of Neon each already has. */
+/** Whether release `a` came before release `b`, each as `major.minor.patch`. */
+const older = (a, b) => a.localeCompare(b, 'en', { numeric: true }) < 0;
+
+/** The release an agent says a plugin is at, or null: Claude Code answers `unknown` for a plugin that states none. */
+const release = plugin => (/^\d/.test(plugin?.version ?? '') ? plugin.version : null);
+
+/** What is on this computer: which agents, and what of Neon each already has, at which version. */
 export function detect({ run = defaultRun, ...where } = {}) {
   const found = {};
   if (run('claude', ['--version']).ok) {
     const json = (args) => { try { return JSON.parse(run('claude', args).output); } catch { return []; } };
+    const plugin = json(['plugin', 'list', '--json']).find(entry => entry.id === PLUGIN);
     const marketplace = json(['plugin', 'marketplace', 'list', '--json']).find(entry => entry.name === MARKETPLACE);
     found['claude-code'] = {
       marketplace: Boolean(marketplace),
       // A marketplace added from a folder: Claude Code copies the whole folder to install a plugin from it.
       folder: marketplace?.source === 'directory' ? marketplace.path ?? marketplace.installLocation ?? 'a folder' : null,
-      plugin: json(['plugin', 'list', '--json']).some(entry => entry.id === PLUGIN),
+      plugin: Boolean(plugin),
+      version: release(plugin),
     };
   }
   if (run('codex', ['--version']).ok) {
     const rows = args => run('codex', args).output.split('\n').map(line => line.trim().split(/\s+/)[0]);
+    const json = (args) => { try { return JSON.parse(run('codex', args).output); } catch { return {}; } };
+    const marketplace = json(['plugin', 'marketplace', 'list', '--json']).marketplaces?.find(entry => entry.name === MARKETPLACE);
+    // Named by its marketplace, since Codex lists no plugin at all while any other marketplace fails to load.
+    const plugin = json(['plugin', 'list', '--json', '--marketplace', MARKETPLACE]).installed?.find(entry => entry.pluginId === PLUGIN);
     found.codex = {
-      marketplace: rows(['plugin', 'marketplace', 'list']).includes(MARKETPLACE),
+      marketplace: Boolean(marketplace),
+      // Codex refreshes a marketplace it cloned, and refuses to refresh a folder, which it reads as it is.
+      git: marketplace?.marketplaceSource?.sourceType === 'git',
+      plugin: Boolean(plugin),
+      version: release(plugin),
       server: rows(['mcp', 'list']).includes('finno'),
     };
   }
@@ -107,13 +123,15 @@ export function planFor(found, { source = DEFAULT_SOURCE, server = serverCommand
     if (!claude.marketplace) steps.push({ agent: 'claude-code', what: 'Add the Finnomena marketplace', command: ['claude', 'plugin', 'marketplace', 'add', source] });
     else steps.push({ agent: 'claude-code', what: 'Refresh the Finnomena marketplace', command: ['claude', 'plugin', 'marketplace', 'update', MARKETPLACE] });
     steps.push(claude.plugin
-      ? { agent: 'claude-code', what: 'Update the neon plugin (the five skills and the finno tools)', command: ['claude', 'plugin', 'update', PLUGIN] }
-      : { agent: 'claude-code', what: 'Install the neon plugin (the five skills and the finno tools)', command: ['claude', 'plugin', 'install', PLUGIN] });
+      ? { agent: 'claude-code', what: 'Update the neon plugin (its skills and the finno tools)', command: ['claude', 'plugin', 'update', PLUGIN] }
+      : { agent: 'claude-code', what: 'Install the neon plugin (its skills and the finno tools)', command: ['claude', 'plugin', 'install', PLUGIN] });
   }
   const codex = found.codex;
   if (codex) {
     if (!codex.marketplace) steps.push({ agent: 'codex', what: 'Add the Finnomena marketplace', command: ['codex', 'plugin', 'marketplace', 'add', source] });
-    steps.push({ agent: 'codex', what: 'Install the neon plugin (the five skills)', command: ['codex', 'plugin', 'add', PLUGIN] });
+    // Without this, Codex installs from the copy it already has, which can be a release behind.
+    else if (codex.git) steps.push({ agent: 'codex', what: 'Refresh the Finnomena marketplace', command: ['codex', 'plugin', 'marketplace', 'upgrade', MARKETPLACE] });
+    steps.push({ agent: 'codex', what: 'Install the neon plugin (its skills)', command: ['codex', 'plugin', 'add', PLUGIN] });
     if (codex.server) steps.push({ agent: 'codex', what: 'Remove the finno tools registered before', command: ['codex', 'mcp', 'remove', 'finno'] });
     const env = Object.entries(server.env).flatMap(([key, value]) => ['--env', `${key}=${value}`]);
     steps.push({ agent: 'codex', what: 'Register the finno tools', command: ['codex', 'mcp', 'add', 'finno', ...env, '--', server.command, ...server.args] });
@@ -303,10 +321,19 @@ export async function setup(argv, { run = defaultRun, log = console.log, interac
     log(`✖ ${error.message}`);
   }
   const after = detect({ run, ...where });
-  if (found['claude-code'] && !failed.has('claude-code')) {
-    const ok = after['claude-code']?.plugin;
-    if (!ok) verified = false;
-    log(ok ? '✔ Claude Code lists the neon plugin. Start a new session to use it.' : '✖ Claude Code does not list the neon plugin.');
+  // The agents install from the marketplace, not from this package, so read which release each one has. A newer one is
+  // fine: the marketplace follows main, which moves to a release before npm has it.
+  for (const agent of ['claude-code', 'codex']) {
+    if (!found[agent] || failed.has(agent)) continue;
+    const { plugin, version } = after[agent] ?? {};
+    if (plugin && version && !older(version, VERSION)) {
+      log(`✔ ${NAMES[agent]} has the neon plugin at ${version}. Start a new session to use it.`);
+      continue;
+    }
+    verified = false;
+    if (!plugin) log(`✖ ${NAMES[agent]} does not list the neon plugin.`);
+    else if (!version) log(`✖ ${NAMES[agent]} lists the neon plugin but not its version, so setup cannot tell whether it is ${VERSION}.`);
+    else log(`✖ ${NAMES[agent]} still has the neon plugin at ${version}, not ${VERSION}. Run "${agent === 'codex' ? 'codex' : 'claude'} plugin marketplace remove ${MARKETPLACE}" and then setup again.`);
   }
   if (found.codex && !failed.has('codex')) {
     const ok = after.codex?.server;
