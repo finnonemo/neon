@@ -110,7 +110,7 @@
     {"layer":"Container / Field","property":"fills.0","when":"{{State=Pressed}}","value":"Theme/Field/field-hover"},
     {"layer":"Container / Field","property":"fills.0","when":"{{State=Active}}","value":"Theme/Background/background-primary"},
     {"layer":"Container / Field","property":"fills.0","when":"{{State=Disabled}}","value":"Theme/Field/field-disabled"},
-    {"layer":"Container / Field","property":"fills.0","when":"{{State=Skeleton}}","value":"Theme/Skeleton/skeleton-background"},
+    {"layer":"Container / Field","property":"fills.0","when":"{{State=Skeleton}}","value":"Theme/Skeleton/skeleton-element"},
     {"layer":"Container / Field","property":"strokes.0","when":"{{State=Enabled, Pressed, Loading, Disabled, Skeleton}}","value":"Theme/Transparent"},
     {"layer":"Container / Field","property":"strokes.0","when":"{{State=Focus}}","value":"Theme/Focus/focus"},
     {"layer":"Container / Field","property":"strokes.0","when":"{{State=Active}}","value":"Theme/Border/border-strong"},

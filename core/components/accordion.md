@@ -55,7 +55,7 @@ Base's minimum is a label, the expand button and a divider; the Header and the B
 
 The placement call stands (R1):
 
-- A **vertical stack in the page's scrolling content**, at the content's width, **full-bleed** on `background-primary`, never inset in a card, a Grouped list or a Tile. On `background-secondary`, the stack first goes on a `background-primary` surface: there the header's `layer-01` row reads as a pill.
+- A **vertical stack in the page's scrolling content**, at the content's width, **full-bleed** on `background-primary`, never inset in a card, a Grouped list or a Tile. On `background-secondary`, the stack first goes on a `background-primary` surface.
 
 - **Do**: The stack runs full-bleed on the page background, one line under each panel.
 - **Don't**: The stack boxed in a card with margins: Core's panels never sit inset in a container.
@@ -159,7 +159,7 @@ Accordion (variant root)            Fill × Hug, no fill, no padding
 
 _Accordion header (variant root)    Fill × Hug, no fill, no padding, min width Interactive/{{Size=*}} (48 · 48 · 56)
 └─ Container                        VERTICAL, Fill × Hug, padding 0 · 8, radius 12, nothing painted
-   └─ Main table cell               HORIZONTAL, Fill × Hug, padding 0 · 8, gap 8, min height Interactive/{{Size=*}} (hitTargetLayer), radius 12, layer-01 / layer-active-01, Focus stroke 2 inside
+   └─ Main table cell               HORIZONTAL, Fill × Hug, padding 0 · 8, gap 8, min height Interactive/{{Size=*}} (hitTargetLayer), radius 12, no fill (Active layer-active-01), Focus stroke 2 inside
       │  ├─ Icon                    TEXT glyph `heart`, fa-sharp fa-solid Small · Large · 2XLarge, box 20 · 24 · 36 (`Leading/<size>`), icon-primary; Leading=Small, Medium, Large
       │  └─ Artwork                 _List item image instance, INSTANCE_SWAP `Leading artwork`; Leading=Custom
       ├─ Label + Subtitle           VERTICAL, Fill × Hug, padding 12 · 14 · 14 by Size, min height 48 · 56 · 72 by Size, gap 0, centred (Label block)
@@ -235,10 +235,10 @@ Properties: BOOLEAN `Bottom border` (on), SLOT `Content`, and the header's `Titl
 
 | Layer · property | Condition | Core token | Paired with |
 | --- | --- | --- | --- |
-| Row fill | Enabled, Focus, Disabled, Skeleton | `Layer/layer-01` | on `Background/background-primary` |
+| Row fill | Enabled, Focus, Disabled, Skeleton | none: the page or surface behind it shows |  |
 | Row fill | Active | `Layer/layer-active-01` |  |
 | Row stroke | Focus · other states | `Focus/focus` · `Transparent` |  |
-| Label | Enabled, Active, Focus · Disabled | `Text/text-primary` · `Text/text-disabled` | `layer-01`, `layer-active-01` |
+| Label | Enabled, Active, Focus · Disabled | `Text/text-primary` · `Text/text-disabled` | the surface behind the row, `layer-active-01` |
 | Subtitle | Large: Enabled, Active, Focus · Disabled | `Text/text-secondary` · `Text/text-disabled` | same |
 | Value | Enabled, Active, Focus · Disabled | `Text/text-primary` · `Text/text-disabled` | same |
 | Value icon | Enabled, Active, Focus · Disabled | `Icon/icon-secondary` · `Icon/icon-disabled` | same |
@@ -248,7 +248,7 @@ Properties: BOOLEAN `Bottom border` (on), SLOT `Content`, and the header's `Titl
 
 **Contrast list**:
 
-- Label, Subtitle and Value on `layer-01` and `layer-active-01`, in both modes.
+- Label, Subtitle and Value on the surface behind the row and on `layer-active-01`, in both modes.
 - The chevron at 3:1 on the same backgrounds: it carries the expanded state, beside the announced state.
 - The `Value icon` at 3:1 where it carries status, as a product's clock and xmark.
 - The Bottom border is decorative: no contrast pair.
@@ -297,7 +297,7 @@ Movement from Motion and haptics, the owner's D6 (ads-tokens.md § 5), edited in
 
 ## Accessibility
 
-- [ ] 1. Label and Value on `layer-01` and `layer-active-01`, both modes: the contrast lint, at the spec.
+- [ ] 1. Label and Value on the surface behind the row and `layer-active-01`, both modes: the contrast lint, at the spec.
 - [ ] 2. Chevron and Value icon at 3:1: the contrast lint, at the spec.
 - [x] 3. Not a field.
 - [x] 4. The expanded state shows in the chevron glyph and in the content itself, and is announced. The Active fill only adds to the pressed state.

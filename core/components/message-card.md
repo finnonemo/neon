@@ -32,7 +32,7 @@ A Message card looks like a campaign, so a message about the user's own account 
 | something the user must answer or acknowledge before going on | [Alert](alert.md) | an Alert stops the task and needs an answer; a card can be scrolled past or closed |
 | options to choose between, or content that stays: plans, payment schedules, a group of actions | [Tile](tile.md) (Selection tile or Action tile) | Carbon, Tile: options for selection, related groupings; a Message card is a single campaign |
 
-A message for the whole app, such as upcoming maintenance or a lost connection, is neither a Message card nor a banner ([In-line banner](banner.md)): that is Base's System banner, which Core doesn't have (R1). Maintenance that stops the app is an [Empty state](empty-state.md) over the whole page; something the user must acknowledge before going on is an [Alert](alert.md).
+A message for the whole app, such as upcoming maintenance or a lost connection, is a [System banner](system-banner.md), not a Message card (Core has one since 2026-12-29). Maintenance that stops the app is an [Empty state](empty-state.md) over the whole page; something the user must acknowledge before going on is an [Alert](alert.md).
 
 - **Do**: a payment that failed is the state of the page: an In-line banner, where the user is.
 - **Don't**: a Message card for it: it looks like an offer, and the user may skip it as one.

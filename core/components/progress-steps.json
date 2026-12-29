@@ -399,7 +399,7 @@
     {"layer":"Container / Path / Marker / Icon","property":"characters","when":"{{State=Loading}}","value":"spinner","literal":true},
     {"layer":"Container / Path / Marker / Icon","property":"textStyleId","when":"{{State=*}}","value":"fa-sharp fa-solid/Small"},
     {"layer":"Container / Path / Marker / Icon","property":"fills.0","when":"{{State=*}}","value":"Theme/Icon/icon-on-color"},
-    {"layer":"Container / Path / Marker / Icon","property":"fills.0","when":"{{State=Completed, Closed, Loading, Success}}","value":"Theme/Icon/icon-inverse"},
+    {"layer":"Container / Path / Marker / Icon","property":"fills.0","when":"{{State=Completed, Closed, Loading, Success, Error}}","value":"Theme/Icon/icon-inverse"},
     {"layer":"Container / Path / Glyph","property":"visible","when":"{{State=*}}","value":"false","literal":true},
     {"layer":"Container / Path / Glyph","property":"visible","when":"{{Artwork=Medium, Small}}","value":"true","literal":true},
     {"layer":"Container / Path / Glyph","property":"width","when":"{{Artwork=Medium, Small}}","value":"Components/Progress step/Artwork/{{Artwork=*}}/Layout width"},

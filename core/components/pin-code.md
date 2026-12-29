@@ -99,7 +99,7 @@ Nine `State`s (Axes); a PIN code passes through only a few in one task.
 
 Picture: `Errors on the whole code`.
 
-- **Loading** while the code is checked; **Success** when it is right, just before the next screen; **Skeleton** while the screen first loads. **Disabled** only when the user can't type, such as once the code is on its way: it leaves the Tab order on the web, but a mobile screen reader still finds it and announces it as unavailable, and a value still in a Disabled field isn't sent (R5). **Focus** is the field focused before typing;
+- **Loading** while the code is checked; **Success** when it is right, just before the next screen; **Skeleton** while the screen first loads. **Disabled** only when the user can't type, such as once the code is on its way: it leaves the Tab order on the web, but a mobile screen reader still finds it and announces it as unavailable, and a value still in a Disabled field isn't sent (R5). **Active** is editing after a tap or a click; **Focus** is the field reached from the keyboard;
 
 Loading while the code is checked; Success when it is right; Skeleton while the screen first loads.
 
@@ -213,9 +213,9 @@ Theme/<Semantic token>                one rule per token, over the States that b
 | Error | `Background/background-primary` | `Support/support-error` | ← | ← |
 | Success | `Background/background-primary` | `Support/support-success` | ← | ← |
 | Disabled | `Field/field-disabled` |  | `Text/text-disabled` | `Text/text-disabled` |
-| Skeleton | `Skeleton/skeleton-background` |  |  |  |
+| Skeleton | `Skeleton/skeleton-element` |  |  |  |
 
-The host binds Text field's per-state tokens: Title `Text/text-secondary` (Disabled `text-disabled`), Helper `Text/text-helper`, Error message `Text/text-negative` with a `Support/support-error` glyph, Success message `Text/text-positive` with a `Support/support-success` glyph, and the Skeleton title `Skeleton/skeleton-background`.
+The host binds Text field's per-state tokens: Title `Text/text-secondary` (Disabled `text-disabled`), Helper `Text/text-helper`, Error message `Text/text-negative` with an `Icon/icon-negative` glyph, Success message `Text/text-positive` with an `Icon/icon-positive` glyph, and the Skeleton title `Skeleton/skeleton-element`.
 
 Pairs (the spec's `contrast` list): Title and the Detail lines on the Base surfaces. Value (digit, dot, ring) on each cell fill. The Detail glyphs on the surfaces (non-text). The Focus, Active, Error and Success strokes (non-text). The fill behind passing text (decorative). The Focus ring.
 
@@ -236,7 +236,7 @@ Thai copy appears in Title and Detail only. Digits are Latin, so no Thai floor a
 ## Hit target and Skeleton
 
 - **Hit target**: the whole PIN code is one target. The Root's min width and height bind `Interactive/Medium/Interactive min-height` (48), Container centred (ADR 0003), as Password field does. The Root is always larger than 48 (the Field row alone is 48 tall), so this never grows it. A cell is not a target: a tap anywhere focuses the one hidden input. Text field dropped its Root target on 2026-11-02; whether PIN code follows it is call 4.
-- **Skeleton**: `State=Skeleton`. Every cell is `Empty · Skeleton` (a 48 box filled `skeleton-background`, no glyph). The Title becomes a 120 × 16 bar. No Detail.
+- **Skeleton**: `State=Skeleton`. Every cell is `Empty · Skeleton` (a 48 box filled `skeleton-element`, no glyph). The Title becomes a 120 × 16 bar. No Detail.
 
 ## Motion
 
@@ -257,7 +257,7 @@ Items 1, 2 and 6 were checked on the built set on 2026-11-02. The rest are settl
 - [x] 2. Non-text parts pass 3:1: the contrast lint passes. These are the Focus (`Focus/focus`), Active (`border-strong`), Error and Success strokes, and the Detail glyphs.
 - [x] 3. Identified by more than its fill. The Title is above. Each empty cell shows `○` at placeholder contrast and each typed cell a `●`. The current cell has stroke 3 (Filled fields).
 - [x] 4. No state by colour alone. Error and Success carry a glyph and a message. Loading has a spinner, Disabled dimmed text, and the current cell its cursor and stroke.
-- [x] 5. The Focus ring sits outside the `Field` row. `State=Focus` is editing, not keyboard focus, as in Text field.
+- [x] 5. The Focus ring sits outside the `Field` row. `State=Focus` means the same, the field reached from the keyboard, as in Text field.
 - [x] 6. The rows keep 308 and 204 wide and every cell stays 48 wide. Title and Detail wrap inside the row's width; nothing clips. Thai below-base marks in the Detail sit 1, 2 and 5 px below Subheadline's line box at the three sizes: a Typography line-height matter Text field shares, not fixed here (Build log).
 - [x] 7. No text under 11 pt: the smallest is Subheadline.
 - [x] 8. The Motion part names each transition.

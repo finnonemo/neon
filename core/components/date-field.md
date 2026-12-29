@@ -114,7 +114,7 @@ Picture: `A range: the error on the field at fault`.
 
 Picture: `Read-only, not Disabled`.
 
-- **Loading** while the date is checked, such as whether it is a working day. **Warning** for a date that can go through but that the user should check, such as a holiday that moves the transfer to the next working day. **Skeleton** while the screen first loads (Carbon, States; R7). **Focus** is the field focused before typing; the keyboard's Focus ring is Text field's (Accessibility).
+- **Loading** while the date is checked, such as whether it is a working day. **Warning** for a date that can go through but that the user should check, such as a holiday that moves the transfer to the next working day. **Skeleton** while the screen first loads (Carbon, States; R7). **Active** is editing after a tap or a click; **Focus** is the field reached from the keyboard; the keyboard's Focus ring is Text field's (Accessibility).
 
 Loading while the date is checked; Warning when the date can go through but the user should check it; Skeleton while the screen first loads.
 

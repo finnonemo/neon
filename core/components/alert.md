@@ -33,7 +33,7 @@ Which overlay to use (HIG: Alerts, Action sheets; Base, Dialog versus sheet?):
 | a form, more than a short paragraph, scrolling, several steps, or the screen behind kept in view | [Sheet](sheet.md) (`Sheet - iPad` at Regular width) | Base: a sheet for more content, for referencing the surface behind and for several steps |
 | news the user only needs to see: saved, sent, copied | [Snackbar](snackbar.md) | HIG: avoid an alert that is informative but not actionable; Carbon: a toast for non-critical messages |
 | a condition of the page that stays until fixed, such as a form to correct | a [Banner](banner.md) on the page | HIG: an indicator people can choose to learn more |
-| a condition of the whole app, such as no connection | nothing in Core: not a banner ([In-line banner](banner.md)) | Base's System banner, which Core doesn't have (R1) |
+| a condition of the whole app, such as no connection | a [System banner](system-banner.md) | Base, System banner; Core has one since 2026-12-29 |
 | a list of actions from a button | [Menu](menu.md) | an alert isn't a menu |
 
 - **Do**: a Snackbar for news the user only needs to see.

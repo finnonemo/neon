@@ -93,6 +93,8 @@ Picture: `Parent and children`.
 - **Disabled**: dims the box and the text; the user can't change it.
 - **Skeleton**: while loading, the box keeps its place and an 80 bar stands for the value.
 - **Active**: the row's pressed fill, Full-bleed only.
+- **Required and left empty**, as a consent the user must give: the box keeps its look, and a message shows under the group, never under one row. It is [Text field](text-field.md)'s Error message: `text-negative` at Subheadline with `circle-exclamation` in `icon-negative`, 8 under the last row. It shows after the user tries to go on, and goes once the box is checked (R1).
+- **Read-only**: there is no such look. Show the choice as text, as "รับข่าวสาร: เปิด", never as a Disabled box (R2).
 
 Selection, Focus and Disabled, and Skeleton while loading.
 
@@ -269,7 +271,7 @@ Nothing is truncated. Both Types are a Fill chain under a Fixed root: placed at 
 
 - [x] 1. `text-primary` and `text-secondary` on `layer-01`, `layer-active-01` and Base surfaces, 5.46:1 or more; contrast lint.
 - [x] 2. The glyph, 10.37:1 or more; the Focus ring 3.48:1 or more against what it touches: the row's `layer-01` and the surface on Full-bleed, the surface on both sides on Inset (the gap shows the surface).
-- [x] 3. N/A: not a field.
+- [x] 3. No Error look of its own. A required box left empty is named by the message under its group, with an icon and not colour alone; on the web, `aria-invalid` on the box and `aria-describedby` to the message.
 - [x] 4. Selection is shape (empty box, check, minus), not colour alone.
 - [ ] 5. The Focus ring is Carbon's, per Type: Full-bleed rings the whole row, 2 px `Focus/focus` inside; Inset rings the box, square, with a 2 px gap. Both are drawn as `State=Focus`; the map puts it around the Container with a 2 px gap and its radius + 4, and keeps it off the `State` axis. The owner's calls (Calls).
 - [x] 6. Inset, placed at Fill, wraps the same way.

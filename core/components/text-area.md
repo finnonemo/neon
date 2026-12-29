@@ -127,7 +127,7 @@ Picture: `Validation: one message, under its field`.
 
 Picture: `Read-only, not Disabled`.
 
-- **Warning** for text that can go through but that the user should check first, such as a phone number or an account number typed into a message (Carbon, States). **Skeleton** while the screen first loads (Carbon). **Focus** is editing;
+- **Warning** for text that can go through but that the user should check first, such as a phone number or an account number typed into a message (Carbon, States). **Skeleton** while the screen first loads (Carbon). **Active** is editing after a tap or a click; **Focus** is the field reached from the keyboard;
 
 Warning when the text can go through but the user should check it first; Skeleton while the screen first loads.
 
@@ -229,12 +229,12 @@ Theme/<Semantic token>                 one rule per token, over the States that 
 | Pressed | `Field/field-hover` |  | ← | ← | ← | ← | ← |  |
 | Focus | ← | `Focus/focus` | ← | ← | ← | ← | ← |  |
 | Active | `Background/background-primary` | `Border/border-strong` | ← | ← | ← | ← | ← |  |
-| Error | `Background/background-primary` | `Support/support-error` | ← | ← | ← | ← | `Text/text-negative` | `Support/support-error` (Detail) |
-| Success | `Background/background-primary` | `Support/support-success` | ← | ← | ← | ← | `Text/text-positive` | `Support/support-success` (Detail) |
-| Warning | ← |  | ← | ← | ← | ← | `Text/text-primary` | `Support/support-warning` (Status) |
+| Error | `Background/background-primary` | `Support/support-error` | ← | ← | ← | ← | `Text/text-negative` | `Icon/icon-negative` (Detail) |
+| Success | `Background/background-primary` | `Support/support-success` | ← | ← | ← | ← | `Text/text-positive` | `Icon/icon-positive` (Detail) |
+| Warning | ← |  | ← | ← | ← | ← | `Text/text-primary` | `Icon/icon-warning` (Status) |
 | Read-only | `Background/background-primary` | `Border/border-subtle` (2) | ← | ← | ← | ← | ← |  |
 | Disabled | `Field/field-disabled` |  | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` |  |
-| Skeleton | `Skeleton/skeleton-background` |  | `Skeleton/skeleton-background` (Skeleton title) |  |  |  |  |  |
+| Skeleton | `Skeleton/skeleton-element` |  | `Skeleton/skeleton-element` (Skeleton title) |  |  |  |  |  |
 
 The counter keeps `text-secondary` in Error, as Carbon's does. Error also covers errors that have nothing to do with length, such as a required field left empty, so a red count would mislead there. Over the limit is `State=Error` with its glyph and message: the default copy is "17 characters over the limit", "เกินมา 17 ตัวอักษร" in Thai product copy (Usage).
 
@@ -265,7 +265,7 @@ The Field grows with the value and has no max height in Figma. Code caps the gro
 ## Hit target and Skeleton
 
 - **Hit target**: none on the Root, as Text field (owner, 2026-11-02; ADR 0003's amendment). The Field is at least 104 tall and full width, so the tap area is already well over 48 × 48. There is no trailing action and no Clear. Status glyphs are not targets.
-- **Skeleton**: `State=Skeleton`, as Text field and Carbon's Text area have. The Field takes `skeleton-background` at its min height (104), with a 120 × 16 bar for the Title. No text, counter or Detail.
+- **Skeleton**: `State=Skeleton`, as Text field and Carbon's Text area have. The Field takes `skeleton-element` at its min height (104), with a 120 × 16 bar for the Title. No text, counter or Detail.
 
 ## Motion
 

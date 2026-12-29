@@ -59,7 +59,7 @@ Picture: `A long action: a Contextual banner`.
 
 Picture: `A promotion: a Message card, not a banner`.
 
-- **A message for the whole app**, such as upcoming maintenance or a lost connection. That is Base's System banner, which Core doesn't have (R1; Base, Usage).
+- **A message for the whole app**, such as upcoming maintenance or a lost connection. Use a [System banner](system-banner.md) (Base, Usage; Core has one since 2026-12-29).
 - **A decision the user must make before going on**: use an [Alert](alert.md), which is modal. A banner never interrupts (Base, Behavior: "presented non-modally").
 
 ### Anatomy

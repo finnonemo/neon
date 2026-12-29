@@ -33,7 +33,7 @@ Picture: `Say what will show here`.
 | a region with no content to show, after it has loaded | **Empty state** | it takes the content's place and says why it's empty (Base; Carbon) |
 | content that is still loading | Skeleton (the host's rows, `State=Skeleton`) | an Empty state before the data arrives tells the user they have nothing |
 | a condition or notice about content that is still there: a closed market, a pending KYC | an [In-line banner](banner.md), or a [Contextual banner](contextual-banner.md) for a longer action | a banner is for the state of the page, and sits beside its content |
-| a message for the whole app: maintenance coming tonight, a lost connection | nothing in Core: not an Empty state, and not a banner ([In-line banner](banner.md)) | Base: don't use an empty state for system messaging ("System maintenance coming up"); it is Base's System banner, which Core doesn't have (R1) |
+| a message for the whole app: maintenance coming tonight, a lost connection | a [System banner](system-banner.md) | Base: don't use an empty state for system messaging ("System maintenance coming up"); Core has a System banner since 2026-12-29 |
 | feedback after an action: saved, added, copied | a [Snackbar](snackbar.md) | Base: don't use an empty state for feedback messaging ("Your address was saved to Favorites") |
 | a decision the user must make before going on | an [Alert](alert.md) | an Empty state never interrupts; an Alert is modal |
 

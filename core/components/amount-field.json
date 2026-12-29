@@ -287,7 +287,7 @@
     {"layer":"Container / Detail / circle-exclamation","property":"visible","when":"{{State=*}}","value":"false","literal":true},
     {"layer":"Container / Detail / circle-exclamation","property":"visible","when":"{{State=Error}}","value":"true","literal":true},
     {"layer":"Container / Detail / circle-exclamation","property":"componentProperties.Size","when":"{{State=*}}","value":"Medium"},
-    {"layer":"Container / Detail / circle-exclamation / Color","property":"fills.0","when":"{{State=Error}}","value":"Theme/Support/support-error"},
+    {"layer":"Container / Detail / circle-exclamation / Color","property":"fills.0","when":"{{State=Error}}","value":"Theme/Icon/icon-negative"},
     {"layer":"Container / Detail / Helper text","property":"textStyleId","when":"{{State=Enabled, Focus, Active, Error, Disabled}}","value":"Body/Subheadline"},
     {"layer":"Container / Detail / Helper text","property":"fills.0","when":"{{State=Enabled, Focus, Active, Error, Disabled}}","value":"Theme/Text/text-helper"},
     {"layer":"Container / Detail / Helper text","property":"fills.0","when":"{{State=Error}}","value":"Theme/Text/text-negative"},

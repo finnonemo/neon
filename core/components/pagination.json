@@ -310,8 +310,8 @@
     {"layer":"Container / Icon","property":"characters","when":"{{Kind=*}}{{Selected=*}}{{State=*}}{{Size=*}}","value":"ellipsis","literal":true},
     {"layer":"Container / Icon","property":"textStyleId","when":"{{Size=Medium}}","value":"fa-sharp fa-solid/Medium"},
     {"layer":"Container / Icon","property":"textStyleId","when":"{{Size=Small}}","value":"fa-sharp fa-solid/Small"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{State=!Disabled}}","value":"Theme/Text/text-primary"},
-    {"layer":"Container / Icon","property":"fills.0","when":"{{State=Disabled}}","value":"Theme/Text/text-disabled"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{State=!Disabled}}","value":"Theme/Icon/icon-primary"},
+    {"layer":"Container / Icon","property":"fills.0","when":"{{State=Disabled}}","value":"Theme/Icon/icon-disabled"},
     {"layer":"Container / Icon","property":"textAutoResize","when":"{{Kind=*}}{{Selected=*}}{{State=*}}{{Size=*}}","value":"WIDTH_AND_HEIGHT","literal":true}
   ]
 },

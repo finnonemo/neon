@@ -170,7 +170,7 @@ Drawn on: `Hierarchy=Secondary` `Type=Default` `Size=Medium` `State=Enabled` `iO
 Icon button (variant root)      Hug × Hug, no fill, no padding; min width and height Interactive/<Size>, Container centred
 └─ Container                    HORIZONTAL, Fixed × Fixed (Icon button/Container/<Size>/Layout width, Layout height), Capsule, centred
    ├─ Icon                      TEXT glyph (Icons library), `Icon Text`
-   ├─ _Loading                  instance, State=Loading only, Size pinned Medium
+   ├─ _Loading                  instance, State=Loading only, Size pinned Medium; its arc in the Icon's colour
    └─ Focus ring                State=Focus only: absolute at −4 on every side (Stretch × Stretch), no fill, stroke 2 inside, Capsule, smoothing 60%
 ```
 
@@ -224,10 +224,13 @@ Components/Interactive/{{Size=*}}/Interactive min-height
 | Fill, Hover · Focus | `-hover` | `-hover` | `-hover` | `button-secondary-hover` | `button-secondary-hover` |
 | Fill, Active | `-active` | `-active` | `-active` | `button-secondary-active` | `button-secondary-active` |
 | Icon | `icon-on-color` | `icon-on-brand` | `icon-on-color` | `icon-primary` · `icon-negative` | `icon-primary` |
+| Loading arc | as Icon | as Icon | as Icon | as Icon | as Icon |
 
-Disabled: `button-disabled` (Primary, Secondary), `icon-disabled`. Skeleton: `Skeleton/skeleton-element`. `Focus ring`: `Focus/focus`; `Focus/focus-inverse` on Tertiary Inverse.
+Loading arc: `_Loading`'s `Indicator` takes the Icon's token in every Hierarchy and Type, Inverse too (`icon-primary` on Primary and Secondary, `icon-inverse` on Tertiary); its ring stays `border-on-color`.
 
-Pairs (the spec's `contrast` list): Icon (non-text) on the Container fill over each Base surface, `iOS=False` only; the `Focus ring` on the surface beside it, not on the fill.
+Disabled: `button-disabled` (Primary, Secondary), `icon-disabled`. Skeleton: `Skeleton/skeleton-element`. `Focus ring`: `Focus/focus`; `Focus/focus-inverse` on Primary (since 2026-12-26) and Tertiary Inverse.
+
+Pairs (the spec's `contrast` list): Icon and the Loading arc (non-text) on the Container fill over each Base surface, `iOS=False` only; the `Focus ring` on the surface beside it, not on the fill.
 
 ## Icon records
 
@@ -257,7 +260,7 @@ Pairs (the spec's `contrast` list): Icon (non-text) on the Container fill over e
 Item 6 is not met.
 
 - [x] 1. N/A: no text. The glyph is checked under item 2.
-- [x] 2. Non-text: the Danger Secondary icon (`icon-negative`, `Red/145` · `Red/50` since 2026-11-09, H2) is 6.19 / 5.91 / 5.56:1 Light and 5.00 / 4.55 / 4.55:1 Dark on `button-secondary` / `-hover` / `-active` (Dark was 3.49 / 3.18 / 3.18 on `Red/75`, 2.40 / 2.18 / 2.18 on `Red/115`). Every other icon and the Focus ring pass the contrast lint (`check-specs.sh`), with no known defect left.
+- [x] 2. Non-text: the Danger Secondary icon (`icon-negative`, `Red/145` · `Red/45` since 2026-12-29) is 6.19 / 5.91 / 5.56:1 Light and 4.88 / 4.51 / 4.51:1 Dark on `button-secondary` / `-hover` / `-active` over `layer-02` (Dark was 4.54 / 4.19 / 4.19 on `Red/50`, 3.49 / 3.18 / 3.18 on `Red/75`, 2.40 / 2.18 / 2.18 on `Red/115`). Every other icon, the Loading arc and the Focus ring pass the contrast lint (`check-specs.sh`), with no known defect left.
 - [x] 3. N/A: not a field.
 - [x] 4. No state by colour alone: Disabled dims the icon, Loading shows a spinner, Skeleton drops the glyph, Focus adds a ring.
 - [x] 5. The Focus ring sits outside the Container, on all 90 Focus variants (both looks): 2 px with a 2 px gap that shows the surface. Its contrast and where it is clipped are [Button's item 5](button.md). The `iOS=False` Focus variants also carry the kit shadow (see Issues found).

@@ -227,7 +227,7 @@
     {"layer":"Container","property":"paddingLeft","when":"{{Size=*}}{{Leading=*}}{{Expanded=*}}{{State=*}}","value":"Components/Accordion header/Container/{{Size=*}}/Padding left"},
     {"layer":"Container","property":"paddingRight","when":"{{Size=*}}{{Leading=*}}{{Expanded=*}}{{State=*}}","value":"Components/Accordion header/Container/{{Size=*}}/Padding right"},
     {"layer":"Container","property":"cornerRadius","when":"{{Size=*}}{{Leading=*}}{{Expanded=*}}{{State=*}}","value":"Components/Accordion header/Container/{{Size=*}}/Radius"},
-    {"layer":"Container / Main table cell","property":"fills.0","when":"{{Size=*}}{{Leading=*}}{{Expanded=*}}{{State=*}}","value":"Theme/Layer/layer-01"},
+    {"layer":"Container / Main table cell","property":"fills.0","when":"{{Size=*}}{{Leading=*}}{{Expanded=*}}{{State=*}}","value":"none","literal":true},
     {"layer":"Container / Main table cell","property":"fills.0","when":"{{Size=*}}{{Leading=*}}{{Expanded=*}}{{State=Active}}","value":"Theme/Layer/layer-active-01"},
     {"layer":"Container / Main table cell","property":"strokes.0","when":"{{Size=*}}{{Leading=*}}{{Expanded=*}}{{State=*}}","value":"Theme/Transparent"},
     {"layer":"Container / Main table cell","property":"strokes.0","when":"{{Size=*}}{{Leading=*}}{{Expanded=*}}{{State=Focus}}","value":"Theme/Focus/focus"},

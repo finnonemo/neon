@@ -60,7 +60,7 @@ Picture: `An offer: a Message card, not a banner`.
 
 Picture: `A question to answer now: an Alert`.
 
-- **A message for the whole app**, such as upcoming maintenance: Base's System banner, which Core doesn't have (R1).
+- **A message for the whole app**, such as upcoming maintenance: a [System banner](system-banner.md) (Core has one since 2026-12-29).
 
 ### Anatomy
 
@@ -93,7 +93,7 @@ Picture: `Inset, never edge to edge`.
 
 Picture: `One at a time`.
 
-- Core has no System banner (Base's global message) either.
+- A message for the whole app is a [System banner](system-banner.md), its own set.
 
 ### Hierarchy
 

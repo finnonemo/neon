@@ -217,12 +217,12 @@ Theme/<Semantic token>                 one rule per token, over the States that 
 | Pressed | `Field/field-hover` |  | ← | ← | ← |  | ← |
 | Focus | ← | `Focus/focus` | ← | ← | ← |  | ← |
 | Active | `Background/background-primary` | `Border/border-strong` | ← | ← | ← |  | ←, **up** |
-| Error | `Background/background-primary` | `Support/support-error` | ← | ← | `Text/text-negative` | `Support/support-error` (Detail) | ← |
-| Success | `Background/background-primary` | `Support/support-success` | ← | ← | `Text/text-positive` | `Support/support-success` (Detail) | ← |
+| Error | `Background/background-primary` | `Support/support-error` | ← | ← | `Text/text-negative` | `Icon/icon-negative` (Detail) | ← |
+| Success | `Background/background-primary` | `Support/support-success` | ← | ← | `Text/text-positive` | `Icon/icon-positive` (Detail) | ← |
 | Read-only | `Background/background-primary` | `Border/border-subtle` (2) | ← | ← | ← |  | hidden |
 | Loading | ← |  | ← | ← | ← | `_Loading` (Status) | ← |
 | Disabled | `Field/field-disabled` |  | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` |  | `Icon/icon-disabled` |
-| Skeleton | `Skeleton/skeleton-background` |  | `Skeleton/skeleton-background` (Skeleton title) |  |  |  | hidden |
+| Skeleton | `Skeleton/skeleton-element` |  | `Skeleton/skeleton-element` (Skeleton title) |  |  |  | hidden |
 
 - Carbon's Error variant binds its value to `text-disabled`; not taken (it reads as a Carbon slip: an error doesn't dim the chosen value).
 - Base's chevron is `#5e5e5e` (a secondary grey); Carbon's is `icon-primary`. The rule binds what Carbon binds.
@@ -253,7 +253,7 @@ The Chevron swaps `chevron-down` ↔ `chevron-up` in one place. Both FA glyphs a
 ## Hit target and Skeleton
 
 - **Hit target**: the Root's min width and height bind `Interactive/<Size>/Interactive min-height` (ADR 0003), Container centred, as Password field. The whole field opens the list, so there's one target and the Chevron has none. The Root is always taller than 48 (Title + Field + Detail), so the target never overflows Small's 36 Field. Text field dropped its Root target (the ADR's 2026-11-02 amendment); call 4 asks whether Select follows Text field or the ADR.
-- **Skeleton**: `State=Skeleton`, as Text field and Carbon's Dropdown: the Field in `skeleton-background`, the 120 × 16 Title bar, no value, chevron or Detail.
+- **Skeleton**: `State=Skeleton`, as Text field and Carbon's Dropdown: the Field in `skeleton-element`, the 120 × 16 Title bar, no value, chevron or Detail.
 
 ## Motion
 

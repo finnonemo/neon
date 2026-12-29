@@ -20,7 +20,7 @@ Tertiary has a stroke (`strokes[0]`, weight 1). Primary and Secondary have none.
 | --- | --- | --- |
 | `Color` | White · Yellow · Navy · Light Grey · Green · Blue · Purple · Red · Orange · Indigo | the Theme token family |
 | `Hierarchy` | Primary · Secondary · Tertiary | fill strength; Tertiary's outline |
-| `State` | Enabled · Disabled | Disabled fill and `Text/text-disabled` label and icons |
+| `State` | Enabled · Disabled | Disabled fill, `Text/text-disabled` label and `Icon/icon-disabled` icons |
 | `Size` | Large · Medium · Small · XSmall | min-height, padding, gap, radius, text style, icon step |
 
 Properties: BOOLEAN `Leading Icon` and `Trailing Icon`, on by default, as Button's (owner, 2026-11-09, after the CDS gap review). 10 × 3 × 2 × 4 = **240 variants**.
@@ -79,7 +79,7 @@ Kept, with why:
 - **Secondary backgrounds** stay `/5`, and Tertiary borders stay `/15`.
 - **`Purple/105`** is in `theme.json` but not in the Colors library.
 
-Disabled label and icons bind `Text/text-disabled` directly.
+The Disabled label binds `Text/text-disabled` directly, and the Disabled icons `Icon/icon-disabled`, the same value (owner, 2026-12-29).
 
 Pairs (the spec's `contrast` list):
 - Label (text) on the Container fill;
@@ -142,6 +142,7 @@ None: a static label.
 - Not tappable. For a choice someone taps, use Selection tag.
 - Copy fits on one line at 375 wide in Thai.
 - **Placement**: a tag hugs its content, never stretched to the layout; a long label truncates at the layout's edge. A cluster wraps to the next row. Over an image it sits absolute at the image's top; otherwise in the layout, beside or under a title. Never inside a List item's text line: a trailing Label or Badge there instead (Base, List item: "Don't use tags inline with text").
+- **Over an image**: Primary or Secondary, never Tertiary: it has no fill, so nothing keeps the label apart from the picture.
 - Which `Hierarchy` to pick: Hierarchy below.
 
 ### Hierarchy

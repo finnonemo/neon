@@ -257,7 +257,7 @@
     {"layer":"Container","property":"strokes.0","when":"{{State=Focus}}","value":"none","literal":true},
     {"layer":"Container","property":"strokes.0","when":"{{Hierarchy=Secondary}}{{Type=Inverse}}{{State=Enabled, Hover, Focus, Active, Loading}}","value":"Theme/Border/border-subtle"},
     {"layer":"Container / Focus ring","property":"strokes.0","when":"{{State=Focus}}","value":"Theme/Focus/focus"},
-    {"layer":"Container / Focus ring","property":"strokes.0","when":"{{Hierarchy=Tertiary}}{{Type=Inverse}}{{State=Focus}}","value":"Theme/Focus/focus-inverse"},
+    {"layer":"Container / Focus ring","property":"strokes.0","when":"{{Hierarchy=Primary, Tertiary}}{{Type=Inverse}}{{State=Focus}}","value":"Theme/Focus/focus-inverse"},
     {"layer":"Container / Focus ring","property":"strokeWeight","when":"{{State=Focus}}{{Size=*}}","value":"Components/Button/Focus ring/Round/{{Size=*}}/Stroke weight"},
     {"layer":"Container / Focus ring","property":"cornerRadius","when":"{{State=Focus}}{{Size=*}}","value":"Components/Button/Focus ring/Round/{{Size=*}}/Radius"},
     {"layer":"Container / Artwork","property":"opacity","when":"{{State=Enabled, Hover, Focus, Active}}","value":"1","literal":true},
@@ -353,7 +353,13 @@
     {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Hierarchy=Primary, Secondary}}{{Type=Inverse}}{{State=Enabled, Hover, Focus, Active}}","value":"Theme/Icon/icon-primary"},
     {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Hierarchy=Primary, Tertiary}}{{Type=Inverse}}{{State=Disabled}}","value":"Theme/Icon/icon-inverse-disabled"},
     {"layer":"Container / _Loading","property":"componentProperties.Size","when":"{{State=Loading}}","value":"Medium"},
-    {"layer":"Container / _Loading / Container / Indicator","property":"strokes.0","when":"{{Hierarchy=Tertiary}}{{Type=Inverse}}{{State=Loading}}","value":"Theme/Icon/icon-inverse"}
+    {"layer":"Container / _Loading / Container / Indicator","property":"strokes.0","when":"{{Hierarchy=Primary}}{{Type=Default}}{{State=Loading}}","value":"Theme/Text/text-on-color"},
+    {"layer":"Container / _Loading / Container / Indicator","property":"strokes.0","when":"{{Hierarchy=Primary}}{{Type=Danger}}{{State=Loading}}","value":"Theme/Text/text-on-color"},
+    {"layer":"Container / _Loading / Container / Indicator","property":"strokes.0","when":"{{Hierarchy=Primary}}{{Type=Brand}}{{State=Loading}}","value":"Theme/Text/text-on-brand"},
+    {"layer":"Container / _Loading / Container / Indicator","property":"strokes.0","when":"{{Hierarchy=Secondary, Tertiary}}{{Type=Default}}{{State=Loading}}","value":"Theme/Text/text-primary"},
+    {"layer":"Container / _Loading / Container / Indicator","property":"strokes.0","when":"{{Hierarchy=Secondary, Tertiary}}{{Type=Danger}}{{State=Loading}}","value":"Theme/Text/text-negative"},
+    {"layer":"Container / _Loading / Container / Indicator","property":"strokes.0","when":"{{Hierarchy=Tertiary}}{{Type=Inverse}}{{State=Loading}}","value":"Theme/Text/text-inverse"},
+    {"layer":"Container / _Loading / Container / Indicator","property":"strokes.0","when":"{{Hierarchy=Primary, Secondary}}{{Type=Inverse}}{{State=Loading}}","value":"Theme/Text/text-primary"}
   ]
 },
 {
@@ -680,7 +686,12 @@
     {"layer":"Container / _Loading","property":"componentProperties.Size","when":"{{State=Loading}}{{Size=Medium}}","value":"Medium"},
     {"layer":"Container / _Loading","property":"componentProperties.Size","when":"{{State=Loading}}{{Size=Large}}","value":"Medium"},
     {"layer":"Container / _Loading","property":"componentProperties.Size","when":"{{State=Loading}}{{Size=Medium (Expressive)}}","value":"Medium"},
-    {"layer":"Container / _Loading","property":"componentProperties.Size","when":"{{State=Loading}}{{Size=Large (Expressive)}}","value":"Medium"}
+    {"layer":"Container / _Loading","property":"componentProperties.Size","when":"{{State=Loading}}{{Size=Large (Expressive)}}","value":"Medium"},
+    {"layer":"Container / _Loading / Container / Indicator","property":"strokes.0","when":"{{Type=Default}}{{Hierarchy=Primary}}{{State=Loading}}","value":"Theme/Text/text-on-color"},
+    {"layer":"Container / _Loading / Container / Indicator","property":"strokes.0","when":"{{Type=Danger}}{{Hierarchy=Primary}}{{State=Loading}}","value":"Theme/Text/text-on-color"},
+    {"layer":"Container / _Loading / Container / Indicator","property":"strokes.0","when":"{{Type=Brand}}{{Hierarchy=Primary}}{{State=Loading}}","value":"Theme/Text/text-on-brand"},
+    {"layer":"Container / _Loading / Container / Indicator","property":"strokes.0","when":"{{Type=Default}}{{Hierarchy=Secondary, Tertiary}}{{State=Loading}}","value":"Theme/Text/text-primary"},
+    {"layer":"Container / _Loading / Container / Indicator","property":"strokes.0","when":"{{Type=Danger}}{{Hierarchy=Secondary, Tertiary}}{{State=Loading}}","value":"Theme/Text/text-negative"}
   ]
 }
 ]

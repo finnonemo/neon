@@ -143,7 +143,7 @@
     {"layer":"Container / Leading Icon","property":"textStyleId","when":"{{Size=Small}}","value":"fa-sharp fa-solid/Small"},
     {"layer":"Container / Leading Icon","property":"textStyleId","when":"{{Size=XSmall}}","value":"fa-sharp fa-solid/XSmall"},
     {"layer":"Container / Leading Icon","property":"fills.0","when":"{{State=Enabled}}","value":"Theme/Tag/{{Color=*}}/{{Hierarchy=*}}/color"},
-    {"layer":"Container / Leading Icon","property":"fills.0","when":"{{State=Disabled}}","value":"Theme/Text/text-disabled"},
+    {"layer":"Container / Leading Icon","property":"fills.0","when":"{{State=Disabled}}","value":"Theme/Icon/icon-disabled"},
     {"layer":"Container / Label","property":"textStyleId","when":"{{Size=Large}}","value":"Body/Body"},
     {"layer":"Container / Label","property":"textStyleId","when":"{{Size=Medium}}","value":"Body/Subheadline"},
     {"layer":"Container / Label","property":"textStyleId","when":"{{Size=Small}}","value":"Utility/Footnote"},
@@ -155,7 +155,7 @@
     {"layer":"Container / Trailing Icon","property":"textStyleId","when":"{{Size=Small}}","value":"fa-sharp fa-solid/Small"},
     {"layer":"Container / Trailing Icon","property":"textStyleId","when":"{{Size=XSmall}}","value":"fa-sharp fa-solid/XSmall"},
     {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{State=Enabled}}","value":"Theme/Tag/{{Color=*}}/{{Hierarchy=*}}/color"},
-    {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{State=Disabled}}","value":"Theme/Text/text-disabled"}
+    {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{State=Disabled}}","value":"Theme/Icon/icon-disabled"}
   ]
 }
 ]

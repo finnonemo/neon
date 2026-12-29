@@ -148,8 +148,8 @@ Progress bar (variant root)     Fill × Hug, no fill, no padding
    ├─ Header                    HORIZONTAL, Fill × Hug (Inline: Hug), gap 8; Indent: padding left 16 (Header/<Size>/Padding left); shown by the Label boolean (on)
    │  ├─ Label                  text, Fill × Hug (Inline: Hug), wraps; TEXT property "Label text" = "Uploading…"
    │  ├─ Value                  text, Hug × Hug, one line; TEXT property "Value text" = "50%"; hidden at Indeterminate
-   │  ├─ circle-check           Icons instance, Size Medium, Color support-success; Success only
-   │  └─ circle-exclamation     Icons instance, Size Medium, Color support-error; Error only
+   │  ├─ circle-check           Icons instance, Size Medium, Color icon-positive; Success only
+   │  └─ circle-exclamation     Icons instance, Size Medium, Color icon-negative; Error only
    ├─ Track                     Fill × Fixed 2 · 4 · 8 by Size, radius 0, clip content, fill Layer/layer-03
    │  ├─ Indicator              ABSOLUTE, x 0, constraints horizontal SCALE, width a share of the Track, fill support-info · support-success · support-error by Status; hidden at 0% and Indeterminate
    │  └─ Segment                ABSOLUTE, SCALE, x 14%, width 72%, linear gradient Transparent → Support/support-info → Transparent; Indeterminate only

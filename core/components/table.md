@@ -288,7 +288,7 @@ Theme: the Semantic tokens Carbon binds, by our names (Carbon structure). No `Ta
 
 | Theme token | Light | Dark | Paired with |
 | --- | --- | --- | --- |
-| `Layer/layer-02` | Navy/5 | Grey/85 | Header row and Zebra fill, for Carbon's `layer-accent` / `layer-accent-01`, which our Theme lacks (Decision 16) |
+| `Layer/layer-02` | Navy/5 | Grey/80 | Header row and Zebra fill, for Carbon's `layer-accent` / `layer-accent-01`, which our Theme lacks (Decision 16) |
 | `Layer/layer-hover-01` | Navy/5A | White/8A | Body row Hover, for Carbon's `layer-hover` |
 | `Border/border-subtle` | Black/5A | White/15A | decorative: the Divider. At 5% in Light it is barely visible on a white Base surface |
 | `Text/text-primary` | Black/85A | White/100 | Label, on the Base surface, `layer-02` or `layer-hover-01` |

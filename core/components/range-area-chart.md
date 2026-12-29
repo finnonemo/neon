@@ -113,7 +113,7 @@ No Component-scoped token, and no new colour: every one exists.
 | `Layer/layer-01` (the dot's ring) | White/100 | Grey/90 | separates the dot from the line |
 | `Text/text-primary` (`Value`, legend) | Black/85A | White/100 | text on the host surface |
 | `Text/text-secondary` (labels) | Black/65A | White/65A | text on the host surface; the target label over a band: see Accessibility 1 |
-| `Skeleton/skeleton-background` | Navy/10 | Grey/85 | decorative |
+| `Skeleton/skeleton-background` | Navy/10 | Grey/80 | decorative |
 
 The band and line ratios are charts.md's, which the owner accepted with their failures ([allocation-bar.md](allocation-bar.md) R3). A frame that pins Theme to Dark pins `Chart` to Dark too.
 

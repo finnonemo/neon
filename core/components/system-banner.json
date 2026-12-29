@@ -1,0 +1,175 @@
+{
+"component": "System banner",
+"sets": [
+{
+  "name": "System banner",
+  "axes": [
+    {
+      "name": "Status",
+      "values": [
+        "Info",
+        "Success",
+        "Warning",
+        "Error"
+      ]
+    },
+    {
+      "name": "Action",
+      "values": [
+        "None",
+        "Chevron",
+        "Close"
+      ]
+    }
+  ],
+  "exclude": [],
+  "properties": [
+    {
+      "name": "Message text",
+      "type": "TEXT",
+      "default": "Message"
+    }
+  ],
+  "variables": {
+    "System banner/Container/None/Layout horizontal": "Fill container",
+    "System banner/Container/None/Layout vertical": "Hug contents",
+    "System banner/Container/None/Min height": 48,
+    "System banner/Container/None/Gap horizontal": 16,
+    "System banner/Container/None/Padding left": 16,
+    "System banner/Container/None/Padding right": 16,
+    "System banner/Container/None/Padding top": 0,
+    "System banner/Container/None/Padding bottom": 0,
+    "System banner/Container/None/Radius": 0,
+    "System banner/Container/Chevron/Layout horizontal": "Fill container",
+    "System banner/Container/Chevron/Layout vertical": "Hug contents",
+    "System banner/Container/Chevron/Min height": 48,
+    "System banner/Container/Chevron/Gap horizontal": 16,
+    "System banner/Container/Chevron/Padding left": 16,
+    "System banner/Container/Chevron/Padding right": 16,
+    "System banner/Container/Chevron/Padding top": 0,
+    "System banner/Container/Chevron/Padding bottom": 0,
+    "System banner/Container/Chevron/Radius": 0,
+    "System banner/Container/Close/Layout horizontal": "Fill container",
+    "System banner/Container/Close/Layout vertical": "Hug contents",
+    "System banner/Container/Close/Min height": 48,
+    "System banner/Container/Close/Gap horizontal": 16,
+    "System banner/Container/Close/Padding left": 16,
+    "System banner/Container/Close/Padding right": 4,
+    "System banner/Container/Close/Padding top": 0,
+    "System banner/Container/Close/Padding bottom": 0,
+    "System banner/Container/Close/Radius": 0,
+    "System banner/Leading/Default/Padding top": 12,
+    "System banner/Leading/Default/Padding bottom": 12,
+    "System banner/Text/Default/Layout horizontal": "Fill container",
+    "System banner/Text/Default/Padding top": 12,
+    "System banner/Text/Default/Padding bottom": 12,
+    "System banner/Label/Message/Type token": "$subheadline",
+    "System banner/Label/Message/Type emphasis": "Regular",
+    "System banner/Label/Message/Align horizontal": "Left",
+    "System banner/Label/Message/Align vertical": "Top",
+    "System banner/Label/Message/Decoration": "-",
+    "System banner/Icon/Medium/Type token": "fa-sharp fa-solid/Medium",
+    "System banner/Icon/Medium/Layout width": 24,
+    "System banner/Info/background": {
+      "light": {
+        "ref": "Indigo/100",
+        "hex": "#1817E7FF"
+      },
+      "dark": {
+        "ref": "Indigo/50",
+        "hex": "#8C8BF3FF"
+      }
+    },
+    "System banner/Success/background": {
+      "light": {
+        "ref": "Green/145",
+        "hex": "#007F3BFF"
+      },
+      "dark": {
+        "ref": "Green/115",
+        "hex": "#00C45BFF"
+      }
+    },
+    "System banner/Warning/background": {
+      "light": {
+        "ref": "Orange/125",
+        "hex": "#BA4A0AFF"
+      },
+      "dark": {
+        "ref": "Orange/90",
+        "hex": "#F3742BFF"
+      }
+    },
+    "System banner/Error/background": {
+      "light": {
+        "ref": "Red/125",
+        "hex": "#D60808FF"
+      },
+      "dark": {
+        "ref": "Red/90",
+        "hex": "#F84747FF"
+      }
+    },
+    "Interactive/Medium/Interactive min-height": 48
+  },
+  "bindings": [
+    {"layer":"(root)","property":"layoutMode","when":"{{Status=*}}{{Action=*}}","value":"VERTICAL","literal":true},
+    {"layer":"(root)","property":"minWidth","when":"{{Status=*}}{{Action=*}}","value":"Components/Interactive/Medium/Interactive min-height"},
+    {"layer":"(root)","property":"minHeight","when":"{{Status=*}}{{Action=*}}","value":"Components/Interactive/Medium/Interactive min-height"},
+    {"layer":"Container","property":"layoutMode","when":"{{Status=*}}{{Action=*}}","value":"HORIZONTAL","literal":true},
+    {"layer":"Container","property":"layoutSizingHorizontal","when":"{{Status=*}}{{Action=*}}","value":"FILL","literal":true},
+    {"layer":"Container","property":"layoutSizingVertical","when":"{{Status=*}}{{Action=*}}","value":"HUG","literal":true},
+    {"layer":"Container","property":"counterAxisAlignItems","when":"{{Status=*}}{{Action=*}}","value":"CENTER","literal":true},
+    {"layer":"Container","property":"minHeight","when":"{{Status=*}}{{Action=*}}","value":"Components/System banner/Container/{{Action=*}}/Min height"},
+    {"layer":"Container","property":"itemSpacing","when":"{{Status=*}}{{Action=*}}","value":"Components/System banner/Container/{{Action=*}}/Gap horizontal"},
+    {"layer":"Container","property":"paddingLeft","when":"{{Status=*}}{{Action=*}}","value":"Components/System banner/Container/{{Action=*}}/Padding left"},
+    {"layer":"Container","property":"paddingRight","when":"{{Status=*}}{{Action=*}}","value":"Components/System banner/Container/{{Action=*}}/Padding right"},
+    {"layer":"Container","property":"paddingTop","when":"{{Status=*}}{{Action=*}}","value":"Components/System banner/Container/{{Action=*}}/Padding top"},
+    {"layer":"Container","property":"paddingBottom","when":"{{Status=*}}{{Action=*}}","value":"Components/System banner/Container/{{Action=*}}/Padding bottom"},
+    {"layer":"Container","property":"cornerRadius","when":"{{Status=*}}{{Action=*}}","value":"Components/System banner/Container/{{Action=*}}/Radius"},
+    {"layer":"Container","property":"fills.0","when":"{{Status=*}}{{Action=*}}","value":"Theme/System banner/{{Status=*}}/background"},
+    {"layer":"Container / Leading","property":"layoutMode","when":"{{Status=*}}{{Action=*}}","value":"VERTICAL","literal":true},
+    {"layer":"Container / Leading","property":"layoutSizingHorizontal","when":"{{Status=*}}{{Action=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Leading","property":"layoutSizingVertical","when":"{{Status=*}}{{Action=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Leading","property":"primaryAxisAlignItems","when":"{{Status=*}}{{Action=*}}","value":"MIN","literal":true},
+    {"layer":"Container / Leading","property":"paddingTop","when":"{{Status=*}}{{Action=*}}","value":"Components/System banner/Leading/Default/Padding top"},
+    {"layer":"Container / Leading","property":"paddingBottom","when":"{{Status=*}}{{Action=*}}","value":"Components/System banner/Leading/Default/Padding bottom"},
+    {"layer":"Container / Leading / Status icon","property":"textStyleId","when":"{{Status=*}}{{Action=*}}","value":"fa-sharp fa-solid/Medium"},
+    {"layer":"Container / Leading / Status icon","property":"characters","when":"{{Status=Info}}","value":"circle-info","literal":true},
+    {"layer":"Container / Leading / Status icon","property":"characters","when":"{{Status=Success}}","value":"circle-check","literal":true},
+    {"layer":"Container / Leading / Status icon","property":"characters","when":"{{Status=Warning}}","value":"triangle-exclamation","literal":true},
+    {"layer":"Container / Leading / Status icon","property":"characters","when":"{{Status=Error}}","value":"circle-exclamation","literal":true},
+    {"layer":"Container / Leading / Status icon","property":"width","when":"{{Status=*}}{{Action=*}}","value":"Components/System banner/Icon/Medium/Layout width"},
+    {"layer":"Container / Leading / Status icon","property":"textAlignHorizontal","when":"{{Status=*}}{{Action=*}}","value":"CENTER","literal":true},
+    {"layer":"Container / Leading / Status icon","property":"fills.0","when":"{{Status=*}}{{Action=*}}","value":"Theme/Icon/icon-inverse"},
+    {"layer":"Container / Text","property":"layoutMode","when":"{{Status=*}}{{Action=*}}","value":"VERTICAL","literal":true},
+    {"layer":"Container / Text","property":"layoutSizingHorizontal","when":"{{Status=*}}{{Action=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Text","property":"layoutSizingVertical","when":"{{Status=*}}{{Action=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Text","property":"paddingTop","when":"{{Status=*}}{{Action=*}}","value":"Components/System banner/Text/Default/Padding top"},
+    {"layer":"Container / Text","property":"paddingBottom","when":"{{Status=*}}{{Action=*}}","value":"Components/System banner/Text/Default/Padding bottom"},
+    {"layer":"Container / Text / Message","property":"textStyleId","when":"{{Status=*}}{{Action=*}}","value":"Body/Subheadline"},
+    {"layer":"Container / Text / Message","property":"layoutSizingHorizontal","when":"{{Status=*}}{{Action=*}}","value":"FILL","literal":true},
+    {"layer":"Container / Text / Message","property":"textAutoResize","when":"{{Status=*}}{{Action=*}}","value":"HEIGHT","literal":true},
+    {"layer":"Container / Text / Message","property":"textAlignHorizontal","when":"{{Status=*}}{{Action=*}}","value":"LEFT","literal":true},
+    {"layer":"Container / Text / Message","property":"fills.0","when":"{{Status=*}}{{Action=*}}","value":"Theme/Text/text-inverse"},
+    {"layer":"Container / Chevron","property":"textStyleId","when":"{{Status=*}}{{Action=*}}","value":"fa-sharp fa-solid/Medium"},
+    {"layer":"Container / Chevron","property":"characters","when":"{{Status=*}}{{Action=*}}","value":"chevron-right","literal":true},
+    {"layer":"Container / Chevron","property":"width","when":"{{Status=*}}{{Action=*}}","value":"Components/System banner/Icon/Medium/Layout width"},
+    {"layer":"Container / Chevron","property":"textAlignHorizontal","when":"{{Status=*}}{{Action=*}}","value":"CENTER","literal":true},
+    {"layer":"Container / Chevron","property":"fills.0","when":"{{Status=*}}{{Action=*}}","value":"Theme/Icon/icon-inverse"},
+    {"layer":"Container / Chevron","property":"visible","when":"{{Status=*}}{{Action=*}}","value":"false","literal":true},
+    {"layer":"Container / Chevron","property":"visible","when":"{{Action=Chevron}}","value":"true","literal":true},
+    {"layer":"Container / Close","property":"visible","when":"{{Status=*}}{{Action=*}}","value":"false","literal":true},
+    {"layer":"Container / Close","property":"visible","when":"{{Action=Close}}","value":"true","literal":true},
+    {"layer":"Container / Close","property":"componentProperties.Hierarchy","when":"{{Status=*}}{{Action=*}}","value":"Tertiary"},
+    {"layer":"Container / Close","property":"componentProperties.Type","when":"{{Status=*}}{{Action=*}}","value":"Inverse"},
+    {"layer":"Container / Close","property":"componentProperties.Size","when":"{{Status=*}}{{Action=*}}","value":"Medium"},
+    {"layer":"Container / Close","property":"componentProperties.State","when":"{{Status=*}}{{Action=*}}","value":"Enabled"},
+    {"layer":"Container / Close","property":"componentProperties.Icon Text","when":"{{Status=*}}{{Action=*}}","value":"xmark"},
+    {"layer":"Container / Close","property":"layoutSizingHorizontal","when":"{{Status=*}}{{Action=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Close","property":"layoutSizingVertical","when":"{{Status=*}}{{Action=*}}","value":"HUG","literal":true},
+    {"layer":"Container / Close","property":"isExposedInstance","when":"{{Status=*}}{{Action=*}}","value":"false","literal":true}
+  ]
+}
+]
+}

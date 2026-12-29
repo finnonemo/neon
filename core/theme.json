@@ -75,8 +75,8 @@
       "hex": "#006830FF"
     },
     "dark": {
-      "primitive": "Green/110",
-      "hex": "#00D060FF"
+      "primitive": "Green/105",
+      "hex": "#00DB66FF"
     }
   },
   "Text/text-negative": {
@@ -85,8 +85,8 @@
       "hex": "#9D0606FF"
     },
     "dark": {
-      "primitive": "Red/50",
-      "hex": "#FB9999FF"
+      "primitive": "Red/45",
+      "hex": "#FBA3A3FF"
     }
   },
   "Text/text-inverse": {
@@ -181,12 +181,12 @@
   },
   "Icon/icon-positive": {
     "light": {
-      "primitive": "Green/135",
-      "hex": "#009646FF"
+      "primitive": "Green/155",
+      "hex": "#006830FF"
     },
     "dark": {
-      "primitive": "Green/115",
-      "hex": "#00C45BFF"
+      "primitive": "Green/105",
+      "hex": "#00DB66FF"
     }
   },
   "Icon/icon-warning": {
@@ -195,8 +195,8 @@
       "hex": "#D3540CFF"
     },
     "dark": {
-      "primitive": "Orange/100",
-      "hex": "#F26414FF"
+      "primitive": "Orange/90",
+      "hex": "#F3742BFF"
     }
   },
   "Icon/icon-negative": {
@@ -205,8 +205,8 @@
       "hex": "#9D0606FF"
     },
     "dark": {
-      "primitive": "Red/50",
-      "hex": "#FB9999FF"
+      "primitive": "Red/45",
+      "hex": "#FBA3A3FF"
     }
   },
   "Icon/icon-inverse": {
@@ -365,8 +365,8 @@
       "hex": "#D3540CFF"
     },
     "dark": {
-      "primitive": "Orange/100",
-      "hex": "#F26414FF"
+      "primitive": "Orange/90",
+      "hex": "#F3742BFF"
     }
   },
   "Support/support-error": {
@@ -479,8 +479,8 @@
     },
     "dark": {
       "via": "Support/support-warning",
-      "primitive": "Orange/100",
-      "hex": "#F26414FF"
+      "primitive": "Orange/90",
+      "hex": "#F3742BFF"
     }
   },
   "Status/status-error": {
@@ -537,8 +537,8 @@
       "hex": "#D9DCDFFF"
     },
     "dark": {
-      "primitive": "Grey/80",
-      "hex": "#333333FF"
+      "primitive": "Grey/70",
+      "hex": "#3A3A3CFF"
     }
   },
   "Skeleton/skeleton-background": {
@@ -547,14 +547,14 @@
       "hex": "#E6E8EAFF"
     },
     "dark": {
-      "primitive": "Grey/85",
-      "hex": "#262626FF"
+      "primitive": "Grey/80",
+      "hex": "#2C2C2EFF"
     }
   },
   "Skeleton/skeleton-element-inverse": {
     "light": {
-      "primitive": "Grey/80",
-      "hex": "#333333FF"
+      "primitive": "Grey/75",
+      "hex": "#333335FF"
     },
     "dark": {
       "primitive": "Navy/15",
@@ -747,8 +747,8 @@
       "hex": "#6B46C3FF"
     },
     "dark": {
-      "primitive": "Purple/75",
-      "hex": "#BF74D2FF"
+      "primitive": "Purple/70",
+      "hex": "#C47ED5FF"
     }
   },
   "Button/button-primary": {
@@ -938,27 +938,27 @@
     },
     "dark": {
       "primitive": "Grey/90",
-      "hex": "#1A1A1AFF"
+      "hex": "#1C1C1EFF"
     }
   },
   "Button/button-inverse-hover": {
     "light": {
       "primitive": "Grey/10",
-      "hex": "#E6E6E6FF"
+      "hex": "#E5E5EAFF"
     },
     "dark": {
       "primitive": "Grey/85",
-      "hex": "#262626FF"
+      "hex": "#242426FF"
     }
   },
   "Button/button-inverse-active": {
     "light": {
       "primitive": "Grey/15",
-      "hex": "#D9D9D9FF"
+      "hex": "#D9D9DEFF"
     },
     "dark": {
-      "primitive": "Grey/80",
-      "hex": "#333333FF"
+      "primitive": "Grey/75",
+      "hex": "#333335FF"
     }
   },
   "Button/button-inverse-disabled": {
@@ -977,28 +977,28 @@
       "hex": "#FFFFFFFF"
     },
     "dark": {
-      "primitive": "Grey/80",
-      "hex": "#333333FF"
+      "primitive": "Grey/75",
+      "hex": "#333335FF"
     }
   },
   "Button/button-secondary-inverse-hover": {
     "light": {
       "primitive": "Grey/10",
-      "hex": "#E6E6E6FF"
+      "hex": "#E5E5EAFF"
     },
     "dark": {
-      "primitive": "Grey/75",
-      "hex": "#404040FF"
+      "primitive": "Grey/70",
+      "hex": "#3A3A3CFF"
     }
   },
   "Button/button-secondary-inverse-active": {
     "light": {
       "primitive": "Grey/15",
-      "hex": "#D9D9D9FF"
+      "hex": "#D9D9DEFF"
     },
     "dark": {
-      "primitive": "Grey/75",
-      "hex": "#404040FF"
+      "primitive": "Grey/70",
+      "hex": "#3A3A3CFF"
     }
   },
   "Tag/White/Primary/background": {
@@ -1038,7 +1038,7 @@
     },
     "dark": {
       "primitive": "Grey/50",
-      "hex": "#808080FF"
+      "hex": "#7C7C80FF"
     }
   },
   "Tag/White/Primary/border-disabled": {
@@ -1746,7 +1746,7 @@
   "Tag/Light Grey/Secondary/background": {
     "light": {
       "primitive": "Grey/5",
-      "hex": "#F2F2F2FF"
+      "hex": "#F2F2F7FF"
     },
     "dark": {
       "primitive": "White/12A",
@@ -1756,7 +1756,7 @@
   "Tag/Light Grey/Secondary/background-hover": {
     "light": {
       "primitive": "Grey/10",
-      "hex": "#E6E6E6FF"
+      "hex": "#E5E5EAFF"
     },
     "dark": {
       "primitive": "White/18A",
@@ -1832,7 +1832,7 @@
   "Tag/Light Grey/Tertiary/background-hover": {
     "light": {
       "primitive": "Grey/10",
-      "hex": "#E6E6E6FF"
+      "hex": "#E5E5EAFF"
     },
     "dark": {
       "primitive": "White/18A",
@@ -1852,7 +1852,7 @@
   "Tag/Light Grey/Tertiary/border": {
     "light": {
       "primitive": "Grey/15",
-      "hex": "#D9D9D9FF"
+      "hex": "#D9D9DEFF"
     },
     "dark": {
       "primitive": "White/25A",
@@ -3242,7 +3242,7 @@
     },
     "dark": {
       "primitive": "Grey/90",
-      "hex": "#1A1A1AFF"
+      "hex": "#1C1C1EFF"
     }
   },
   "Layer/layer-02": {
@@ -3251,8 +3251,8 @@
       "hex": "#F2F3F4FF"
     },
     "dark": {
-      "primitive": "Grey/85",
-      "hex": "#262626FF"
+      "primitive": "Grey/80",
+      "hex": "#2C2C2EFF"
     }
   },
   "Layer/layer-03": {
@@ -3261,8 +3261,8 @@
       "hex": "#E6E8EAFF"
     },
     "dark": {
-      "primitive": "Grey/75",
-      "hex": "#404040FF"
+      "primitive": "Grey/70",
+      "hex": "#3A3A3CFF"
     }
   },
   "Layer/layer-hover-01": {
@@ -3738,11 +3738,11 @@
   "Background/background-secondary": {
     "light": {
       "primitive": "Grey/5",
-      "hex": "#F2F2F2FF"
+      "hex": "#F2F2F7FF"
     },
     "dark": {
       "primitive": "Grey/90",
-      "hex": "#1A1A1AFF"
+      "hex": "#1C1C1EFF"
     }
   },
   "Background/background-tertiary": {
@@ -3752,7 +3752,7 @@
     },
     "dark": {
       "primitive": "Grey/80",
-      "hex": "#333333FF"
+      "hex": "#2C2C2EFF"
     }
   },
   "Background/background-inverse": {
@@ -3778,7 +3778,7 @@
   "Background/background-grouped": {
     "light": {
       "primitive": "Grey/5",
-      "hex": "#F2F2F2FF"
+      "hex": "#F2F2F7FF"
     },
     "dark": {
       "primitive": "Grey/100",
@@ -3808,11 +3808,11 @@
   "Miscellaneous/toggle-off": {
     "light": {
       "primitive": "Grey/50",
-      "hex": "#808080FF"
+      "hex": "#7C7C80FF"
     },
     "dark": {
       "primitive": "Grey/50",
-      "hex": "#808080FF"
+      "hex": "#7C7C80FF"
     }
   },
   "Transparent": {
@@ -4011,8 +4011,8 @@
     },
     "dark": {
       "via": "Support/support-warning",
-      "primitive": "Orange/100",
-      "hex": "#F26414FF"
+      "primitive": "Orange/90",
+      "hex": "#F3742BFF"
     }
   },
   "Banner/Error/Primary/background": {
@@ -4491,7 +4491,7 @@
     },
     "dark": {
       "primitive": "Grey/40",
-      "hex": "#999999FF"
+      "hex": "#99999EFF"
     }
   },
   "Domain/Multi-asset/equity": {
@@ -4540,8 +4540,8 @@
       "hex": "#01172BFF"
     },
     "dark": {
-      "primitive": "Navy/65",
-      "hex": "#5A6875FF"
+      "primitive": "Navy/60",
+      "hex": "#677480FF"
     }
   },
   "Domain/Multi-asset/tax-saving": {
@@ -4620,8 +4620,8 @@
       "hex": "#01172BFF"
     },
     "dark": {
-      "primitive": "Navy/65",
-      "hex": "#5A6875FF"
+      "primitive": "Navy/60",
+      "hex": "#677480FF"
     }
   },
   "Domain/Mutual fund/reits": {
@@ -4690,8 +4690,8 @@
       "hex": "#01172BFF"
     },
     "dark": {
-      "primitive": "Navy/65",
-      "hex": "#5A6875FF"
+      "primitive": "Navy/60",
+      "hex": "#677480FF"
     }
   },
   "Domain/Super sector/Cyclical/basic-materials": {
@@ -5061,7 +5061,47 @@
     },
     "dark": {
       "primitive": "Grey/50",
-      "hex": "#808080FF"
+      "hex": "#7C7C80FF"
+    }
+  },
+  "System banner/Info/background": {
+    "light": {
+      "primitive": "Indigo/100",
+      "hex": "#1817E7FF"
+    },
+    "dark": {
+      "primitive": "Indigo/50",
+      "hex": "#8C8BF3FF"
+    }
+  },
+  "System banner/Success/background": {
+    "light": {
+      "primitive": "Green/145",
+      "hex": "#007F3BFF"
+    },
+    "dark": {
+      "primitive": "Green/115",
+      "hex": "#00C45BFF"
+    }
+  },
+  "System banner/Warning/background": {
+    "light": {
+      "primitive": "Orange/125",
+      "hex": "#BA4A0AFF"
+    },
+    "dark": {
+      "primitive": "Orange/90",
+      "hex": "#F3742BFF"
+    }
+  },
+  "System banner/Error/background": {
+    "light": {
+      "primitive": "Red/125",
+      "hex": "#D60808FF"
+    },
+    "dark": {
+      "primitive": "Red/90",
+      "hex": "#F84747FF"
     }
   }
 }

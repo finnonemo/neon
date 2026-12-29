@@ -265,7 +265,7 @@ The Root's min width and min height bind `Interactive/Medium/Interactive min-hei
 
 | Layer · property | Condition | Core token | Paired with |
 | --- | --- | --- | --- |
-| Background fill | Selection, a Toggle row included · Action; `State=Active` swaps it, one fill (R1) | `Layer/layer-01` · `Layer/layer-02` (Light `Navy/5` #F2F3F4, Dark `Grey/85` #262626); Active `Layer/layer-active-01` · `Layer/layer-active-02` (Navy 8%, White 12%, over the page) | `Background/background-secondary` (decorative, Visuals) |
+| Background fill | Selection, a Toggle row included · Action; `State=Active` swaps it, one fill (R1) | `Layer/layer-01` · `Layer/layer-02` (Light `Navy/5` #F2F3F4, Dark `Grey/80` #2C2C2E); Active `Layer/layer-active-01` · `Layer/layer-active-02` (Navy 8%, White 12%, over the page) | `Background/background-secondary` (decorative, Visuals) |
 | Background stroke | Selection, a Toggle row included, Selected=Off · On; Action: `Transparent` | `Border/border-subtle` (decorative: it marks no state) · `Border/border-subtle-selected` | `layer-01` 18.12 / 17.40:1; `layer-active-01` over `layer-01` 15.43 / 12.08:1; `background-secondary` 16.19 / 21.00:1 |
 | Title, Leading label, Trailing label | Enabled, Active, Focus | `Text/text-primary` | `layer-01` 15.13 / 17.40:1; `layer-active-01` 13.37 / 12.08:1 |
 | Description, Trailing description | Enabled, Active, Focus | `Text/text-secondary` | `layer-01` 7.00 / 7.93:1; `layer-active-01` 6.57 / 6.16:1 |
