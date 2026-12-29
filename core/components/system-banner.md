@@ -27,6 +27,7 @@ One message the whole app needs. Sources: Uber Base [System banner](https://base
 - At the top edge of the app, edge to edge, above the Navigation bar, on every screen until it is closed or the condition ends.
 - It pushes the screen down and the screen gets shorter, so a Button dock and Tab bar stay in view.
 - On a phone the same fill covers the status bar: use `System banner - iPhone` or `System banner - Android`, which draw it, in place of the screen's own status bar while the banner shows. `System banner` alone is for the web and iPad.
+- A Sheet and an Alert open under it: the bar stays in view above them and above the dimmed screen, on iOS and Android.
 - One at a time.
 
 ### Hierarchy

@@ -1,7 +1,7 @@
 {
   "core": {
     "repository": "finnonemo/fds",
-    "commit": "33ef9b47989acb5c7aa9fd75da076797aa8b8da1"
+    "commit": "3363ff8f3f56e111a9a01228efb7120805759977"
   },
   "look": {
     "iOS": false,
@@ -107,7 +107,7 @@
     "components/stepper.json": "77b509e31e803de5cde33b5ef3b2445da4232839093c9fb940c09038e0f2bc2c",
     "components/stepper.md": "f4789b94e4588c3b24f28595de4456039141e539de465b21f7571ea7bde7d853",
     "components/system-banner.json": "385834cd498338bdeb860b5d6205bdb9dbe3c74a4f4cc39dfaa6b2fcce26c46b",
-    "components/system-banner.md": "28e5bc81be0392590291482beefe8deebd5986d3e3472b0938402c2af81becb5",
+    "components/system-banner.md": "5f7d8f5fa657b264cf18fa32d27a42347bd2aa38192b3f6ef8d3ee0d00e53ded",
     "components/tab-bar.md": "2c8926c682286fd7db3658d8ac346fb41c73317f7ff8f67ba06994651cf017ec",
     "components/table.json": "491fbe8ee823b06789e3f44f637fb5d5ac464aeb5a01be952b4485198387ffe2",
     "components/table.md": "9fe5b06ea8660b917e78f1622128fbff93195f68ef7451b130aaf7140e5808df",
@@ -139,8 +139,8 @@
     "patterns/screen-templates.md": "e1f93c667236259fe08706d46ac69c2738f5320b05e30d102c4b06ffc933b8ba",
     "scales.json": "bb99d45e34a21778d526432dade7592009bc77bf4eded9aeebaecbd647cd309d",
     "text-styles.json": "50f32ae4b3d6afeb7defae0b08901699909986d970b14db672064928bc079810",
-    "theme.json": "c298a67a4c09dd3e00d155a14c4c686010ecedad56db886476677738e781cc2d"
+    "theme.json": "2e56932539f9fd3a768bc2286102e9079a8d8655aeb7acd5dc44750212b839af"
   },
   "palette": "a31317225c55247280b0a63ca98cfbe182ef52e011efe08116dd870e61cc5210",
-  "seal": "ac5fa7ad2ec78eee471c49183c9ee53087c4199cec546464edb7a87b29684081"
+  "seal": "35c4cf67ec5765a5ff1f84ac0fc4d0f15473d44f040f4372a6caee19a1c7f92b"
 }

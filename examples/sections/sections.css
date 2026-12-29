@@ -67,24 +67,24 @@
   --asset-other: #99999e; /* Domain/Asset allocation/miscellaneous */
   --banner-caution-major: #a6bfcc26; /* Notification/notification-caution-major-background */
   --banner-caution-minor: #a6bfcc14; /* Notification/notification-caution-minor-background */
-  --banner-icon-error: #f30909; /* Support/support-error */
-  --banner-icon-warning: #f3742b; /* Support/support-warning */
-  --banner-icon-info: #8c8bf3; /* Support/support-info */
+  --banner-icon-error: #f96565; /* Support/support-error */
+  --banner-icon-warning: #f47b37; /* Support/support-warning */
+  --banner-icon-info: #bab9f8; /* Support/support-info */
   --banner-icon-success: #00c45b; /* Support/support-success */
   --banner-icon-caution-major: #a6aeb5; /* Banner/Caution major/Secondary/icon */
-  --banner-icon-caution-minor: #808b95; /* Banner/Caution minor/Secondary/icon */
+  --banner-icon-caution-minor: #99a2aa; /* Banner/Caution minor/Secondary/icon */
   /* Core's chart tokens are not in its Theme: each is the palette step its doc names. */
   --chart-positive: #00c45b; /* Green/115 */
-  --chart-negative: #f30909; /* Red/70 */
-  --chart-neutral: #7c7c80; /* Grey/40 */
+  --chart-negative: #f97070; /* Red/70 */
+  --chart-neutral: #99999e; /* Grey/40 */
   --chart-positive-area: #00e76b40; /* Green/25A */
   --chart-negative-area: #f7323240; /* Red/25A */
   --chart-gridline: #ffffff26; /* White/15A */
   --chart-axis: #ffffff40; /* White/25A */
-  --chart-empty: #333335; /* Grey/60 */
-  --chart-band-upside: #003a1b; /* Green/160 */
-  --chart-band-normal: #005c2b; /* Green/145 */
-  --chart-band-downside: #007f3b; /* Green/130 */
+  --chart-empty: #545456; /* Grey/60 */
+  --chart-band-upside: #005c2b; /* Green/160 */
+  --chart-band-normal: #007f3b; /* Green/145 */
+  --chart-band-downside: #00a24b; /* Green/130 */
   --chart-median: #ffffff; /* White/100 */
 }
 :root[data-theme="onyx"] {
@@ -95,9 +95,9 @@
   --asset-other: #99999e; /* Domain/Asset allocation/miscellaneous */
   --banner-caution-major: #a6bfcc26; /* Notification/notification-caution-major-background */
   --banner-caution-minor: #a6bfcc14; /* Notification/notification-caution-minor-background */
-  --banner-icon-error: #f30909; /* Support/support-error */
+  --banner-icon-error: #f61515; /* Support/support-error */
   --banner-icon-warning: #f3742b; /* Support/support-warning */
-  --banner-icon-info: #8c8bf3; /* Support/support-info */
+  --banner-icon-info: #9797f4; /* Support/support-info */
   --banner-icon-success: #00c45b; /* Support/support-success */
   --banner-icon-caution-major: #a6aeb5; /* Banner/Caution major/Secondary/icon */
   --banner-icon-caution-minor: #808b95; /* Banner/Caution minor/Secondary/icon */
