@@ -17,5 +17,5 @@ Core has four themes: Light, Ash (mid grey), Onyx (dark grey) and Dark (black). 
 ## Considered
 
 - **Wait for the gate:** rejected. The gate scores what a screen holds, not its theme, and each resync until then would drop two of Core's four themes.
-- **Follow the OS to Onyx on Android, as Core's app does:** rejected. A web page can't tell reliably, and one site would look different per device.
+- **Give a dark Android Onyx in place of Dark:** rejected. A web page can't tell reliably, and one site would look different per device.
 - **Have the OS-preference block exclude the two themes:** rejected. Apps have copies of that selector; the order of the blocks works without touching them.
