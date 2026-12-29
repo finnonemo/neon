@@ -1,5 +1,5 @@
 /* Neon base adapter: shadcn/ui's slots alias Neon roles from theme.css, so
- * light and dark both come from theme.css alone, and theme.css takes each
+ * every theme comes from theme.css alone, and theme.css takes each
  * role's color from Core's Theme (theme/css/core-roles.json names the token)
  * and each type role's size and line height from a Core text style
  * (theme/css/core-type-roles.json names it).
@@ -9,7 +9,7 @@
 
 /* Components use Neon roles, never dark: classes; the variant exists only for
  * code that already has them. AppRoot sets data-theme on <html>. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant dark (&:where(:is([data-theme="dark"], [data-theme="ash"], [data-theme="onyx"]), :is([data-theme="dark"], [data-theme="ash"], [data-theme="onyx"]) *));
 
 @theme inline {
   --font-sans: var(--fontFamily-body);
@@ -291,7 +291,7 @@
     --sheet-border-width: 1px;
   }
 }
-:root[data-theme="dark"] {
+:root:is([data-theme="dark"], [data-theme="ash"], [data-theme="onyx"]) {
   --primary-foreground: var(--color-fg);
   --destructive-foreground: var(--color-fg);
   --destructive-disabled: color-mix(in srgb, var(--destructive) 75%, var(--background));

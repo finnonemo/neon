@@ -48,11 +48,11 @@ Keep `cn`, `radix-ui`, `class-variance-authority`, `lucide-react` and `tw-animat
 
 ## Color scheme
 
-`AppRoot` (`src/app/AppRoot.tsx`, with `colorScheme.ts`) takes `colorScheme: "light" | "dark"`, default `"light"`, and sets `data-theme` and `style.colorScheme` on `<html>` (`registry/base/app/AppRoot.tsx`). It also holds the one `TooltipProvider` and `Toaster`.
+`AppRoot` (`src/app/AppRoot.tsx`, with `colorScheme.ts`) takes `colorScheme: "light" | "ash" | "onyx" | "dark"`, default `"light"`, and sets `data-theme` and `style.colorScheme` on `<html>` (`registry/base/app/AppRoot.tsx`). A `.dark` class is `"dark"`; offer Ash and Onyx only where the app wants them. It also holds the one `TooltipProvider` and `Toaster`.
 
 - Where the app's store toggled the `.dark` class, pass its value as `<AppRoot colorScheme={…}>` in `main.tsx` and delete the class toggle. An app that sets neither lets `theme.css` follow `prefers-color-scheme`; `AppRoot` sets the attribute, so the OS preference no longer decides (`theme/css/theme.css`, `:root:not([data-theme='light'])`).
 - Delete the app's own `TooltipProvider` and `Toaster`.
-- Every CSS selector on `.dark` becomes `[data-theme="dark"]`: `.dark .x` becomes `[data-theme="dark"] .x`. This includes a chart's own selector. `neon.css` defines the `dark` variant on the same attribute, so delete the stock `@custom-variant dark (&:is(.dark *))` and leave existing `dark:` classes working until removed; add none ([Neon base](neon-base.md#styling)).
+- Every CSS selector on `.dark` becomes `[data-theme="dark"]`: `.dark .x` becomes `[data-theme="dark"] .x`, or in an app that offers Ash or Onyx, `:is([data-theme="dark"], [data-theme="ash"], [data-theme="onyx"]) .x`. This includes a chart's own selector. `neon.css` defines the `dark` variant on the same attribute, for all three dark themes, so delete the stock `@custom-variant dark (&:is(.dark *))` and leave existing `dark:` classes working until removed; add none ([Neon base](neon-base.md#styling)).
 - A `:root` or `.dark` block of stock slot values duplicates `neon.css`, which aliases the slots to Neon roles; compare before deleting it.
 - Not confirmed: whether `install.mjs --add neon-base` delivers `AppRoot` into an existing app (`neon-base` is a `registry:base` item). If the app lacks it, copy `registry/base/app/AppRoot.tsx` and `colorScheme.ts` to `src/app/`; it imports `@/components/ui/sonner` and `tooltip`.
 

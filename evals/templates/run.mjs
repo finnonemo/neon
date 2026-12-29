@@ -89,7 +89,7 @@ async function assembleNeon() {
   await copyFile(join(here, 'fixtures/shared/data.ts'), join(app, 'src/app/shared/data.ts'));
   const mainPath = join(app, 'src/main.tsx');
   const main = await readFile(mainPath, 'utf8');
-  await writeFile(mainPath, main.replace('<AppRoot>', '<AppRoot colorScheme={new URLSearchParams(location.search).get("mode") === "dark" ? "dark" : "light"}>'));
+  await writeFile(mainPath, main.replace('<AppRoot>', '<AppRoot colorScheme={(["dark", "ash", "onyx"] as const).find((mode) => mode === new URLSearchParams(location.search).get("mode")) ?? "light"}>'));
   await run('npm', ['run', 'build'], app);
 }
 

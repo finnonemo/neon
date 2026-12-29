@@ -4,19 +4,19 @@
 import { useLayoutEffect, type ReactNode } from "react"
 import { Toaster } from "@/components/ui/sonner"
 import { TooltipProvider } from "@/components/ui/tooltip"
-import { ColorSchemeContext, type ColorScheme } from "./colorScheme"
+import { baseScheme, ColorSchemeContext, type ColorScheme } from "./colorScheme"
 
 export function AppRoot({ children, colorScheme = "light" }: { children: ReactNode; colorScheme?: ColorScheme }) {
   useLayoutEffect(() => {
     const root = document.documentElement
     root.dataset.theme = colorScheme
-    root.style.colorScheme = colorScheme
+    root.style.colorScheme = baseScheme(colorScheme)
   }, [colorScheme])
   return (
     <ColorSchemeContext.Provider value={colorScheme}>
       <TooltipProvider>
         {children}
-        <Toaster theme={colorScheme} />
+        <Toaster theme={baseScheme(colorScheme)} />
       </TooltipProvider>
     </ColorSchemeContext.Provider>
   )

@@ -17,7 +17,8 @@ const assets = {
 
 /** Canonical Finnomena wordmark and compact mark. The SVGs live once, in Neon's theme/logo/. */
 export function Logo({ variant = "full", tone }: LogoProps) {
-  const scheme = useColorScheme()
+  // Not baseScheme: an app keeps its own colorScheme.ts, which may be older than this file.
+  const scheme = useColorScheme() === "light" ? "light" : "dark"
   const isFull = variant === "full"
 
   // A block box: around the block image, an inline link paints no outline.
