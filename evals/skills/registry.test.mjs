@@ -348,7 +348,7 @@ test('themed ImmersiveLayout content sits in no scroll container; other layouts 
 test('the toast takes its theme from AppRoot, never next-themes', () => {
   const { items } = JSON.parse(read(join(BUILD_DIR, 'registry.json')));
   assert.deepEqual(nextThemes(sourceFiles('registry'), items), []);
-  assert.ok(read('registry/base/app/AppRoot.tsx').includes('<Toaster theme={colorScheme}'), 'AppRoot passes its color scheme to the Toaster');
+  assert.ok(read('registry/base/app/AppRoot.tsx').includes('<Toaster theme={baseScheme(colorScheme)}'), 'AppRoot passes the light or dark its theme is to the Toaster');
   assert.equal(nextThemes([['ui/sonner.tsx', 'import { useTheme } from "next-themes"']]).length, 1);
   assert.equal(nextThemes([], [{ name: 'sonner', dependencies: ['sonner@^2.0.8', 'next-themes'] }]).length, 1);
 });

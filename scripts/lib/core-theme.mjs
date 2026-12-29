@@ -153,7 +153,7 @@ function adapterFromCore(written, roles, theme) {
     return `:root[data-theme='${mode}'] {\n${block.join('\n')}\n}\n`;
   });
   if (!blocks.length) return out.join('\n');
-  return `${out.join('\n')}\n${MORE_BLOCKS} — data-theme="ash" and "onyx", Core's two other dark themes.\n * Written whole by scripts/sync-core.mjs: edit nothing from here on. --- */\n${blocks.join('\n')}`;
+  return `${out.join('\n')}\n${MORE_BLOCKS} — data-theme="ash" and "onyx", Core's two other dark themes.\n * Neon's Core sync writes them whole: edit nothing from here on. --- */\n${blocks.join('\n')}`;
 }
 
 /**
