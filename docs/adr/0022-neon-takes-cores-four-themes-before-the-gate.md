@@ -1,6 +1,6 @@
 # Neon takes Core's four themes before the gate
 
-> Status: Proposed, 2026-12-30. The owner asked for the four themes that day; merging this accepts it.
+> Status: Accepted, 2026-12-30. The owner asked for the four themes that day, and for this to be finished after being told it crosses the hold.
 
 Core has four themes: Light, Ash (mid grey), Onyx (dark grey) and Dark (black). Neon had Light and Dark. [ADR 0015](0015-neon-holds-at-bug-fixes-until-the-web-gate.md) holds the registry at bug fixes and Core resyncs until the web gate, and a new value of `AppRoot`'s `colorScheme` is new behaviour, so it is recorded here as an exception, as [ADR 0021](0021-four-registry-additions-stand-as-exceptions-to-the-hold.md) asks.
 
