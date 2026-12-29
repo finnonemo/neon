@@ -5,7 +5,7 @@ const at = '[data-measure=collapsible-default]';
 export const screens = [{
   targets: {
     content: { cds: `${at} [role=region]`, neon: `${at} [data-slot=collapsible-content]`, check: ['h', 'w', 'pad', 'bg'] },
-    contentText: { cds: `${at} [role=region] p`, neon: `${at} [data-slot=collapsible-content] p`, check: ['font', 'color'] },
+    contentText: { cds: `${at} [role=region] p`, neon: `${at} [data-slot=collapsible-content] p`, check: ['font', 'color'], coreColors: { color: 'Text/text-primary' } },
   },
   gaps: [['trigger', 'content', 'y']],
   extraTargets: {

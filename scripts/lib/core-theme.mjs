@@ -13,6 +13,8 @@ const PALETTE = 'theme/tokens/colors.json';
 export const THEME_EXPORT = 'theme/tokens/theme.json';
 export const ADAPTER = 'theme/css/theme.css';
 // The Role table: which Core Theme token each of the adapter's color roles takes, per mode. Hand-maintained.
+// The one shipped example that states fixed colors: Core's chart, domain and banner colors no role holds.
+export const SECTION_COLORS = 'examples/sections/sections.css';
 const ROLES_FILE = 'theme/css/core-roles.json';
 const MODES = ['light', 'dark'];
 const RESYNC = 'Re-run node scripts/sync-core.mjs --from-snapshot; neither file is edited by hand.';
@@ -176,6 +178,31 @@ export async function writeCoreTheme(root) {
   await writeFile(join(root, THEME_EXPORT), files.export);
   await writeFile(join(root, ADAPTER), files.adapter);
   return { changed: changedRoles(before, files.adapter) };
+}
+
+/**
+ * The sections example's stylesheet with each fixed color taken from what its comment names: a Core Theme token in the
+ * block's mode, or a step of the palette. The names stay hand-written, since a chart token's step is in Core's docs alone.
+ */
+export function sectionColors(css, theme, palette) {
+  let mode = 'light';
+  return css.split('\n').map(line => {
+    if (/^:root\[data-theme="\w+"\]/.test(line)) mode = line.match(/"(\w+)"/)[1];
+    const [, lead, name] = line.match(/^(\s+--[\w-]+: )#[0-9a-f]+; \/\* (.+) \*\/$/) ?? [];
+    if (!name) return line;
+    const [family, step] = name.split('/');
+    const hex = theme[name]?.[mode]?.hex ?? palette[family]?.[step]?.value;
+    if (!hex) throw new Error(`${SECTION_COLORS} names ${name} (${mode}), which is no Core Theme token or palette step.`);
+    return `${lead}${hex.toLowerCase().replace(/^(#[0-9a-f]{6})ff$/, '$1')}; /* ${name} */`;
+  }).join('\n');
+}
+
+/** Writes the sections example's fixed colors from the Core snapshot and the palette. Returns whether the file changed. */
+export async function writeSectionColors(root) {
+  const [css, theme, palette] = await Promise.all([readFile(join(root, SECTION_COLORS), 'utf8'), json(root, SNAPSHOT_THEME), json(root, PALETTE)]);
+  const next = sectionColors(css, theme, palette);
+  if (next !== css) await writeFile(join(root, SECTION_COLORS), next);
+  return next !== css;
 }
 
 /** Refuses a Theme token export or CSS adapter that does not equal the Core snapshot's Theme. */

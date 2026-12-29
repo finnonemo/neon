@@ -16,6 +16,8 @@
 // It prints how far Core moved since the snapshot it replaces and the files that changed. Core's repository is
 // private: its commits are named by hash, and --subjects adds their subjects, to read and not to paste.
 // It prints each color role whose value the run changed, per mode: the pull request names each and its contrast.
+// It names each registry item whose Counterpart changed what a part uses (scripts/lib/core-usage.mjs): the sync moves
+// values, and an item's own code is retuned by hand. A dry run writes no snapshot to compare, so it leaves this out.
 // It writes the palette, theme/tokens/colors.json, from Core's record of the Colors library at the commit it compiled
 // (scripts/lib/core-palette.mjs), records its hash in the manifest, and prints each primitive whose value moved.
 // --dry-run compiles, refuses what a sync refuses and prints the same, and writes nothing.
@@ -25,14 +27,16 @@
 // It takes no other flag.
 // The same run writes what follows the snapshot's Theme: the Theme token export
 // and the CSS adapter's colors (scripts/lib/core-theme.mjs); and what follows its
-// text styles: the adapter's type sizes and line heights (scripts/lib/core-type.mjs).
+// text styles: the adapter's type sizes and line heights (scripts/lib/core-type.mjs). It also rewrites the fixed colors
+// of examples/sections/sections.css from the token or palette step each one names.
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { syncCore, indexCore, movedReport, SNAPSHOT_DIR, COUNTERPARTS_FILE } from './lib/core-snapshot.mjs';
 import { PALETTE_FILE, paletteChanges, paletteReport, paletteCount } from './lib/core-palette.mjs';
-import { writeCoreTheme, changedRolesReport, THEME_EXPORT, ADAPTER } from './lib/core-theme.mjs';
+import { writeCoreTheme, writeSectionColors, changedRolesReport, SECTION_COLORS, THEME_EXPORT, ADAPTER } from './lib/core-theme.mjs';
 import { writeCoreType } from './lib/core-type.mjs';
+import { readUsage, usageChanges, usageReport } from './lib/core-usage.mjs';
 import { registryComponents } from './lib/registry.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -59,6 +63,7 @@ try {
       ? `Wrote ${SNAPSHOT_DIR}/index.json from ${COUNTERPARTS_FILE}, and its hash and the seal in ${SNAPSHOT_DIR}/snapshot.json.`
       : `${SNAPSHOT_DIR}/index.json already follows ${COUNTERPARTS_FILE}: it is as it was.`);
   } else {
+    const before = await readUsage(snapshot.out);
     const { commit, compiler, look, files, leftOut, moved, palette } = await syncCore({
       ...snapshot,
       from: resolve(from),
@@ -70,6 +75,7 @@ try {
     console.log(`${dryRun ? 'Would write' : 'Wrote'} ${files.length} files to ${SNAPSHOT_DIR}/ from Core ${commit}${compiler ? `, compiled by Core ${compiler}` : ''}.`);
     console.log(`Core compiled it at the look iOS=${look.iOS ? 'True' : 'False'}, text size ${look.textSize}.`);
     for (const line of movedReport(moved, commit, { subjects: args.includes('--subjects') })) console.log(line);
+    if (!dryRun) for (const line of usageReport(usageChanges(before, await readUsage(snapshot.out)))) console.log(line);
     const byStanding = Object.groupBy(Object.keys(leftOut), name => leftOut[name]);
     for (const [standing, names] of Object.entries(byStanding)) console.log(`Left out, ${standing}: ${names.join(', ')}.`);
     const held = await readFile(resolve(root, PALETTE_FILE), 'utf8').catch(() => null);
@@ -81,6 +87,7 @@ try {
   await writeCoreType(root);
   console.log(`Wrote ${THEME_EXPORT} and the colors of ${ADAPTER} from the snapshot's Theme, and its type sizes and line heights from the snapshot's text styles. Rebuild the registry: node scripts/build-registry.mjs`);
   for (const line of changedRolesReport(changed)) console.log(line);
+  if (await writeSectionColors(root)) console.log(`Wrote the fixed colors of ${SECTION_COLORS} from the tokens and palette steps it names.`);
 } catch (error) {
   console.error(error.message);
   process.exit(1);

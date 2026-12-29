@@ -15,8 +15,10 @@
 // To add an item: write core/<counterpart>.mjs, list it in tables below, and give
 // the item's targets in measure.mjs or expansion/<item>.mjs a core cell. A
 // property the table leaves out stays on the CDS baseline.
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { coreValue, docValue, readCoreDoc, readCoreItem } from '../../scripts/lib/core-cell.mjs';
+import { cssColor } from '../../scripts/lib/colors.mjs';
 import { NO_PAINT } from './core/entries.mjs';
 import button from './core/button.mjs';
 import textField from './core/text-field.mjs';
@@ -85,6 +87,7 @@ const tables = {
 // The snapshot writes a literal as text ("2", "0.5"); a measured number is a number.
 const asNumber = (value) => (typeof value === 'string' && value.trim() !== '' && !Number.isNaN(Number(value)) ? Number(value) : value);
 const root = fileURLToPath(new URL('../..', import.meta.url));
+const theme = JSON.parse(readFileSync(new URL('../../core/theme.json', import.meta.url), 'utf8'));
 const items = new Map();
 const coreItem = (item) => items.get(item) ?? items.set(item, tables[item].doc ? readCoreDoc(root, item) : readCoreItem(root, item, { nested: tables[item].nested })).get(item);
 
@@ -177,6 +180,12 @@ export function coreTable(item) {
 /** The properties a target's table lists. */
 const listed = (cellRef) => Object.keys(tables[cellRef.item] ? tableOf(cellRef).properties : {});
 
+/** The CSS color a Core Theme token has in `mode`. */
+function themeColor(token, mode) {
+  if (!theme[token]) throw new Error(`The Core snapshot's Theme has no ${token}.`);
+  return cssColor(theme[token][mode].hex);
+}
+
 /**
  * A CDS baseline case with Core's values in place for every target that names a Core cell: each
  * property the target checks and its item's table lists. A font keeps the parts Core does not give.
@@ -185,12 +194,20 @@ const listed = (cellRef) => Object.keys(tables[cellRef.item] ? tableOf(cellRef).
  * A target of an item not yet retuned that renders a retuned one (alert-dialog's actions are Buttons)
  * names the properties it takes from Core in coreProperties; the rest keeps the CDS baseline.
  *
+ * An element with no Core cell for a color names the Theme token it draws in coreColors
+ * ({ bg: 'Layer/layer-01' }; for a border, its stroke's). Its other properties keep the CDS baseline,
+ * so a primitive that changes value in Core moves the expected color with it.
+ *
  * A value Core has and CDS lacks (a new size, a new Type) has no CDS element: such a target is held
  * to Core alone, so every property it checks must be in the item's table.
  */
 export async function withCoreBaseline(expected, targets, mode) {
   const elements = { ...expected.elements };
   for (const [name, target] of Object.entries(targets)) {
+    if (target.coreColors && elements[name]) {
+      const colors = Object.entries(target.coreColors).map(([key, token]) => [key, themeColor(token, mode)]);
+      elements[name] = { ...elements[name], ...Object.fromEntries(colors.map(([key, color]) => [key, key === 'border' ? { ...elements[name].border, color } : color])) };
+    }
     const cds = elements[name];
     if (!target.core || cds === null) continue;
     const fromCore = listed(target.core).filter((key) => !target.coreProperties || target.coreProperties.includes(key));

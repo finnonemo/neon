@@ -8,14 +8,14 @@ import { bannerCell } from '../core/banner.mjs';
 
 const at = (hook) => `[data-measure=${hook}]`;
 const variants = ['informational', 'warning', 'error', 'promotional'];
-const core = (part, variant) => (variant === 'promotional' ? {} : { core: bannerCell(part, variant) });
+const core = (part, variant, color) => (variant === 'promotional' ? color && { coreColors: { color } } : { core: bannerCell(part, variant) });
 const parts = (variant) => {
   const hook = at(`alert-${variant}`);
   return {
     [`${variant}Box`]: { cds: `${hook} .cds-Banner-content`, neon: `${hook} [data-slot=alert]`, check: ['h', 'w', 'pad', 'radius', 'bg', 'border'], ...core('box', variant), coreProperties: ['pad', 'radius', 'bg'] },
-    [`${variant}Icon`]: { cds: `${hook} .cds-Banner-start span[role=img]`, neon: `${hook} [data-slot=alert-content] > svg`, check: ['h', 'w', 'color'], ...core('icon', variant) },
-    [`${variant}Title`]: { cds: `${hook} .cds-Banner-middle > div > :nth-child(1)`, neon: `${hook} [data-slot=alert-title]`, check: ['font', 'color', 'h'], ...core('title', variant) },
-    [`${variant}Message`]: { cds: `${hook} .cds-Banner-middle > div > :nth-child(2)`, neon: `${hook} [data-slot=alert-description]`, check: ['font', 'color', 'h'], ...core('message', variant) },
+    [`${variant}Icon`]: { cds: `${hook} .cds-Banner-start span[role=img]`, neon: `${hook} [data-slot=alert-content] > svg`, check: ['h', 'w', 'color'], ...core('icon', variant, 'Icon/icon-primary') },
+    [`${variant}Title`]: { cds: `${hook} .cds-Banner-middle > div > :nth-child(1)`, neon: `${hook} [data-slot=alert-title]`, check: ['font', 'color', 'h'], ...core('title', variant, 'Text/text-primary') },
+    [`${variant}Message`]: { cds: `${hook} .cds-Banner-middle > div > :nth-child(2)`, neon: `${hook} [data-slot=alert-description]`, check: ['font', 'color', 'h'], ...core('message', variant, 'Text/text-primary') },
   };
 };
 const success = at('alert-success');

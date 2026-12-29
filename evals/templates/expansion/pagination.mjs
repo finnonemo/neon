@@ -20,14 +20,14 @@ export const screens = [
       bar: { cds: `${nav} nav`, neon: `${nav} nav`, check: ['h', 'w'], core: paginationCell('bar') },
       barBox: { neon: `${nav} nav`, check: ['pad', 'bg'], core: paginationCell('bar') },
       previous: { cds: `${nav} [data-testid=pagination-previous]`, neon: neonItem(1), check: control },
-      previousIcon: { cds: `${nav} [data-testid=pagination-previous] [data-icon-name]`, neon: `${neonItem(1)} svg`, check: ['h', 'w', 'color'] },
+      previousIcon: { cds: `${nav} [data-testid=pagination-previous] [data-icon-name]`, neon: `${neonItem(1)} svg`, check: ['h', 'w', 'color'], coreColors: { color: 'Icon/icon-disabled' } },
       current: { cds: `${nav} [aria-current=page]`, neon: `${nav} [aria-current=page]`, check: page, core: paginationCell('page', { Selected: true }) },
       page: { cds: `${nav} [data-pagenumber="2"]`, neon: neonItem(3), check: page, core: paginationCell('page') },
       third: { cds: `${nav} [data-pagenumber="3"]`, neon: neonItem(4), check: ['h', 'w'], core: paginationCell('page') },
       ellipsis: { cds: `${nav} nav > [aria-hidden=true]`, neon: `${nav} [data-slot=pagination-ellipsis]`, check: ['h', 'w', 'font', 'color'], core: paginationCell('ellipsis') },
       last: { cds: `${nav} [data-pagenumber="10"]`, neon: neonItem(6), check: page, core: paginationCell('page') },
       next: { cds: `${nav} [data-testid=pagination-next]`, neon: neonItem(7), check: control },
-      nextIcon: { cds: `${nav} [data-testid=pagination-next] [data-icon-name]`, neon: `${neonItem(7)} svg`, check: ['h', 'w', 'color'] },
+      nextIcon: { cds: `${nav} [data-testid=pagination-next] [data-icon-name]`, neon: `${neonItem(7)} svg`, check: ['h', 'w', 'color'], coreColors: { color: 'Icon/icon-primary' } },
       // Core's Selected and Disabled page, which the CDS fixture has none of.
       // Core's Overflow type: the bar, the Range in Text/text-secondary and the Rows label in Text/text-primary.
       overflowBar: { neon: `${overflow} [data-slot=pagination]`, check: ['pad', 'bg'], core: paginationCell('overflowBar') },

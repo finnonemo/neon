@@ -161,7 +161,7 @@ export const screens = [
     name: 'approval',
     query: 'layout=approval',
     targets: {
-      title: both('[data-measure=title] h1', ['font', 'color']),
+      title: { ...both('[data-measure=title] h1', ['font', 'color']), coreColors: { color: 'Text/text-primary' } },
       searchLabel: { neon: '[data-measure=search] label', cds: '[data-measure=search] label', check: ['font', 'color'], core: title },
       searchInput: { neon: '[data-measure=search] input', cds: '[data-measure=search] [data-testid=input-interactable-area]', check: ['h', 'radius', 'border', 'bg'], core: emptyField },
       searchText: { neon: '[data-measure=search] input', cds: '[data-measure=search] input', check: ['font', 'color'], core: fieldCell('input', 'text') },
@@ -201,11 +201,11 @@ export const screens = [
     targets: {
       detailAvatar: { neon: '[data-measure=summary] [data-slot=avatar]', cds: '[data-measure=summary] [data-shape=circle]', check: ['h', 'w'], core: avatarCell('circle', { Size: 'Medium' }) },
       detailAvatarLabel: { neon: '[data-measure=summary] [data-slot=avatar-fallback]', check: ['font', 'color'], core: avatarCell('label', { Size: 'Medium' }) },
-      detailTitle: both('[data-measure=summary] h2', ['font', 'color']),
-      detailMeta: both('[data-measure=summary] h2 + span', ['font', 'color']),
-      detailsHeading: both('[data-measure=details] span:nth-child(1)', ['font', 'color']),
-      detailsBody: both('[data-measure=details] span:nth-child(2)', ['font', 'color']),
-      detailsCaption: both('[data-measure=details] span:nth-child(3)', ['font', 'color']),
+      detailTitle: { ...both('[data-measure=summary] h2', ['font', 'color']), coreColors: { color: 'Text/text-primary' } },
+      detailMeta: { ...both('[data-measure=summary] h2 + span', ['font', 'color']), coreColors: { color: 'Text/text-secondary' } },
+      detailsHeading: { ...both('[data-measure=details] span:nth-child(1)', ['font', 'color']), coreColors: { color: 'Text/text-primary' } },
+      detailsBody: { ...both('[data-measure=details] span:nth-child(2)', ['font', 'color']), coreColors: { color: 'Text/text-primary' } },
+      detailsCaption: { ...both('[data-measure=details] span:nth-child(3)', ['font', 'color']), coreColors: { color: 'Text/text-secondary' } },
       notesLabel: { neon: '[data-measure=notes] label', cds: '[data-measure=notes] label', check: ['font', 'color'], core: title },
       notes: { neon: '[data-measure=notes] textarea', cds: '[data-measure=notes] [data-testid=input-interactable-area]', check: ['h', 'radius', 'border', 'bg'], core: textAreaCell('field', { filled: 'False' }) },
       notesText: { neon: '[data-measure=notes] textarea', cds: '[data-measure=notes] textarea', check: ['font', 'color', 'pad'], core: textAreaCell('text') },
@@ -228,7 +228,7 @@ export const screens = [
     name: 'extras',
     query: 'layout=extras',
     targets: {
-      title: both('[data-measure=title] h1', ['font', 'color']),
+      title: { ...both('[data-measure=title] h1', ['font', 'color']), coreColors: { color: 'Text/text-primary' } },
       selectLabel: { neon: '[data-measure=select] label', cds: '[data-measure=select] label', check: ['font', 'color'], core: title },
       selectTrigger: { neon: '[data-measure=select] [data-slot=select-trigger]', cds: '[data-measure=select] [data-testid=input-interactable-area]', check: ['h', 'radius', 'border', 'bg'], core: selectCell('field') },
       // Core's Select draws no placeholder: the value shown here is one, and takes Core's type only.
@@ -301,8 +301,8 @@ export const screens = [
     targets: {
       // Open is Core's Active. CDS has no such element, so it is held to Core alone.
       openTrigger: { neon: '[data-measure=select] [data-slot=select-trigger]', check: fieldBox, core: selectCell('field', { State: 'Active' }) },
-      listbox: { neon: '[data-slot=select-content]', cds: '[role=listbox] > div > div', check: ['radius', 'bg'] },
-      option: { neon: '[role=option]:nth-of-type(2)', cds: '[role=option]:nth-of-type(2)', check: ['h', 'font', 'color'] },
+      listbox: { neon: '[data-slot=select-content]', cds: '[role=listbox] > div > div', check: ['radius', 'bg'], coreColors: { bg: 'Layer/layer-01' } },
+      option: { neon: '[role=option]:nth-of-type(2)', cds: '[role=option]:nth-of-type(2)', check: ['h', 'font', 'color'], coreColors: { color: 'Text/text-primary' } },
     },
     gaps: [],
   },
@@ -434,9 +434,9 @@ export const screens = [
     name: 'expansion',
     query: 'layout=expansion',
     targets: {
-      title: both('[data-measure=title] h1', ['font', 'color']),
+      title: { ...both('[data-measure=title] h1', ['font', 'color']), coreColors: { color: 'Text/text-primary' } },
       screen: both(':has(> [data-measure=title])', ['pad']),
-      sectionHeading: both(`${expansionSection(1)} > h2`, ['font', 'color']),
+      sectionHeading: { ...both(`${expansionSection(1)} > h2`, ['font', 'color']), coreColors: { color: 'Text/text-primary' } },
     },
     extraTargets: {
       firstSection: both(expansionSection(1), []),
