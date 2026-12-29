@@ -5,7 +5,7 @@ import { ChevronDownIcon } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 // Core's Accordion (core/components/accordion.md) at Medium: each header is a row with 12px
-// corners on Layer/layer-01, 8px in from the item's sides and padded 8 at its own, so the title
+// corners and no fill, so the page or surface behind it shows, 8px in from the item's sides and padded 8 at its own, so the title
 // starts 16 in. The title is Headline in Text/text-primary with 14px above and below, 56px for
 // one line, and wraps. The chevron sits 8px after it in a 24px box, Icon/icon-secondary, down
 // when closed and up when open. Active fills the row Layer/layer-active-01, keyboard focus turns
@@ -29,7 +29,7 @@ function AccordionTrigger({ className, children, ...props }: React.ComponentProp
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          "group/accordion-trigger flex min-h-14 flex-1 items-center gap-2 rounded-lg bg-card px-2 py-3.5 text-start text-headline text-foreground outline-2 -outline-offset-2 outline-transparent transition-colors",
+          "group/accordion-trigger flex min-h-14 flex-1 items-center gap-2 rounded-lg px-2 py-3.5 text-start text-headline text-foreground outline-2 -outline-offset-2 outline-transparent transition-colors",
           "hover:bg-layer-hover focus-visible:outline-ring active:bg-layer-active disabled:pointer-events-none disabled:text-disabled-foreground",
           className
         )}

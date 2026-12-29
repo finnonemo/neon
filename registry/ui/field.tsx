@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 // Core's Text field around its Field: the Title, the control and the Detail
 // line 8px apart. The Title is Label's (Headline, Text/text-secondary); helper
 // text is Subheadline in Text/text-helper, and the error is Subheadline in
-// Text/text-negative with Core's circle-exclamation, in Support/support-error,
+// Text/text-negative with Core's circle-exclamation, in Icon/icon-negative,
 // 4px before it. A disabled field's Title and helper take Text/text-disabled.
 //
 // Set data-disabled="true" on the Field of a disabled control for that.
@@ -283,7 +283,7 @@ function FieldError({
       className={cn("flex items-start gap-1 text-start text-label2 wrap-break-word text-negative", className)}
       {...props}
     >
-      <span data-slot="field-error-icon" aria-hidden="true" className="flex h-6 shrink-0 items-center text-invalid">
+      <span data-slot="field-error-icon" aria-hidden="true" className="flex h-6 shrink-0 items-center text-icon-negative">
         <CircleAlertIcon className="block size-4.5" />
       </span>
       <div className="min-w-0 flex-1">{content}</div>

@@ -109,6 +109,9 @@
   --color-line-strong: var(--line-strong);
   --color-line-disabled: var(--line-disabled);
   --color-invalid: var(--color-bgLineNegative);
+  /* Icon/icon-negative, the glyph beside an error message; the stroke stays invalid. A status
+   * color, so it keeps the app's role inside an Immersive Theme. */
+  --color-icon-negative: var(--color-fgIconNegative);
   --color-placeholder: var(--placeholder);
   --color-helper: var(--helper);
   --color-icon: var(--icon);
@@ -147,6 +150,8 @@
   --color-avatar-foreground: var(--avatar-foreground);
   /* Skeleton/skeleton-background, the skeleton item's fill. */
   --color-skeleton: var(--skeleton);
+  /* Skeleton/skeleton-element, a loading field's box and Title bar. */
+  --color-skeleton-element: var(--skeleton-element);
   /* Support/support-success, a finished progress bar's indicator; its Error is invalid. A status
    * color, so it keeps the app's role inside an Immersive Theme. */
   --color-success: var(--color-bgPositive);
@@ -260,6 +265,7 @@
   --avatar: var(--color-bgAvatar);
   --avatar-foreground: var(--color-fgOnColor);
   --skeleton: var(--color-bgSkeleton);
+  --skeleton-element: var(--color-bgSkeletonElement);
   /* Disabled fills (spike trap 4), as CDS draws them: it blends a filled
    * control's color into the page background at 75%, raised for colors far
    * from the background in luminance (getBlendedColor), under 50% opacity.

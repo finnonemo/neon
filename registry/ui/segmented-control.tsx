@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 // sm, default and lg are Small, Medium and Large, a 36, 48 and 56px track round 28, 36 and 48px
 // segments. A segment has 8px corners and a 2px stroke inside it at every state: no paint and
 // Text/text-secondary when not chosen (Hover and Pressed fill it with layer-hover-01 and
-// layer-active-01), Button/button-secondary and Text/text-primary with no stroke when chosen
+// layer-active-01 and turn its label Text/text-primary), Button/button-secondary and Text/text-primary with no stroke when chosen
 // (Hover and Focus button-secondary-hover, Pressed button-secondary-active), Focus/focus on
 // keyboard focus. A disabled segment takes Text/text-disabled, and Button/button-disabled when
 // chosen; a disabled control is half opacity over segments that keep their Enabled look.
@@ -37,7 +37,7 @@ function SegmentedControlItem({ className, ...props }: React.ComponentProps<type
     <RadioGroupPrimitive.Item
       data-slot="segmented-control-item"
       className={cn(
-        "inline-flex h-9 min-w-0 items-center justify-center rounded-md px-2 text-label2 whitespace-nowrap text-muted-foreground outline-2 -outline-offset-2 outline-transparent transition-[color,background-color,outline-color] hover:bg-layer-hover active:bg-layer-active active:text-foreground",
+        "inline-flex h-9 min-w-0 items-center justify-center rounded-md px-2 text-label2 whitespace-nowrap text-muted-foreground outline-2 -outline-offset-2 outline-transparent transition-[color,background-color,outline-color] hover:bg-layer-hover hover:text-foreground active:bg-layer-active active:text-foreground",
         "group-data-[size=lg]/segmented-control:h-12 group-data-[size=lg]/segmented-control:text-body group-data-[size=sm]/segmented-control:h-7 group-data-[size=sm]/segmented-control:px-0.5",
         "data-[state=checked]:bg-button-secondary data-[state=checked]:text-foreground data-[state=checked]:hover:bg-button-secondary-hover data-[state=checked]:focus-visible:bg-button-secondary-hover data-[state=checked]:active:bg-button-secondary-active",
         "focus-visible:outline-ring data-[state=checked]:focus-visible:outline-ring",

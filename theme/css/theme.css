@@ -157,6 +157,7 @@
   --color-fgHelper: rgba(0, 0, 0, 0.651);
   --color-fgIcon: rgba(0, 0, 0, 0.851);
   --color-fgIconDisabled: rgba(0, 0, 0, 0.451);
+  --color-fgIconNegative: rgb(157, 6, 6);
   --color-fgIconOnColor: rgb(255, 255, 255);
   --color-fgIconOnColorDisabled: rgba(255, 255, 255, 0.451);
   --color-bgToggleOff: rgb(124, 124, 128);
@@ -175,6 +176,7 @@
   --color-fgInteractive: rgb(82, 81, 237);
   --color-bgAvatar: rgb(1, 23, 43);
   --color-bgSkeleton: rgb(230, 232, 234);
+  --color-bgSkeletonElement: rgb(217, 220, 223);
   --color-fgOnColor: rgb(255, 255, 255);
   --color-fgIconMuted: rgba(0, 0, 0, 0.651);
   --color-bgTagPositive: rgb(242, 254, 248);
@@ -352,6 +354,7 @@
     --color-fgHelper: rgba(255, 255, 255, 0.651);
     --color-fgIcon: rgb(255, 255, 255);
     --color-fgIconDisabled: rgba(255, 255, 255, 0.451);
+    --color-fgIconNegative: rgb(251, 163, 163);
     --color-bgToggleOn: rgb(255, 255, 255);
     --color-fgIconInverse: rgba(0, 0, 0, 0.851);
     --color-bgElevation1Hover: rgba(255, 255, 255, 0.078);
@@ -367,6 +370,7 @@
     --color-fgInteractive: rgb(140, 139, 243);
     --color-bgAvatar: rgb(65, 81, 96);
     --color-bgSkeleton: rgb(44, 44, 46);
+    --color-bgSkeletonElement: rgb(58, 58, 60);
     --color-fgIconMuted: rgba(255, 255, 255, 0.651);
     --color-bgTagPositive: rgba(0, 231, 107, 0.122);
     --color-fgTagPositive: rgb(0, 208, 96);
@@ -442,6 +446,7 @@
   --color-fgHelper: rgba(255, 255, 255, 0.651);
   --color-fgIcon: rgb(255, 255, 255);
   --color-fgIconDisabled: rgba(255, 255, 255, 0.451);
+  --color-fgIconNegative: rgb(251, 163, 163);
   --color-bgToggleOn: rgb(255, 255, 255);
   --color-fgIconInverse: rgba(0, 0, 0, 0.851);
   --color-bgElevation1Hover: rgba(255, 255, 255, 0.078);
@@ -457,6 +462,7 @@
   --color-fgInteractive: rgb(140, 139, 243);
   --color-bgAvatar: rgb(65, 81, 96);
   --color-bgSkeleton: rgb(44, 44, 46);
+  --color-bgSkeletonElement: rgb(58, 58, 60);
   --color-fgIconMuted: rgba(255, 255, 255, 0.651);
   --color-bgTagPositive: rgba(0, 231, 107, 0.122);
   --color-fgTagPositive: rgb(0, 208, 96);

@@ -7,7 +7,8 @@ import { cn } from "@/lib/utils"
 // What it takes from Core: the Skeleton line the Checkbox and Accordion docs
 // draw, 80 × 8 with radius 0, filled with Skeleton/skeleton-background
 // (--color-skeleton). Pass a size or a radius class (a circle is rounded-full)
-// for any other shape; className wins over the defaults.
+// for any other shape; className wins over the defaults. A field's box and its
+// Title bar are Skeleton/skeleton-element: pass bg-skeleton-element.
 // Motion: foundations say a Skeleton shimmers and, under Reduce Motion, stops
 // and "shows its static shape". Core gives no duration, curve or keyframes, so
 // the pulse is Tailwind's animate-pulse, behind motion-safe: with
