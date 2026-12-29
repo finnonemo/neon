@@ -176,9 +176,11 @@ function fakeAgents(state = { marketplace: false, plugin: false, server: false }
     const line = args.join(' ');
     if (command === 'ps') return { ok: true, output: `COMM\nclaude\nClaude Helper\n${state.desktopOpen ? 'Claude\n' : ''}` };
     if (line === '--version') return { ok: true, output: '1.0.0' };
+    const version = state.version === undefined ? VERSION : state.version;
+    if (command === 'codex' && line === 'plugin marketplace list --json') return { ok: true, output: JSON.stringify({ marketplaces: state.marketplace ? [{ name: 'finnomena-plugins', marketplaceSource: { sourceType: state.folder ? 'local' : 'git' } }] : [] }) };
+    if (line === 'plugin list --json --marketplace finnomena-plugins') return { ok: true, output: JSON.stringify({ installed: state.plugin ? [{ pluginId: 'neon@finnomena-plugins', version }] : [] }) };
     if (line === 'plugin marketplace list --json') return { ok: true, output: JSON.stringify(state.marketplace ? [{ name: 'finnomena-plugins', ...(state.folder ? { source: 'directory', path: state.folder } : { source: 'github', repo: 'finnonemo/neon' }) }] : []) };
-    if (line === 'plugin list --json') return { ok: true, output: JSON.stringify(state.plugin ? [{ id: 'neon@finnomena-plugins' }] : []) };
-    if (line === 'plugin marketplace list') return { ok: true, output: `MARKETPLACE ROOT\n${state.marketplace ? 'finnomena-plugins /x\n' : ''}` };
+    if (line === 'plugin list --json') return { ok: true, output: JSON.stringify(state.plugin ? [{ id: 'neon@finnomena-plugins', version }] : []) };
     if (line === 'mcp list') return { ok: true, output: `Name Command\n${state.server ? 'finno npx\n' : ''}` };
     if (/marketplace add/.test(line)) state.marketplace = true;
     if (/plugin (install|add) neon@/.test(line)) state.plugin = true;
@@ -281,6 +283,11 @@ test('setup updates what is already there, and registers the published package t
   assert.deepEqual(serverCommand({ root: 'C:\\x\\node_modules\\finnomena'.split('\\').join(require_sep()), platform: 'win32' }).args.slice(0, 3), ['/c', 'npx', '-y']);
   const commands = planFor(found, { server: published }).map(step => step.command.join(' '));
   assert.deepEqual(commands.slice(0, 2), ['claude plugin marketplace update finnomena-plugins', 'claude plugin update neon@finnomena-plugins']);
+  // Codex installs from its own copy of the marketplace, so an old copy is refreshed first; a folder cannot be.
+  assert.ok(commands.indexOf('codex plugin marketplace upgrade finnomena-plugins') >= 0);
+  assert.ok(commands.indexOf('codex plugin marketplace upgrade finnomena-plugins') < commands.indexOf('codex plugin add neon@finnomena-plugins'));
+  const folder = detect({ run: fakeAgents({ marketplace: true, plugin: true, server: true, folder: '/Users/u/neon' }).run, home: '/nowhere', platform: 'linux', env: {} });
+  assert.ok(!planFor(folder, { server: published }).some(step => step.command.includes('upgrade')));
   assert.ok(commands.includes('codex mcp remove finno'));
   assert.ok(commands.at(-1).endsWith(`-- ${published.command} -y npm:finnomena@${VERSION} mcp`));
   assert.ok(!commands.some(command => command.includes('marketplace add')));
@@ -306,6 +313,30 @@ test('the registered npx is the one PATH links to this Node, not a directory nam
   assert.equal(serverCommand({ root, platform: 'darwin', execPath: join(versioned, 'node'), env: { PATH: '/nowhere' } }).command, join(versioned, 'npx'));
 });
 
+test('setup reads which release each agent has: an older one or an unnamed one fails, this one or a newer one passes', async () => {
+  const outcome = async (version) => {
+    const lines = [];
+    const { run } = fakeAgents({ marketplace: true, plugin: true, server: true, version });
+    const code = await setup(['--yes', '--agent', 'claude-code,codex'], { run, home: '/nowhere', platform: 'linux', log: line => lines.push(line), interactive: false, test: async () => ({ tools: ['options', 'candidates', 'render'], formats: 7, colourways: 29 }) });
+    return { code, shown: lines.join('\n') };
+  };
+  const stale = await outcome('1.10.0');
+  assert.equal(stale.code, 1);
+  for (const [agent, command] of [['Claude Code', 'claude'], ['Codex', 'codex']]) {
+    assert.ok(stale.shown.includes(`✖ ${agent} still has the neon plugin at 1.10.0, not ${VERSION}. Run "${command} plugin marketplace remove finnomena-plugins"`), stale.shown);
+  }
+  for (const unnamed of [await outcome(null), await outcome('unknown')]) {
+    assert.equal(unnamed.code, 1);
+    assert.match(unnamed.shown, /✖ Claude Code lists the neon plugin but not its version/);
+    assert.match(unnamed.shown, /✖ Codex lists the neon plugin but not its version/);
+  }
+  for (const version of [VERSION, '99.0.0']) {
+    const current = await outcome(version);
+    assert.equal(current.code, 0, current.shown);
+    assert.ok(current.shown.includes(`✔ Claude Code has the neon plugin at ${version}.`) && current.shown.includes(`✔ Codex has the neon plugin at ${version}.`), current.shown);
+  }
+});
+
 test('setup names the step it is running, and warns when Claude Code would copy a marketplace folder', async () => {
   const { run } = fakeAgents({ marketplace: true, plugin: false, server: false, folder: '/Users/u/neon' });
   const lines = [];
@@ -315,7 +346,7 @@ test('setup names the step it is running, and warns when Claude Code would copy 
   assert.equal(code, 0, lines.join('\n'));
   assert.match(lines[0], /This marketplace is a folder on this computer \(\/Users\/u\/neon\)/);
   assert.match(lines[0], /claude plugin marketplace remove finnomena-plugins/);
-  const announced = order.indexOf('… 2. Claude Code: Install the neon plugin (the five skills and the finno tools)');
+  const announced = order.indexOf('… 2. Claude Code: Install the neon plugin (its skills and the finno tools)');
   assert.ok(announced >= 0 && announced < order.indexOf('run plugin install neon@finnomena-plugins'), order.join('\n'));
 
   const fromGitHub = [];
