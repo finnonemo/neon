@@ -4,11 +4,12 @@
 // label gap shows where the thumb sits, so it tells off from on.
 import { toggleCell } from '../core/toggle.mjs';
 
+const labelInk = { off: 'Text/text-secondary', on: 'Text/text-primary', disabledOff: 'Text/text-disabled', disabledOn: 'Text/text-disabled' };
 const at = (hook) => `[data-measure=${hook}]`;
 const parts = (state, hook, cell) => ({
   [`${state}Track`]: { cds: `${at(hook)} [data-testid=switch-track]`, neon: `${at(hook)} [data-slot=switch]`, check: ['h', 'w', 'radius', 'bg', 'pad', 'opacity'], core: toggleCell('track', cell) },
   [`${state}Thumb`]: { cds: `${at(hook)} [data-testid=switch-thumb]`, neon: `${at(hook)} [data-slot=switch-thumb]`, check: ['h', 'w', 'radius', 'bg', 'border', 'opacity'], core: toggleCell('thumb', cell) },
-  [`${state}Label`]: { cds: `${at(hook)} label span[id]`, neon: `${at(hook)} label`, check: ['font', 'color', 'opacity'] },
+  [`${state}Label`]: { cds: `${at(hook)} label span[id]`, neon: `${at(hook)} label`, check: ['font', 'color', 'opacity'], coreColors: { color: labelInk[state] } },
 });
 const partGaps = (state) => [[`${state}Track`, `${state}Label`, 'x'], [`${state}Thumb`, `${state}Label`, 'x'], [`${state}Track`, `${state}Thumb`, 'y']];
 const states = [

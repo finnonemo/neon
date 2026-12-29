@@ -18,7 +18,7 @@ export const screens = [
     targets: {
       startField: { cds: `${start} [data-testid=input-interactable-area]`, neon: `${start} [data-slot=input-group]`, check: field, core: fieldCell('input-group', 'field', { filled: 'False' }) },
       startSlot: { cds: `${start} [data-testid=input-group-start-slot] > div`, neon: `${start} [data-slot=input-group-addon]`, check: ['h', 'w', 'pad'] },
-      startIcon: { cds: `${start} [data-testid=input-group-start-slot] [data-icon-name]`, neon: `${start} [data-slot=input-group-addon] svg`, check: ['h', 'w', 'color'] },
+      startIcon: { cds: `${start} [data-testid=input-group-start-slot] [data-icon-name]`, neon: `${start} [data-slot=input-group-addon] svg`, check: ['h', 'w', 'color'], coreColors: { color: 'Icon/icon-primary' } },
       startInput: { cds: `${start} input`, neon: `${start} input`, check: input, core: typed },
       suffixField: { cds: `${suffix} [data-testid=input-interactable-area]`, neon: `${suffix} [data-slot=input-group]`, check: field, core: filled },
       suffixInput: { cds: `${suffix} input`, neon: `${suffix} input`, check: input, core: typed },

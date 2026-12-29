@@ -353,7 +353,7 @@ As on Checkbox: `Padding left / right` is both Container's side margin and the r
 | Pop-up | Enabled, Active, Focus · Disabled | `Text/text-secondary` · `Text/text-disabled` | same |
 | Divider line, Stepper divider | Enabled, Disabled, Skeleton | `Border/border-subtle` |  |
 | Label line | Skeleton | `Skeleton/skeleton-background` |  |
-| Edit control glyph (`_List item edit control`) | Remove · Add · Selected · Unselected · Disabled | `Text/text-negative` · `Text/text-positive` · `Icon/icon-primary` · `Icon/icon-secondary` · `Icon/icon-disabled` | the surface behind the row, `layer-active-01` |
+| Edit control glyph (`_List item edit control`) | Remove · Add · Selected · Unselected · Disabled | `Icon/icon-negative` · `Icon/icon-positive` (since 2026-12-29; the `Text/*` pair before) · `Icon/icon-primary` · `Icon/icon-secondary` · `Icon/icon-disabled` | the surface behind the row, `layer-active-01` |
 | Grip | Enabled, Active, Focus · Disabled | `Icon/icon-secondary` · `Icon/icon-disabled` | the surface behind the row, `layer-active-01` |
 | Unread (Badge `Content=Dot`) | Enabled, Active, Focus, Disabled; hidden on Skeleton | `Miscellaneous/interactive` (Badge's own binding) | the surface behind the row, `layer-active-01` |
 
@@ -391,7 +391,7 @@ Contrast list: Label, Subtitle and Detail on the surface behind the row and on `
 ## Accessibility
 
 - [ ] 1. Label, Subtitle, Detail pass on the surface behind the row and `layer-active-01`, both modes (contrast lint).
-- [ ] 2. The Chevron passes 3:1; the leading icon is decorative beside the Label. Read 2026-11-23 with no row fill, Light · Dark: on `background-primary`, `text-negative` (Remove) 8.53 · 10.12, `text-positive` (Add) 6.95 · 10.19, `icon-secondary` (the Chevron and the Grip) 7.00 · 8.63; on `background-secondary`, 7.62 · 8.39, 6.21 · 8.45, 6.76 · 7.93. With Active's `layer-active-01` over `background-secondary`, `text-negative` 6.47 · 5.87 and `text-positive` 5.27 · 5.91. All pass 3:1 (1.4.11).
+- [ ] 2. The Chevron passes 3:1; the leading icon is decorative beside the Label. Read 2026-11-23 with no row fill, Light · Dark: on `background-primary`, `icon-negative` (Remove; `text-negative` when read) 8.53 · 10.12, `icon-positive` (Add; `text-positive`) 6.95 · 10.19, `icon-secondary` (the Chevron and the Grip) 7.00 · 8.63; on `background-secondary`, 7.62 · 8.39, 6.21 · 8.45, 6.76 · 7.93. With Active's `layer-active-01` over `background-secondary`, `text-negative` 6.47 · 5.87 and `text-positive` 5.27 · 5.91. All pass 3:1 (1.4.11).
 - [x] 3. N/A: not a field.
 - [x] 4. Active is a fill change but isn't a state that lasts; a selected row shows its Checkbox or Radio, not only a fill.
 - [x] 5. Focus is a `State` value, a stroke 2 inside the row (`Focus/focus`), as Checkbox Full-bleed's (Carbon's row ring), not a ring outside the Container.

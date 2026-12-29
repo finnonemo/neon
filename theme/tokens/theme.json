@@ -94,7 +94,7 @@
         "prefix": "color"
       },
       "icon-positive": {
-        "value": "{Green.135}",
+        "value": "{Green.155}",
         "type": "color",
         "prefix": "color"
       },
@@ -291,7 +291,7 @@
         "prefix": "color"
       },
       "skeleton-element-inverse": {
-        "value": "{Grey.80}",
+        "value": "{Grey.75}",
         "type": "color",
         "prefix": "color"
       }
@@ -2606,6 +2606,36 @@
           "prefix": "color"
         }
       }
+    },
+    "System banner": {
+      "Info": {
+        "background": {
+          "value": "{Indigo.100}",
+          "type": "color",
+          "prefix": "color"
+        }
+      },
+      "Success": {
+        "background": {
+          "value": "{Green.145}",
+          "type": "color",
+          "prefix": "color"
+        }
+      },
+      "Warning": {
+        "background": {
+          "value": "{Orange.125}",
+          "type": "color",
+          "prefix": "color"
+        }
+      },
+      "Error": {
+        "background": {
+          "value": "{Red.125}",
+          "type": "color",
+          "prefix": "color"
+        }
+      }
     }
   },
   "dark": {
@@ -2646,12 +2676,12 @@
         "prefix": "color"
       },
       "text-positive": {
-        "value": "{Green.110}",
+        "value": "{Green.105}",
         "type": "color",
         "prefix": "color"
       },
       "text-negative": {
-        "value": "{Red.50}",
+        "value": "{Red.45}",
         "type": "color",
         "prefix": "color"
       },
@@ -2703,17 +2733,17 @@
         "prefix": "color"
       },
       "icon-positive": {
-        "value": "{Green.115}",
+        "value": "{Green.105}",
         "type": "color",
         "prefix": "color"
       },
       "icon-warning": {
-        "value": "{Orange.100}",
+        "value": "{Orange.90}",
         "type": "color",
         "prefix": "color"
       },
       "icon-negative": {
-        "value": "{Red.50}",
+        "value": "{Red.45}",
         "type": "color",
         "prefix": "color"
       },
@@ -2804,7 +2834,7 @@
         "prefix": "color"
       },
       "support-warning": {
-        "value": "{Orange.100}",
+        "value": "{Orange.90}",
         "type": "color",
         "prefix": "color"
       },
@@ -2863,7 +2893,7 @@
         "prefix": "color"
       },
       "status-warning": {
-        "value": "{Orange.100}",
+        "value": "{Orange.90}",
         "type": "color",
         "prefix": "color"
       },
@@ -2890,12 +2920,12 @@
     },
     "Skeleton": {
       "skeleton-element": {
-        "value": "{Grey.80}",
+        "value": "{Grey.70}",
         "type": "color",
         "prefix": "color"
       },
       "skeleton-background": {
-        "value": "{Grey.85}",
+        "value": "{Grey.80}",
         "type": "color",
         "prefix": "color"
       },
@@ -3021,7 +3051,7 @@
         "prefix": "color"
       },
       "link-visited": {
-        "value": "{Purple.75}",
+        "value": "{Purple.70}",
         "type": "color",
         "prefix": "color"
       }
@@ -3128,7 +3158,7 @@
         "prefix": "color"
       },
       "button-inverse-active": {
-        "value": "{Grey.80}",
+        "value": "{Grey.75}",
         "type": "color",
         "prefix": "color"
       },
@@ -3138,17 +3168,17 @@
         "prefix": "color"
       },
       "button-secondary-inverse": {
-        "value": "{Grey.80}",
+        "value": "{Grey.75}",
         "type": "color",
         "prefix": "color"
       },
       "button-secondary-inverse-hover": {
-        "value": "{Grey.75}",
+        "value": "{Grey.70}",
         "type": "color",
         "prefix": "color"
       },
       "button-secondary-inverse-active": {
-        "value": "{Grey.75}",
+        "value": "{Grey.70}",
         "type": "color",
         "prefix": "color"
       }
@@ -4292,12 +4322,12 @@
         "prefix": "color"
       },
       "layer-02": {
-        "value": "{Grey.85}",
+        "value": "{Grey.80}",
         "type": "color",
         "prefix": "color"
       },
       "layer-03": {
-        "value": "{Grey.75}",
+        "value": "{Grey.70}",
         "type": "color",
         "prefix": "color"
       },
@@ -4674,7 +4704,7 @@
             "prefix": "color"
           },
           "icon": {
-            "value": "{Orange.100}",
+            "value": "{Orange.90}",
             "type": "color",
             "prefix": "color"
           }
@@ -4935,7 +4965,7 @@
           "prefix": "color"
         },
         "mutual-fund": {
-          "value": "{Navy.65}",
+          "value": "{Navy.60}",
           "type": "color",
           "prefix": "color"
         },
@@ -4977,7 +5007,7 @@
           "prefix": "color"
         },
         "balanced": {
-          "value": "{Navy.65}",
+          "value": "{Navy.60}",
           "type": "color",
           "prefix": "color"
         },
@@ -5014,7 +5044,7 @@
           "prefix": "color"
         },
         "ltf": {
-          "value": "{Navy.65}",
+          "value": "{Navy.60}",
           "type": "color",
           "prefix": "color"
         }
@@ -5211,6 +5241,36 @@
         },
         "credit-other": {
           "value": "{Grey.50}",
+          "type": "color",
+          "prefix": "color"
+        }
+      }
+    },
+    "System banner": {
+      "Info": {
+        "background": {
+          "value": "{Indigo.50}",
+          "type": "color",
+          "prefix": "color"
+        }
+      },
+      "Success": {
+        "background": {
+          "value": "{Green.115}",
+          "type": "color",
+          "prefix": "color"
+        }
+      },
+      "Warning": {
+        "background": {
+          "value": "{Orange.90}",
+          "type": "color",
+          "prefix": "color"
+        }
+      },
+      "Error": {
+        "background": {
+          "value": "{Red.90}",
           "type": "color",
           "prefix": "color"
         }

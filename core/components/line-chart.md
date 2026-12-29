@@ -71,7 +71,7 @@ Templates: `Components/Line chart/<Group>/{{Size=*}}/<Property>`. Every value al
 | `Chart/chart-neutral` | Navy/55 | Grey/50 | **4.09** Light, **4.41** Dark |
 | `Chart/chart-positive-area`, `-negative-area` | Green/15A · Red/15A | Green/25A · Red/25A | decorative: the line carries the value |
 | `Chart/chart-gridline`, `Chart/chart-axis` | Navy/12A · Navy/25A | White/15A · White/25A | decorative: the labels and the readout carry every value; the rule is a guide, the dot locates the point |
-| `Layer/layer-01` (the dot's ring) | white | #1A1A1A | separates the dot from the line it sits on |
+| `Layer/layer-01` (the dot's ring) | white | #1C1C1E | separates the dot from the line it sits on |
 | `Text/text-primary`, `Text/text-secondary` (readout, labels, empty text) | as Core | as Core | text, on the host surface |
 | `Skeleton/skeleton-background` | as Tile | as Tile | decorative |
 

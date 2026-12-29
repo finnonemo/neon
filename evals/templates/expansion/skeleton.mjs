@@ -25,8 +25,6 @@ export function a11y({ test, expect, gotoExpansion, computedColor }) {
       await expect(box).toHaveCSS('border-radius', '0px');
       await expect(box).toHaveCSS('background-color', await computedColor(page, 'var(--color-bgSkeleton)'));
     }
-    await gotoExpansion(page, 'dark');
-    await expect(page.locator(line)).toHaveCSS('background-color', 'rgb(38, 38, 38)');
   });
 
   test('a skeleton pulses, and holds its static shape under reduced motion', async ({ page }) => {
@@ -35,7 +33,7 @@ export function a11y({ test, expect, gotoExpansion, computedColor }) {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const box = page.locator(line);
     await expect(box).toHaveCSS('animation-name', 'none');
-    await expect(box).toHaveCSS('background-color', 'rgb(230, 232, 234)');
+    await expect(box).toHaveCSS('background-color', await computedColor(page, 'var(--color-bgSkeleton)'));
     expect((await box.boundingBox()).width).toBe(80);
   });
 

@@ -240,7 +240,7 @@ Templates: `Components/Progress step/<Group>/{{Direction=*}}/<Property>`, `Compo
 | `Support/support-error` | Error Marker fill | `non-text`, on the Base surfaces |
 | `Layer/layer-03` | Incomplete and Disabled Marker fill; every other Line | exception, as Progress bar's Track (1.10–1.23 Light since `Navy/10`, 2026-11-11; 1.46–2.03 Dark): the Number and the Step label carry the meaning (Q8) |
 | `Text/text-on-color` | Number on a filled Marker | `text`, on `interactive`: to measure (reversed by the build, 2026-11-06: `Text/text-inverse`, White/100 · Black/85A, on `border-strong`: 18.12 Light, 15.13 Dark) |
-| `Icon/icon-on-color` | Icon (check, cross) on a filled Marker | `non-text`, on `interactive` and `support-error`: to measure (reversed by the build, 2026-11-06: Error only; Completed's check is `Icon/icon-inverse` on `border-strong`, 18.12 Light, 15.13 Dark) |
+| `Icon/icon-on-color` | Icon (check, cross) on a filled Marker | `non-text`, on `interactive` and `support-error`: to measure (reversed by the build, 2026-11-06: Error only, and since 2026-12-26 Error too is `icon-inverse`; Completed's check is `Icon/icon-inverse` on `border-strong`, 18.12 Light, 15.13 Dark) |
 | `Text/text-primary` | Step label | `text`, on the Base surfaces |
 | `Text/text-secondary` | Incomplete Number, Optional label | `text`; Incomplete Number on `layer-03`: to measure |
 | `Text/text-disabled` | Disabled Number, Step label and Optional label | none: disabled text is exempt |
@@ -257,7 +257,7 @@ Base draws Completed and Current black. Carbon binds `interactive` there, Progre
 | Incomplete | `layer-03` | Number | `text-secondary` |
 | Current | `interactive` (reversed by the build, 2026-11-06: `border-strong`) | Number | `text-on-color` (`text-inverse`) |
 | Completed | `interactive` (reversed by the build, 2026-11-06: `border-strong`) | `check` | `icon-on-color` (`icon-inverse`) |
-| Error | `support-error` | `xmark` | `icon-on-color` |
+| Error | `support-error` | `xmark` | `icon-inverse` (`icon-on-color` until 2026-12-26) |
 | Disabled | `layer-03` | Number | `text-disabled` |
 | Skeleton | `skeleton-background` | none | – |
 

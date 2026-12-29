@@ -18,10 +18,10 @@ const side = (pin) => ({
     sheet: { cds: '[data-testid=tray]', neon: '[data-slot=sheet-content]', check: ['h', 'w', 'radii', 'bg', 'border'], core: sheetCell('surface'), ...(pin !== 'bottom' && { coreProperties: ['bg', 'border'] }) },
     sheetPad: { neon: '[data-slot=sheet-content]', check: ['pad'], core: sheetCell('surface') },
     sheetHandle: { cds: '.cds-Tray-handleBarHandle', neon: '[data-slot=sheet-handle]', check: ['h', 'w', 'radius', 'bg', 'opacity'], core: sheetCell('grabber') },
-    sheetClose: { cds: '[data-testid=tray-close-button]', neon: '[data-slot=sheet-header] [data-slot=sheet-close]', check: ['h', 'w', 'radius', 'color'] },
+    sheetClose: { cds: '[data-testid=tray-close-button]', neon: '[data-slot=sheet-header] [data-slot=sheet-close]', check: ['h', 'w', 'radius', 'color'], coreColors: { color: 'Text/text-primary' } },
     sheetCloseIcon: { cds: '[data-testid=tray-close-button] .cds-Icon', neon: '[data-slot=sheet-header] [data-slot=sheet-close] svg', check: ['h', 'w'] },
-    sheetTitle: { cds: '.cds-Tray-title', neon: '[data-slot=sheet-title]', check: ['font', 'color', 'h'] },
-    sheetBody: { cds: '.cds-Tray-content p', neon: '[data-slot=sheet-body] p', check: ['font', 'color', 'h', 'w'] },
+    sheetTitle: { cds: '.cds-Tray-title', neon: '[data-slot=sheet-title]', check: ['font', 'color', 'h'], coreColors: { color: 'Text/text-primary' } },
+    sheetBody: { cds: '.cds-Tray-content p', neon: '[data-slot=sheet-body] p', check: ['font', 'color', 'h', 'w'], coreColors: { color: 'Text/text-primary' } },
   },
   gaps: [
     ['sheetOverlay', 'sheet', 'x'],

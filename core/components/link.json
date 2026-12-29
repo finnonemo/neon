@@ -127,11 +127,11 @@
     {"layer":"Container / Trailing Icon","property":"textStyleId","when":"{{Style=*}}{{State=*}}{{Size=Small}}","value":"fa-sharp fa-solid/Small"},
     {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=Highlight}}{{State=Enabled, Focus}}{{Size=*}}","value":"Theme/Link/link-primary"},
     {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=Highlight}}{{State=Hover}}{{Size=*}}","value":"Theme/Link/link-primary-hover"},
-    {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=Primary}}{{State=Enabled, Hover, Focus}}{{Size=*}}","value":"Theme/Text/text-primary"},
-    {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=Primary}}{{State=Active}}{{Size=*}}","value":"Theme/Text/text-primary"},
+    {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=Primary}}{{State=Enabled, Hover, Focus}}{{Size=*}}","value":"Theme/Icon/icon-primary"},
+    {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=Primary}}{{State=Active}}{{Size=*}}","value":"Theme/Icon/icon-primary"},
     {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=Highlight}}{{State=Active}}{{Size=*}}","value":"Theme/Link/link-primary-hover"},
     {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=*}}{{State=Visited}}{{Size=*}}","value":"Theme/Link/link-visited"},
-    {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=*}}{{State=Disabled}}{{Size=*}}","value":"Theme/Text/text-disabled"}
+    {"layer":"Container / Trailing Icon","property":"fills.0","when":"{{Style=*}}{{State=Disabled}}{{Size=*}}","value":"Theme/Icon/icon-disabled"}
   ]
 }
 ]

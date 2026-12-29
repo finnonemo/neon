@@ -416,9 +416,6 @@ test('the dialog and the row menu return focus to their triggers', async ({ page
   await expect(more).toBeFocused();
 });
 
-// Core's Layer/layer-hover-01 and Layer/layer-active-01 (core/theme.json).
-const layerFill = { light: { hover: 'rgba(1, 23, 43, 0.05)', active: 'rgba(1, 23, 43, 0.08)' }, dark: { hover: 'rgba(255, 255, 255, 0.08)', active: 'rgba(255, 255, 255, 0.12)' } };
-
 test('a menu row fills Layer/layer-hover-01 under the pointer and draws the Focus/focus stroke, with no fill, from the keyboard', async ({ page }) => {
   for (const mode of ['light', 'dark']) {
     await page.goto(`/?layout=extras${mode === 'dark' ? '&mode=dark' : ''}`);
@@ -433,10 +430,10 @@ test('a menu row fills Layer/layer-hover-01 under the pointer and draws the Focu
     await trigger.click();
     await row.hover();
     await settled(page);
-    expect(await drawn(), `${mode} pointer`).toEqual({ bg: layerFill[mode].hover, outline: `2px ${clear}` });
+    expect(await drawn(), `${mode} pointer`).toEqual({ bg: await computed(page, 'var(--color-bgElevation1Hover)'), outline: `2px ${clear}` });
     await page.mouse.down();
     await settled(page);
-    expect((await drawn()).bg, `${mode} pressed`).toBe(layerFill[mode].active);
+    expect((await drawn()).bg, `${mode} pressed`).toBe(await computed(page, 'var(--color-bgElevation1Active)'));
     await page.mouse.up();
     await expect(page.getByRole('menu')).toBeHidden();
     await expect(trigger).toBeFocused();

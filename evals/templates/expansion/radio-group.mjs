@@ -28,7 +28,7 @@ const disabledUnchecked = option(disabled, 2, { State: 'Disabled' });
 export const screens = [
   {
     targets: {
-      groupLabel: { cds: `${enabled} [role=radiogroup] > :first-child`, neon: `${enabled} p`, check: ['font', 'color'] },
+      groupLabel: { cds: `${enabled} [role=radiogroup] > :first-child`, neon: `${enabled} p`, check: ['font', 'color'], coreColors: { color: 'Text/text-primary' } },
       checkedRing: checked.ring,
       checkedDot: checked.dot,
       checkedLabel: checked.label,

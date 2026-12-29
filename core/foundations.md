@@ -64,7 +64,7 @@ The floor every Core and Extension component spec meets and cites. The standard 
 - **Focus ring**: the indicator for keyboard and switch focus, on the web.
   - Geometry: 2 px `Focus/focus` outside the Container, with a 2 px gap that shows the surface. Its corners follow the Container's radius plus 4, so a Capsule's ring stays a Capsule.
   - Contrast: `Focus/focus` (Indigo/65) is 3.89:1 or more on every Base surface (Light 4.35 / 3.89, Dark 5.17 / 6.24 / 4.49). Inside a Container it would fail (1.88:1 on Dark `button-primary`), which is why it sits outside.
-  - It is not Text field's `State=Focus`, which means the field is being edited.
+  - A field's `State=Focus` and the ring mean the same thing, keyboard focus: the State draws it as a stroke on the Field itself; `State=Active` is editing after a tap or a click.
 - **Smallest text**: 11 pt (Caption 2, Icon 2XSmall); nothing smaller. Thai is 12 or larger, 13 where it wraps (Localisation).
 - **Motion**: Reduce Motion (Android's remove animations, web's `prefers-reduced-motion`) is honoured.
   - Every animation has a reduced form: a crossfade or none.

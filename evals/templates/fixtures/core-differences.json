@@ -78,7 +78,6 @@
     "promotionalBox: h 104 ≠ 96",
     "promotionalIcon: h 20 ≠ 16",
     "promotionalIcon: w 20 ≠ 16",
-    "promotionalIcon: color rgba(0, 0, 0, 0.85) ≠ rgb(1, 23, 43)",
     "promotionalTitle: font.size 15 ≠ 14",
     "promotionalTitle: font.lineHeight 24 ≠ 20",
     "promotionalTitle: h 24 ≠ 20",
@@ -104,7 +103,6 @@
     "second: w 121 ≠ 137"
   ],
   "expansion-card@375-light": [
-    "card: border.color rgba(0, 0, 0, 0.12) ≠ rgba(0, 0, 0, 0.05)",
     "title: font.lineHeight 24 ≠ 22",
     "title: h 24 ≠ 22",
     "description: font.size 15 ≠ 14",
@@ -146,7 +144,6 @@
   ],
   "expansion-pagination@375-light": [
     "previous: opacity 1 ≠ 0.5",
-    "previousIcon: color rgba(0, 0, 0, 0.45) ≠ rgba(0, 0, 0, 0.85)",
     "current: font.lineHeight 24 ≠ 22",
     "page: font.lineHeight 24 ≠ 22",
     "ellipsis: h 24 ≠ 22",
@@ -202,10 +199,8 @@
     "offLabel: font.lineHeight 24 ≠ 22",
     "onLabel: font.lineHeight 24 ≠ 22",
     "disabledOffLabel: font.lineHeight 24 ≠ 22",
-    "disabledOffLabel: color rgba(0, 0, 0, 0.45) ≠ rgba(0, 0, 0, 0.65)",
     "disabledOffLabel: opacity 1 ≠ 0.5",
     "disabledOnLabel: font.lineHeight 24 ≠ 22",
-    "disabledOnLabel: color rgba(0, 0, 0, 0.45) ≠ rgba(0, 0, 0, 0.85)",
     "disabledOnLabel: opacity 1 ≠ 0.5",
     "gap offThumb→offLabel: 35 ≠ 30",
     "gap offTrack→offThumb: -21 ≠ -31",
@@ -253,7 +248,6 @@
     "gap selectLabel→selectTrigger: 8 ≠ 4"
   ],
   "select-open@375-dark": [
-    "listbox: bg rgb(26, 26, 26) ≠ rgb(51, 51, 51)",
     "option: font.lineHeight 24 ≠ 22"
   ],
   "menu-open@375-dark": [
@@ -314,7 +308,6 @@
     "promotionalBox: h 104 ≠ 96",
     "promotionalIcon: h 20 ≠ 16",
     "promotionalIcon: w 20 ≠ 16",
-    "promotionalIcon: color rgb(255, 255, 255) ≠ rgb(230, 232, 234)",
     "promotionalTitle: font.size 15 ≠ 14",
     "promotionalTitle: font.lineHeight 24 ≠ 20",
     "promotionalTitle: h 24 ≠ 20",
@@ -340,7 +333,6 @@
     "second: w 121 ≠ 137"
   ],
   "expansion-card@375-dark": [
-    "card: border.color rgba(255, 255, 255, 0.18) ≠ rgba(255, 255, 255, 0.15)",
     "title: font.lineHeight 24 ≠ 22",
     "title: h 24 ≠ 22",
     "description: font.size 15 ≠ 14",
@@ -382,7 +374,6 @@
   ],
   "expansion-pagination@375-dark": [
     "previous: opacity 1 ≠ 0.5",
-    "previousIcon: color rgba(255, 255, 255, 0.45) ≠ rgb(255, 255, 255)",
     "current: font.lineHeight 24 ≠ 22",
     "page: font.lineHeight 24 ≠ 22",
     "ellipsis: h 24 ≠ 22",
@@ -442,10 +433,8 @@
     "offLabel: font.lineHeight 24 ≠ 22",
     "onLabel: font.lineHeight 24 ≠ 22",
     "disabledOffLabel: font.lineHeight 24 ≠ 22",
-    "disabledOffLabel: color rgba(255, 255, 255, 0.45) ≠ rgba(255, 255, 255, 0.65)",
     "disabledOffLabel: opacity 1 ≠ 0.5",
     "disabledOnLabel: font.lineHeight 24 ≠ 22",
-    "disabledOnLabel: color rgba(255, 255, 255, 0.45) ≠ rgb(255, 255, 255)",
     "disabledOnLabel: opacity 1 ≠ 0.5",
     "gap offThumb→offLabel: 35 ≠ 30",
     "gap offTrack→offThumb: -21 ≠ -31",
@@ -556,7 +545,6 @@
     "promotionalBox: h 104 ≠ 96",
     "promotionalIcon: h 20 ≠ 16",
     "promotionalIcon: w 20 ≠ 16",
-    "promotionalIcon: color rgba(0, 0, 0, 0.85) ≠ rgb(1, 23, 43)",
     "promotionalTitle: font.size 15 ≠ 14",
     "promotionalTitle: font.lineHeight 24 ≠ 20",
     "promotionalTitle: h 24 ≠ 20",
@@ -582,7 +570,6 @@
     "second: w 121 ≠ 137"
   ],
   "expansion-card@1440-light": [
-    "card: border.color rgba(0, 0, 0, 0.12) ≠ rgba(0, 0, 0, 0.05)",
     "title: font.lineHeight 24 ≠ 22",
     "title: h 24 ≠ 22",
     "description: font.size 15 ≠ 14",
@@ -624,7 +611,6 @@
   ],
   "expansion-pagination@1440-light": [
     "previous: opacity 1 ≠ 0.5",
-    "previousIcon: color rgba(0, 0, 0, 0.45) ≠ rgba(0, 0, 0, 0.85)",
     "current: font.lineHeight 24 ≠ 22",
     "page: font.lineHeight 24 ≠ 22",
     "ellipsis: h 24 ≠ 22",
@@ -686,10 +672,8 @@
     "offLabel: font.lineHeight 24 ≠ 22",
     "onLabel: font.lineHeight 24 ≠ 22",
     "disabledOffLabel: font.lineHeight 24 ≠ 22",
-    "disabledOffLabel: color rgba(0, 0, 0, 0.45) ≠ rgba(0, 0, 0, 0.65)",
     "disabledOffLabel: opacity 1 ≠ 0.5",
     "disabledOnLabel: font.lineHeight 24 ≠ 22",
-    "disabledOnLabel: color rgba(0, 0, 0, 0.45) ≠ rgba(0, 0, 0, 0.85)",
     "disabledOnLabel: opacity 1 ≠ 0.5",
     "gap offThumb→offLabel: 35 ≠ 30",
     "gap offTrack→offThumb: -21 ≠ -31",
@@ -737,7 +721,6 @@
     "gap selectLabel→selectTrigger: 8 ≠ 4"
   ],
   "select-open@1440-dark": [
-    "listbox: bg rgb(26, 26, 26) ≠ rgb(51, 51, 51)",
     "option: font.lineHeight 24 ≠ 22"
   ],
   "menu-open@1440-dark": [
@@ -801,7 +784,6 @@
     "promotionalBox: h 104 ≠ 96",
     "promotionalIcon: h 20 ≠ 16",
     "promotionalIcon: w 20 ≠ 16",
-    "promotionalIcon: color rgb(255, 255, 255) ≠ rgb(230, 232, 234)",
     "promotionalTitle: font.size 15 ≠ 14",
     "promotionalTitle: font.lineHeight 24 ≠ 20",
     "promotionalTitle: h 24 ≠ 20",
@@ -827,7 +809,6 @@
     "second: w 121 ≠ 137"
   ],
   "expansion-card@1440-dark": [
-    "card: border.color rgba(255, 255, 255, 0.18) ≠ rgba(255, 255, 255, 0.15)",
     "title: font.lineHeight 24 ≠ 22",
     "title: h 24 ≠ 22",
     "description: font.size 15 ≠ 14",
@@ -869,7 +850,6 @@
   ],
   "expansion-pagination@1440-dark": [
     "previous: opacity 1 ≠ 0.5",
-    "previousIcon: color rgba(255, 255, 255, 0.45) ≠ rgb(255, 255, 255)",
     "current: font.lineHeight 24 ≠ 22",
     "page: font.lineHeight 24 ≠ 22",
     "ellipsis: h 24 ≠ 22",
@@ -930,10 +910,8 @@
     "offLabel: font.lineHeight 24 ≠ 22",
     "onLabel: font.lineHeight 24 ≠ 22",
     "disabledOffLabel: font.lineHeight 24 ≠ 22",
-    "disabledOffLabel: color rgba(255, 255, 255, 0.45) ≠ rgba(255, 255, 255, 0.65)",
     "disabledOffLabel: opacity 1 ≠ 0.5",
     "disabledOnLabel: font.lineHeight 24 ≠ 22",
-    "disabledOnLabel: color rgba(255, 255, 255, 0.45) ≠ rgb(255, 255, 255)",
     "disabledOnLabel: opacity 1 ≠ 0.5",
     "gap offThumb→offLabel: 35 ≠ 30",
     "gap offTrack→offThumb: -21 ≠ -31",

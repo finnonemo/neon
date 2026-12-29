@@ -49,7 +49,7 @@ Templates: `Components/Donut/<Group>/{{Size=*}}/<Property>`. The ring's thicknes
 | `Categorical/Full/01` … `08` (Extension collection; `Series` 01–08) | Carbon's Categorical, Option 1 (charts.md, ADR 0016) | through `Chart/chart-line-NN` ([Allocation bar](allocation-bar.md)) | Large: `Layer/layer-01`, 01–08 Light 3.04–14.89, Dark 3.06–13.44; Small: the chip's `Button/button-secondary`, decorative (Accessibility) |
 | `Chart/chart-other` (`Series` Other) | Navy/50 | Grey/40 | 3.47 Light, 6.11 Dark on `layer-01` |
 | `Domain/<Domain set>/<member>` (fill override) | a `Colors` step per member | its own `Colors` step | charts.md (ADR 0016) |
-| `Chart/chart-empty` (Track) | Navy/8 | Grey/80 | decorative: it marks the part of the whole not shown |
+| `Chart/chart-empty` (Track) | Navy/8 | Grey/75 | decorative: it marks the part of the whole not shown |
 | `Skeleton/skeleton-background` (Track on Skeleton) | as [Tile](tile.md) | as Tile | decorative |
 
 ## Icon records

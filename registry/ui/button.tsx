@@ -13,7 +13,8 @@ import { cn } from "@/lib/utils"
 // outline is shadcn's and has no value in Core. Hover's fill also shows on
 // keyboard focus, as Core's Focus state does. Disabled takes Core's disabled
 // fill and label, which dim by their own alpha: no opacity. The focus
-// indicator is Core's Focus/focus, 2px, drawn 2px outside the button.
+// indicator is Core's Focus/focus, 2px, drawn 2px outside the button;
+// inverse takes Focus/focus-inverse, for the dark photo or header under it.
 // ghost at an icon size is Core's Icon button, Tertiary
 // (core/components/icon-button.md): Disabled it has no fill and its glyph is
 // Icon/icon-disabled, where a Tertiary Button with a label keeps the fill.
@@ -44,7 +45,7 @@ const buttonVariants = cva(
         brand:
           "bg-button-brand text-button-brand-foreground hover:bg-button-brand-hover focus-visible:bg-button-brand-hover active:bg-button-brand-active disabled:bg-button-disabled disabled:text-button-disabled-foreground",
         inverse:
-          "bg-button-inverse text-button-inverse-foreground hover:bg-button-inverse-hover focus-visible:bg-button-inverse-hover active:bg-button-inverse-active disabled:bg-button-inverse-disabled disabled:text-button-inverse-disabled-foreground",
+          "bg-button-inverse text-button-inverse-foreground focus-visible:outline-ring-inverse hover:bg-button-inverse-hover focus-visible:bg-button-inverse-hover active:bg-button-inverse-active disabled:bg-button-inverse-disabled disabled:text-button-inverse-disabled-foreground",
       },
       size: {
         default: "h-14 px-6 py-4",

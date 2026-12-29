@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { focusColor, keyboardFocus } from './expansion.mjs';
+import { computedColor, focusColor, keyboardFocus } from './expansion.mjs';
 
 // Fixtures exercise the actual installed Neon base components, not copies of their logic.
 test.beforeEach(async ({ page }) => {
@@ -207,7 +207,7 @@ for (const layout of ['app', 'content', 'simple', 'board', 'immersive']) {
         light = await logo.getAttribute('src');
       }
       await page.goto(`/?layout=${layout}&mode=dark`);
-      await expect(page.locator('.neon-layout')).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+      await expect(page.locator('.neon-layout')).toHaveCSS('background-color', await computedColor(page, 'var(--color-bg)'));
       if (logoVisible) {
         await expect(logo).toBeVisible();
         await expect(logo).not.toHaveAttribute('src', light);
@@ -261,7 +261,7 @@ for (const layout of ['app', 'content']) {
       expect((await header.boundingBox()).y).toBe(before.y);
       await page.getByRole('button', { name: 'Search workspace', exact: true }).click();
       await expect(page.getByLabel('Filter', { exact: true })).toBeFocused();
-      if (width < 500) await expect(page.locator('.neon-bottom-nav')).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+      if (width < 500) await expect(page.locator('.neon-bottom-nav')).toHaveCSS('background-color', await computedColor(page, 'var(--color-bg)'));
       if ([320, 375, 768, 1440].includes(width)) await page.screenshot({ path: test.info().outputPath(`${layout}-workspace-${width}.png`) });
     }
     await page.screenshot({ path: test.info().outputPath(`${layout}-workspace-wide.png`) });

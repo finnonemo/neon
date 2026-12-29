@@ -212,7 +212,7 @@ Templates: `Components/Allocation bar/<Group>/{{Size=*}}/<Property>`. Every valu
 | --- | --- | --- | --- |
 | `Categorical/Full/01` … `08` (Extension collection; segment, swatch) | Carbon's Categorical, Option 1 (charts.md, ADR 0016) | through `Chart/chart-line-NN`: each slot is an alias to it, so a frame that pins `Chart` to Dark takes the Dark step | on `Layer/layer-01`: Light 3.04–14.89, Dark 3.06–13.44, all pass 3:1. On a Tile's `layer-02`, 02 is 2.74 in Light and 04 is 2.66 in Dark |
 | `Chart/chart-other` (the Other segment) | Navy/50 | Grey/40 | 3.47 Light, 6.11 Dark on `layer-01` |
-| `Chart/chart-empty` (the track) | Navy/8 | Grey/80 | decorative: it marks missing data, never meaning |
+| `Chart/chart-empty` (the track) | Navy/8 | Grey/75 | decorative: it marks missing data, never meaning |
 | `Text/text-primary` (legend label) | as List item | as List item | `text`, on the Base surfaces |
 
 ## Icon records

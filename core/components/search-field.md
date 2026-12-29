@@ -125,7 +125,7 @@ Seven `State`s (Axes). Which to use when:
 - **Loading** when the results take more than a moment: the spinner takes Clear's place (Carbon, Search pattern; R6). The list keeps the last results until the new ones arrive (ours).
 - **Skeleton** while the screen first loads (Carbon).
 - **Disabled** dims the field, its text and its glyphs, as Text field's does: out of the Tab order on the web, still found and announced as unavailable by a mobile screen reader, its value not sent (R1).
-- **Focus** is the focused, empty field; **Active** is editing, with the cursor.
+- **Active** is editing after a tap or a click, with the cursor; **Focus** is the field reached from the keyboard.
 
 Loading while the results load; Skeleton while the screen first loads.
 
@@ -219,7 +219,7 @@ Theme/<Semantic token>                 one rule per token, over the States (and 
 | Active | `Background/background-primary` | `Border/border-strong` | ← | ← | ← | ← | ← | `Icon/icon-primary` (Text filled) |
 | Loading | ← |  | ← | ← | ← | ← | ← | (spinner) |
 | Disabled | `Field/field-disabled` |  | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` | `Icon/icon-disabled` |  |
-| Skeleton | `Skeleton/skeleton-background` |  |  |  |  |  |  |  |
+| Skeleton | `Skeleton/skeleton-element` |  |  |  |  |  |  |  |
 
 Contrast (`contrast` list in the spec):
 
@@ -257,7 +257,7 @@ Text field's styles per Size ([text-field.md](text-field.md)):
 ## Hit target and Skeleton
 
 - **Hit target**: on the Root, `Interactive/<Size>/Interactive min-height` (48 · 48 · 56), with Container centred, as on Password field (ADR 0003). A tap anywhere focuses the field. Clear is a glyph inside it and has no target of its own: call 2.
-- **Skeleton**: `State=Skeleton`, the same in both looks. The Field is filled `Skeleton/skeleton-background` with no glyphs and no text. `Label` and `Helper text` are hidden, so there is no Skeleton title bar (Carbon's Search Skeleton is the box alone).
+- **Skeleton**: `State=Skeleton`, the same in both looks. The Field is filled `Skeleton/skeleton-element` with no glyphs and no text. `Label` and `Helper text` are hidden, so there is no Skeleton title bar (Carbon's Search Skeleton is the box alone).
 
 ## Motion
 
@@ -278,7 +278,7 @@ The issue and the map's table say "stroke 2 on Focus"; Text field is 3 since 202
 - [ ] 2. Non-text: on `iOS=False` the magnifier, Clear and the Focus / Active stroke pass the contrast lint (2026-11-02).
 - [x] 3. Identified by more than its fill: the magnifier at 3:1 (Filled fields), the placeholder, and the optional Title.
 - [x] 4. No state by colour alone: Active shows the cursor (and Clear once filled), Focus the stroke, Loading a spinner, Disabled the dimmed text and glyph, Skeleton its shape.
-- [x] 5. `State=Focus` is the focused field, not the keyboard ring.
+- [x] 5. `State=Focus` means the same, the field reached from the keyboard.
 - [ ] 6. **A long value overflows**: `Input text` is Hug, auto width (the owner's 2026-11-02 call for Text field), so Figma doesn't truncate it. code still cuts it to one line. Placeholder text is Fill and truncates.
 
   | Mode | Variant (Large · Medium · Small) | Field (L · M · S) | Clipped |

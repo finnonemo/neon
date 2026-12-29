@@ -103,7 +103,7 @@ In the Extension's local `Components` collection. With no `Size`, the key is `De
 | `Layer/layer-01` (the dot's ring) | White/100 | Grey/90 | separates the dot from the line |
 | `Text/text-primary` (`Value`, legend) | Black/85A | White/100 | text on the host surface |
 | `Text/text-secondary` (labels) | Black/65A | White/65A | text on the host surface |
-| `Skeleton/skeleton-background` | Navy/10 | Grey/85 | decorative |
+| `Skeleton/skeleton-background` | Navy/10 | Grey/80 | decorative |
 
 A frame that pins Theme to Dark pins `Chart` to Dark too. `Categorical` has no Dark mode of its own (Carbon's modes are options, not themes), so its slots take theirs from `Chart/chart-line-NN`; the [Bar chart](bar-chart.md) binds it the same way. Basic's gradient takes the series colour at 0.3 falling to 0. Tried 2026-12-03: **a variable-bound gradient stop loses its alpha** (both stops read back at 1). So stop 0 is bound to `Categorical/Full/01` and opaque, stop 1 is the same hue at alpha 0 (the one literal colour, invisible: in Dark it stays the Light violet, at most 5.5 of 255 off on a channel), and the paint's opacity is 0.3 (Call 3). The literals are the dash `0 4`, `Gridlines` `Padding top` 1 (so the dotted top line isn't clipped, as the Line chart's), the rule's 2 and the dot's ring 2.
 

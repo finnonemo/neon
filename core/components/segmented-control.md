@@ -245,7 +245,7 @@ Item on `Floating=True` (`_Segmented control item › Container` fill, its strok
 | False · Pressed | `Layer/layer-active-01` | ← | `Text/text-primary` |
 | False · Focus | `Theme/Transparent` | `Focus/focus` | `Text/text-secondary` |
 | False · Disabled | `Theme/Transparent` | ← | `Text/text-disabled` |
-| False · Hover | `Layer/layer-hover-01` (W8) | `Theme/Transparent` | `Text/text-secondary` |
+| False · Hover | `Layer/layer-hover-01` (W8) | `Theme/Transparent` | `Text/text-primary` (`text-secondary` until 2026-12-26) |
 | True · Enabled | `Background/background-primary` (W4) | `Border/border-strong` (W5) | `Text/text-primary`, Regular (W6) |
 | True · Pressed | `Background/background-primary` | ← | `Text/text-primary` |
 | True · Focus | `Background/background-primary` | `Focus/focus` | `Text/text-primary` |

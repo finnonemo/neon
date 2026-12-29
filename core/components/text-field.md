@@ -125,7 +125,7 @@ Picture: `Read-only, not Disabled`.
 
 Picture: `Review: List items, not fields`.
 
-- **Loading** while the value is checked, such as a referral code. **Warning** for a value that can go through but may cause a problem the user should check (Carbon, States). **Skeleton** while the screen first loads (Carbon). **Focus** is editing;
+- **Loading** while the value is checked, such as a referral code. **Warning** for a value that can go through but may cause a problem the user should check (Carbon, States). **Skeleton** while the screen first loads (Carbon). **Active** is editing after a tap or a click; **Focus** is the field reached from the keyboard, and the Focus ring means the same;
 
 Loading while the value is checked; Warning when the value can go through but the user should check it first; Skeleton while the screen first loads.
 
@@ -223,13 +223,13 @@ Theme/<Semantic token>                 one rule per token, over the States that 
 | Pressed | `Field/field-hover` |  | ← | ← | ← | ← |  |
 | Focus | ← | `Focus/focus` | ← | ← | ← | ← |  |
 | Active | `Background/background-primary` | `Border/border-strong` | ← | ← | ← | ← |  |
-| Error | `Background/background-primary` | `Support/support-error` | ← | ← | ← | `Text/text-negative` | `Support/support-error` (Detail) |
-| Success | `Background/background-primary` | `Support/support-success` | ← | ← | ← | `Text/text-positive` | `Support/support-success` (Detail) |
-| Warning | ← |  | ← | ← | ← | `Text/text-primary` | `Support/support-warning` (Status) |
+| Error | `Background/background-primary` | `Support/support-error` | ← | ← | ← | `Text/text-negative` | `Icon/icon-negative` (Detail) |
+| Success | `Background/background-primary` | `Support/support-success` | ← | ← | ← | `Text/text-positive` | `Icon/icon-positive` (Detail) |
+| Warning | ← |  | ← | ← | ← | `Text/text-primary` | `Icon/icon-warning` (Status) |
 | Read-only | `Background/background-primary` | `Border/border-subtle` (2) | ← | ← | ← | ← |  |
 | Loading | ← |  | ← | ← | ← | ← |  |
 | Disabled | `Field/field-disabled` |  | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` |  |
-| Skeleton | `Skeleton/skeleton-background` |  | `Skeleton/skeleton-background` (Skeleton title) |  |  |  |  |
+| Skeleton | `Skeleton/skeleton-element` |  | `Skeleton/skeleton-element` (Skeleton title) |  |  |  |  |
 
 Password field's eye is `Icon/icon-primary`, `Icon/icon-disabled` when Disabled.
 
@@ -254,7 +254,7 @@ Height growth from an issue in Core's Thai line heights: 114 · 105 · 92 → **
 ## Hit target and Skeleton
 
 - **Hit target**: none (owner, 2026-11-02, overturning ADR 0003 for this set; see its amendment). The Root hugs Container with no 48 floor, and there is no trailing action. Status glyphs are not targets. Password field keeps the Root target ([password-field.md](password-field.md)).
-- **Skeleton**: `State=Skeleton`: the Field in `skeleton-element`, a 120 × 16 bar for the Title, no text, unit or Detail.
+- **Skeleton**: `State=Skeleton`: the Field and a 120 × 16 bar for the Title in `skeleton-element`, no text, unit or Detail.
 
 ## Motion
 
@@ -270,7 +270,7 @@ Height growth from an issue in Core's Thai line heights: 114 · 105 · 92 → **
 - [x] 2. Meaningful non-text parts pass 3:1: the Focus / Active / Error / Success stroke, the Status and Detail glyphs.
 - [x] 3. The field is identified by more than its fill: the Title above, placeholder or value inside, stroke 2 on Focus, Active and Error (Filled fields).
 - [x] 4. No state by colour alone: Error and Success carry a glyph and a message, Warning a glyph and a message, Loading a spinner, Disabled the dimmed text, Read-only its outline.
-- [x] 5. It is a 2 px `Focus/focus` stroke 4 outside the Field (a 2 px gap), radius 12 (8 + 4), around a filled `State=Enabled` field with Thai copy. `State=Focus` is editing, not keyboard focus.
+- [x] 5. It is a 2 px `Focus/focus` stroke 4 outside the Field (a 2 px gap), radius 12 (8 + 4), around a filled `State=Enabled` field with Thai copy. `State=Focus` means the same, the field reached from the keyboard; `State=Active` is editing after a tap or a click (owner, 2026-12-29).
 - [x] 6. The Field hugs its value above its min height. A long placeholder ends in "…" on one line. A long value no longer does in Figma: `Input text` is Hug, auto width since the owner's 2026-11-02 call, so it runs on past the Field (code still cuts it to one line).
 
   | Mode | Variant (Large · Medium · Small, Active) | Field (L · M · S) | Value line (L · M · S) | Action glyph box | Clipped |

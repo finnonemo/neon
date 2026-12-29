@@ -29,7 +29,7 @@ export const screens = [{
     // A disabled header, which the CDS fixture has none of: Core's Disabled inks.
     disabledTitle: { neon: `${neonItem(4)} [data-slot=accordion-trigger-title]`, check: ['color'], core: accordionCell('title', { State: 'Disabled' }) },
     disabledCaret: { neon: `${neonItem(4)} [data-slot=accordion-trigger-icon]`, check: ['color'], core: accordionCell('chevron', { State: 'Disabled' }) },
-    panelText: { cds: `${cdsItem(1)} [role=region] p`, neon: `${neonItem(1)} [data-slot=accordion-content] p`, check: ['h', 'w', 'font', 'color'] },
+    panelText: { cds: `${cdsItem(1)} [role=region] p`, neon: `${neonItem(1)} [data-slot=accordion-content] p`, check: ['h', 'w', 'font', 'color'], coreColors: { color: 'Text/text-primary' } },
   },
   gaps: [
     ['openTitle', 'openCaret', 'x'],

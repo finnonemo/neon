@@ -8,10 +8,10 @@ const card = '[data-measure=card-default]';
 
 export const screens = [{
   targets: {
-    card: { cds: `${card} article`, neon: `${card} [data-slot=card]`, check: ['w', 'pad', 'radius', 'bg', 'border'] },
-    title: { cds: `${card} article > div > div > div > div`, neon: `${card} [data-slot=card-title]`, check: ['font', 'color', 'h'] },
-    description: { cds: `${card} article > div > div > div > p`, neon: `${card} [data-slot=card-description]`, check: ['font', 'color', 'h'] },
-    content: { cds: `${card} article > p`, neon: `${card} [data-slot=card-content]`, check: ['font', 'color', 'h'] },
+    card: { cds: `${card} article`, neon: `${card} [data-slot=card]`, check: ['w', 'pad', 'radius', 'bg', 'border'], coreColors: { bg: 'Layer/layer-01', border: 'Border/border-subtle' } },
+    title: { cds: `${card} article > div > div > div > div`, neon: `${card} [data-slot=card-title]`, check: ['font', 'color', 'h'], coreColors: { color: 'Text/text-primary' } },
+    description: { cds: `${card} article > div > div > div > p`, neon: `${card} [data-slot=card-description]`, check: ['font', 'color', 'h'], coreColors: { color: 'Text/text-secondary' } },
+    content: { cds: `${card} article > p`, neon: `${card} [data-slot=card-content]`, check: ['font', 'color', 'h'], coreColors: { color: 'Text/text-primary' } },
   },
   extraTargets: {
     header: { cds: `${card} article > div`, neon: `${card} [data-slot=card-header]`, check: [] },

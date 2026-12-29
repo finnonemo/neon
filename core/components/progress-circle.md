@@ -164,8 +164,8 @@ Progress circle (variant root)  Fill × Hug (343 in the set), no fill, no paddin
    ├─ Ring                      Fixed <Size> × <Size>, no auto layout; Active only
    │  ├─ Track                  ELLIPSE, full, constraints SCALE, stroke inside, Layer/layer-03
    │  └─ Indicator              ELLIPSE arc from 12 o'clock, clockwise: 90° at Indeterminate, the Progress share at 25–100%, hidden at 0%; constraints SCALE, stroke inside, square ends, Miscellaneous/interactive
-   ├─ circle-check              Icons instance, Size the ring's step (Medium · XLarge · 3XLarge · 4XLarge · 5xlarge), Fixed in the Ring's box (Ring/<Size>); Color child Support/support-success; Inline Success only
-   ├─ circle-exclamation        the same, Color child Support/support-error; Inline Error only
+   ├─ circle-check              Icons instance, Size the ring's step (Medium · XLarge · 3XLarge · 4XLarge · 5xlarge), Fixed in the Ring's box (Ring/<Size>); Color child Icon/icon-positive; Inline Success only
+   ├─ circle-exclamation        the same, Color child Icon/icon-negative; Inline Error only
    └─ Label                     text, Fill × Hug, wraps; Stacked centred, Inline left; Text/text-primary; `Label` boolean (on); TEXT "Label text" = "Loading…"; XLarge: Type Emphasis Strong
 ```
 
@@ -216,8 +216,8 @@ Grid: one column, rows in Layout, Size, Status, Progress order: Inline Active, S
 | --- | --- | --- | --- |
 | `Miscellaneous/interactive` (Indicator; Carbon's `interactive`, `_Loading`'s) | 4.51–5.03 on the track over each Base surface; 4.99–5.59 on the surfaces | 3.51 on the track; 5.12–7.10 on the surfaces | `non-text`, on `Track` (Q5) |
 | `Layer/layer-03` (Track) | 1.10–1.23 on the surfaces (1.23 on white; `Navy/10` since 2026-11-11) | 1.46–2.03 | exception, as Progress bar's track: no track token reaches 3:1, and the arc carries the meaning (Q5) |
-| `Support/support-success` (`circle-check`) | 3.44–3.85 | 6.52–9.05 | `non-text`, on the Base surfaces |
-| `Support/support-error` (`circle-exclamation`) | 4.81–5.39 | 3.50–4.85 | `non-text`, on the Base surfaces |
+| `Icon/icon-positive` (`circle-check`) | 6.23–6.95 | 7.52–11.32 | `non-text`, on the Base surfaces |
+| `Icon/icon-negative` (`circle-exclamation`) | 7.64–8.53 | 7.21–10.87 | `non-text`, on the Base surfaces |
 
 For comparison, the options Q5 turns down:
 

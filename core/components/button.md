@@ -114,7 +114,7 @@ Picture: `Danger: for destructive actions`.
 | Inverse | Primary · Secondary · Tertiary | on `background-inverse` (Snackbar) and over maps, photos and headers, where a floating, background-safe button is needed (Base's Background safe) |
 
 - Tertiary Inverse only on `Background/background-inverse` (Snackbar), for a single quiet action or Close; Primary Inverse there for a filled call (P2).
-- Primary and Secondary Inverse are also the white buttons over maps, photos and headers; Toolbars, Tab bars and Segmented controls use them on `iOS=False`. Primary Inverse on `iOS=False` carries the effect style `Elevation/Button inverse` (Elevation). In Dark both are dark grey (`Grey/90`, `Grey/80`), following `background-secondary` and `background-tertiary`.
+- Primary and Secondary Inverse are also the white buttons over maps, photos and headers; Toolbars, Tab bars and Segmented controls use them on `iOS=False`. Primary Inverse on `iOS=False` carries the effect style `Elevation/Button inverse` (Elevation). In Dark both are dark grey: `Grey/90`, as `background-secondary`, and `Grey/75`, a step lighter than `background-tertiary` since `Grey` became iOS's ladder (ADR 0040).
 
 Brand: a Primary for a branded moment, such as joining a membership. Inverse: on `background-inverse`, a filled Primary Inverse and a quiet Tertiary Inverse.
 
@@ -210,11 +210,11 @@ Button | Rect button (variant root)   Hug × Hug, no fill, no padding; min width
    │  └─ Subtitle                     TEXT, `Subtitle Text` (default "Subtitle"), `Utility/Caption 1`, the Label's ink
    ├─ Value                           exposed Value instance, hidden; shown by `Value`; `Unit=Percent`, `Change` Positive by default, `Text style` the Label's step, `State=Disabled` on Disabled; Secondary and Tertiary Default only, none on Loading and Skeleton
    ├─ Trailing Icon                   TEXT glyph, shown by `Trailing Icon`
-   ├─ _Loading                        instance, State=Loading only, Size pinned Medium
+   ├─ _Loading                        instance, State=Loading only, Size pinned Medium; its arc in the Label's colour
    └─ Focus ring                      State=Focus only: absolute at −4 on every side (Stretch × Stretch), no fill, stroke 2 inside, radius the Container's + 4, smoothing 60%
 ```
 
-`Large (Expressive)` / `Medium (Expressive)`: Container min width 256 (`Layout width`), content centred; the `Trailing Icon` is absolute, pinned right × centre.
+`Large (Expressive)` / `Medium (Expressive)`: Container min width 256 (`Layout width`), content centred, the `Trailing Icon` beside the Label as on the other Sizes.
 
 ## Axes
 
@@ -277,12 +277,15 @@ Components/Interactive/{{Size=*}}/Interactive min-height
 | Fill, Active | `-active` | `-active` | `-active` | `button-secondary-active` | as Hover, `-active` |
 | Label | `text-on-color` | `text-on-brand` | `text-on-color` | `text-primary` · `text-negative` | as Secondary |
 | Icons | `icon-on-color` | `icon-on-brand` | `icon-on-color` | `icon-primary` · `icon-negative` | as Secondary |
+| Loading arc | as Label | as Label | as Label | as Label | as Label |
 
-Disabled: `button-disabled`, `text-disabled`, `icon-disabled`. Skeleton: `Skeleton/skeleton-element`. `Focus ring`: `Focus/focus`; `Focus/focus-inverse` on Tertiary Inverse.
+Loading arc: `_Loading`'s `Indicator` takes the Label's token in every Hierarchy and Type, Inverse too (`text-primary` on Primary and Secondary, `text-inverse` on Tertiary); its ring stays `border-on-color`.
+
+Disabled: `button-disabled`, `text-disabled`, `icon-disabled`. Skeleton: `Skeleton/skeleton-element`. `Focus ring`: `Focus/focus`; `Focus/focus-inverse` on Primary (since 2026-12-26) and Tertiary Inverse.
 
 The paint opacities Figma shows on these layers (0.85 labels and icons, 0.45 Disabled, 0.08–0.12 Secondary and Tertiary fills, read 2026-11-01; Secondary is 0.10–0.15 since 2026-11-02) are the tokens' own alpha in Light (`Black/85A`, `Black/45A`, `Navy/8A` … `Navy/15A`), not extra opacity; the contrast lint composites them.
 
-Pairs (the spec's `contrast` list): Label (text) and Leading Icon (non-text) on the Container fill over each Base surface, `iOS=False` only; the `Focus ring` on the surface beside it, not on the fill.
+Pairs (the spec's `contrast` list): Label (text), Leading Icon and the Loading arc (non-text) on the Container fill over each Base surface, `iOS=False` only; the `Focus ring` on the surface beside it, not on the fill.
 
 ## Icon records
 
@@ -311,8 +314,8 @@ Pairs (the spec's `contrast` list): Label (text) and Leading Icon (non-text) on 
 
 ## Accessibility
 
-- [x] 1. Text pairs: Danger on Secondary passes in both sets since 2026-11-09 ([H2](../hierarchy.md)): `text-negative` moved to `Red/145` · `Red/50`, so `text-negative` on `button-secondary` / `-hover` / `-active` is 6.19 / 5.91 / 5.56:1 Light and 5.00 / 4.55 / 4.55:1 Dark (issues.md, Fixed). Every pair passes the contrast lint (`check-specs.sh`) with no known defect left; the spec's `contrast` `knownDefects` entry is gone. It composites the tokens' alpha (the translucent Secondary fills over each Base surface).
-- [x] 2. Non-text: the Danger Secondary icon (`icon-negative`, `Red/145` · `Red/50` since 2026-11-09, with the label) is 6.19 / 5.91 / 5.56:1 Light and 5.00 / 4.55 / 4.55:1 Dark (Dark was 3.49 / 3.18 / 3.18 on `Red/75`, 2.40 / 2.18 / 2.18 on `Red/115`). Other icons and the Focus ring pass.
+- [x] 1. Text pairs: Danger on Secondary passes in both sets since 2026-11-09 ([H2](../hierarchy.md)): `text-negative` moved to `Red/145` · `Red/50`, and in Dark to `Red/45` with the new greys (2026-12-25, ADR 0040), so `text-negative` on `button-secondary` / `-hover` / `-active` is 6.19 / 5.91 / 5.56:1 Light and 4.88 / 4.51 / 4.51:1 Dark over `layer-02` (issues.md, Fixed). Every pair passes the contrast lint (`check-specs.sh`) with no known defect left; the spec's `contrast` `knownDefects` entry is gone. It composites the tokens' alpha (the translucent Secondary fills over each Base surface).
+- [x] 2. Non-text: the Danger Secondary icon (`icon-negative`, `Red/145` · `Red/45` since 2026-12-29, the Label's steps) is 6.19 / 5.91 / 5.56:1 Light and 4.88 / 4.51 / 4.51:1 Dark over `layer-02` (Dark was 4.54 / 4.19 / 4.19 on `Red/50`, 3.49 / 3.18 / 3.18 on `Red/75`, 2.40 / 2.18 / 2.18 on `Red/115`). Other icons, the Focus ring and the Loading arc pass.
 - [x] 3. N/A: not a field.
 - [x] 4. No state by colour alone: Disabled dims label and icons, Loading shows a spinner, Skeleton drops the content, Focus adds a ring.
 - [x] 5. The Focus ring sits outside the Container, on all 270 Focus variants (200 Button, 70 Rect button): 2 px with a 2 px gap that shows the surface (Accessibility). `Focus/focus` is 4.35 / 3.89:1 Light on `background-primary` / `-secondary` and 6.24 / 5.17 / 3.75:1 Dark on `-primary` / `-secondary` / `-tertiary`; Inverse on `background-inverse` 4.83 Light, 3.37 Dark (Tertiary's `focus-inverse` 21). On Banner's fills it is 3.68 or more Light, and in Dark 3.80 or more over `background-primary` and `-secondary`; over `background-tertiary` two are under 3:1, Success 2.76 and Caution major 2.74 (issues.md). No visible nested button on a component page is clipped but Amount field's, whose scrolling `Suggestion row` cuts the first suggestion's left and the last one's right: Build log.

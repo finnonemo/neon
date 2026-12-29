@@ -125,7 +125,7 @@ Picture: `Validation: say the limit`.
 
 Picture: `Read-only, not Disabled`.
 
-- **Loading** while the value is checked, such as the units left to sell; the buttons stay on. **Warning** for a value that can go through but may cause a problem the user should check. **Skeleton** while the screen first loads (Carbon, States; R7). **Focus** is the field focused before typing;
+- **Loading** while the value is checked, such as the units left to sell; the buttons stay on. **Warning** for a value that can go through but may cause a problem the user should check. **Skeleton** while the screen first loads (Carbon, States; R7). **Active** is editing after a tap or a click; **Focus** is the field reached from the keyboard;
 
 Loading while the value is checked; Warning when the value can go through but the user should check it; Skeleton while the screen first loads.
 
@@ -205,7 +205,7 @@ What each `State` pins on the buttons:
 | Read-only · Skeleton | hidden (`Actions` off) |
 
 - Host `Pressed` is a press on the field itself, which focuses it to type. It doesn't press a button: a pressed button is `State=Active` on that instance.
-- Host `Focus` is the field focused before typing, `Active` is typing (cursor), as Text field.
+- Host `Focus` is the field reached from the keyboard, `Active` is editing after a tap or a click (cursor), as Text field.
 
 ## Component variables and Theme tokens
 
@@ -240,13 +240,13 @@ Theme/<Semantic token>                 one rule per token, over the States that 
 | Pressed | `Field/field-hover` |  | ← | ← | ← |  | ← |
 | Focus | ← | `Focus/focus` | ← | ← | ← |  | ← |
 | Active | `Background/background-primary` | `Border/border-strong` | ← | ← | ← |  | ← |
-| Error | `Background/background-primary` | `Support/support-error` | ← | ← | `Text/text-negative` | `Support/support-error` (Detail) | ← |
-| Success | `Background/background-primary` | `Support/support-success` | ← | ← | `Text/text-positive` | `Support/support-success` (Detail) | ← |
-| Warning | ← |  | ← | ← | `Text/text-primary` | `Support/support-warning` (Status) | ← |
+| Error | `Background/background-primary` | `Support/support-error` | ← | ← | `Text/text-negative` | `Icon/icon-negative` (Detail) | ← |
+| Success | `Background/background-primary` | `Support/support-success` | ← | ← | `Text/text-positive` | `Icon/icon-positive` (Detail) | ← |
+| Warning | ← |  | ← | ← | `Text/text-primary` | `Icon/icon-warning` (Status) | ← |
 | Read-only | `Background/background-primary` | `Border/border-subtle` (2) | ← | ← | ← |  | hidden |
 | Loading | ← |  | ← | ← | ← | `_Loading` (Status) | ← |
 | Disabled | `Field/field-disabled` |  | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` |  | `Icon/icon-disabled` (Icon button's Disabled) |
-| Skeleton | `Skeleton/skeleton-background` |  | `Skeleton/skeleton-background` (Skeleton title) |  |  |  | hidden |
+| Skeleton | `Skeleton/skeleton-element` |  | `Skeleton/skeleton-element` (Skeleton title) |  |  |  | hidden |
 
 - **The buttons bind nothing of Stepper's.** Icon button's own rules give the glyph (`icon-primary`, `icon-disabled`), the pressed fill (`Button/button-secondary-active`, Navy/15A · White/15A since 2026-11-02) and the Focus ring. Carbon's `layer-active-01` (Navy/8A · White/12A) and `icon-on-color-disabled` map to those, so no Stepper rule overrides a nested button.
 - The pressed fill over `Field/field` (Navy/10A · White/10A) is faint. It is decorative: the glyph and the value change carry the press. On the white fills (Active, Error, Success) it reads clearly.
@@ -289,7 +289,7 @@ The buttons' glyphs are Icon button's, set by the `Size` each Stepper `Size` pin
 ## Hit target and Skeleton
 
 - **Hit target**: each button is a nested Icon button with its own 48 Root (ADR 0003: "A nested control brings its own"). On Small the two 48 roots overflow the 36 Field by 6 above and below, and the Field, `Actions` and Container don't clip (call 4). The field itself takes the tap to type, as Text field, and has no Root target of its own (call 7).
-- **Skeleton**: `State=Skeleton`, as Text field and Carbon's Number input: the Field in `skeleton-background`, the 120 × 16 Title bar, and no value, buttons or Detail. Carbon keeps its buttons on Skeleton, and Select drops its chevron. Stepper follows Select (Assumptions).
+- **Skeleton**: `State=Skeleton`, as Text field and Carbon's Number input: the Field in `skeleton-element`, the 120 × 16 Title bar, and no value, buttons or Detail. Carbon keeps its buttons on Skeleton, and Select drops its chevron. Stepper follows Select (Assumptions).
 
 ## Motion
 

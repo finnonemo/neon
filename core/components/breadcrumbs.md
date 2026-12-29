@@ -209,7 +209,7 @@ The Root's min width and height bind the existing `Interactive/Small/Interactive
 | `Layer/layer-hover-01` | `Text`, `Overflow` fill, Hover | `Navy/5A` (5%) · `White/8A` (8%) | barely visible: 10% alpha or less on both modes |
 | `Layer/layer-active-01` | `Text`, `Overflow` fill, Active | `Navy/8A` (8%) · `White/12A` (12%) | barely visible in Light (8%) |
 | `Focus/focus` | `Text`, `Overflow` stroke, Focus | `Indigo/65` · `Indigo/55` | the Focus ring |
-| `Skeleton/skeleton-background` | `Bar` | `Navy/10` · `Grey/85` | exception, as every Skeleton bar |
+| `Skeleton/skeleton-background` | `Bar` | `Navy/10` · `Grey/80` | exception, as every Skeleton bar |
 
 ## Icon records
 

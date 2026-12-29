@@ -258,8 +258,9 @@ Templates: `Components/Pagination/Container/{{Size=*}}/<Property>`, `Sizing/cont
 | `Text/text-inverse` | White/100 | Black/85A | on `background-inverse` (21.00 · 15.13) |
 | `Layer/layer-hover-01` · `Layer/layer-active-01` | Navy/5A · Navy/8A | White/8A · White/12A | page item Hover · Pressed, with `text-primary` |
 | `Text/text-disabled` | Black/45A | White/45A | a Disabled item, on `layer-01` (3.36 · 4.47: Disabled is exempt) |
+| `Icon/icon-primary` · `Icon/icon-disabled` | Black/85A · Black/45A | White/100 · White/45A | the Ellipsis glyph · Disabled, the same values as the figures' `Text/*` (owner, 2026-12-29) |
 | `Focus/focus` | Indigo/65 | Indigo/55 | the Focus ring on `layer-01` (4.35 · 5.17) |
-| `Skeleton/skeleton-background` | Navy/10 | Grey/85 | every Skeleton bar |
+| `Skeleton/skeleton-background` | Navy/10 | Grey/80 | every Skeleton bar |
 
 `text-primary` on `layer-01` over the Hover and Pressed fills: 15.13 · 17.40; `text-secondary` on `layer-01`: 7.00 · 7.93 (`contrast.mjs`, 2026-11-11). **Not `Background/background-brand`:** our brand is Yellow/100, and `Text/text-on-color` (white) on it is 1.14:1 in both modes. Carbon's blue batch bar (`background-brand`, white text) therefore becomes the inverse fill, as Uber's black, with `Tertiary · Inverse` buttons (P2).
 

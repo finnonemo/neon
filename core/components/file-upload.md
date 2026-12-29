@@ -90,14 +90,14 @@ File upload (variant root)       Fill × Hug, no fill, no padding, no min size (
    │  ├─ Title                   TEXT, Fill × Hug, wraps; BOOLEAN "Title" (on); Text field's Title
    │  └─ Description             TEXT, Fill × Hug, wraps; BOOLEAN "Description" (off)
    │  ├─ Artwork                 56 × 56, centred, radius 8 (File upload/Artwork/Uploaded/Radius), fill Layer/layer-02; hidden on Skeleton
-   │  │  └─ Upload icon          Icons XLarge `file-arrow-up`, Icon/icon-secondary (Text/text-disabled on Disabled)
+   │  │  └─ Upload icon          Icons XLarge `file-arrow-up`, Icon/icon-secondary (Icon/icon-disabled on Disabled)
    │  ├─ Texts                   VERTICAL, Fill × Hug, gap 4 (File upload/Content/Standard/Gap vertical), left-aligned; hidden on Skeleton
    │  │  ├─ Title                TEXT, Headings/Headline, Text/text-primary, one line ENDING; `Title text`; hidden on Drag over
    │  │  ├─ Prompt               TEXT "Drop the file to upload", Headings/Headline, Text/text-primary, one line ENDING; Drag over only
    │  │  └─ Description          TEXT, Body/Subheadline, Text/text-helper, one line ENDING; `Helper text`; BOOLEAN "Show helper text" (on, Enabled, Drag over and Disabled)
    │  └─ Button                  Icon button, exposed, Hierarchy=Primary, Type=Inverse (Secondary, Default on Disabled), Size=Small, `plus`, {{iOS=*}}, State Enabled | Disabled; hidden on Skeleton (the owner's change, 2026-11-17)
    │  └─ _File media item        instance, Fill × Fill, exposed; State Uploaded; {{iOS=*}}; its Container radius Preview/<State>/Radius
-   │  ├─ Error glyph             TEXT ligature `circle-exclamation`, `fa-sharp fa-solid/Medium`, Support/support-error
+   │  ├─ Error glyph             TEXT ligature `circle-exclamation`, `fa-sharp fa-solid/Medium`, Icon/icon-negative
    │  └─ Error message           TEXT, Fill × Hug, wraps
    │  └─ _File item              one, in the set's State (default content)
       └─ _File media item        one, in the set's State (default content)
@@ -234,9 +234,9 @@ Templates: `Components/File upload/<Group>/{{State=*}}/<Property>`, `Components/
 | `Text/text-negative` | Error message (Carbon `text-error`), item Error text | 4.81–5.39 | 5.87–7.08 | `text` |
 | `Text/text-positive` | item Success text (Base's `contentPositive`), on `layer-01` | 5.92 | 7.50 | `text` |
 | `Text/text-disabled` | all text, Disabled (the zone's on `Field/field`) | 3.18–3.36 | 3.51–4.47 | exempt: disabled (WCAG 1.4.3) |
-| `Support/support-error` | item Error stroke, Error glyphs | 4.81–5.39 | 4.02–4.85 | `non-text` |
-| `Icon/icon-positive` | item Success check (Base's green), on `layer-01` | 3.85 | 7.50 | `non-text` |
-| `Icon/icon-negative` | item and media Error glyph, on `layer-01` | 8.53 (`Red/145` since 2026-11-09) | 8.39 (`Red/50` since 2026-11-09; 5.87 on `Red/75`, 4.02 before) | `non-text` |
+| `Support/support-error` | item Error stroke | 4.81–5.39 | 4.02–4.85 | `non-text` |
+| `Icon/icon-positive` | item Success check (Base's green), on `layer-01` | 6.95 (`Green/155` since 2026-12-29) | 9.18 (`Green/105` since 2026-12-29) | `non-text` |
+| `Icon/icon-negative` | item and media Error glyph, on `layer-01`; the message's Error glyph | 8.53 (`Red/145` since 2026-11-09) | 8.81 (`Red/45` since 2026-12-29; 8.20 on `Red/50`, 5.87 on `Red/75`, 4.02 before) | `non-text` |
 | `Focus/focus` | item and media Focus outline (Base's `borderAccent`), on `layer-01` | 4.35 | 4.00 | `non-text` |
 | `Support/support-error` | Artwork Error outline, on `notification-error-background` | 5.04 | 3.06–4.36 | `non-text` |
 | `Notification/notification-error-background` | Artwork Error fill (Base's `backgroundLightNegative`) | — | — | decorative: the outline, glyph and text carry Error |
@@ -310,7 +310,7 @@ Add the row to Motion and haptics' per-component table when the set is built. Th
 ## Accessibility
 
 - [ ] 1. Text pairs pass 4.5:1 on the Base surfaces and `layer-01` in both modes (table above; the lowest is `text-negative` 4.81 on `background-secondary`, Light).
-- [ ] 2. Error stroke and glyphs pass 3:1 (`support-error` Dark 4.02 on `layer-01` is the lowest). The zone's fill is decorative; it has no stroke.
+- [ ] 2. Error stroke (`support-error`, Dark 4.02 on `layer-01` the lowest) and glyphs (`icon-negative`) pass 3:1. The zone's fill is decorative; it has no stroke.
 - [ ] 3. The zone is identified by its texts and Button, not by its fill. Drag over is told by the fill only (1.29–1.60 against the page): the drag itself is the cue, and the drop handler announces the target (H2).
 - [ ] 4. An error is a glyph, a stroke and a message, never the red alone. Uploading is a progress bar plus "Uploading…". Drag over changes only the fill.
 - [x] 5. `_File item` State=Focus draws its own 2 `Focus/focus` outline (3 until an issue in Core, now `Sizing/focus-ring`) on the item (4.35 Light, 4.00 Dark on the page, past 3:1). The zone's Focus ring is the nested Button's; Remove and Retry keep their Icon button's.

@@ -172,7 +172,7 @@ No new Component variables. Since PR 2 the Container binds its own Size's `Link/
 
 Theme tokens, Semantic only (ADR 0001); the Container fill is new, the inks change only on Active:
 
-| Cell | Ink (label and icon) | Container fill | Lowest ratio, Light / Dark |
+| Cell | Ink (label; the icon takes `Icon/icon-primary` and `Icon/icon-disabled` where the label takes `Text/*`, the same values, since 2026-12-29) | Container fill | Lowest ratio, Light / Dark |
 | --- | --- | --- | --- |
 | Primary Enabled, Focus | `Text/text-primary` (unchanged) | `Transparent` | 13.87 / 15.13 |
 | Primary Hover | `Text/text-primary` | `Layer/layer-hover-01` (Navy/5A · White/8A) | 12.83 / 11.90 |

@@ -260,117 +260,117 @@
       "prefix": "colors"
     },
     "3": {
-      "value": "#f7f7f7",
+      "value": "#f7f7fa",
       "type": "color",
       "prefix": "colors"
     },
     "5": {
-      "value": "#f2f2f2",
+      "value": "#f2f2f7",
       "type": "color",
       "prefix": "colors"
     },
     "8": {
-      "value": "#ebebeb",
+      "value": "#ebebf0",
       "type": "color",
       "prefix": "colors"
     },
     "10": {
-      "value": "#e6e6e6",
+      "value": "#e5e5ea",
       "type": "color",
       "prefix": "colors"
     },
     "12": {
-      "value": "#e0e0e0",
+      "value": "#dfdfe4",
       "type": "color",
       "prefix": "colors"
     },
     "15": {
-      "value": "#d9d9d9",
+      "value": "#d9d9de",
       "type": "color",
       "prefix": "colors"
     },
     "18": {
-      "value": "#d1d1d1",
+      "value": "#d1d1d6",
       "type": "color",
       "prefix": "colors"
     },
     "20": {
-      "value": "#cccccc",
+      "value": "#c7c7cc",
       "type": "color",
       "prefix": "colors"
     },
     "25": {
-      "value": "#bfbfbf",
+      "value": "#bdbdc2",
       "type": "color",
       "prefix": "colors"
     },
     "30": {
-      "value": "#b3b3b3",
+      "value": "#aeaeb2",
       "type": "color",
       "prefix": "colors"
     },
     "35": {
-      "value": "#a6a6a6",
+      "value": "#a6a6ab",
       "type": "color",
       "prefix": "colors"
     },
     "40": {
-      "value": "#999999",
+      "value": "#99999e",
       "type": "color",
       "prefix": "colors"
     },
     "45": {
-      "value": "#8c8c8c",
+      "value": "#8e8e93",
       "type": "color",
       "prefix": "colors"
     },
     "50": {
-      "value": "#808080",
+      "value": "#7c7c80",
       "type": "color",
       "prefix": "colors"
     },
     "55": {
-      "value": "#737373",
+      "value": "#636366",
       "type": "color",
       "prefix": "colors"
     },
     "60": {
-      "value": "#666666",
+      "value": "#545456",
       "type": "color",
       "prefix": "colors"
     },
     "65": {
-      "value": "#595959",
+      "value": "#48484a",
       "type": "color",
       "prefix": "colors"
     },
     "70": {
-      "value": "#4d4d4d",
+      "value": "#3a3a3c",
       "type": "color",
       "prefix": "colors"
     },
     "75": {
-      "value": "#404040",
+      "value": "#333335",
       "type": "color",
       "prefix": "colors"
     },
     "80": {
-      "value": "#333333",
+      "value": "#2c2c2e",
       "type": "color",
       "prefix": "colors"
     },
     "85": {
-      "value": "#262626",
+      "value": "#242426",
       "type": "color",
       "prefix": "colors"
     },
     "90": {
-      "value": "#1a1a1a",
+      "value": "#1c1c1e",
       "type": "color",
       "prefix": "colors"
     },
     "95": {
-      "value": "#0d0d0d",
+      "value": "#161618",
       "type": "color",
       "prefix": "colors"
     },

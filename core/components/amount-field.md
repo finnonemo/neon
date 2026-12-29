@@ -188,7 +188,7 @@ Amount field (variant root)       Fill × Hug, no fill, no padding, min width an
    ├─ Suggestion row              SLOT, HORIZONTAL, Fill × Hug, gap 8 (Spacing/spacing-03), min height 48 (Sizing/hit-target), clips, scrolls sideways (shown by `Show Suggestion row`; hidden on Skeleton)
    │  └─ Suggestion 1 … 4         Button instances (pill), the Slot's default content, Hierarchy=Secondary, Type=Default, Size=Small, iOS=False, icons off; State Disabled on Disabled
    └─ Detail                      HORIZONTAL, Fill × Hug, gap 4 (raw), hidden on Skeleton
-      ├─ circle-exclamation       Icons instance (Size Medium, its Color support-error), Error only (Q4)
+      ├─ circle-exclamation       Icons instance (Size Medium, its Color icon-negative), Error only (Q4)
       └─ Helper text              TEXT (the Error message on Error)
 ```
 
@@ -252,7 +252,7 @@ Theme/<Semantic token>                one rule per token, over the States that b
 | Enabled |  | `Text/text-primary` | `Text/text-secondary` | `Text/text-primary` | `Text/text-placeholder` | `Text/text-helper` |  |
 | Focus | `Focus/focus` | ← | ← | ← | ← | ← |  |
 | Active |  | ← | ← | ← | ← | ← |  |
-| Error | `Support/support-error` (Q4) | ← | ← | ← (map: digits stay primary) | ← | `Text/text-negative` | `Support/support-error` |
+| Error | `Support/support-error` (Q4) | ← | ← | ← (map: digits stay primary) | ← | `Text/text-negative` | `Icon/icon-negative` |
 | Disabled |  | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` |  |
 | Skeleton |  |  |  |  |  |  |  |
 
@@ -300,7 +300,7 @@ The first row is the map's (Motion and haptics) and an issue in Core's.
 ## Accessibility
 
 - [ ] 1. Label, Description, Helper, Error message, digits, placeholder and unit on the four Base surfaces in both modes: the contrast lint checks the pairs. `text-placeholder` for the `0` is Text field's pair; Disabled is exempt.
-- [ ] 2. The Focus ring, the Error stroke and the Error glyph pass 3:1 (`focus`, `support-error`), checked by the contrast lint.
+- [ ] 2. The Focus ring, the Error stroke and the Error glyph pass 3:1 (`focus`, `support-error`, `icon-negative`), checked by the contrast lint.
 - [x] 3. It has no box by design (Amount entry): the Label, the placeholder `0` and the unit identify it, and the cursor shows on Active.
 - [x] 4. Error adds the Error glyph and the message, not only colour (Q4). Disabled dims every part. Focus is a stroke, not a colour.
 - [ ] 5. The Focus ring is the Amount frame's 2 px `Focus/focus` stroke around the amount, radius 8, the map's ring, not a fill. The Buttons carry their own, 4 px outside them. In Figma the scrolling `Suggestion row` cuts it off on the first Button's left and the last one's right. Code must show it whole: give the row 4 of padding and −4 of margin on every side, so nothing moves at rest (Build log).

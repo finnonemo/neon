@@ -1,6 +1,7 @@
 /* What the sections draw that Neon's theme has no role for yet. Each fixed color names the Core
    token it is, or the palette step Core gives it, and evals/skills/sections.test.mjs checks it
-   against core/theme.json and theme/tokens/colors.json, so a sync that changes one fails there.
+   against core/theme.json and theme/tokens/colors.json. The Core sync rewrites a value from the
+   name beside it; a chart color whose doc names another step is renamed here by hand.
    Replace a line with the theme's role when Neon gets one. Section code uses these names, never a color. */
 :root {
   --asset-equity: #f26414; /* Domain/Asset allocation/equity */
@@ -35,11 +36,11 @@
   --asset-fixed-income: #00e76b; /* Domain/Asset allocation/fixed-income */
   --asset-gold: #f4fa59; /* Domain/Asset allocation/gold */
   --asset-cash: #00ad50; /* Domain/Asset allocation/cash */
-  --asset-other: #999999; /* Domain/Asset allocation/miscellaneous */
+  --asset-other: #99999e; /* Domain/Asset allocation/miscellaneous */
   --banner-caution-major: #a6bfcc26; /* Notification/notification-caution-major-background */
   --banner-caution-minor: #a6bfcc14; /* Notification/notification-caution-minor-background */
   --banner-icon-error: #f30909; /* Support/support-error */
-  --banner-icon-warning: #f26414; /* Support/support-warning */
+  --banner-icon-warning: #f3742b; /* Support/support-warning */
   --banner-icon-info: #8c8bf3; /* Support/support-info */
   --banner-icon-success: #00c45b; /* Support/support-success */
   --banner-icon-caution-major: #a6aeb5; /* Banner/Caution major/Secondary/icon */
@@ -47,12 +48,12 @@
   /* Core's chart tokens are not in its Theme: each is the palette step its doc names. */
   --chart-positive: #00c45b; /* Green/115 */
   --chart-negative: #f30909; /* Red/115 */
-  --chart-neutral: #808080; /* Grey/50 */
+  --chart-neutral: #7c7c80; /* Grey/50 */
   --chart-positive-area: #00e76b40; /* Green/25A */
   --chart-negative-area: #f7323240; /* Red/25A */
   --chart-gridline: #ffffff26; /* White/15A */
   --chart-axis: #ffffff40; /* White/25A */
-  --chart-empty: #333333; /* Grey/80 */
+  --chart-empty: #333335; /* Grey/75 */
   --chart-band-upside: #003a1b; /* Green/175 */
   --chart-band-normal: #005c2b; /* Green/160 */
   --chart-band-downside: #007f3b; /* Green/145 */
