@@ -241,3 +241,43 @@ test('the check refuses a color declared a second time where the sync does not l
     await assert.rejects(checkCoreTheme(root), /theme\/css\/theme\.css:9 /, added);
   }
 });
+
+// Core's four-theme Theme: Ash moves a color light and dark share, and Onyx takes dark's.
+const FOUR = Object.fromEntries(Object.entries(THEME).map(([name, { light, dark }]) => [name, { light, ash: name.startsWith('Tag/') ? { primitive: 'Navy/75', hex: '#415160FF' } : dark, onyx: name === 'Support/support-warning' ? light : dark, dark }]));
+
+test('writes an Ash and an Onyx block when the Theme has them, and none when it does not', async t => {
+  const two = await repository(t);
+  await writeCoreTheme(two);
+  assert.doesNotMatch(await read(two, 'theme/css/theme.css'), /ash|onyx/);
+  assert.deepEqual(Object.keys(adapterColors(await read(two, 'theme/css/theme.css'))), ['light', 'dark']);
+
+  const root = await repository(t, {
+    'core/theme.json': JSON.stringify(FOUR),
+    'theme/css/core-roles.json': JSON.stringify({ ...ROLES, bgTag: 'Tag/Light Grey/Primary/background' }),
+    'theme/css/theme.css': ADAPTER.replace('  --space-2', '  --color-bgTag: rgb(9, 9, 9);\n  --space-2'),
+  });
+  const { changed } = await writeCoreTheme(root);
+  assert.ok(changed.every(change => !change.ash && !change.onyx), 'a theme the adapter gains is not a changed role');
+  const css = await read(root, 'theme/css/theme.css');
+  const colors = adapterColors(css);
+  assert.deepEqual(Object.keys(colors), ['light', 'dark', 'ash', 'onyx']);
+  assert.equal(colors.ash.fg, 'rgb(255, 255, 255)');
+  // A role only Ash moves is in Ash's block alone; a role with no Core token takes dark's written value.
+  assert.deepEqual(['light', 'dark', 'ash', 'onyx'].map(mode => colors[mode].bgTag), ['rgb(230, 232, 234)', 'rgb(230, 232, 234)', 'rgb(65, 81, 96)', 'rgb(230, 232, 234)']);
+  assert.equal(colors.ash.bgLineHeavy, 'rgba(138, 145, 158, 0.66)');
+  // Onyx's warning is light's, and is declared all the same: under a dark OS the block before it sets dark's.
+  assert.match(css.split(":root[data-theme='onyx']")[1], /--color-fgWarning: rgb\(211, 84, 12\);/);
+  assert.ok(css.indexOf(":root[data-theme='ash']") > css.indexOf(":root[data-theme='dark']"));
+  assert.deepEqual(Object.keys(JSON.parse(await read(root, 'theme/tokens/theme.json'))), ['light', 'dark', 'ash', 'onyx']);
+  await checkCoreTheme(root);
+  await writeCoreTheme(root);
+  assert.equal(await read(root, 'theme/css/theme.css'), css, 'writing again changes nothing');
+  await edit(root, 'theme/css/theme.css', text => text.replace(/(theme='ash'[\s\S]*?--color-fg: )[^;]+/, '$1red'));
+  await assert.rejects(checkCoreTheme(root), /does not hold the color/);
+});
+
+test('refuses a Theme token that lacks a theme the others have', async t => {
+  const { ash, ...rest } = FOUR['Button/button-primary'];
+  const root = await repository(t, { 'core/theme.json': JSON.stringify({ ...FOUR, 'Button/button-primary': rest }) });
+  await assert.rejects(writeCoreTheme(root), /Button\/button-primary has no ash color/);
+});

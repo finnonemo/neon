@@ -68,7 +68,7 @@ A chart being built or rebuilt, with any library or none, takes the colors of Co
 
 - **No near match.** `bgPositive`, `fgPositive` and `fgNegative` do not stand for `chart-positive` or `chart-negative`.
 - **Tooltip.** Core's charts draw no floating tooltip: a line chart has a readout in the page, and a bar chart shows none. Where the app must have one, take the colors of Core's [tooltip](../../../core/components/tooltip.md), `bgInverse` with `fgInverse`, and name the series in its text.
-- **Dark.** A role's variable (`var(--color-fgMuted)`) already switches. Declare each other value once in the app's stylesheet, not in the installed `neon.css`, as the app's own variable (`--chart-gridline`): Light on `:root`, Dark under `[data-theme="dark"]`. An app that sets no `data-theme` also repeats the Dark values under `prefers-color-scheme`, as `theme.css` does.
+- **Dark.** A role's variable (`var(--color-fgMuted)`) already switches. Declare each other value once in the app's stylesheet, not in the installed `neon.css`, as the app's own variable (`--chart-gridline`): Light on `:root`, Dark under `[data-theme="dark"]`. An app that offers Ash or Onyx declares each value there too, or its page shows Light's: a Theme token has its own Ash and Onyx value, and `examples/sections/sections.css` has the palette steps of the common chart tokens. An app that sets no `data-theme` also repeats the Dark values under `prefers-color-scheme`, as `theme.css` does.
 - **Colors as JS props.** Pass the CSS variable, `var(--chart-gridline)`, never a copied hex. A canvas library cannot resolve `var()`: read the computed values in an effect, and again when the color scheme changes.
 
 ## Rules for every screen

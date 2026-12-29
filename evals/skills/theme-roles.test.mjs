@@ -2,16 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { contrast } from '../../scripts/lib/colors.mjs';
+import { adapterColors } from '../../scripts/lib/core-theme.mjs';
 
 // theme/css/theme.css declares light colors in :root and dark colors twice:
 // under prefers-color-scheme and under [data-theme='dark']. Dark inherits every
-// role it does not redeclare from :root.
+// role it does not redeclare from :root, and so do Ash and Onyx, each in its own block.
 const css = readFileSync(new URL('../../theme/css/theme.css', import.meta.url), 'utf8');
 const declarations = block => Object.fromEntries([...block.matchAll(/--color-(\w+):\s*([^;]+);/g)].map(([, name, value]) => [name, value.trim()]));
 const osDark = css.slice(css.indexOf('@media (prefers-color-scheme: dark)'), css.indexOf(":root[data-theme='dark']"));
-const manualDark = css.slice(css.indexOf(":root[data-theme='dark']"));
-const light = declarations(css.slice(css.indexOf(':root {'), css.indexOf('@media (prefers-color-scheme: dark)')));
-const modes = { light, dark: { ...light, ...declarations(manualDark) } };
+const manualDark = css.slice(css.indexOf(":root[data-theme='dark']")).split('/* --- Colors (ash, onyx)')[0];
+const modes = adapterColors(css);
 
 const channels = value => {
   const [r, g, b, a = 1] = value.match(/[\d.]+/g).map(Number);
@@ -31,7 +31,7 @@ const textOn = (colors, text, surface) => contrast(over(colors[text], surfaceOf(
 // Chip on bgSecondary; UpsellCard and the checked SegmentedControl label on
 // bgPrimaryWash. Button fills carry the onColorLabel role in each mode.
 // The label text role on those fills in each mode, as the removed CDS theme set it.
-const onColorLabel = { light: 'fgInverse', dark: 'fg' };
+const onColorLabel = { light: 'fgInverse', dark: 'fg', ash: 'fg', onyx: 'fg' };
 const textPairs = [
   ...['fg', 'fgMuted', 'fgPrimary', 'fgNegative', 'fgPositive', 'fgWarning']
     .flatMap(text => ['bg', 'bgElevation1', 'bgElevation2', 'bgAlternate'].map(surface => [text, surface])),
@@ -82,11 +82,22 @@ function failures() {
 const explains = (entry, key) => entry === key || (entry.endsWith(' on *') && key.startsWith(entry.slice(0, -1)));
 const matchedEntry = key => (key in known ? key : Object.keys(known).find(entry => explains(entry, key)));
 
+// Under a dark OS the OS-preference block matches a page on Ash or Onyx too, so a role either leaves out would show dark's.
+test('every theme AppRoot takes has its block, and Ash and Onyx declare every role a dark block does', () => {
+  const taken = readFileSync(new URL('../../registry/base/app/colorScheme.ts', import.meta.url), 'utf8').match(/type ColorScheme = (.+)/)[1].match(/\w+/g);
+  assert.deepEqual(Object.keys(modes).sort(), taken.sort(), 'theme.css lacks a theme AppRoot takes: sync a Core snapshot that has it');
+  const after = css.split('/* --- Colors (ash, onyx)')[1];
+  for (const mode of ['ash', 'onyx']) {
+    const own = declarations(after.split(`:root[data-theme='${mode}']`)[1].split('\n}')[0]);
+    assert.deepEqual(Object.keys(declarations(osDark)).filter(role => !(role in own)), [], mode);
+  }
+});
+
 test('both dark blocks declare the same colors', () => {
   assert.deepEqual(declarations(osDark), declarations(manualDark));
 });
 
-test('theme roles reach text contrast and surface separation in both modes', () => {
+test('theme roles reach text contrast and surface separation in every theme', () => {
   const found = failures();
   const unexplained = found.filter(({ key }) => !matchedEntry(key)).map(({ key, ratio }) => `${key}: ${ratio.toFixed(2)}`);
   assert.deepEqual(unexplained, [], 'new failures; fix theme.css or add a reasoned entry to `known`');

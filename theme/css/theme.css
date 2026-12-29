@@ -50,7 +50,9 @@
  * DARK MODE: applies automatically via `prefers-color-scheme: dark`, with
  * a `[data-theme="dark"]` attribute as a manual override (put
  * `data-theme="dark"` on <html> to force dark regardless of OS setting, or
- * `data-theme="light"` to force light). Swap this convention for your
+ * `data-theme="light"` to force light). `data-theme="ash"` and `"onyx"` are
+ * Core's two other dark themes, a mid and a dark grey: neither is ever
+ * automatic. Swap this convention for your
  * project's own dark-mode mechanism (a `.dark` class, etc.) if it already
  * has one — this is a default assumption, not verified against any
  * specific target project.

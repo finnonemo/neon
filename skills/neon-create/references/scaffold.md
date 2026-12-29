@@ -54,7 +54,7 @@ const [activePane, setActivePane] = useState<"content" | "inspector">("content")
 
 The list/detail components above belong to the app, not the starter. Controlled callers must update `activePane` in `onActivePaneChange`; the shell cannot infer selection from arbitrary children. Preserve the same component identities/keys and existing selection/filter state. The inspector should provide an empty-selection state when nothing is selected. Keyboard focus moves into details and returns to the content control that opened it, without scrolling the list back to the top.
 
-All five layouts reserve space for visible mobile navigation and device safe areas. Empty navigation reserves no space. `AppRoot` takes the app's `colorScheme` (`light` by default) and sets it as `data-theme` on `<html>`; default logos adapt to that scheme, while `Logo`'s explicit `tone` selects the asset for a custom surface.
+All five layouts reserve space for visible mobile navigation and device safe areas. Empty navigation reserves no space. `AppRoot` takes the app's `colorScheme` (`light` by default) and sets it as `data-theme` on `<html>`: `light`, or one of Core's three dark themes, `ash` (mid grey), `onyx` (dark grey) and `dark` (black). Default logos adapt to that scheme, while `Logo`'s explicit `tone` selects the asset for a custom surface.
 
 ## Finish the feature
 
