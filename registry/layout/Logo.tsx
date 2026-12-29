@@ -1,4 +1,4 @@
-import { useColorScheme } from "@/app/colorScheme"
+import { baseScheme, useColorScheme } from "@/app/colorScheme"
 import iconDark from "../assets/logo/logo-finnomena-icon-dark.svg"
 import iconLight from "../assets/logo/logo-finnomena-icon-light.svg"
 import textDark from "../assets/logo/logo-finnomena-text-dark.svg"
@@ -17,7 +17,7 @@ const assets = {
 
 /** Canonical Finnomena wordmark and compact mark. The SVGs live once, in Neon's theme/logo/. */
 export function Logo({ variant = "full", tone }: LogoProps) {
-  const scheme = useColorScheme()
+  const scheme = baseScheme(useColorScheme())
   const isFull = variant === "full"
 
   // A block box: around the block image, an inline link paints no outline.

@@ -3,7 +3,7 @@
 // stop of a gradient:
 //   node scripts/contrast.mjs '#ffffff' '#a3a3bd' '#01172b'
 // Each color is a hex value or a color role of the CSS adapter, theme/css/theme.css.
-// With a role among them the ratio is given in light and in dark:
+// With a role among them the ratio is given in each theme:
 //   node scripts/contrast.mjs fgPositive bg bgSecondary bgPositiveWash
 // A background that is not opaque is drawn over the mode's bg, and text that
 // is not opaque over its background.

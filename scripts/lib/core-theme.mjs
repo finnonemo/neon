@@ -16,15 +16,28 @@ export const ADAPTER = 'theme/css/theme.css';
 // The one shipped example that states fixed colors: Core's chart, domain and banner colors no role holds.
 export const SECTION_COLORS = 'examples/sections/sections.css';
 const ROLES_FILE = 'theme/css/core-roles.json';
-const MODES = ['light', 'dark'];
+// Core's themes. A snapshot has the first two, or all four (ADR 0022).
+const MODES = ['light', 'dark', 'ash', 'onyx'];
 const RESYNC = 'Re-run node scripts/sync-core.mjs --from-snapshot; neither file is edited by hand.';
 // A color role as the adapter declares it: alone on its line, so a rewrite and the check see every one.
 const DECLARATION = /^(\s*--color-([\w-]+): )([^;]+);\s*$/;
 const DARK_BLOCKS = '/* --- Colors (dark)';
+// The Ash and Onyx blocks, which the sync writes whole: everything from this line to the end of the adapter.
+const MORE_BLOCKS = '/* --- Colors (ash, onyx)';
 
 const json = async (root, path) => JSON.parse(await readFile(join(root, path), 'utf8'));
 const serialized = value => `${JSON.stringify(value, null, 2)}\n`;
 const sameHex = (a, b) => a.toUpperCase().padEnd(9, 'F') === b.toUpperCase().padEnd(9, 'F');
+
+/** The themes a Core Theme has, refusing a token that lacks one the first token has. */
+function modesOf(theme) {
+  const modes = MODES.filter(mode => mode in (Object.values(theme)[0] ?? {}));
+  for (const [name, values] of Object.entries(theme)) {
+    const missing = modes.find(mode => !values[mode]);
+    if (missing) throw new Error(`${name} has no ${missing} color in ${SNAPSHOT_THEME}, where other tokens do.`);
+  }
+  return modes;
+}
 
 /**
  * The Theme token export in the raw export's own shape: mode, then the token's path, then an alias to
@@ -32,10 +45,10 @@ const sameHex = (a, b) => a.toUpperCase().padEnd(9, 'F') === b.toUpperCase().pad
  * the alias would then resolve to a color Core does not mean.
  */
 function themeExport(theme, palette) {
-  const out = Object.fromEntries(MODES.map(mode => [mode, {}]));
-  for (const [name, modes] of Object.entries(theme)) {
-    for (const mode of MODES) {
-      const { primitive, hex } = modes[mode];
+  const out = Object.fromEntries(modesOf(theme).map(mode => [mode, {}]));
+  for (const [name, values] of Object.entries(theme)) {
+    for (const mode of Object.keys(out)) {
+      const { primitive, hex } = values[mode];
       const [family, step] = primitive.split('/');
       const held = palette[family]?.[step]?.value;
       if (!held) throw new Error(`${name} (${mode}) is ${primitive}, a primitive ${PALETTE} does not have.`);
@@ -51,24 +64,27 @@ function themeExport(theme, palette) {
 
 /**
  * A Role table entry as a Core Theme token per mode. The entry is `"Text/text-primary"` for both modes,
- * or `{ light, dark, why }`, where null keeps the adapter's written value and `why` says the reason.
+ * or `{ light, dark, why }`, where null keeps the adapter's written value and `why` says the reason. Ash and Onyx
+ * follow the dark one: its token, or its written value.
  */
 function roleTokens(role, entry) {
-  if (typeof entry === 'string') return { light: entry, dark: entry };
-  const perMode = entry && MODES.every(mode => typeof entry[mode] === 'string' || entry[mode] === null);
+  if (typeof entry === 'string') return { light: entry, dark: entry, ash: entry, onyx: entry };
+  const perMode = entry && ['light', 'dark'].every(mode => typeof entry[mode] === 'string' || entry[mode] === null);
   if (!perMode || typeof entry.why !== 'string' || !entry.why.trim()) {
     throw new Error(`${ROLES_FILE} must give ${role} a Core Theme token, or { light, dark, why }: a token or null for each mode, and the reason in why.`);
   }
-  return entry;
+  return { ...entry, ash: entry.dark, onyx: entry.dark };
 }
 
 /**
  * The CSS adapter with the color of every role the Role table gives a token taken from Core's Theme.
  * Each color line is rewritten in place, with the light value above the first dark block and the dark
  * value from there on; a role whose dark color differs from light is added to a dark block that lacks
- * it. Everything else in the file is left as written.
+ * it. Everything else in the file is left as written, up to the Ash and Onyx blocks: those are written
+ * whole, from the manual dark block, when the Theme has them.
  */
-function adapterFromCore(css, roles, theme) {
+function adapterFromCore(written, roles, theme) {
+  const css = written.split(MORE_BLOCKS)[0].trimEnd() + '\n';
   const lines = css.split('\n');
   const firstDark = lines.findIndex(line => line.includes(DARK_BLOCKS));
   if (firstDark < 0) throw new Error(`${ADAPTER} has no "Colors (dark)" block.`);
@@ -88,11 +104,11 @@ function adapterFromCore(css, roles, theme) {
     return cssColor(theme[token][mode].hex);
   };
   const lightRoles = lines.slice(0, firstDark).map(roleOf).filter(Boolean);
-  // The roles Core darkens that a dark block does not declare yet, each after the nearest earlier role
+  // The roles a theme moves off light that its block does not declare yet, each after the nearest earlier role
   // the block has, so the block keeps the light block's order.
-  const addDarkened = (block, indent) => {
+  const addMoved = (block, indent, mode) => {
     for (const [index, role] of lightRoles.entries()) {
-      const value = color(role, 'dark');
+      const value = color(role, mode);
       if (value === null || value === color(role, 'light') || block.some(line => roleOf(line) === role)) continue;
       const before = lightRoles.slice(0, index).reverse().find(earlier => block.some(line => roleOf(line) === earlier));
       block.splice(before ? block.findIndex(line => roleOf(line) === before) + 1 : 0, 0, `${indent}--color-${role}: ${value};`);
@@ -113,23 +129,41 @@ function adapterFromCore(css, roles, theme) {
     if (mode === 'dark' && blockStart !== null && line.trim() === '}') {
       const block = out.splice(blockStart);
       const first = block.find(roleOf);
-      if (first) addDarkened(block, first.match(/^\s*/)[0]);
+      if (first) addMoved(block, first.match(/^\s*/)[0], 'dark');
       out.push(...block);
       blockStart = null;
     }
     out.push(line);
     if (line.trimEnd().endsWith('{')) blockStart = out.length;
   }
-  return out.join('\n');
+
+  // The OS-preference block also matches a page on data-theme="ash" or "onyx" when the OS is dark. So each of the two
+  // comes after it and declares every role the dark block does, plus each role its own theme moves off light.
+  const more = modesOf(theme).filter(mode => mode !== 'light' && mode !== 'dark');
+  const lastDark = out.findLastIndex(line => line.includes(DARK_BLOCKS));
+  const open = out.findIndex((line, index) => index > lastDark && line.trimEnd().endsWith('{'));
+  const dark = out.slice(open + 1, out.findIndex((line, index) => index > open && line.trim() === '}')).filter(line => !line.trim() || roleOf(line));
+  const blocks = more.map(mode => {
+    const block = dark.map(line => {
+      const [, lead, role] = line.match(DECLARATION) ?? [];
+      const value = role && color(role, mode);
+      return value ? `${lead}${value};` : line;
+    });
+    addMoved(block, '  ', mode);
+    return `:root[data-theme='${mode}'] {\n${block.join('\n')}\n}\n`;
+  });
+  if (!blocks.length) return out.join('\n');
+  return `${out.join('\n')}\n${MORE_BLOCKS} — data-theme="ash" and "onyx", Core's two other dark themes.\n * Written whole by scripts/sync-core.mjs: edit nothing from here on. --- */\n${blocks.join('\n')}`;
 }
 
 /**
- * The color of every role the adapter `css` declares, per mode: { light: { role: value }, dark: { role: value } }.
- * A role's dark color is the one the first dark block gives it (the OS-preference block and the manual one hold
- * the same), and its light color where no dark block declares it.
+ * The color of every role the adapter `css` declares, per mode: { light: { role: value }, dark: { role: value } },
+ * with ash and onyx when it has their blocks. A role's dark color is the one the first dark block gives it (the
+ * OS-preference block and the manual one hold the same). A role a theme's block does not declare has its light color.
  */
 export function adapterColors(css) {
-  const lines = css.split('\n');
+  const [hand, more = ''] = css.split(MORE_BLOCKS);
+  const lines = hand.split('\n');
   const firstDark = lines.findIndex(line => line.includes(DARK_BLOCKS));
   const declared = block => block.flatMap(line => { const [, , role, value] = line.match(DECLARATION) ?? []; return role ? [[role, value]] : []; });
   const light = Object.fromEntries(declared(firstDark < 0 ? lines : lines.slice(0, firstDark)));
@@ -139,14 +173,16 @@ export function adapterColors(css) {
     if (!seen.has(role)) dark[role] = value;
     seen.add(role);
   }
-  return { light, dark };
+  const others = [...more.matchAll(/^:root\[data-theme='(\w+)'\] \{\n([\s\S]*?)^\}/gm)].map(([, mode, block]) => [mode, { ...light, ...Object.fromEntries(declared(block.split('\n'))) }]);
+  return { light, dark, ...Object.fromEntries(others) };
 }
 
-/** The color roles whose value differs between two adapters, as [{ role, light?: [was, is], dark?: [was, is] }]. */
+/** The color roles whose value differs between two adapters, as [{ role, light?: [was, is], dark?: [was, is] }], in the themes both have. */
 function changedRoles(before, after) {
   const [was, is] = [adapterColors(before), adapterColors(after)];
+  const shared = MODES.filter(mode => was[mode] && is[mode]);
   return Object.keys(is.light).flatMap(role => {
-    const moved = MODES.filter(mode => was[mode][role] !== is[mode][role]).map(mode => [mode, [was[mode][role], is[mode][role]]]);
+    const moved = shared.filter(mode => was[mode][role] !== is[mode][role]).map(mode => [mode, [was[mode][role], is[mode][role]]]);
     return moved.length ? [{ role, ...Object.fromEntries(moved) }] : [];
   });
 }
@@ -158,7 +194,7 @@ export function changedRolesReport(changed) {
   return [
     `Color roles of ${ADAPTER} that changed: ${changed.length}.`,
     ...changed.map(change => `  ${change.role.padEnd(width)}  ${MODES.filter(mode => change[mode]).map(mode => `${mode} ${change[mode][0]} → ${change[mode][1]}`).join('  ')}`),
-    'Measure each against what it is drawn on or under, in both modes: node scripts/contrast.mjs <text role> <background role>...',
+    'Measure each against what it is drawn on or under, in every theme: node scripts/contrast.mjs <text role> <background role>...',
   ];
 }
 
