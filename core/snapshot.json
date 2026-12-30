@@ -1,7 +1,7 @@
 {
   "core": {
     "repository": "finnonemo/fds",
-    "commit": "1044f71206b4d6720a4c9c6803b7dc4a47e90911"
+    "commit": "15b078a87cd3683b3b6321123e0cd05017e4c180"
   },
   "look": {
     "iOS": false,
@@ -11,7 +11,7 @@
     "charts.json": "a8049d32da6736bfe76c4ba2e9a6b1d99cd8862771952584a4c9a1cf8c795d7f",
     "components/accordion.json": "8b0b67e07d40d8f202eb4050393869620b184e02062ac906c999f720ce51340e",
     "components/accordion.md": "1739f7aec9b2be3928beb794207745e7d1c8cc53401cc0efc890c7dc3b2b8013",
-    "components/action-sheet.md": "b691579428bd9dd7073bb181c08960b89a8a7778eb556e629b65da12f21dc0f9",
+    "components/action-sheet.md": "649cdbf97089b0ab291fd8bd68bb4c1eadc84010dc0a157d1a9bfedaf8caf644",
     "components/alert.md": "415ac7c20e15032f65943f9b6939cc0fb9e1f8637dd353ae1030902c4a2e0a4a",
     "components/allocation-bar.json": "668222511c1cf6f2aba5352878e230317ed1237518838f1d78311141830b07c7",
     "components/allocation-bar.md": "3ba16ef99d5d89e7ec4dc7b612c9db2a5c3208b36d979e322833f285484797ad",
@@ -23,8 +23,8 @@
     "components/avatar.md": "9321ed5da3b562fabfb0f060122697089937e7060be04de156841af88f1ca35b",
     "components/badge.json": "dfcaddeeef51d5843d1bac8dbb5425c1fe7904f374d4920a956018c403e623e8",
     "components/badge.md": "7c585b7db5cfeac3b185a76bbc79ceb4d9152d109b3e6d54eabf820e100704f3",
-    "components/banner.json": "f6ba19c1cc20bd8b6743cb66db00af2e5ec37901326883bebee8818b5f06fa23",
-    "components/banner.md": "a0c7d387c96b243d313bfd632dba5fc52386b87946ecb3560eeaa9a281e18e18",
+    "components/banner.json": "7526686f5549c31164e0037f29734ff27fc3c57d3c36ca612ea8589ce5c6a808",
+    "components/banner.md": "fca201dc984f74bbb9a9f92e62134ec7b28005f45c5cc81d7206a6c3eecdcd78",
     "components/bar-chart.json": "a291fc2ccf2f5c40f0d29c4c82b6c2120a69d8a7d957e911f0d82dc57ab644fd",
     "components/bar-chart.md": "e95cdf2ebe5309527205c9fe3374570eb49c37a795011f37ad78650173f10f9c",
     "components/breadcrumbs.json": "c51cffa457686f56d2e4599035fd138fd6bdf4ec5b9898704e3482d5f1f4ceb5",
@@ -35,7 +35,7 @@
     "components/button.md": "8df5856022d3381b45038dc74a8f4884e712291626b5a5f78d96e7810aec913d",
     "components/checkbox.json": "b16b571a367943d577410d36b3538ea4d11f7720c226a5686f426801536c6a83",
     "components/checkbox.md": "87be886c05fdbfd7ff0fac13fded87549c1d0125ee268ddc94d44a0f911665c2",
-    "components/contextual-banner.json": "e8c4507cb1144a028a75caa4fedec3eb5ea22101803ea2e8893872fb6ab0d9c9",
+    "components/contextual-banner.json": "fdd4467566ed0c4950daeb66fac2a81aee27a62090bff8f48fe26c6897e0cc0f",
     "components/contextual-banner.md": "5d5a1436a7b16c2dabba50805d7ee1129002175e8bf51dd5623bed3d408993cb",
     "components/date-and-time.md": "ceab61c3d57a45993e0d4c4f9e995b46d90ae0940876328dae6891bfd99858ee",
     "components/date-field.json": "2d8c1723f966a050151c39e762a63d77a9189eb96c6a99b4bc6f8ee8f0dda545",
@@ -62,8 +62,8 @@
     "components/link.json": "02a4ef344a4ad2c6e603b565e27521e9343338bdc1c9ebf9c85aee40a79643ea",
     "components/link.md": "08de1dc24f1ea4d1648c373db37d4b6234e037285352f7c752eed88ba22de0b5",
     "components/list-item.json": "32eda33dbeadba32128449a837f136618e63d9447a6d340b627134a7d698932f",
-    "components/list-item.md": "476f90ad643532d26427a3c367efb51196de10495831aff56831dae3a14c834f",
-    "components/menu.md": "9f44284a8186817fb1f123f4e8f304dea9ec0b66fb67347893168b4b73c8b2ec",
+    "components/list-item.md": "f77f7ede0bc6bd1ace388655f7f977798919ae417bde076ec6df651904757473",
+    "components/menu.md": "9dbb5184c1e67d38dde15057a7b7a044f3debf6705b0a3c18f2107359c64fd35",
     "components/message-card.json": "514274b3c4de22fc2d1bcaf53f9a55725c1118b744690c66e5b8429fbd33dbea",
     "components/message-card.md": "e66607d2e17c637ade8abc2696314073fd0f584671df91a25f842bd00198526a",
     "components/narrow-action-tile.json": "ba3ce0a3db37adbd6ef9508856b339f9c8421401db412bfc5a7adae691873440",
@@ -94,10 +94,10 @@
     "components/segmented-control.json": "4c2f11c862b7ba382b0915c07ac6d63ad0ea6c941191ccc8f056836f096d599d",
     "components/segmented-control.md": "b50c0e2717d89ff1619edc1a3bba1790bf88140db89c610c6651bd9dcdba6022",
     "components/select.json": "dd8d393c717b5f3c5c9dcad631ba40d069a56aefc41a191228141fb0a2dc6247",
-    "components/select.md": "6e0813a946d9b9491c01a48887ce362060e7c8f49723405acc52ffd0eb25fe86",
+    "components/select.md": "7e6bde4b539f685f636399272b911f97baa5748585059062a0221d2d4386d157",
     "components/selection-tag.json": "663040a7f695dbc81e6411cba4399a7debb7e6bf745cf632e4bae0ba5a3a998a",
     "components/selection-tag.md": "8ddff2a89cb5631c8437dc48800bcd207329b8b47e8acf2d61b26aef0d90d08c",
-    "components/sheet.md": "a6ae246b85ab584a6ea319508f7d7d1beb44b1bafb210951e3580935c1734a6e",
+    "components/sheet.md": "0fb606e44456631faa27362afebd34b8d4e35b381371bed78fc1f8558e210263",
     "components/sidebar.md": "f2fb330a24557e0a131082c674fda3c1ce6786254ad51ba10d3ce49f137e569d",
     "components/slider.json": "e20345894ff13e0a9db4b0b583d2ffb3874da2e4381457238e9e8131887f69e1",
     "components/slider.md": "fd1f145387149f5a55eba6d9eeee44122817ad9e92e855246b5b4d9b4d8992e1",
@@ -143,5 +143,5 @@
     "theme.json": "2e56932539f9fd3a768bc2286102e9079a8d8655aeb7acd5dc44750212b839af"
   },
   "palette": "a31317225c55247280b0a63ca98cfbe182ef52e011efe08116dd870e61cc5210",
-  "seal": "f9aa8981449335b1cf405177cb131b647ae965d436622616a64ae5409c87da09"
+  "seal": "0fb6ae1ad57a87216334dd7879389c3f4c06c5d481feb25c64bd4e95398c5989"
 }

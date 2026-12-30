@@ -19,10 +19,10 @@ A List item is one row of a vertical list: a leading part, a title with an optio
 
 ### When not to use
 
-- **A plain list of checkboxes**: Checkbox `Type=Full-bleed`, `Alignment=Right`. `Trailing=Checkbox` is for a row that needs a leading part, a Chevron or a Detail beside its box (owner, 2026-11-02). One list never mixes the two: their titles differ in weight.
+- **A plain list of checkboxes**: Checkbox `Type=Full-bleed`, `Alignment=Right`. `Trailing=Checkbox` is for a row that needs a leading part beside its box (owner, 2026-11-02; `List item control` has no Chevron or Detail). One list never mixes the two: their titles differ in weight.
 
 - **Do**: A plain checklist: Checkbox rows, Alignment=Right.
-- **Don't**: List item rows for a plain checklist: Trailing=Checkbox is for a row that needs a leading part, a Chevron or a Detail.
+- **Don't**: List item rows for a plain checklist: Trailing=Checkbox is for a row that needs a leading part.
 
 Picture: `A plain checklist: Checkbox, not List item`.
 
@@ -127,7 +127,7 @@ Picture: `Info: details, not navigation`.
 
 Picture: `One trailing indicator per row`.
 
-- **Detail** is the row's current value (`ภาษา` · `ไทย`), one line; a date never truncates. **Pop-up** shows the chosen option and opens the choice in place (iOS's pop-up button). **Button** is a Link for a second action beside the row's own.
+- **Detail** is the row's current value (`ภาษา` · `ไทย`), one line; a date never truncates. **Pop-up** shows the chosen option and opens the choice in place (iOS's pop-up button). **Button** is a Link, and the only thing in its row that can be tapped: the row itself does nothing.
 - **A title menu and a copy button**: a product's Plan header, `Leading=Custom` with the plan's mark, the plan name as Label with `Title icon` on (the row opens the plan menu), the Product as Subtitle with `Subtitle button` on to copy the ID, `Trailing=None`. The glyph and the button sit at the text column's end (R2(a)); the Subtitle's text is a product's call (R11).
 
 ### Controls and selection
@@ -281,7 +281,7 @@ Right content
 - The row, its padding, gap, radius, states and Divider are Checkbox Full-bleed's, so a List item and a Checkbox row share their sides, row, line and states in one list; their titles differ in weight (List item `Headings/Headline`, Checkbox `Body/Body`). The text starts 16 in (8 + 8), or 48 beside a 24 leading icon. Its heights are List item's own (owner, 2026-11-03; two lines 72 on 2026-11-05, Table cell Large's height): one line 56 (Checkbox's row stays 48), two lines 72 (14 + Headline 24 + Footnote 20 + 14), with the leading part and the trailing control centred on the row, as iOS's subtitle cell.
 - `Label + Subtitle` and `Label line` follow the Label block rule under the Table cell's names (in `List item`, `Label` and `Subtitle` each sit in a Fill row, R2); the title takes `Headings/Headline` as a row's title (Label block), the Subtitle `Utility/Footnote` (`labelBlock.descriptionType`, owner 2026-11-03).
 - The nested Toggle, Checkbox and Radio show the state; the row takes the tap.
-- A plain list of checkboxes is Checkbox `Type=Full-bleed`, `Alignment=Right`, not List items: `Trailing=Checkbox` is for a row that needs a leading part, a Chevron or a Detail beside its box (owner, 2026-11-02).
+- A plain list of checkboxes is Checkbox `Type=Full-bleed`, `Alignment=Right`, not List items: `Trailing=Checkbox` is for a row that needs a leading part beside its box (owner, 2026-11-02).
 - Swipe actions are an Item, `_List item swipe actions`, out of this doc (Calls).
 - `Leading` has no padding of its own (R3): the row centres it, so a 36 artwork (`Leading=Large`, or a 36 part in `Custom`) leaves a one-line row at 56 and a two-line row at 72. In `Leading=Custom`'s swap, a rounded photo is `_List item image` (R1), a round one Avatar `Artwork=Image`, and a symbol on a filled circle Avatar `Artwork=Icon` (R2).
 - The trailing part is the set's `Trailing` axis (R2): a plain, detail or navigating row is `List item`, a row with a Toggle, Checkbox, Radio or Stepper is `List item control`, a row to reorder is `Draggable list`.
@@ -396,7 +396,7 @@ Contrast list: Label, Subtitle and Detail on the surface behind the row and on `
 - [x] 4. Active is a fill change but isn't a state that lasts; a selected row shows its Checkbox or Radio, not only a fill.
 - [x] 5. Focus is a `State` value, a stroke 2 inside the row (`Focus/focus`), as Checkbox Full-bleed's (Carbon's row ring), not a ring outside the Container.
 - [ ] 6. Read 2026-11-26 by `reflow-check` on 6 cases: `Right content` overflows in 24 places with `Unread` off and 32 with it on;
-- [x] 7. Smallest text is Subheadline 15.
+- [x] 7. Smallest text is the Subtitle, Footnote 13.
 - [x] 8. Motion part above.
 - [ ] 9. Role, name, states:
 

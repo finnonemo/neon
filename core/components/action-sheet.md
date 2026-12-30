@@ -13,7 +13,7 @@ An Action Sheet is a short list of choices that rises from the bottom of the scr
 ### When to use
 
 - **Choices about an action the user just started**, beyond yes or no: leaving an unfinished order (save it as a draft, or discard it), adding a document (take a photo, pick from the library, pick a file) (HIG, Best practices: Mail's cancel-a-draft; Carbon's maintainer note: an Action sheet for app-related choices).
-- **Changes that would be lost**: a swipe down on a [Sheet](sheet.md) with unsaved changes asks first in an Action Sheet on iOS ([Sheet](sheet.md), from HIG Sheets).
+- **Changes that would be lost**: closing a [Sheet](sheet.md) with unsaved changes, in any way, asks first in an Action Sheet ([Sheet](sheet.md); HIG asks it for a swipe).
 - **The user starts it**: it follows a tap, never the app opening or a screen loading (Base, Dialog: Let users initiate; Carbon, Modal: Trigger, "not system generated"; HIG: people expect it "when they perform an action"). R1.
 
 - **Do**: The user taps back on an unfinished order: the choices about leaving it come up in an Action Sheet.

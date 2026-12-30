@@ -161,7 +161,7 @@ Drawn on: `iOS=False` `Anchor=Top left` `Expand=True` `Item › Show Symbol=fals
   - An actions menu: `แชร์`, `เพิ่มในรายการโปรด`, a separator, then `ลบ` as `Danger`.
   - The `iOS=False` sample shows a hovered row and `เพิ่มในรายการโปรด` at `State=Focus`.
   - A profile list (`iOS=False`): `สมชาย ใจดี` (checked) and `สมหญิง รักเรียน` on `_Menu Profile Item`, `Menu has Selection=True`, Subtitle off, then a separator and `เพิ่มบัญชี` (glyph `plus`).
-  - No result (`iOS=False`): Core's `Empty state` `Size=Medium` in the Slot, Artwork and Button off: "No results found", "Try another word or check the spelling."
+  - No result (`iOS=False`): Core's `Empty state` `Size=Medium` in the Slot, Artwork and Button off: "No results found", "Try another word or check the spelling." A new list to search goes in a [Sheet](sheet.md) instead (Length).
 - that look is for mockups. Android + web use `iOS=False`.
 
 ## Anatomy and layer tree
@@ -256,7 +256,7 @@ These are in `Components`, Tag-shaped, 35 in all, and hold for both looks. Every
 | `Menu/Item/Default/Gap horizontal` | 6 | the row |
 | `Menu/Item/Default/Radius` | `Round (radius-round)` (200) | the row's corners: the pill on Hover, Pressed, Focus and `Open=True` |
 | `Menu/Item/Default/Stroke weight` | 2, as List item's | the four sides of Focus rows |
-| `Menu/Submenu/Selection/Padding left` | 36 (Symbol 28 + gap 8) | Submenus `Menu has Selection=True` rows (no checkmark) |
+| `Menu/Submenu/Selection/Padding left` | 36 (6 + the 24 check box + 6) | Submenus `Menu has Selection=True` rows (no checkmark) |
 | `Menu/Leading/Default/Gap horizontal` | `Spacing/spacing-03` (8) | `Leading` |
 | `Menu/Label/Default/Gap vertical` | `Spacing/spacing-01` (2) | `Label and Subtitle` |
 | `Menu/Section title/Default/Padding top` | `Spacing/spacing-02` (4) | `_Menu Section Title` |
@@ -281,7 +281,7 @@ Colours map every kit paint to an existing Theme token; there is no new token. D
 | 3 | Section Title (M6) | `Labels - Vibrant/Tertiary` `BFBFBF` / `404040` | `Text/text-secondary` | 102 / 102 | Header: Uber's grey label | `Text/text-tertiary` (13 / 0) is 1.6:1, and the app draws the `iOS=False` title itself |
 | 4 | Disabled Label, Symbol and Subtitle (M11) | `Labels - Vibrant/Tertiary` / `Quaternary` `BFBFBF` · `D9D9D9` / `404040` · `262626` | `Text/text-disabled`, `Icon/icon-disabled` (`Black/45A` · `White/45A`) | 51 / 51 (Label) | `#A6A6A6` / `Text/text-disabled`, `Icon/icon-disabled` | `Text/text-tertiary` (13 / 0), nearer iOS, but no other Core control's disabled colour |
 | 5 | `Danger` Label and Symbol; Quick Action `Danger` | `Accents/Red` `FF383C` / `FF4245` | `Text/text-negative` (`Red/145` · `Red/45` since 2026-12-25; Dark was `Red/50` from 2026-11-09, H2) on text, `Icon/icon-negative` (the same steps since 2026-12-29) on glyphs | 67 / 58 |  | a new pair on `Red/95` · `Red/90` (4 / 5) (M7) |
-| 6 | Separator line | `Separators/Vibrant` `E6E6E6` / `1A1A1A` | `Border/border-subtle` (`Black/5A` · `White/15A`) | 12 / 12 | Carbon's `border-subtle-00` | `Black/10A` · `White/10A` (1 / 0): no border token on them; `border-subtle` is every divider's |
+| 6 | Separator line | `Separators/Vibrant` `E6E6E6` / `1A1A1A` | `Border/border-subtle` (`Black/12A` · `White/18A`) | 6 / 20 | Carbon's `border-subtle-00` | `Black/10A` · `White/10A` (1 / 0): no border token on them; `border-subtle` is every divider's |
 | 7 | Quick Action `BG` (`Show Selection`); Submenu `Open=True` fill | `Fills - Vibrant/Tertiary` `EDEDED` / `121212` | `Layer/layer-selected-02` (`Navy/8A` · `White/12A`) | 1 / 13 |  | `Layer/layer-hover-01` (6 / 2; nearer on the sum, 8 vs 14) is a hover; ios-match maps `Fills/Tertiary` to `layer-selected-02`, and both uses are a selected or open state |
 | 8 | Item and Quick Action `State=Hover` fill (M16) | none (iOS has no hover) | `Layer/layer-hover-01` (`Navy/5A` · `White/8A`) | — | Uber white / Carbon none | Carbon's ladder (ios-match.md, Layer ladder) |
 | 9 | Item and Quick Action `State=Pressed` fill (M16) | none (the system's press highlight) | `Layer/layer-active-01` (`Navy/8A` · `White/12A`) | — | Carbon `Layer/layer-active-01` (Active) |  |

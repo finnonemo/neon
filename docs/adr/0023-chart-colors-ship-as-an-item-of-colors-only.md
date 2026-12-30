@@ -1,6 +1,6 @@
 # Chart colors ship as an item of colors only
 
-> Status: Proposed, 2026-12-30. The owner asked for Core's chart colors that day. The merge accepts it, as an exception to the hold in [ADR 0015](0015-neon-holds-at-bug-fixes-until-the-web-gate.md).
+> Status: Accepted, 2026-12-30. The owner asked for Core's chart colors that day, and accepted them as an exception after being told they cross the hold in [ADR 0015](0015-neon-holds-at-bug-fixes-until-the-web-gate.md).
 
 An app that draws a chart had to copy each chart color from Core's docs by hand, in each theme, and some had no value in any file Neon carries. Core's Charts library is apart from its Theme, and the Core sync read the Theme alone.
 
