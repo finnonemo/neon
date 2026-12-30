@@ -47,6 +47,19 @@ export function a11y({ test, expect, gotoExpansion, keyboardFocus, focusColor, c
   const tabsOf = (page) => ['ภาพรวม', 'History', 'เอกสาร'].map((name) => tablist(page).getByRole('tab', { name }));
   const panel = (page) => page.locator('[data-measure=tabs-default]').getByRole('tabpanel');
 
+  test('tabs that do not fit scroll sideways to the last one, over a Track that stays put', async ({ page }) => {
+    await gotoExpansion(page);
+    const read = await tablist(page).evaluate((list) => {
+      list.style.width = '160px';
+      list.scrollLeft = list.scrollWidth;
+      const box = (el) => el.getBoundingClientRect();
+      const [bar, track, last] = [box(list), box(list.querySelector('[data-slot=tabs-track]')), box(list.lastElementChild)];
+      return { scrolled: list.scrollLeft > 0, trackLeft: track.left - bar.left, trackWidth: track.width, trackBottom: bar.bottom - track.bottom, lastEnd: last.right - bar.right };
+    });
+    expect(read.scrolled).toBe(true);
+    for (const [key, value] of [['trackLeft', 0], ['trackWidth', 160], ['trackBottom', 0], ['lastEnd', 0]]) expect(Math.abs(read[key] - value), key).toBeLessThanOrEqual(1);
+  });
+
   // The snapshot binds this cell's Label twice, so it is checked against Core's doc: Disabled is
   // Text/text-disabled, and the Line Border/border-disabled.
   test('a selected tab that is disabled takes the Disabled text and Line', async ({ page }) => {

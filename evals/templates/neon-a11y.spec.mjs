@@ -985,3 +985,32 @@ test('a select shows its prompt in the value\'s ink and checks the chosen option
   // The 20px check is centred in the 24px frame, 6 from the row's left.
   expect(Math.round(mark.x - row.x)).toBe(8);
 });
+
+test('a select opened from the keyboard rings one option, and the arrows move the ring', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  await page.getByRole('combobox', { name: 'ประเภท / Type' }).focus();
+  await page.keyboard.press('Enter');
+  const ring = await computed(page, 'var(--ring)');
+  const ringed = async () => {
+    await settled(page);
+    return page.locator('[role=option]').evaluateAll((options, color) => options.flatMap((el, index) => (getComputedStyle(el).outlineColor === color ? [index] : [])), ring);
+  };
+  expect(await ringed()).toEqual([0]);
+  await page.keyboard.press('ArrowDown');
+  expect(await ringed()).toEqual([1]);
+});
+
+test('a press between two stacked checkboxes 12px apart belongs to the nearer one', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  const nearer = await page.locator('#check-unchecked, [data-slot=checkbox]:not([disabled])').first().evaluate((el) => {
+    const stack = document.body.appendChild(Object.assign(document.createElement('div'), { style: 'position:fixed;top:40px;left:40px;z-index:99;display:grid;gap:12px' }));
+    const [a, b] = [el.cloneNode(true), el.cloneNode(true)];
+    stack.append(a, b);
+    const [first, second] = [a.getBoundingClientRect(), b.getBoundingClientRect()];
+    const at = (y) => document.elementFromPoint(first.x + 12, y);
+    const out = [at(first.bottom + 4) === a, at(second.top - 4) === b];
+    stack.remove();
+    return out;
+  });
+  expect(nearer).toEqual([true, true]);
+});

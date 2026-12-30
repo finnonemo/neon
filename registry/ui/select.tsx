@@ -11,6 +11,8 @@ import { cn } from "@/lib/utils"
 // Focus means focused and closed"). Invalid and Disabled are Input's.
 // The list is Core's Menu, as dropdown-menu draws it, at least as wide as the field: 48px Body rows,
 // the chosen one checked in the 24px frame at its left. Picking an option closes it, as in Radix.
+// Radix focuses the chosen or first row as the list opens, by a click too, and the browser calls that
+// :focus-visible, so that row carries the keyboard's ring until the pointer reaches a row.
 function Select(props: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />
 }

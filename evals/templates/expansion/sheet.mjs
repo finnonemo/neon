@@ -166,6 +166,29 @@ export function a11y({ test, expect, gotoExpansion, focusColor }) {
     }
   });
 
+  test('under reduced motion a sheet fades in without sliding', async ({ page }) => {
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      await page.emulateMedia({ reducedMotion });
+      await gotoExpansion(page);
+      for (const pin of sides) {
+        const sheet = await open(page, pin);
+        const { duration, from } = await sheet.evaluate((el) => {
+          const [animation] = el.getAnimations();
+          animation.pause();
+          animation.currentTime = 0;
+          const box = el.getBoundingClientRect();
+          const { m41, m42 } = new DOMMatrix(getComputedStyle(el).transform);
+          const read = { duration: animation.effect.getTiming().duration, from: Math.round(Math.abs(m41) + Math.abs(m42)) > 0 && box.width > 0 };
+          animation.finish();
+          return read;
+        });
+        expect({ duration, from }, `${pin} ${reducedMotion}`).toEqual(reducedMotion === 'reduce' ? { duration: 110, from: false } : { duration: 400, from: true });
+        await page.keyboard.press('Escape');
+        await expect(sheet).toBeHidden();
+      }
+    }
+  });
+
   for (const mode of ['light', 'dark']) {
     test(`an open sheet passes axe on every side in ${mode}`, async ({ page }) => {
       const { default: AxeBuilder } = await import('@axe-core/playwright');
