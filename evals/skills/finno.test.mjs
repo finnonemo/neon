@@ -177,8 +177,13 @@ function fakeAgents(state = { marketplace: false, plugin: false, server: false }
     if (command === 'ps') return { ok: true, output: `COMM\nclaude\nClaude Helper\n${state.desktopOpen ? 'Claude\n' : ''}` };
     if (line === '--version') return { ok: true, output: '1.0.0' };
     const version = state.version === undefined ? VERSION : state.version;
+    if (command === 'codex' && line === 'plugin marketplace list --json' && state.otherBroken) return { ok: false, output: 'Error: failed to load marketplace(s):\n- `other` at /home/u/.codex/other: marketplace root does not contain a supported manifest' };
     if (command === 'codex' && line === 'plugin marketplace list --json') return { ok: true, output: JSON.stringify({ marketplaces: state.marketplace ? [{ name: 'finnomena-plugins', marketplaceSource: { sourceType: state.folder ? 'local' : 'git' } }] : [] }) };
     if (line === 'plugin list --json --marketplace finnomena-plugins') return { ok: true, output: JSON.stringify({ installed: state.plugin ? [{ pluginId: 'neon@finnomena-plugins', version }] : [] }) };
+    if (line === 'plugin list --json --available --marketplace finnomena-plugins') {
+      const entry = { pluginId: 'neon@finnomena-plugins', marketplaceName: 'finnomena-plugins', version, marketplaceSource: { sourceType: state.folder ? 'local' : 'git' } };
+      return { ok: true, output: JSON.stringify({ installed: state.plugin ? [entry] : [], available: state.marketplace && !state.plugin ? [entry] : [] }) };
+    }
     if (line === 'plugin marketplace list --json') return { ok: true, output: JSON.stringify(state.marketplace ? [{ name: 'finnomena-plugins', ...(state.folder ? { source: 'directory', path: state.folder } : { source: 'github', repo: 'finnonemo/neon' }) }] : []) };
     if (line === 'plugin list --json') return { ok: true, output: JSON.stringify(state.plugin ? [{ id: 'neon@finnomena-plugins', version }] : []) };
     if (line === 'mcp list') return { ok: true, output: `Name Command\n${state.server ? 'finno npx\n' : ''}` };
@@ -292,6 +297,15 @@ test('setup updates what is already there, and registers the published package t
   assert.ok(commands.at(-1).endsWith(`-- ${published.command} -y npm:finnomena@${VERSION} mcp`));
   assert.ok(!commands.some(command => command.includes('marketplace add')));
 });
+
+test('setup still refreshes the Finnomena marketplace in Codex while another marketplace there fails to load', () => {
+  const codexSteps = (state) => planFor(detect({ run: fakeAgents({ server: false, otherBroken: true, ...state }).run, home: '/nowhere', platform: 'linux', env: {} }))
+    .filter(step => step.agent === 'codex').map(step => step.command.slice(0, 4).join(' '));
+  for (const plugin of [true, false]) assert.equal(codexSteps({ marketplace: true, plugin })[0], 'codex plugin marketplace upgrade', `plugin installed: ${plugin}`);
+  assert.equal(codexSteps({ marketplace: false, plugin: false })[0], 'codex plugin marketplace add');
+  assert.equal(codexSteps({ marketplace: true, plugin: true, folder: '/Users/u/neon' })[0], 'codex plugin add neon@finnomena-plugins');
+});
+
 function require_sep() { return process.platform === 'win32' ? '\\' : '/'; }
 
 test('the registered npx is the one PATH links to this Node, not a directory named after the Node version', { skip: process.platform === 'win32' }, async () => {
