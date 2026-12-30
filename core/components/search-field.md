@@ -170,7 +170,7 @@ Search field (variant root)        Fill × Hug, no fill, no padding; min W / H I
 
 | Axis | Values (default first) | Drives |
 | --- | --- | --- |
-| `Text filled` | False · True | Input text or Placeholder text; Clear while Active |
+| `Text filled` | False · True | Input text or Placeholder text; Clear while Active or Focus |
 | `State` | Enabled · Pressed · Focus · Active · Loading · Disabled · Skeleton | colours, stroke, the cursor, Clear or the spinner |
 | `Size` | Large · Medium · Small | Field min height 56 / 48 / 36, text styles, icon steps |
 
@@ -215,7 +215,7 @@ Theme/<Semantic token>                 one rule per token, over the States (and 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Enabled | `Field/field` |  | `Text/text-secondary` | `Text/text-primary` | `Text/text-placeholder` | `Text/text-helper` | `Icon/icon-secondary` |  |
 | Pressed | `Field/field-hover` |  | ← | ← | ← | ← | ← |  |
-| Focus | ← | `Focus/focus` | ← | ← | ← | ← | ← |  |
+| Focus | ← | `Focus/focus` | ← | ← | ← | ← | ← | `Icon/icon-primary` (Text filled) |
 | Active | `Background/background-primary` | `Border/border-strong` | ← | ← | ← | ← | ← | `Icon/icon-primary` (Text filled) |
 | Loading | ← |  | ← | ← | ← | ← | ← | (spinner) |
 | Disabled | `Field/field-disabled` |  | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` | `Text/text-disabled` | `Icon/icon-disabled` |  |
