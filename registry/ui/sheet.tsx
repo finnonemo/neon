@@ -101,7 +101,7 @@ function SheetHeader({
   return (
     <div
       data-slot="sheet-header"
-      className={cn("flex shrink-0 flex-col overflow-hidden border-b border-transparent pb-1.5", side === "top" ? "pt-0" : "pt-4", className)}
+      className={cn("flex shrink-0 flex-col border-b border-transparent pb-1.5", side === "top" ? "pt-0" : "pt-4", className)}
       {...props}
     >
       {side === "bottom" && (

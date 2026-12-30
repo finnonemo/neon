@@ -139,6 +139,33 @@ export function a11y({ test, expect, gotoExpansion, focusColor }) {
     }
   });
 
+  test("a sheet opened from the keyboard focuses its X, and nothing cuts the X's focus ring", async ({ page }) => {
+    await gotoExpansion(page);
+    for (const pin of ['top', 'left', 'right']) {
+      await trigger(page, pin).focus();
+      await page.keyboard.press('Enter');
+      const close = page.locator('[data-slot=sheet-header] [data-slot=sheet-close]');
+      await expect(close).toBeFocused();
+      await settled(page);
+      await expect(close, pin).toHaveCSS('outline-width', '2px');
+      const cut = await close.evaluate((el) => {
+        const style = getComputedStyle(el);
+        const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+        const box = el.getBoundingClientRect();
+        const clips = [];
+        for (let up = el.parentElement; up; up = up.parentElement) {
+          if (getComputedStyle(up).overflow === 'visible') continue;
+          const around = up.getBoundingClientRect();
+          if (box.top - ring < around.top || box.right + ring > around.right || box.bottom + ring > around.bottom || box.left - ring < around.left) clips.push(up.dataset.slot ?? up.tagName);
+        }
+        return clips;
+      });
+      expect(cut, pin).toEqual([]);
+      await page.keyboard.press('Escape');
+      await expect(close).toHaveCount(0);
+    }
+  });
+
   for (const mode of ['light', 'dark']) {
     test(`an open sheet passes axe on every side in ${mode}`, async ({ page }) => {
       const { default: AxeBuilder } = await import('@axe-core/playwright');
