@@ -12,7 +12,9 @@ import { cn } from "@/lib/utils"
 // The list is Core's Menu, as dropdown-menu draws it, at least as wide as the field: 48px Body rows,
 // the chosen one checked in the 24px frame at its left. Picking an option closes it, as in Radix.
 // Radix focuses the chosen or first row as the list opens, by a click too, and the browser calls that
-// :focus-visible, so that row carries the keyboard's ring until the pointer reaches a row.
+// :focus-visible. A list a press opened is marked data-pressed, and draws the ring from the first key on.
+let pressed = false
+
 function Select(props: React.ComponentProps<typeof SelectPrimitive.Root>) {
   return <SelectPrimitive.Root data-slot="select" {...props} />
 }
@@ -25,7 +27,7 @@ function SelectValue(props: React.ComponentProps<typeof SelectPrimitive.Value>) 
   return <SelectPrimitive.Value data-slot="select-value" {...props} />
 }
 
-function SelectTrigger({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Trigger>) {
+function SelectTrigger({ className, children, onPointerDown, onKeyDown, ...props }: React.ComponentProps<typeof SelectPrimitive.Trigger>) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
@@ -38,6 +40,14 @@ function SelectTrigger({ className, children, ...props }: React.ComponentProps<t
         "*:data-[slot=select-value]:line-clamp-1 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
+      onPointerDown={(event) => {
+        pressed = true
+        onPointerDown?.(event)
+      }}
+      onKeyDown={(event) => {
+        pressed = false
+        onKeyDown?.(event)
+      }}
       {...props}
     >
       {children}
@@ -48,7 +58,7 @@ function SelectTrigger({ className, children, ...props }: React.ComponentProps<t
   )
 }
 
-function SelectContent({ className, children, position = "popper", sideOffset = 8, ...props }: React.ComponentProps<typeof SelectPrimitive.Content>) {
+function SelectContent({ className, children, position = "popper", sideOffset = 8, onFocusCapture, onKeyDownCapture, ...props }: React.ComponentProps<typeof SelectPrimitive.Content>) {
   return (
     <SelectPrimitive.Portal>
       <SelectPrimitive.Content
@@ -56,11 +66,20 @@ function SelectContent({ className, children, position = "popper", sideOffset = 
         position={position}
         sideOffset={sideOffset}
         className={cn(
-          "relative z-50 max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover py-2.5 text-popover-foreground shadow-[0_8px_24px_rgba(0,0,0,0.12)]",
+          "group/select-content relative z-50 max-h-(--radix-select-content-available-height) min-w-(--radix-select-trigger-width) origin-(--radix-select-content-transform-origin) overflow-x-hidden overflow-y-auto rounded-lg bg-popover py-2.5 text-popover-foreground shadow-[0_8px_24px_rgba(0,0,0,0.12)]",
           "data-[state=open]:animate-in data-[state=open]:animation-duration-240 data-[state=open]:ease-[cubic-bezier(0,0,0.38,0.9)] data-[state=open]:fade-in-0 data-[state=open]:zoom-in-96 data-[state=closed]:animate-out data-[state=closed]:animation-duration-150 data-[state=closed]:ease-[cubic-bezier(0.2,0,1,0.9)] data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-96",
           "motion-reduce:data-[state=open]:animation-duration-110 motion-reduce:data-[state=open]:zoom-in-100 motion-reduce:data-[state=closed]:animation-duration-110 motion-reduce:data-[state=closed]:zoom-out-100",
           className
         )}
+        onFocusCapture={(event) => {
+          if (pressed) event.currentTarget.dataset.pressed = ""
+          pressed = false
+          onFocusCapture?.(event)
+        }}
+        onKeyDownCapture={(event) => {
+          delete event.currentTarget.dataset.pressed
+          onKeyDownCapture?.(event)
+        }}
         {...props}
       >
         <SelectPrimitive.Viewport>{children}</SelectPrimitive.Viewport>
@@ -70,7 +89,7 @@ function SelectContent({ className, children, position = "popper", sideOffset = 
 }
 
 function SelectLabel({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Label>) {
-  return <SelectPrimitive.Label data-slot="select-label" className={cn("mx-4 truncate px-2 pt-1 pb-2 text-caption text-muted-foreground", className)} {...props} />
+  return <SelectPrimitive.Label data-slot="select-label" className={cn("mx-4 truncate pt-1 pr-2 pb-2 pl-1.5 text-caption text-muted-foreground", className)} {...props} />
 }
 
 function SelectItem({ className, children, ...props }: React.ComponentProps<typeof SelectPrimitive.Item>) {
@@ -79,7 +98,7 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
       data-slot="select-item"
       className={cn(
         "group/select-item relative mx-4 flex min-h-12 cursor-default items-center rounded-full py-3 pr-2 pl-9 text-body text-foreground outline-2 -outline-offset-1 outline-transparent transition-colors duration-70 select-none",
-        "data-[highlighted]:not-hover:outline-ring data-[highlighted]:hover:bg-layer-hover data-[highlighted]:active:bg-layer-active data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground",
+        "data-[highlighted]:not-hover:outline-ring group-data-pressed/select-content:data-[highlighted]:not-hover:outline-transparent data-[highlighted]:hover:bg-layer-hover data-[highlighted]:active:bg-layer-active data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground",
         className
       )}
       {...props}

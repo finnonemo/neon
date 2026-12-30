@@ -10,9 +10,9 @@ import { cn } from "@/lib/utils"
 // padding. The Headline title and the Body message, both Text/text-primary
 // and left aligned, sit 10px apart in padding of 8, 8, 24, 8. The actions are Core's Button dock
 // side by side: Medium Buttons 8px apart, each half the row, the cancel Core's Tertiary before
-// the Primary. Core keeps a label on one line and stacks two that do not fit; the footer cannot
-// tell, so a long label wraps in its button. Core's Stacked dock, the Primary above the cancel,
-// is the footer given flex-col-reverse. Radix keeps it open on a scrim click, closes it on Escape and returns focus to the
+// the Primary. Two labels that do not fit side by side stack, the Primary above the cancel.
+// Focus opens on the first field, else on the action, or on the cancel when the action is
+// destructive. Radix keeps it open on a scrim click, closes it on Escape and returns focus to the
 // trigger. The snapshot has no Elevation token, so the shadow is Neon's.
 // The card opens in Core's 240ms, fading and scaling up from 0.96, and leaves in 150ms the same way; under
 // reduced motion it only fades.
@@ -41,7 +41,19 @@ function AlertDialogOverlay({ className, ...props }: React.ComponentProps<typeof
   )
 }
 
-function AlertDialogContent({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
+// Radix opens on the cancel; it leaves focus alone once the event is prevented.
+function focusFirst(event: Event) {
+  const alert = event.currentTarget as HTMLElement
+  const target =
+    // Radix puts an aria-hidden input behind each checkbox, radio, switch and select in a form.
+    alert.querySelector<HTMLElement>(":is(input:not([type=hidden]), textarea, select):enabled:not([aria-hidden=true])") ??
+    alert.querySelector<HTMLElement>("[data-slot=alert-dialog-action]:enabled:not([data-variant=destructive])")
+  if (!target) return
+  event.preventDefault()
+  target.focus()
+}
+
+function AlertDialogContent({ className, onOpenAutoFocus, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Content>) {
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
@@ -53,6 +65,10 @@ function AlertDialogContent({ className, ...props }: React.ComponentProps<typeof
           "motion-reduce:data-[state=open]:animation-duration-110 motion-reduce:data-[state=open]:zoom-in-100 motion-reduce:data-[state=closed]:animation-duration-110 motion-reduce:data-[state=closed]:zoom-out-100",
           className
         )}
+        onOpenAutoFocus={(event) => {
+          onOpenAutoFocus?.(event)
+          if (!event.defaultPrevented) focusFirst(event)
+        }}
         {...props}
       />
     </AlertDialogPortal>
@@ -64,7 +80,7 @@ function AlertDialogHeader({ className, ...props }: React.ComponentProps<"div">)
 }
 
 function AlertDialogFooter({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="alert-dialog-footer" className={cn("flex gap-2", className)} {...props} />
+  return <div data-slot="alert-dialog-footer" className={cn("flex flex-wrap-reverse gap-2", className)} {...props} />
 }
 
 function AlertDialogTitle({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Title>) {
@@ -75,8 +91,8 @@ function AlertDialogDescription({ className, ...props }: React.ComponentProps<ty
   return <AlertDialogPrimitive.Description data-slot="alert-dialog-description" className={cn("w-full text-body text-foreground", className)} {...props} />
 }
 
-// Each action takes half the row and wraps its label rather than overflow.
-const action = "h-auto min-h-12 min-w-0 flex-1 basis-0 text-center whitespace-normal"
+// Each action takes half the row; one whose label needs more takes a row of its own, and wraps past that.
+const action = "min-h-12 min-w-fit flex-1 basis-[calc(50%-0.25rem)]"
 
 function AlertDialogAction({
   className,

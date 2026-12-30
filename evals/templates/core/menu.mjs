@@ -41,7 +41,7 @@ export default {
     checkmark: { properties: { w: raw(24), h: raw(24), color: named('Icon/icon-primary') } },
     danger: { properties: { font: body, color: named('Text/text-negative') } },
     disabled: { properties: { color: named('Text/text-disabled'), opacity: raw(1) } },
-    sectionTitle: { properties: { h: raw(32), pad: [named('Spacing/spacing-02'), named('Spacing/spacing-03'), named('Spacing/spacing-03'), named('Spacing/spacing-03')], font: named('Utility/Footnote'), color: named('Text/text-secondary') } },
+    sectionTitle: { properties: { h: raw(32), pad: [named('Spacing/spacing-02'), named('Spacing/spacing-03'), named('Spacing/spacing-03'), raw(6)], font: named('Utility/Footnote'), color: named('Text/text-secondary') } },
     separator: { properties: { h: raw(1), bg: named('Border/border-subtle') } },
   },
 };

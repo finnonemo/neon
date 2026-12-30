@@ -13,6 +13,7 @@ import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMe
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { List, ListRow, ListRowContent, ListRowDescription, ListRowTitle } from "@/components/ui/list-row"
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { SegmentedControl, SegmentedControlItem } from "@/components/ui/segmented-control"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -21,6 +22,7 @@ import { Tag } from "@/components/ui/tag"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Hook } from "./Hook"
+import { Toaster } from "@/components/ui/sonner"
 import { requests, statusLabel, types } from "./shared/data"
 
 // Core's Checkbox in each Selection, Enabled then Disabled.
@@ -354,6 +356,41 @@ export function Extras() {
             <PopoverTrigger asChild><Button variant="secondary" size="md">เงื่อนไข</Button></PopoverTrigger>
             <PopoverContent align="start">คำขอที่เกิน 50,000 บาทต้องมีผู้อนุมัติสองคน / Requests over 50,000 THB need two approvers</PopoverContent>
           </Popover>
+        </Hook>
+        {/* What only a test opens: an alert that isn't destructive, and toasts that load and that run to two lines. */}
+        <Hook name="core-behavior">
+          <AlertDialog>
+            <AlertDialogTrigger asChild><Button variant="secondary" size="md">ออกจากระบบ</Button></AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>ออกจากระบบ?</AlertDialogTitle>
+                <AlertDialogDescription>เข้าใหม่ได้ด้วยรหัสเดิม</AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>ยกเลิก</AlertDialogCancel>
+                <AlertDialogAction>ออก</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+          <Button variant="secondary" size="md" onClick={() => toast.promise(new Promise((done) => setTimeout(done, 600)), { loading: "กำลังบันทึก", success: "บันทึกแผนแล้ว" })}>บันทึกแผน</Button>
+          <Button variant="secondary" size="md" onClick={() => toast("ยกเลิกคำขอเบิกค่าเดินทางเดือนตุลาคมแล้ว และแจ้งผู้อนุมัติทั้งสองคนแล้ว")}>ยกเลิกคำขอ</Button>
+          <AlertDialog>
+            <AlertDialogTrigger asChild><Button variant="secondary" size="md">ขออนุมัติ</Button></AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>ขออนุมัติ?</AlertDialogTitle>
+                <AlertDialogDescription>ผู้อนุมัติจะได้รับทันที</AlertDialogDescription>
+              </AlertDialogHeader>
+              <form><Label><Checkbox name="copy" />ส่งสำเนาถึงฉัน</Label></form>
+              <AlertDialogFooter>
+                <AlertDialogCancel>ยกเลิก</AlertDialogCancel>
+                <AlertDialogAction>ส่ง</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+          {/* A second Toaster, as an app sets it: Close on every toast. Only its test asks for it. */}
+          {new URLSearchParams(location.search).has("own-toaster") && <Toaster id="own" closeButton containerAriaLabel="Own toasts" />}
+          <Button variant="secondary" size="md" onClick={() => toast("คัดลอกแล้ว", { toasterId: "own" })}>คัดลอกลิงก์</Button>
         </Hook>
       </div>
     </main>

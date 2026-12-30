@@ -73,6 +73,18 @@ export function a11y({ test, expect, gotoExpansion }) {
     }
   });
 
+  test('a destructive alert opens on its Cancel, and labels too long for half the row stack with the action on top', async ({ page }) => {
+    await gotoExpansion(page);
+    await trigger(page).click();
+    const alert = page.getByRole('alertdialog', { name: title });
+    const [cancel, action] = [alert.getByRole('button', { name: 'ยกเลิก / Cancel' }), alert.getByRole('button', { name: 'ลบ / Remove' })];
+    await expect(cancel).toBeFocused();
+    await page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== 'running' || animation.effect?.getComputedTiming().iterations === Infinity));
+    const [below, above] = [await cancel.boundingBox(), await action.boundingBox()];
+    expect(above.y + above.height).toBeLessThan(below.y);
+    expect([Math.round(above.width), Math.round(below.width)]).toEqual([268, 268]);
+  });
+
   for (const mode of ['light', 'dark']) {
     test(`an open alert dialog passes axe in ${mode}`, async ({ page }) => {
       const { default: AxeBuilder } = await import('@axe-core/playwright');

@@ -16,6 +16,10 @@
   "extras@375-light": [
     "title: font.lineHeight 32 ≠ 28",
     "selectValue: color rgba(0, 0, 0, 0.85) ≠ rgba(0, 0, 0, 0.65)",
+    "helpButton: h 48 ≠ 40",
+    "helpButton: w 48 ≠ 40",
+    "rowMenuButton: h 48 ≠ 40",
+    "rowMenuButton: w 48 ≠ 40",
     "gap selectLabel→selectTrigger: 8 ≠ 4"
   ],
   "select-open@375-light": [
@@ -48,20 +52,24 @@
     "gap openTitle→openCaret: 8 ≠ 16"
   ],
   "expansion-alert-dialog-open@375-light": [
-    "alertCard: h 242 ≠ 238",
+    "alertCard: h 274 ≠ 238",
     "alertTitle: font.weight 500 ≠ 400",
     "alertTitle: h 48 ≠ 54",
     "alertTitle: w 252 ≠ 270",
     "alertBody: h 48 ≠ 44",
     "alertBody: w 252 ≠ 270",
-    "alertCancel: h 72 ≠ 76",
-    "alertCancel: radius 36 ≠ 38",
-    "alertAction: h 72 ≠ 76",
-    "alertAction: radius 36 ≠ 38",
-    "gap alertCard→alertTitle: -218 ≠ -214",
+    "alertCancel: h 48 ≠ 76",
+    "alertCancel: w 268 ≠ 131",
+    "alertCancel: radius 24 ≠ 38",
+    "alertAction: h 48 ≠ 76",
+    "alertAction: w 268 ≠ 131",
+    "alertAction: radius 24 ≠ 38",
+    "gap alertCard→alertTitle: -250 ≠ -214",
     "gap alertTitle→alertCard: -276 ≠ -294",
     "gap alertTitle→alertBody: 10 ≠ 0",
-    "gap alertAction→alertCard: -226 ≠ -222"
+    "gap alertBody→alertCancel: 80 ≠ 24",
+    "gap alertCancel→alertAction: -268 ≠ 8",
+    "gap alertAction→alertCard: -202 ≠ -222"
   ],
   "expansion-alert@375-light": [
     "informationalBox: h 128 ≠ 96",
@@ -145,6 +153,11 @@
     "suffixInput: h 56 ≠ 54",
     "suffixText: w 49 ≠ 43",
     "buttonInput: h 56 ≠ 54",
+    "buttonSlot: h 48 ≠ 40",
+    "buttonSlot: w 60 ≠ 52",
+    "endButton: h 48 ≠ 40",
+    "endButton: w 48 ≠ 40",
+    "endButton: radius 24 ≠ 20",
     "endIcon: h 18 ≠ 16",
     "endIcon: w 18 ≠ 16"
   ],
@@ -284,6 +297,10 @@
   "extras@375-dark": [
     "title: font.lineHeight 32 ≠ 28",
     "selectValue: color rgb(255, 255, 255) ≠ rgba(255, 255, 255, 0.65)",
+    "helpButton: h 48 ≠ 40",
+    "helpButton: w 48 ≠ 40",
+    "rowMenuButton: h 48 ≠ 40",
+    "rowMenuButton: w 48 ≠ 40",
     "gap selectLabel→selectTrigger: 8 ≠ 4"
   ],
   "select-open@375-dark": [
@@ -316,20 +333,24 @@
     "gap openTitle→openCaret: 8 ≠ 16"
   ],
   "expansion-alert-dialog-open@375-dark": [
-    "alertCard: h 242 ≠ 238",
+    "alertCard: h 274 ≠ 238",
     "alertTitle: font.weight 500 ≠ 400",
     "alertTitle: h 48 ≠ 54",
     "alertTitle: w 252 ≠ 270",
     "alertBody: h 48 ≠ 44",
     "alertBody: w 252 ≠ 270",
-    "alertCancel: h 72 ≠ 76",
-    "alertCancel: radius 36 ≠ 38",
-    "alertAction: h 72 ≠ 76",
-    "alertAction: radius 36 ≠ 38",
-    "gap alertCard→alertTitle: -218 ≠ -214",
+    "alertCancel: h 48 ≠ 76",
+    "alertCancel: w 268 ≠ 131",
+    "alertCancel: radius 24 ≠ 38",
+    "alertAction: h 48 ≠ 76",
+    "alertAction: w 268 ≠ 131",
+    "alertAction: radius 24 ≠ 38",
+    "gap alertCard→alertTitle: -250 ≠ -214",
     "gap alertTitle→alertCard: -276 ≠ -294",
     "gap alertTitle→alertBody: 10 ≠ 0",
-    "gap alertAction→alertCard: -226 ≠ -222"
+    "gap alertBody→alertCancel: 80 ≠ 24",
+    "gap alertCancel→alertAction: -268 ≠ 8",
+    "gap alertAction→alertCard: -202 ≠ -222"
   ],
   "expansion-alert@375-dark": [
     "informationalBox: h 128 ≠ 96",
@@ -413,6 +434,11 @@
     "suffixInput: h 56 ≠ 54",
     "suffixText: w 49 ≠ 43",
     "buttonInput: h 56 ≠ 54",
+    "buttonSlot: h 48 ≠ 40",
+    "buttonSlot: w 60 ≠ 52",
+    "endButton: h 48 ≠ 40",
+    "endButton: w 48 ≠ 40",
+    "endButton: radius 24 ≠ 20",
     "endIcon: h 18 ≠ 16",
     "endIcon: w 18 ≠ 16"
   ],
@@ -556,6 +582,10 @@
   "extras@1440-light": [
     "title: font.lineHeight 32 ≠ 28",
     "selectValue: color rgba(0, 0, 0, 0.85) ≠ rgba(0, 0, 0, 0.65)",
+    "helpButton: h 48 ≠ 40",
+    "helpButton: w 48 ≠ 40",
+    "rowMenuButton: h 48 ≠ 40",
+    "rowMenuButton: w 48 ≠ 40",
     "gap selectLabel→selectTrigger: 8 ≠ 4"
   ],
   "select-open@1440-light": [
@@ -588,20 +618,24 @@
     "gap openTitle→openCaret: 8 ≠ 16"
   ],
   "expansion-alert-dialog-open@1440-light": [
-    "alertCard: h 242 ≠ 238",
+    "alertCard: h 274 ≠ 238",
     "alertTitle: font.weight 500 ≠ 400",
     "alertTitle: h 48 ≠ 54",
     "alertTitle: w 252 ≠ 270",
     "alertBody: h 48 ≠ 44",
     "alertBody: w 252 ≠ 270",
-    "alertCancel: h 72 ≠ 76",
-    "alertCancel: radius 36 ≠ 38",
-    "alertAction: h 72 ≠ 76",
-    "alertAction: radius 36 ≠ 38",
-    "gap alertCard→alertTitle: -218 ≠ -214",
+    "alertCancel: h 48 ≠ 76",
+    "alertCancel: w 268 ≠ 131",
+    "alertCancel: radius 24 ≠ 38",
+    "alertAction: h 48 ≠ 76",
+    "alertAction: w 268 ≠ 131",
+    "alertAction: radius 24 ≠ 38",
+    "gap alertCard→alertTitle: -250 ≠ -214",
     "gap alertTitle→alertCard: -276 ≠ -294",
     "gap alertTitle→alertBody: 10 ≠ 0",
-    "gap alertAction→alertCard: -226 ≠ -222"
+    "gap alertBody→alertCancel: 80 ≠ 24",
+    "gap alertCancel→alertAction: -268 ≠ 8",
+    "gap alertAction→alertCard: -202 ≠ -222"
   ],
   "expansion-alert@1440-light": [
     "informationalBox: h 128 ≠ 96",
@@ -685,6 +719,11 @@
     "suffixInput: h 56 ≠ 54",
     "suffixText: w 49 ≠ 43",
     "buttonInput: h 56 ≠ 54",
+    "buttonSlot: h 48 ≠ 40",
+    "buttonSlot: w 60 ≠ 52",
+    "endButton: h 48 ≠ 40",
+    "endButton: w 48 ≠ 40",
+    "endButton: radius 24 ≠ 20",
     "endIcon: h 18 ≠ 16",
     "endIcon: w 18 ≠ 16"
   ],
@@ -830,6 +869,10 @@
   "extras@1440-dark": [
     "title: font.lineHeight 32 ≠ 28",
     "selectValue: color rgb(255, 255, 255) ≠ rgba(255, 255, 255, 0.65)",
+    "helpButton: h 48 ≠ 40",
+    "helpButton: w 48 ≠ 40",
+    "rowMenuButton: h 48 ≠ 40",
+    "rowMenuButton: w 48 ≠ 40",
     "gap selectLabel→selectTrigger: 8 ≠ 4"
   ],
   "select-open@1440-dark": [
@@ -862,20 +905,24 @@
     "gap openTitle→openCaret: 8 ≠ 16"
   ],
   "expansion-alert-dialog-open@1440-dark": [
-    "alertCard: h 242 ≠ 238",
+    "alertCard: h 274 ≠ 238",
     "alertTitle: font.weight 500 ≠ 400",
     "alertTitle: h 48 ≠ 54",
     "alertTitle: w 252 ≠ 270",
     "alertBody: h 48 ≠ 44",
     "alertBody: w 252 ≠ 270",
-    "alertCancel: h 72 ≠ 76",
-    "alertCancel: radius 36 ≠ 38",
-    "alertAction: h 72 ≠ 76",
-    "alertAction: radius 36 ≠ 38",
-    "gap alertCard→alertTitle: -218 ≠ -214",
+    "alertCancel: h 48 ≠ 76",
+    "alertCancel: w 268 ≠ 131",
+    "alertCancel: radius 24 ≠ 38",
+    "alertAction: h 48 ≠ 76",
+    "alertAction: w 268 ≠ 131",
+    "alertAction: radius 24 ≠ 38",
+    "gap alertCard→alertTitle: -250 ≠ -214",
     "gap alertTitle→alertCard: -276 ≠ -294",
     "gap alertTitle→alertBody: 10 ≠ 0",
-    "gap alertAction→alertCard: -226 ≠ -222"
+    "gap alertBody→alertCancel: 80 ≠ 24",
+    "gap alertCancel→alertAction: -268 ≠ 8",
+    "gap alertAction→alertCard: -202 ≠ -222"
   ],
   "expansion-alert@1440-dark": [
     "informationalBox: h 128 ≠ 96",
@@ -959,6 +1006,11 @@
     "suffixInput: h 56 ≠ 54",
     "suffixText: w 49 ≠ 43",
     "buttonInput: h 56 ≠ 54",
+    "buttonSlot: h 48 ≠ 40",
+    "buttonSlot: w 60 ≠ 52",
+    "endButton: h 48 ≠ 40",
+    "endButton: w 48 ≠ 40",
+    "endButton: radius 24 ≠ 20",
     "endIcon: h 18 ≠ 16",
     "endIcon: w 18 ≠ 16"
   ],

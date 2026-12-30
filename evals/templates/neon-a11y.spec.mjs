@@ -1016,3 +1016,212 @@ test('a press between two stacked checkboxes 12px apart belongs to the nearer on
   });
   expect(nearer).toEqual([true, true]);
 });
+
+// Core's Active is a field edited after a tap or a click, Focus one reached from the keyboard. The browser
+// calls both :focus-visible.
+test('a pressed field takes Core\'s Active until it loses focus, and one reached from the keyboard takes Focus', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  const [strong, ring] = [await computed(page, 'var(--line-strong)'), await computed(page, 'var(--ring)')];
+  const field = page.locator('[data-field=placeholder] input');
+  await field.click();
+  await page.keyboard.type('a');
+  await expect(field).toHaveCSS('outline-color', strong);
+  await expect(field).toHaveCSS('background-color', await computed(page, 'var(--background)'));
+  await field.blur();
+  await field.focus();
+  await expect(field).toHaveCSS('outline-color', ring);
+  await field.blur();
+  await page.locator('[data-field=placeholder] label').click();
+  await expect(field).toBeFocused();
+  await expect(field).toHaveCSS('outline-color', strong);
+
+  await page.goto('/?layout=expansion');
+  const group = page.locator('[data-slot=input-group]:has(input:enabled)').first();
+  await group.locator('[data-slot=input-group-addon]').first().click({ position: { x: 2, y: 2 } });
+  await expect(group.locator('input')).toBeFocused();
+  await expect(group).toHaveCSS('outline-color', strong);
+});
+
+test('a select opened by a press rings no option until a key is used', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  const trigger = page.getByRole('combobox', { name: 'ประเภท / Type' });
+  const ring = await computed(page, 'var(--ring)');
+  const ringed = () => page.locator('[role=option]').evaluateAll((options, color) => options.filter((el) => getComputedStyle(el).outlineColor === color).length, ring);
+  await trigger.click();
+  await expect(page.locator('[role=option]:focus')).toHaveCount(1);
+  await settled(page);
+  expect(await ringed()).toBe(0);
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(ringed).toBe(1);
+});
+
+test('an alert that is not destructive opens on its action, side by side with Cancel', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  await page.getByRole('button', { name: 'ออกจากระบบ' }).click();
+  const alert = page.getByRole('alertdialog');
+  const [cancel, action] = [alert.getByRole('button', { name: 'ยกเลิก' }), alert.getByRole('button', { name: 'ออก', exact: true })];
+  await expect(action).toBeFocused();
+  await settled(page);
+  const [left, right] = [await cancel.boundingBox(), await action.boundingBox()];
+  expect([left.y === right.y, Math.round(left.width), Math.round(right.width)]).toEqual([true, 130, 130]);
+});
+
+test('an alert whose only field is a checkbox in a form opens on its action, not on the unseen input', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  await page.getByRole('button', { name: 'ขออนุมัติ' }).click();
+  await expect(page.getByRole('alertdialog').getByRole('button', { name: 'ส่ง', exact: true })).toBeFocused();
+});
+
+test('a Toaster with closeButton keeps Close on a toast with no action, which still leaves by its lines', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/?layout=extras&own-toaster');
+  await page.getByRole('button', { name: 'คัดลอกลิงก์' }).click();
+  await page.clock.runFor(500);
+  await expect(page.getByRole('button', { name: 'Close toast' })).toBeVisible();
+  await page.mouse.move(2, 700);
+  await page.clock.runFor(3500);
+  await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
+});
+
+test('toasts show one at a time, stay by their lines, and one with an action stays until it is closed', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/?layout=extras');
+  const toasts = page.locator('[data-sonner-toast]');
+  const shown = page.locator('[data-sonner-toast][data-visible=true]');
+  const stays = async (button, ms) => {
+    await page.getByRole('button', { name: button, exact: true }).click();
+    await page.clock.runFor(100);
+    await expect(shown).toHaveCount(1);
+    await page.mouse.move(2, 700);
+    await page.clock.runFor(ms - 400);
+    await expect(shown, `${button} is still there`).toHaveCount(1);
+    await page.clock.runFor(1000);
+    await expect(toasts, `${button} has left`).toHaveCount(0);
+  };
+  await stays('บันทึก', 3000);
+  await stays('ยกเลิกคำขอ', 5000);
+  await page.getByRole('button', { name: 'บันทึก', exact: true }).click();
+  await page.locator('[data-measure=toast-action] button').click();
+  await page.clock.runFor(500);
+  await expect(shown).toHaveCount(1);
+  await page.clock.runFor(60_000);
+  await expect(toasts).toHaveCount(1);
+  const [action, close] = [toasts.getByRole('button', { name: 'เลิกทำ' }), toasts.getByRole('button', { name: 'Close toast' })];
+  const [at, end] = [await action.boundingBox(), await close.boundingBox()];
+  expect([Math.round(end.width), Math.round(end.height), end.x >= at.x + at.width]).toEqual([48, 48, true]);
+  await close.click();
+  await page.clock.runFor(500);
+  await expect(toasts).toHaveCount(0);
+});
+
+for (const mode of ['light', 'ash', 'onyx', 'dark']) test(`${mode}: a toast's Close has no fill until a pointer reaches it`, async ({ page }) => {
+  await page.goto(`/?layout=extras&mode=${mode}`);
+  await page.locator('[data-measure=toast-action] button').click();
+  const close = page.getByRole('button', { name: 'Close toast' });
+  await expect(close).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await close.hover();
+  await expect(close).toHaveCSS('background-color', await computed(page, 'var(--color-bgButtonTertiaryInverseHover)'));
+});
+
+test('a loading toast shows a ring, and its outcome takes the ring\'s place', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  await page.getByRole('button', { name: 'บันทึกแผน' }).click();
+  const toast = page.locator('[data-sonner-toast]');
+  await expect(toast.locator('.animate-spin')).toBeVisible();
+  // The toast is still sliding in, so both boxes are read in one frame. The ring turns, so its centre is what holds still.
+  const { size, off } = await toast.locator('[data-icon]').evaluate((icon) => {
+    const [box, ring] = [icon, icon.querySelector('.animate-spin')].map((el) => el.getBoundingClientRect());
+    const centre = (r) => [r.x + r.width / 2, r.y + r.height / 2];
+    return { size: [icon.offsetWidth, icon.offsetHeight], off: Math.max(...centre(box).map((at, i) => Math.abs(at - centre(ring)[i]))) };
+  });
+  expect(size).toEqual([24, 24]);
+  expect(off).toBeLessThanOrEqual(1);
+  await expect(toast).toHaveText('บันทึกแผนแล้ว');
+  await expect(toast.locator('.animate-spin')).toBeHidden();
+  await expect(toast.locator('[data-icon] svg')).toBeVisible();
+});
+
+test('a popover\'s arrow points at its trigger from 8px away, and the calendar in a date field has none', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  const trigger = page.locator('[data-measure=core-popover] button');
+  await trigger.click();
+  await settled(page);
+  const [at, surface, arrow] = [await trigger.boundingBox(), await page.locator('[data-slot=popover-content]').boundingBox(), await page.locator('[data-slot=popover-arrow]').boundingBox()];
+  const under = surface.y > at.y;
+  expect(Math.round(under ? surface.y - (at.y + at.height) : at.y - (surface.y + surface.height))).toBe(21);
+  expect(Math.abs(arrow.x + arrow.width / 2 - (at.x + at.width / 2))).toBeLessThanOrEqual(1);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-slot=popover-content]')).toHaveCount(0);
+  await page.locator('[data-measure=date] [data-slot=date-picker]').click();
+  await expect(page.locator('[data-slot=popover-content]')).toBeVisible();
+  await expect(page.locator('[data-slot=popover-arrow]')).toHaveCount(0);
+});
+
+test('a chosen segment\'s fill and a selected tab\'s Line slide from the last one, and do not under reduced motion', async ({ page }) => {
+  // The slides are read in the page as they start: 70ms can be over before the test gets to look.
+  const slides = (item, part) => page.locator(item).nth(1).evaluate((el, slot) => new Promise((done) => {
+    el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 }));
+    el.click();
+    const mark = el.querySelector(`[data-slot=${slot}]`);
+    let frames = 0;
+    const look = () => {
+      const [slide] = mark.getAnimations();
+      if (slide || ++frames > 10) return done(slide ? { duration: slide.effect.getTiming().duration, moves: /translateX\(-\d/.test(slide.effect.getKeyframes()[0].transform) } : null);
+      requestAnimationFrame(look);
+    };
+    queueMicrotask(look);
+  }), part);
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    await page.emulateMedia({ reducedMotion });
+    const moving = reducedMotion === 'no-preference';
+    await page.goto('/?layout=extras');
+    expect(await slides('[data-segments=lg] [role=radio]', 'segmented-control-slide'), reducedMotion).toEqual(moving ? { duration: 150, moves: true } : null);
+    await page.goto('/?layout=expansion');
+    expect(await slides('[data-measure=tabs-default] [role=tab]', 'tabs-indicator'), reducedMotion).toEqual(moving ? { duration: 70, moves: true } : null);
+  }
+});
+
+test('a small segment takes a press in Core\'s 48px target', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  const segment = page.locator('[data-segments=sm] [role=radio]').first();
+  const hit = await segment.evaluate((el) => {
+    el.scrollIntoView({ block: 'center' });
+    const { left, width, top, height } = el.getBoundingClientRect();
+    const middle = top + height / 2;
+    return [-23, 23].map((y) => document.elementFromPoint(left + width / 2, middle + y) === el);
+  });
+  expect(hit).toEqual([true, true]);
+});
+
+test('a button with no room for its label wraps it, keeps one line in a row that has room, and keeps its fill while loading', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  const send = page.getByRole('button', { name: 'ส่งรายงาน' });
+  const heights = await send.evaluate((el) => {
+    const label = el.firstChild;
+    const read = () => Math.round(el.getBoundingClientRect().height);
+    const one = read();
+    const text = label.textContent;
+    label.textContent = 'ยืนยันคำสั่งซื้อกองทุนรวมทั้งหมดในตะกร้า';
+    const holder = document.body.appendChild(Object.assign(document.createElement('div'), { style: 'width:200px' }));
+    const home = el.parentElement, next = el.nextSibling;
+    holder.append(el);
+    const [wrapped, inside] = [read(), el.scrollWidth <= 200 && el.getBoundingClientRect().width <= 200];
+    // Beside text that gives way, the button keeps its one line.
+    holder.style.cssText = 'width:600px;display:flex;align-items:center';
+    holder.prepend(Object.assign(document.createElement('p'), { textContent: 'ก '.repeat(400), style: 'min-width:0' }));
+    const row = read();
+    label.textContent = text;
+    home.insertBefore(el, next);
+    holder.remove();
+    return { one, wrapped, inside, row };
+  });
+  expect(heights.one).toBe(56);
+  expect(heights.wrapped).toBeGreaterThan(56);
+  expect(heights.inside).toBe(true);
+  expect(heights.row).toBe(56);
+  await send.click();
+  await expect(send).toHaveAttribute('aria-busy', 'true');
+  await send.hover();
+  await settled(page);
+  await expect(send).toHaveCSS('background-color', await computed(page, 'var(--button-secondary)'));
+});

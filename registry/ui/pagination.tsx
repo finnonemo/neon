@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils"
 // Layer/layer-active-01. The current page keeps that ink on Button/button-secondary,
 // with its Hover and Active fills, marked aria-current="page". Disabled takes Text/text-disabled with no
 // opacity. Keyboard focus is Core's 2px Focus/focus ring round the box, inside the target.
-// Core's Previous and Next are its Icon button (Tertiary, 48px), which the registry has no item
-// for: they stay the Button's 40px ghost icon size, with a 48px target, since five pages with
+// Core's Previous and Next are its Icon button (Tertiary, 48px), the Button's icon
+// size. Here they are drawn at 40px, with a 48px target, since five pages with
 // 48px arrows don't fit a phone. The Overflow type has the room and takes Core's 48. Core's page number is Callout, Strong when
 // selected, which no type role holds: it stays Headline. Core's Small size has no prop.
 //
@@ -129,7 +129,7 @@ function PaginationPrevious({
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
-    <PaginationLink data-pagination="previous" className={cn("after:absolute after:-inset-1", className)} {...props}>
+    <PaginationLink data-pagination="previous" className={cn("size-10 after:absolute after:-inset-1", className)} {...props}>
       <ChevronLeftIcon />
       <span className="sr-only">{text}</span>
     </PaginationLink>
@@ -142,7 +142,7 @@ function PaginationNext({
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
-    <PaginationLink data-pagination="next" className={cn("after:absolute after:-inset-1", className)} {...props}>
+    <PaginationLink data-pagination="next" className={cn("size-10 after:absolute after:-inset-1", className)} {...props}>
       <ChevronRightIcon />
       <span className="sr-only">{text}</span>
     </PaginationLink>

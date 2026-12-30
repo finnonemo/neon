@@ -86,7 +86,7 @@ export function ResponsivePanes({
   ) : undefined
   const inspectorToolbar = compact ? (
     // Core's back control is the arrow alone, on web and app alike; its label is the accessible name.
-    <Button type="button" variant="ghost" size="icon" className="-ms-2.5" aria-label={labels.backToContent}
+    <Button type="button" variant="ghost" size="icon" className="-ms-3.5" aria-label={labels.backToContent}
       onClick={() => changePane("content")}>
       <ArrowLeft />
     </Button>

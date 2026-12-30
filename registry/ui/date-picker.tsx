@@ -76,7 +76,7 @@ function DatePicker({
           <CalendarIcon aria-hidden="true" className="pointer-events-none size-5 shrink-0 text-icon group-disabled/date-picker:text-icon-disabled" />
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" sideOffset={4} aria-labelledby={monthId} className="w-[370px] overflow-x-auto rounded-xl px-0">
+      <PopoverContent arrow={false} align="start" sideOffset={4} aria-labelledby={monthId} className="w-[370px] overflow-x-auto rounded-xl px-0">
         <MonthId.Provider value={monthId}>
           <Calendar
             mode="single"

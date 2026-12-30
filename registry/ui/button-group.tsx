@@ -15,7 +15,8 @@ const buttonGroupVariants = cva("group/button-group flex flex-nowrap gap-2 *:foc
   variants: {
     orientation: {
       horizontal: "flex-row items-stretch",
-      vertical: "flex-col",
+      // Small buttons keep their 48px targets apart.
+      vertical: "flex-col has-[>[data-size=sm]]:gap-3 has-[>[data-size=xs]]:gap-5",
     },
   },
   defaultVariants: {

@@ -11,7 +11,8 @@ import { cn } from "@/lib/utils"
 // when closed and up when open. Active fills the row Layer/layer-active-01, keyboard focus turns
 // its 2px inner stroke Focus/focus, and Disabled takes Text/text-disabled and Icon/icon-disabled
 // with no opacity. Core has no Hover for a header: Neon uses Layer/layer-hover-01, as on a list
-// row. Items are split by Core's Bottom border, 1px Border/border-subtle, none after the last.
+// row. Items are split by Core's Bottom border, 1px Border/border-subtle and 16px in
+// from each side, none after the last.
 // The panel is Core's Content Slot, which gives no padding: it keeps 16px under its header with
 // 24px at the sides and below. Radix sets data-state, which radix-nova's data-open: classes
 // never match.
@@ -20,7 +21,7 @@ function Accordion({ className, ...props }: React.ComponentProps<typeof Accordio
 }
 
 function AccordionItem({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
-  return <AccordionPrimitive.Item data-slot="accordion-item" className={cn("border-border not-last:border-b", className)} {...props} />
+  return <AccordionPrimitive.Item data-slot="accordion-item" className={cn("relative not-last:after:absolute not-last:after:inset-x-4 not-last:after:bottom-0 not-last:after:h-px not-last:after:bg-border", className)} {...props} />
 }
 
 function AccordionTrigger({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
