@@ -1,7 +1,7 @@
 {
   "core": {
     "repository": "finnonemo/fds",
-    "commit": "15b078a87cd3683b3b6321123e0cd05017e4c180"
+    "commit": "ffd1946411ee58d103d034fe4b98eda417944fc2"
   },
   "look": {
     "iOS": false,
@@ -54,7 +54,7 @@
     "components/file-upload.json": "f428c6439c825aa53e2ff37e9ceac473f2352f15498dc3a2d6732c6e23a9bc47",
     "components/file-upload.md": "f7e482a8f1e828c08df19c2566b38d57903de386315bb19ef63e3b7885eba106",
     "components/icon-button.json": "3baaae10e3a8ee9658bf0df5b45e37d66dd3cb883ffae9dd8ad8588425a73a54",
-    "components/icon-button.md": "b006a2f48577e8b41fbed9a7eb26a00bf91ca60bc43e78afcf7fd7a18fe5e3f9",
+    "components/icon-button.md": "6532fb6c5e875835309f29ffd08edf19ed1ad441294ae7b954173a2883d4be9e",
     "components/legend.json": "56508bbceb95475a400bd1fe55d63bd5cdb4a0485357e55bb7f964003f73b3d6",
     "components/legend.md": "6a6b1512d600b8aa4bf784dd61668de2f20e1074e30c5c8227660b3b373a7ea8",
     "components/line-chart.json": "65c4c152c9b70382aa4cb3246f6ec1aec5f4e40fb8146e7e678e7eb3e440a441",
@@ -63,7 +63,7 @@
     "components/link.md": "08de1dc24f1ea4d1648c373db37d4b6234e037285352f7c752eed88ba22de0b5",
     "components/list-item.json": "32eda33dbeadba32128449a837f136618e63d9447a6d340b627134a7d698932f",
     "components/list-item.md": "f77f7ede0bc6bd1ace388655f7f977798919ae417bde076ec6df651904757473",
-    "components/menu.md": "9dbb5184c1e67d38dde15057a7b7a044f3debf6705b0a3c18f2107359c64fd35",
+    "components/menu.md": "4f06966355e50efebd385b1204d5b0f12078c53ee2c0e1ba7054936ad4da2816",
     "components/message-card.json": "514274b3c4de22fc2d1bcaf53f9a55725c1118b744690c66e5b8429fbd33dbea",
     "components/message-card.md": "e66607d2e17c637ade8abc2696314073fd0f584671df91a25f842bd00198526a",
     "components/narrow-action-tile.json": "ba3ce0a3db37adbd6ef9508856b339f9c8421401db412bfc5a7adae691873440",
@@ -118,8 +118,8 @@
     "components/text-area.md": "6fc28f470d6d106d9795c42246e4e213ee9faf0b5b7220536a9fba6970e910ac",
     "components/text-field.json": "ee008008bda336670af454a086ae3d73795ff847f85add3965dffed9f939d55e",
     "components/text-field.md": "6285fe3859341a034b03cbf78dde0e11ff1539e10d6f1cece19e39be9bc59d86",
-    "components/tile.json": "ffcc5cba02beb1b3aa97ca11632b9ac1524c1e3d71036a65057241c46e01571a",
-    "components/tile.md": "adc1c449d6d18fb7e4e0b9bb37190a5f102b647397e3fb4a42ddd46245dbf951",
+    "components/tile.json": "8c4ae7204c98e4e35a7de11d9064b2abec6a79034f8e57812773fa32680d9e9c",
+    "components/tile.md": "c2ec3aa35b3c6083cbd4029a4ed5a683f9fdf59363a209677937958a138171d1",
     "components/toggle.json": "26e4a1a06f24f33511939f7589821956fc6af6b35e8f2861bfe79124e5a7c85f",
     "components/toggle.md": "7f63284db03044e46299f36dc7c69ec0ae61e27b282c27d4b641e3a21fe39ac4",
     "components/toggletip.json": "9a5a4e1ae044b52b8ad3e1f6edba3114dc20bb067ff35bfc5acc1e6446d07917",
@@ -133,7 +133,7 @@
     "components/value.md": "bf8f30fe15c3181189b00ec9cdf58d2495d2697930c76405a74a986bb850e499",
     "components/vertical-bar.md": "7ada5f4ac72493c6ca004b0d9538dd4a63ce73ba6904c54230db89a55c64b8c3",
     "foundations.md": "d81a5fe2f392353b4da0cc128065c0e93c06f2e942e48d1653fa36901b6b24e7",
-    "hierarchy.md": "815bb056040186699fa99c0d736fc2afb035bab4c88357865e0197ed13e53101",
+    "hierarchy.md": "2cc807af5b202ba392d56d9e1ae3f669dc1eb5b779cb952bceaa9e8c6f71f656",
     "index.json": "145ad8decd8c3577dc8146e252b756ae40d4d92102fb79cbf072b1448ac5a7c8",
     "motion.json": "54b2ee1ee80795a26efb45481a9e6fb6c278bf0615c5f66c9203551cc33e966d",
     "patterns/screen-templates.json": "0263ca56eb9d15fe1ba6fba2612fa50903e0bdba60c360325b82d01f6a4ae23d",
@@ -143,5 +143,5 @@
     "theme.json": "2e56932539f9fd3a768bc2286102e9079a8d8655aeb7acd5dc44750212b839af"
   },
   "palette": "a31317225c55247280b0a63ca98cfbe182ef52e011efe08116dd870e61cc5210",
-  "seal": "0fb6ae1ad57a87216334dd7879389c3f4c06c5d481feb25c64bd4e95398c5989"
+  "seal": "6e0fc7bdf429edc5aee0f2475fa6e0e317ceaf055b3a5e3adbbf8ce92ebcb80e"
 }

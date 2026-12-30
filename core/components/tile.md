@@ -132,7 +132,7 @@ Picture: `A Button in a tile is Secondary`.
 
 Picture: `The same leading content in a group`.
 
-- **Trailing**: a `Label` for an amount or a status (two lines, the trailing description under it); a `Badge` dot for something new inside; a `Thumbnail` for a document the tile opens; a `Display tag` for one short word, green, at the top right, inline, on the title's line when there is no leading content (R2 and R5; Base: badges and tags take up space in the layout when labels wrap).
+- **Trailing**: a `Label` for an amount or a status (two lines, the trailing description under it); a `Badge` dot for something new inside; a `Thumbnail` for a document the tile opens; a `Title tag` (Selection tile, `Stacked`) for one short word right after the title, where the top right holds the control; set the title to hug when it fits one line beside it (R4); a `Display tag` for one short word, green, at the top right, inline, on the title's line when there is no leading content (R2 and R5; Base: badges and tags take up space in the layout when labels wrap).
 - Labels wrap; they don't truncate (Base, Wrapping and truncation).
 
 ### Layout
@@ -145,7 +145,7 @@ Picture: `The same leading content in a group`.
 - **Enabled** at rest; **Active** while pressed, the fill swapped for `layer-active-01` or `-02` (R1).
 - **Focus**: the ring outside the tile, a 2 gap and a 2 `Focus/focus` stroke, radius 16 (R3). Shown once, on a selected tile, in the Samples.
 - **Skeleton** while the content loads: placeholder bars in the tile's own fill (Base, Loading).
-- **No Disabled**: an option the user can't take is left out of the group (Calls, Q7).
+- **Disabled**, Selection tile only: where the user should know the option exists but can't take it now, with the reason beside it ([hierarchy.md](../hierarchy.md) rule 6). A `ban` icon stands where nothing is picked; a picked Radio or Checkbox keeps its grey mark, so the current choice still shows. Any other option the user can't take is left out of the group, and an Action tile has no Disabled.
 
 ### Content
 
@@ -193,7 +193,8 @@ Tile (variant root)              Fill × Hug, no fill, no padding; min width and
 │     │     ├─ Trailing labels   Label: VERTICAL, right-aligned › Trailing label (Headline, text-primary),
 │     │     │                    Trailing description (Subheadline, text-secondary; BOOLEAN, on); hidden in Skeleton
 │     │     ├─ Trailing skeleton Label + Skeleton: VERTICAL, Fill, right-aligned › Trailing line 80 × 8
-│     │     ├─ Badge             Badge Content=Dot (8 × 8), centred; hidden in Skeleton
+│     │     ├─ Badge             Badge Content=Dot (8 × 8), centred; hidden in Skeleton and Disabled
+│     │     │                    Trailing None and Badge, and an unselected Radio or Checkbox
 │     │     ├─ Chevron           TEXT angle-right, fa-sharp fa-solid/Large, icon-secondary; hidden in Skeleton
 │     │     │                    image, fill 1 Transparent (Skeleton: skeleton-background); stroke 1 inside
 │     │     │                    border-subtle
@@ -202,6 +203,7 @@ Tile (variant root)              Fill × Hug, no fill, no padding; min width and
 │     │     ├─ Radio             Type=Icon only, absolute, centred on the box (x −12, y −12)
 │     │     └─ Checkbox          the same; both: Selection from Selected, State Enabled (Skeleton: Skeleton)
 │     ├─ Content bottom          VERTICAL, Fill × Hug, gap 0 (the Label block); hidden on Inline and in Skeleton
+│     │  │                       whose title fits beside the tag), Title tag (Display tag, Small; BOOLEAN `Title tag`, off)
 │     │  ├─ Title                Headings/Headline (17/24 Medium), text-primary, wraps
 │     │  └─ Description          Body/Subheadline, text-secondary, wraps (BOOLEAN `Description`, on)
 │     ├─ Skeleton                Stacked + Skeleton only, VERTICAL, Fill × Hug, padding 8 top and bottom
@@ -223,7 +225,7 @@ Tile (variant root)              Fill × Hug, no fill, no padding; min width and
 | `Behavior` | Selection · Action | Selection is picked (`Selected`); Action opens something |
 | `Leading content` | None · Artwork medium · Artwork large · Artwork custom · Label | the `Content leading` part and `Content top`'s alignment |
 | `Trailing content` | None · Label · Badge · Chevron · Thumbnail · Toggle · Checkbox · Radio | the `Content trailing` part. `Check` became `Checkbox`, as on List item; `Thumbnail` a trailing image |
-| `State` | Enabled · Active · Focus · Skeleton | Active: the `Background`'s fill, swapped; Focus: the `Focus ring`; Skeleton: the bars, the grey artwork, the controls' own Skeleton |
+| `State` | Enabled · Active · Focus · Skeleton · Disabled (Selection only) | Disabled: the text and icon colours, the `Disabled icon`, the control's own Disabled, the stroke at rest; Active: the `Background`'s fill, swapped; Focus: the `Focus ring`; Skeleton: the bars, the grey artwork, the controls' own Skeleton |
 | `Selected` | Off · On | the `Background`'s stroke; the Radio's and Checkbox's `Selection`, the Toggle's `Toggled` |
 | `Layout` | Stacked · Inline | Stacked: the parts above the Label block; Inline: one row, the labels in `Content top` beside the leading part |
 
@@ -235,9 +237,9 @@ Excluded:
 - `Selected=On` with Skeleton.
 - On `Layout=Inline`: `Leading content=Label`; `Trailing content=Label`, `Checkbox`, `Radio`.
 
-Action 4 × 4 = 16. 65 × 5 columns = **325** `Stacked`; `Inline` per column but Label: Selection None · Badge · Toggle = 28 + Action None · Badge · Chevron × 4 = 12, 40 × 4 = 160; Thumbnail on Action: Stacked 4 columns (not Artwork custom) × 4 States = 16, Inline 3 × 4 = 12; **513 variants**.
+Action 4 × 4 = 16. 65 × 5 columns = **325** `Stacked`; `Inline` per column but Label: Selection None · Badge · Toggle = 28 + Action None · Badge · Chevron × 4 = 12, 40 × 4 = 160; Thumbnail on Action: Stacked 4 columns (not Artwork custom) × 4 States = 16, Inline 3 × 4 = 12; **513 variants** before the split into two sets. Now Action tile has 192, and Selection tile 420, with Disabled 60 × 2 `Selected` = 120 more: **540**.
 
-Properties: TEXT `Title text`, `Description text`, `Leading label text`, `Trailing label text`, `Trailing description text`; BOOLEAN `Description` (on), `Trailing description` (on), `Show Slot` (off); SLOT `Slot`. The glyph is the `Icon` layer's text and the artwork is `Artwork`'s image fill, not instance swaps.
+Properties: TEXT `Title text`, `Description text`, `Leading label text`, `Trailing label text`, `Trailing description text`; BOOLEAN `Description` (on), `Trailing description` (on), `Show Slot` (off), `Title tag` (off, Selection tile); SLOT `Slot`. The glyph is the `Icon` layer's text and the artwork is `Artwork`'s image fill, not instance swaps.
 
 Grid: columns `Leading content`; rows `Layout`, `Behavior`, `Trailing content`, `iOS`, `Selected`, `State` innermost. Grid order puts `iOS` in columns, but here it exists on one trailing value only: a column split would leave half the grid empty, and `componentSet.grid` needs every row full. grid-audit's "iOS not the innermost column" flag on this set is expected.
 
@@ -250,6 +252,7 @@ Grid: columns `Leading content`; rows `Layout`, `Behavior`, `Trailing content`, 
 | `Tile/Container/Stacked`, `/Inline` | `Layout` | Layout horizontal, Layout vertical, Gap vertical, Radius, Stroke weight, Layout min-width, Layout min-height | `Fill container`, `Hug contents`, 0 (`Spacing/spacing-00 = 0`), `Radius/12px (radius-md) = 12`, 2 (raw; `Selected=On` draws a literal 3, R2), 80 (`Spacing/spacing-11 = 80`), Stacked 80 (`Spacing/spacing-11 = 80`) · Inline 48 (`Spacing/spacing-09 = 48`) |
 | `Tile/Content/Default` | none varies | Padding left / right · top / bottom, Gap vertical | 16 (`Spacing/spacing-05 = 16`) |
 | `Tile/Content top/Default` | none varies | Layout horizontal, Gap horizontal | `Fill container`, 8 (`Spacing/spacing-03 = 8`) |
+| `Tile/Title/Default` | none varies | Layout horizontal, Layout vertical, Gap horizontal | `Fill container`, `Hug contents`, 8 (`Spacing/spacing-03 = 8`): the `Title row`, Selection tile only |
 | `Tile/Icon/Large`, `/2XLarge` | Icon step | Type token, Layout width, Layout height |  |
 | `Tile/Artwork/Custom`, `/Thumbnail` | artwork | Layout width, Layout height, Radius, Stroke weight | Custom 48, 48 (raw), `Radius/8px (radius-sm) = 8`, 0; Thumbnail 48, 48 (raw), `Radius/8px (radius-sm) = 8` (R3), `Sizing/stroke-default = 1` (1) |
 | `Tile/Toggle/False`, `/True` | `iOS` | Layout width, Layout height | 48 · 64, 28 (raw) |
@@ -269,6 +272,9 @@ The Root's min width and min height bind `Interactive/Medium/Interactive min-hei
 | Background stroke | Selection, a Toggle row included, Selected=Off · On; Action: `Transparent` | `Border/border-subtle` (decorative: it marks no state) · `Border/border-subtle-selected` | `layer-01` 18.12 / 17.40:1; `layer-active-01` over `layer-01` 15.43 / 12.08:1; `background-secondary` 16.19 / 21.00:1 |
 | Title, Leading label, Trailing label | Enabled, Active, Focus | `Text/text-primary` | `layer-01` 15.13 / 17.40:1; `layer-active-01` 13.37 / 12.08:1 |
 | Description, Trailing description | Enabled, Active, Focus | `Text/text-secondary` | `layer-01` 7.00 / 7.93:1; `layer-active-01` 6.57 / 6.16:1 |
+| Every text | Disabled (Selection) | `Text/text-disabled` (Light black 45%, Dark white 45%) | exempt: a disabled control |
+| Icon, Disabled icon | Disabled (Selection) | `Icon/icon-disabled` (the same 45%) | exempt |
+| Background stroke | Disabled, selected or not | `Border/border-subtle`, 2 | decorative |
 | Icon | not Skeleton | `Icon/icon-primary` | decorative beside the title |
 | Chevron | Action, Chevron | `Icon/icon-secondary` | non-text on `layer-01`, checked by the contrast lint |
 | Content leading fill, Artwork fill 1, Thumbnail fill 1 | Skeleton | `Skeleton/skeleton-background` |  |
@@ -331,5 +337,5 @@ From the per-component table of Motion and haptics (Tile: pressed, hover, select
 | --- | --- |
 | Role | `<a>` or `<button>`; `role="radio"` in a `radiogroup` · `role="checkbox"` · `role="switch"` by `Trailing content` |
 | Accessible name | the Title; `aria-describedby` the Description and the Labels |
-| Announced states | `aria-checked` |
+| Announced states | `aria-checked`; `aria-disabled` |
 | Focus order | same; the nested control `aria-hidden` |
