@@ -10,7 +10,8 @@ import { cn } from "@/lib/utils"
 // definition; default is its item's Medium, kept as the default so a tip in an app does not change. The caret is 16 by 8, or 8 by 4 at sm, in the tip's fill,
 // kept 16px (20 at sm) from the tip's corners, and meets the trigger's box: sideOffset is 0.
 // The base's AppRoot renders the one TooltipProvider, so a Tooltip needs none of its own.
-// Core opens after 100ms of hover and at once on keyboard focus.
+// It stays 16px from the screen's edges. Core opens after 100ms of hover and at once on keyboard
+// focus; the tip fades in over 110ms and out over 70, and nothing moves.
 function TooltipProvider({ delayDuration = 100, ...props }: React.ComponentProps<typeof TooltipPrimitive.Provider>) {
   return <TooltipPrimitive.Provider data-slot="tooltip-provider" delayDuration={delayDuration} {...props} />
 }
@@ -33,6 +34,7 @@ function TooltipContent({
   className,
   size = "default",
   sideOffset = 0,
+  collisionPadding = 16,
   arrowPadding,
   children,
   ...props
@@ -44,10 +46,11 @@ function TooltipContent({
         data-slot="tooltip-content"
         data-size={size}
         sideOffset={sideOffset}
+        collisionPadding={collisionPadding}
         arrowPadding={arrowPadding ?? (small ? 20 : 16)}
         className={cn(
           "z-50 w-fit origin-(--radix-tooltip-content-transform-origin) rounded-md bg-inverse px-4 text-label2 text-balance text-inverse-foreground",
-          "animate-in fade-in-0 zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+          "animate-in animation-duration-110 ease-[cubic-bezier(0,0,0.38,0.9)] fade-in-0 data-[state=closed]:animate-out data-[state=closed]:animation-duration-70 data-[state=closed]:ease-[cubic-bezier(0.2,0,1,0.9)] data-[state=closed]:fade-out-0",
           sizes[size],
           className
         )}

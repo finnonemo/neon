@@ -6,8 +6,8 @@
 // (core-differences.json). The overlay spans the viewport, so the gaps between it and the sheet
 // pin the sheet's left and bottom edges; with its size, that places it. Gaps are keyed by their
 // pair, so each pair is measured along one axis. The handle and the close button are measured
-// on every side: a side without one must have none. The close button's look is Core's Secondary,
-// whose fill its Icon button shares. radii reads all four corners, since only
+// on every side: a side without one must have none. The close button's look is Core's Secondary at
+// Medium, whose height and fill its Icon button shares. radii reads all four corners, since only
 // the open edge's two are rounded.
 import { buttonCell } from '../core/button.mjs';
 import { sheetCell } from '../core/sheet.mjs';
@@ -21,7 +21,7 @@ const side = (pin) => ({
     sheetPad: { neon: '[data-slot=sheet-content]', check: ['pad'], core: sheetCell('surface') },
     sheetHandle: { cds: '.cds-Tray-handleBarHandle', neon: '[data-slot=sheet-handle]', check: ['h', 'w', 'radius', 'bg', 'opacity'], core: sheetCell('grabber') },
     sheetClose: { cds: '[data-testid=tray-close-button]', neon: '[data-slot=sheet-header] [data-slot=sheet-close]', check: ['h', 'w', 'radius', 'color'], coreColors: { color: 'Text/text-primary' } },
-    ...(pin !== 'bottom' && { sheetCloseLook: { neon: '[data-slot=sheet-header] [data-slot=sheet-close]', check: ['bg', 'color'], core: buttonCell('Secondary') } }),
+    ...(pin !== 'bottom' && { sheetCloseLook: { neon: '[data-slot=sheet-header] [data-slot=sheet-close]', check: ['h', 'radius', 'bg', 'color'], core: buttonCell('Secondary', { Size: 'Medium' }) } }),
     sheetCloseIcon: { cds: '[data-testid=tray-close-button] .cds-Icon', neon: '[data-slot=sheet-header] [data-slot=sheet-close] svg', check: ['h', 'w'] },
     sheetTitle: { cds: '.cds-Tray-title', neon: '[data-slot=sheet-title]', check: ['font', 'color', 'h'], coreColors: { color: 'Text/text-primary' } },
     sheetBody: { cds: '.cds-Tray-content p', neon: '[data-slot=sheet-body] p', check: ['font', 'color', 'h', 'w'], coreColors: { color: 'Text/text-primary' } },
@@ -44,7 +44,7 @@ const sides = ['bottom', 'top', 'left', 'right'];
 export const screens = sides.map(side);
 
 const trigger = (page, pin) => page.locator(`[data-measure=sheet-${pin}]`).getByRole('button', { name: pin, exact: true });
-const settled = (page) => page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== 'running'));
+const settled = (page) => page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== 'running' || animation.effect?.getComputedTiming().iterations === Infinity));
 
 // The bottom sheet shows Core's Grabber, which is its close button; the other
 // sides show the close button instead. Every way out returns focus to the

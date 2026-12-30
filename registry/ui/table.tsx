@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 // 14px and 8px, a header row on Layer/layer-02 with Footnote Strong labels in
 // Text/text-secondary over Body cells. Core's row pads 8px a side; a table row cannot, so the
 // first and last cell carry it and their text sits 16px from the table's edge. A body row fills
-// Layer/layer-hover-01 on hover and Layer/layer-selected-01 when selected. Text wraps. A cell
+// Layer/layer-hover-01 on hover and Layer/layer-selected-01 when selected, hovered or not. Text wraps. A cell
 // that holds a button or an input pads 4px above and below, as Core's Button and Input cells. Core's
 // Small and Large rows, Zebra and its expanded row have no value here; the footer and the
 // caption are Neon's own.
@@ -31,7 +31,7 @@ function TableFooter({ className, ...props }: React.ComponentProps<"tfoot">) {
 }
 
 function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
-  return <tr data-slot="table-row" className={cn("border-b border-border transition-colors [tbody_&]:hover:bg-layer-hover data-[state=selected]:bg-layer-selected", className)} {...props} />
+  return <tr data-slot="table-row" className={cn("border-b border-border transition-colors [tbody_&]:not-data-[state=selected]:hover:bg-layer-hover data-[state=selected]:bg-layer-selected", className)} {...props} />
 }
 
 function TableHead({ className, ...props }: React.ComponentProps<"th">) {

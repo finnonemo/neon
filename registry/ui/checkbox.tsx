@@ -12,13 +12,14 @@ import { cn } from "@/lib/utils"
 // square Focus ring, Focus/focus 2px wide, its outer edge 4px out from the Box. Core has no
 // invalid checkbox: aria-invalid draws the glyph in the invalid role. Indeterminate is set by
 // the app (checked="indeterminate"); a tap takes it to checked.
+// A press counts in Core's 48px target round the Box.
 // Radix sets data-state, which radix-nova's data-checked: classes never match.
 function Checkbox({ className, ...props }: React.ComponentProps<typeof CheckboxPrimitive.Root>) {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(
-        "peer flex size-6 shrink-0 items-center justify-center text-icon transition-[color,outline-color] aria-invalid:text-invalid",
+        "peer relative after:absolute after:-inset-3 flex size-6 shrink-0 items-center justify-center text-icon transition-[color,outline-color] aria-invalid:text-invalid",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "disabled:cursor-not-allowed disabled:text-icon-disabled disabled:aria-invalid:text-icon-disabled",
         className

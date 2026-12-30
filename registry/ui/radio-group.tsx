@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils"
 // Core's round Focus ring, Focus/focus 2px wide, its outer edge 4px out from the Box. Core has
 // no invalid radio: aria-invalid draws the glyph in the invalid role. Core's Radio is one
 // option and gives no gap between options: they stay 16px apart.
+// A press counts 48px across and 40 down, Core's target cut to the 16px gap so two never overlap.
 // Radix sets data-state, which radix-nova's data-checked: classes never match.
 function RadioGroup({ className, ...props }: React.ComponentProps<typeof RadioGroupPrimitive.Root>) {
   return <RadioGroupPrimitive.Root data-slot="radio-group" className={cn("grid gap-4", className)} {...props} />
@@ -21,7 +22,7 @@ function RadioGroupItem({ className, ...props }: React.ComponentProps<typeof Rad
     <RadioGroupPrimitive.Item
       data-slot="radio-group-item"
       className={cn(
-        "peer flex size-6 shrink-0 items-center justify-center rounded-full text-icon transition-[color,outline-color] aria-invalid:text-invalid",
+        "peer relative after:absolute after:-inset-x-3 after:-inset-y-2 flex size-6 shrink-0 items-center justify-center rounded-full text-icon transition-[color,outline-color] aria-invalid:text-invalid",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
         "disabled:cursor-not-allowed disabled:text-icon-disabled disabled:aria-invalid:text-icon-disabled",
         className

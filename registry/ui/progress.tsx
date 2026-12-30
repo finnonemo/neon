@@ -8,7 +8,8 @@ import { cn } from "@/lib/utils"
 // status is Core's Status: the Indicator is Support/support-info while active,
 // Support/support-success on success and Support/support-error on error. The Indicator is
 // track-wide and slides in from the left. value runs 0–100; with no value the bar is Core's
-// Indeterminate, a Segment 72% of the Track wide that fades out at both ends. Radix exposes
+// Indeterminate, a Segment 72% of the Track wide that fades out at both ends and sweeps along it
+// every 400ms; under reduced motion it holds still in the middle. Radix exposes
 // value as aria-valuenow, so give the bar a name with aria-label or aria-labelledby. Core's
 // Label, Value and Helper text are the screen's own text.
 function Progress({
@@ -36,12 +37,12 @@ function Progress({
       {value == null ? (
         <span
           data-slot="progress-segment"
-          className="absolute inset-y-0 left-[14%] w-[72%] bg-linear-to-r from-transparent via-info to-transparent"
+          className="absolute inset-y-0 left-full w-[72%] animate-in animation-duration-400 repeat-infinite ease-[cubic-bezier(0.2,0,0.38,0.9)] [--tw-enter-translate-x:-240%] bg-linear-to-r from-transparent via-info to-transparent motion-reduce:left-[14%] motion-reduce:animate-none"
         />
       ) : (
         <ProgressPrimitive.Indicator
           data-slot="progress-indicator"
-          className="size-full flex-1 bg-info transition-all group-data-[status=error]/progress:bg-invalid group-data-[status=success]/progress:bg-success"
+          className="size-full flex-1 bg-info transition-transform duration-150 ease-[cubic-bezier(0.2,0,0.38,0.9)] motion-reduce:transition-none group-data-[status=error]/progress:bg-invalid group-data-[status=success]/progress:bg-success"
           style={{ transform: `translateX(-${100 - value}%)` }}
         />
       )}

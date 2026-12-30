@@ -85,7 +85,7 @@ function InputGroupButton({
       type={type}
       variant={variant}
       size={size}
-      className={cn("[&_svg:not([class*='size-'])]:size-4", variant === "ghost" && "text-(--color-fgPrimary)", className)}
+      className={cn("[&_svg:not([class*='size-'])]:size-4.5", variant === "ghost" && "text-(--color-fgPrimary)", className)}
       {...props}
     />
   )
@@ -108,15 +108,16 @@ const control =
   "min-w-0 flex-1 bg-transparent text-body text-foreground outline-none placeholder:text-placeholder disabled:text-disabled-foreground disabled:placeholder:text-disabled-foreground"
 
 function InputGroupInput({ className, ...props }: React.ComponentProps<"input">) {
-  return <input data-slot="input-group-control" className={cn(control, "p-4", className)} {...props} />
+  return <input data-slot="input-group-control" className={cn(control, "p-4 text-ellipsis", className)} {...props} />
 }
 
-function InputGroupTextarea({ className, rows = 3, ...props }: React.ComponentProps<"textarea">) {
+function InputGroupTextarea({ className, rows = 3, style, ...props }: React.ComponentProps<"textarea">) {
   return (
     <textarea
       data-slot="input-group-control"
       rows={rows}
-      className={cn(control, "min-h-26 w-full resize-none p-4", className)}
+      style={{ "--rows": rows, ...style } as React.CSSProperties}
+      className={cn(control, "field-sizing-content min-h-[calc(max(3,var(--rows))*1.5rem+2rem)] max-h-[calc(max(6,var(--rows))*1.5rem+2rem)] w-full resize-none p-4", className)}
       {...props}
     />
   )

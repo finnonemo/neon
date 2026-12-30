@@ -161,6 +161,15 @@ export function a11y({ test, expect, gotoExpansion, keyboardFocus, focusColor })
     await expect(fund).toHaveAttribute('aria-pressed', 'true');
   });
 
+  test('a row of toggles wraps with 8px down when it runs out of room', async ({ page }) => {
+    await gotoExpansion(page);
+    const group = page.getByRole('toolbar', { name: 'สินทรัพย์ / Assets' });
+    await group.evaluate((el) => { el.style.width = '150px'; });
+    const boxes = await group.locator('[data-slot=toggle-group-item]').evaluateAll((items) => items.map((el) => el.getBoundingClientRect().toJSON()));
+    expect(boxes.at(-1).top - boxes[0].bottom).toBeCloseTo(8, 1);
+    expect(boxes.at(-1).left).toBeCloseTo(boxes[0].left, 1);
+  });
+
   test('a disabled group takes no presses', async ({ page }) => {
     await gotoExpansion(page);
     const group = page.getByRole('toolbar', { name: 'ความเสี่ยง / Risk' });

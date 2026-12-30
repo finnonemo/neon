@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils"
 // corners rounded. Bottom and top sheets are up to 85% of the height, their content column
 // capped at 70em; left and right sheets are min(400px, 100vw) wide and full height. A bottom
 // sheet shows Core's Grabber, which is its close button; the other sides show Core's X, a grey
-// Secondary Icon button, since a way out is never a Primary. Radix closes
+// Secondary Icon button at Medium, 48px, since a way out is never a Primary. Radix closes
 // it on Escape or a scrim click and returns focus to the trigger; there is no drag to dismiss
 // and there are no detents. From Core's lg tier (988px) up, a bottom sheet is Core's centred
 // sheet for a wide screen (Sheet - iPad at iOS=False): 600px wide, centred over the dimming,
@@ -34,14 +34,15 @@ function SheetClose(props: React.ComponentProps<typeof SheetPrimitive.Close>) {
   return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
 }
 
-// It leaves with the sheet, 300ms: if it left sooner, a press on the page behind could open a sheet
+// Core's scrim dims in over 700ms, behind a sheet that slides in over 400 and out over 240 (it only
+// fades under reduced motion). The scrim leaves with the sheet: if it left sooner, a press on the page behind could open a sheet
 // that Radix closes at once, taking the same press as one outside the sheet still leaving.
 function SheetOverlay({ className, ...props }: React.ComponentProps<typeof SheetPrimitive.Overlay>) {
   return (
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-overlay data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:duration-300 data-[state=closed]:fade-out-0",
+        "fixed inset-0 z-50 bg-overlay data-[state=open]:animate-in data-[state=open]:animation-duration-700 data-[state=open]:ease-[cubic-bezier(0,0,0.38,0.9)] data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:animation-duration-240 data-[state=closed]:ease-[cubic-bezier(0.2,0,1,0.9)] data-[state=closed]:fade-out-0",
         className
       )}
       {...props}
@@ -50,10 +51,10 @@ function SheetOverlay({ className, ...props }: React.ComponentProps<typeof Sheet
 }
 
 const sides: Record<Side, string> = {
-  bottom: "inset-x-0 bottom-0 max-h-[85%] rounded-t-xl data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom min-[988px]:top-0 min-[988px]:m-auto min-[988px]:h-fit min-[988px]:w-[min(600px,calc(100vw-48px))] min-[988px]:rounded-xl",
-  top: "inset-x-0 top-0 max-h-[85%] rounded-b-xl data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top",
-  left: "inset-y-0 left-0 w-[min(400px,100vw)] rounded-r-xl data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left",
-  right: "inset-y-0 right-0 w-[min(400px,100vw)] rounded-l-xl data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right",
+  bottom: "inset-x-0 bottom-0 max-h-[85%] rounded-t-xl data-[state=open]:slide-in-from-bottom data-[state=closed]:slide-out-to-bottom motion-reduce:data-[state=open]:[--tw-enter-translate-y:0px] motion-reduce:data-[state=closed]:[--tw-exit-translate-y:0px] min-[988px]:top-0 min-[988px]:m-auto min-[988px]:h-fit min-[988px]:w-[min(600px,calc(100vw-48px))] min-[988px]:rounded-xl",
+  top: "inset-x-0 top-0 max-h-[85%] rounded-b-xl data-[state=open]:slide-in-from-top data-[state=closed]:slide-out-to-top motion-reduce:data-[state=open]:[--tw-enter-translate-y:0px] motion-reduce:data-[state=closed]:[--tw-exit-translate-y:0px]",
+  left: "inset-y-0 left-0 w-[min(400px,100vw)] rounded-r-xl data-[state=open]:slide-in-from-left data-[state=closed]:slide-out-to-left motion-reduce:data-[state=open]:[--tw-enter-translate-x:0px] motion-reduce:data-[state=closed]:[--tw-exit-translate-x:0px]",
+  right: "inset-y-0 right-0 w-[min(400px,100vw)] rounded-l-xl data-[state=open]:slide-in-from-right data-[state=closed]:slide-out-to-right motion-reduce:data-[state=open]:[--tw-enter-translate-x:0px] motion-reduce:data-[state=closed]:[--tw-exit-translate-x:0px]",
 }
 
 function SheetContent({
@@ -71,7 +72,8 @@ function SheetContent({
         data-side={side}
         className={cn(
           "fixed z-50 flex flex-col items-center overflow-hidden bg-popover pt-4 text-body text-popover-foreground shadow-[0_8px_24px_rgba(0,0,0,0.12)] outline-none",
-          "data-[state=open]:animate-in data-[state=open]:duration-300 data-[state=closed]:animate-out data-[state=closed]:duration-300",
+          "data-[state=open]:animate-in data-[state=open]:animation-duration-400 data-[state=open]:ease-[cubic-bezier(0,0,0.38,0.9)] data-[state=closed]:animate-out data-[state=closed]:animation-duration-240 data-[state=closed]:ease-[cubic-bezier(0.2,0,1,0.9)]",
+          "motion-reduce:data-[state=open]:animation-duration-110 motion-reduce:data-[state=open]:fade-in-0 motion-reduce:data-[state=closed]:fade-out-0",
           sides[side],
           className
         )}
@@ -86,7 +88,8 @@ function SheetContent({
 }
 
 // Core's Header is its Toolbar, which the registry has no item for: this header is Neon's, the
-// title 16px under the sheet's own padding (flush with it on a top sheet). On a bottom sheet
+// title 16px under the sheet's own padding on a bottom sheet. On the other sides the X takes Core's
+// 48px row right under that padding, and the title's first line is centred on it. On a bottom sheet
 // Core's Grabber sits over it: a 48 by 4px Border/border-subtle bar 8px from the top, in a 96 by
 // 48px target centered on the sheet. The target is the close button; keyboard focus is Core's
 // 2px Focus/focus stroke inside it.
@@ -97,14 +100,14 @@ function SheetHeader({
   ...props
 }: React.ComponentProps<"div"> & { closeLabel?: string }) {
   const side = React.useContext(SheetSide)
-  const sideways = side === "left" || side === "right"
+  const bottom = side === "bottom"
   return (
     <div
       data-slot="sheet-header"
-      className={cn("flex shrink-0 flex-col border-b border-transparent pb-1.5", side === "top" ? "pt-0" : "pt-4", className)}
+      className={cn("flex shrink-0 flex-col border-b border-transparent pb-1.5", bottom && "pt-4", className)}
       {...props}
     >
-      {side === "bottom" && (
+      {bottom && (
         <SheetPrimitive.Close
           data-slot="sheet-handle-bar"
           aria-label={closeLabel}
@@ -113,12 +116,12 @@ function SheetHeader({
           <span data-slot="sheet-handle" className="h-1 w-12 rounded-full bg-border" />
         </SheetPrimitive.Close>
       )}
-      <div className={cn("flex justify-between px-6 md:px-8", sideways ? "items-start" : "items-center")}>
-        <div className="flex min-w-0 flex-col gap-1">{children}</div>
-        {side !== "bottom" && (
+      <div className={cn("flex justify-between px-6 md:px-8", bottom ? "items-center" : "items-start gap-4")}>
+        <div className={cn("flex min-w-0 flex-col gap-1", !bottom && "pt-2.5")}>{children}</div>
+        {!bottom && (
           <SheetPrimitive.Close asChild>
-            <Button data-slot="sheet-close" variant="secondary" size="icon" aria-label={closeLabel} className={cn(sideways && "-my-1.5")}>
-              <XIcon className="size-4" />
+            <Button data-slot="sheet-close" variant="secondary" size="icon" aria-label={closeLabel} className="size-12">
+              <XIcon />
             </Button>
           </SheetPrimitive.Close>
         )}
