@@ -1128,11 +1128,14 @@ test('a loading toast shows a ring, and its outcome takes the ring\'s place', as
   await page.getByRole('button', { name: 'บันทึกแผน' }).click();
   const toast = page.locator('[data-sonner-toast]');
   await expect(toast.locator('.animate-spin')).toBeVisible();
-  const icon = await toast.locator('[data-icon]').boundingBox();
-  // The ring turns, so its centre is what holds still.
-  const ring = await toast.locator('.animate-spin').boundingBox();
-  expect([icon.width, icon.height]).toEqual([24, 24]);
-  for (const [at, size] of [['x', 'width'], ['y', 'height']]) expect(Math.abs(ring[at] + ring[size] / 2 - (icon[at] + icon[size] / 2)), at).toBeLessThanOrEqual(1);
+  // The toast is still sliding in, so both boxes are read in one frame. The ring turns, so its centre is what holds still.
+  const { size, off } = await toast.locator('[data-icon]').evaluate((icon) => {
+    const [box, ring] = [icon, icon.querySelector('.animate-spin')].map((el) => el.getBoundingClientRect());
+    const centre = (r) => [r.x + r.width / 2, r.y + r.height / 2];
+    return { size: [icon.offsetWidth, icon.offsetHeight], off: Math.max(...centre(box).map((at, i) => Math.abs(at - centre(ring)[i]))) };
+  });
+  expect(size).toEqual([24, 24]);
+  expect(off).toBeLessThanOrEqual(1);
   await expect(toast).toHaveText('บันทึกแผนแล้ว');
   await expect(toast.locator('.animate-spin')).toBeHidden();
   await expect(toast.locator('[data-icon] svg')).toBeVisible();
