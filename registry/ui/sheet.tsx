@@ -10,11 +10,11 @@ import { cn } from "@/lib/utils"
 // no stroke, over the Miscellaneous/overlay Dimming Layer. Core's sheet opens from the bottom
 // alone: the top, left and right sides are Neon's, drawn the same way with the open edge's two
 // corners rounded. Bottom and top sheets are up to 85% of the height, their content column
-// capped at 70em; left and right sheets are min(400px, 100vw) wide and full height. A bottom
-// sheet shows Core's Grabber, which is its close button; the other sides show Core's X, a grey
-// Secondary Icon button at Medium, 48px, since a way out is never a Primary. Radix closes
-// it on Escape or a scrim click and returns focus to the trigger; there is no drag to dismiss
-// and there are no detents. From Core's lg tier (988px) up, a bottom sheet is Core's centred
+// capped at 70em; left and right sheets are min(400px, 100vw) wide and full height. Every side
+// shows Core's X, a grey Secondary Icon button at Medium, 48px, since a way out is never a
+// Primary; a bottom sheet shows Core's Grabber too, and a press on it closes the sheet. Radix
+// closes it on Escape or a scrim click and returns focus to the trigger; there is no drag to
+// dismiss and there are no detents. From Core's lg tier (988px) up, a bottom sheet is Core's centred
 // sheet for a wide screen (Sheet - iPad at iOS=False): 600px wide, centred over the dimming,
 // with all four corners rounded and its Grabber kept, as Core's Placement has it for Regular
 // width. The snapshot has no Elevation token, so the shadow is Neon's.
@@ -87,12 +87,11 @@ function SheetContent({
   )
 }
 
-// Core's Header is its Toolbar, which the registry has no item for: this header is Neon's, the
-// title 16px under the sheet's own padding on a bottom sheet. On the other sides the X takes Core's
-// 48px row right under that padding, and the title's first line is centred on it. On a bottom sheet
-// Core's Grabber sits over it: a 48 by 4px Border/border-subtle bar 8px from the top, in a 96 by
-// 48px target centered on the sheet. The target is the close button; keyboard focus is Core's
-// 2px Focus/focus stroke inside it.
+// Core's Header is its Toolbar, which the registry has no item for: this header is Neon's. The X
+// takes Core's 48px row right under the sheet's own padding, and the title's first line is centred
+// on it. On a bottom sheet Core's Grabber sits over it: a 48 by 4px Border/border-subtle bar 8px
+// from the top, in a 96 by 48px target centered on the sheet. With no detents to move between, it
+// is only a second way to do what the X does, so the keyboard and screen readers get the X alone.
 function SheetHeader({
   className,
   children,
@@ -100,31 +99,29 @@ function SheetHeader({
   ...props
 }: React.ComponentProps<"div"> & { closeLabel?: string }) {
   const side = React.useContext(SheetSide)
-  const bottom = side === "bottom"
   return (
     <div
       data-slot="sheet-header"
-      className={cn("flex shrink-0 flex-col border-b border-transparent pb-1.5", bottom && "pt-4", className)}
+      className={cn("flex shrink-0 flex-col border-b border-transparent pb-1.5", className)}
       {...props}
     >
-      {bottom && (
+      {side === "bottom" && (
         <SheetPrimitive.Close
           data-slot="sheet-handle-bar"
-          aria-label={closeLabel}
-          className="absolute top-0 left-1/2 flex h-12 w-24 -translate-x-1/2 cursor-grab justify-center rounded-lg pt-2 outline-2 -outline-offset-2 outline-transparent focus-visible:outline-ring"
+          aria-hidden
+          tabIndex={-1}
+          className="absolute top-0 left-1/2 flex h-12 w-24 -translate-x-1/2 cursor-pointer justify-center pt-2 outline-none"
         >
           <span data-slot="sheet-handle" className="h-1 w-12 rounded-full bg-border" />
         </SheetPrimitive.Close>
       )}
-      <div className={cn("flex justify-between px-6 md:px-8", bottom ? "items-center" : "items-start gap-4")}>
-        <div className={cn("flex min-w-0 flex-col gap-1", !bottom && "pt-2.5")}>{children}</div>
-        {!bottom && (
-          <SheetPrimitive.Close asChild>
-            <Button data-slot="sheet-close" variant="secondary" size="icon" aria-label={closeLabel} className="size-12">
-              <XIcon />
-            </Button>
-          </SheetPrimitive.Close>
-        )}
+      <div className="flex items-start justify-between gap-4 px-6 md:px-8">
+        <div className="flex min-w-0 flex-col gap-1 pt-2.5">{children}</div>
+        <SheetPrimitive.Close asChild>
+          <Button data-slot="sheet-close" variant="secondary" size="icon" aria-label={closeLabel} className="size-12">
+            <XIcon />
+          </Button>
+        </SheetPrimitive.Close>
       </div>
     </div>
   )

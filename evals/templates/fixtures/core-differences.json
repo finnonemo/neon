@@ -170,14 +170,19 @@
     "gap uncheckedRing→disabledCheckedRing: 104 ≠ 102"
   ],
   "expansion-sheet-bottom@375-light": [
-    "sheet: h 139 ≠ 134",
+    "sheet: h 143 ≠ 134",
+    "sheetClose: rendered but the baseline does not",
+    "sheetCloseIcon: rendered but the baseline does not",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
-    "gap sheet→sheetTitle: -107 ≠ -98",
-    "gap sheet→sheetHandle: -131 ≠ -118",
-    "gap sheetHandle→sheetTitle: 20 ≠ 16"
+    "gap sheet→sheetTitle: -117 ≠ -98",
+    "gap sheet→sheetHandle: -135 ≠ -118",
+    "gap sheetHandle→sheetTitle: 14 ≠ 16",
+    "gap sheetClose→sheet: -351 ≠ null",
+    "gap sheet→sheetClose: -127 ≠ null",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-sheet-top@375-light": [
     "sheet: h 143 ≠ 129",
@@ -433,15 +438,20 @@
     "gap uncheckedRing→disabledCheckedRing: 104 ≠ 102"
   ],
   "expansion-sheet-bottom@375-dark": [
-    "sheet: h 139 ≠ 136",
+    "sheet: h 143 ≠ 136",
+    "sheetClose: rendered but the baseline does not",
+    "sheetCloseIcon: rendered but the baseline does not",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
     "sheetBody: w 327 ≠ 325",
-    "gap sheet→sheetTitle: -107 ≠ -99",
-    "gap sheet→sheetHandle: -131 ≠ -119",
-    "gap sheetHandle→sheetTitle: 20 ≠ 16"
+    "gap sheet→sheetTitle: -117 ≠ -99",
+    "gap sheet→sheetHandle: -135 ≠ -119",
+    "gap sheetHandle→sheetTitle: 14 ≠ 16",
+    "gap sheetClose→sheet: -351 ≠ null",
+    "gap sheet→sheetClose: -127 ≠ null",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-sheet-top@375-dark": [
     "sheet: h 143 ≠ 131",
@@ -700,20 +710,25 @@
     "gap uncheckedRing→disabledCheckedRing: 104 ≠ 102"
   ],
   "expansion-sheet-bottom@1440-light": [
-    "sheet: h 115 ≠ 90",
+    "sheet: h 119 ≠ 90",
     "sheet: w 600 ≠ 1440",
     "sheet: radii 16,16,16,16 ≠ 16,16,0,0",
+    "sheetClose: rendered but the baseline does not",
+    "sheetCloseIcon: rendered but the baseline does not",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 48 ≠ 22",
     "sheetBody: w 536 ≠ 1126",
     "gap sheetOverlay→sheet: -1020 ≠ -1440",
-    "gap sheet→sheetOverlay: -507 ≠ -900",
-    "gap sheet→sheetTitle: -83 ≠ -54",
+    "gap sheet→sheetOverlay: -509 ≠ -900",
+    "gap sheet→sheetTitle: -93 ≠ -54",
     "gap sheetBody→sheet: -568 ≠ -1283",
-    "gap sheet→sheetHandle: -107 ≠ -74",
-    "gap sheetHandle→sheetTitle: 20 ≠ 16"
+    "gap sheet→sheetHandle: -111 ≠ -74",
+    "gap sheetHandle→sheetTitle: 14 ≠ 16",
+    "gap sheetClose→sheet: -568 ≠ null",
+    "gap sheet→sheetClose: -103 ≠ null",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-sheet-top@1440-light": [
     "sheet: h 95 ≠ 85",
@@ -969,20 +984,25 @@
     "gap uncheckedRing→disabledCheckedRing: 104 ≠ 102"
   ],
   "expansion-sheet-bottom@1440-dark": [
-    "sheet: h 115 ≠ 92",
+    "sheet: h 119 ≠ 92",
     "sheet: w 600 ≠ 1440",
     "sheet: radii 16,16,16,16 ≠ 16,16,0,0",
+    "sheetClose: rendered but the baseline does not",
+    "sheetCloseIcon: rendered but the baseline does not",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 48 ≠ 22",
     "sheetBody: w 536 ≠ 1126",
     "gap sheetOverlay→sheet: -1020 ≠ -1440",
-    "gap sheet→sheetOverlay: -507 ≠ -900",
-    "gap sheet→sheetTitle: -83 ≠ -55",
+    "gap sheet→sheetOverlay: -509 ≠ -900",
+    "gap sheet→sheetTitle: -93 ≠ -55",
     "gap sheetBody→sheet: -568 ≠ -1283",
-    "gap sheet→sheetHandle: -107 ≠ -75",
-    "gap sheetHandle→sheetTitle: 20 ≠ 16"
+    "gap sheet→sheetHandle: -111 ≠ -75",
+    "gap sheetHandle→sheetTitle: 14 ≠ 16",
+    "gap sheetClose→sheet: -568 ≠ null",
+    "gap sheet→sheetClose: -103 ≠ null",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-sheet-top@1440-dark": [
     "sheet: h 95 ≠ 87",
