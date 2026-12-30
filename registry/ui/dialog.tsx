@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
 // ADR 0009) where it can: Layer/layer-01 with 16px corners over the Miscellaneous/overlay scrim, a
 // Headline title and Body text in Text/text-primary. An Alert is a 300px card for one question;
 // a dialog holds more, so its size is Neon's: full screen below 768px, from there 612px wide.
-// The header, which centers the title beside a close button, and the footer, which stacks its
+// The header, which centers the title beside a close button (grey, as on Core's sheet), and the footer, which stacks its
 // buttons full width on phones (the last one on top) and lines them up at the right from 768px,
 // are Neon's too. Radix hides the rest of the page and returns focus on close. The snapshot has
 // no Elevation token, so the shadow is Neon's.
@@ -72,7 +72,7 @@ function DialogHeader({
     >
       <div className="col-start-2 flex flex-col gap-1 text-center">{children}</div>
       <DialogPrimitive.Close asChild>
-        <Button variant="ghost" size="icon" aria-label={closeLabel}>
+        <Button variant="secondary" size="icon" aria-label={closeLabel}>
           <XIcon />
         </Button>
       </DialogPrimitive.Close>
