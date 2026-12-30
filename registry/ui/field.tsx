@@ -86,14 +86,16 @@ function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+// A checkbox or a radio beside its label stays on the label's first line when the label wraps, as
+// Core's Inset Checkbox and Radio do.
 const fieldVariants = cva("group/field flex w-full", {
   variants: {
     orientation: {
       vertical: "flex-col gap-2 *:w-full [&>.sr-only]:w-auto",
       horizontal:
-        "flex-row items-center gap-2 has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-0.5",
+        "flex-row items-center gap-2 has-[>[data-slot=field-content]]:items-start has-[>[role=checkbox]]:items-start has-[>[role=radio]]:items-start *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-0.5",
       responsive:
-        "flex-col gap-2 *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:gap-2 @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-0.5",
+        "flex-col gap-2 *:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:gap-2 @md/field-group:*:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:has-[>[role=checkbox]]:items-start @md/field-group:has-[>[role=radio]]:items-start @md/field-group:*:data-[slot=field-label]:flex-auto [&>.sr-only]:w-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-0.5",
     },
   },
   defaultVariants: {

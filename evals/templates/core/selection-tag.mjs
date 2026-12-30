@@ -13,11 +13,18 @@ const SIZES = ['Large', 'Medium', 'Small'];
 /** A measured Neon toggle's cell of Core's Selection tag: Medium, Enabled and not pressed unless said. */
 export function selectionTagCell({ Size = 'Medium', State = 'Enabled', Selected = 'False' } = {}) {
   if (!SIZES.includes(Size)) throw new Error(`The Neon toggle has no size for Core's ${Size}: it has ${SIZES.join(', ')}.`);
-  return { item: 'toggle-group', cell: { Color: 'Navy', Hierarchy: 'Secondary', State, Size, Selected } };
+  return { item: 'toggle-group', part: 'tag', cell: { Color: 'Navy', Hierarchy: 'Secondary', State, Size, Selected } };
 }
 
-export default {
-  set: 'Selection Tag',
+/** Core's Focus ring round a focused toggle: its corners and stroke. It sits 4px out from the tag, which the snapshot does not state. */
+export function selectionTagFocusRing(cell = {}) {
+  return { ...selectionTagCell({ ...cell, State: 'Focus' }), part: 'focusRing' };
+}
+
+const set = 'Selection Tag';
+const ring = (property) => ({ layer: 'Container / Focus ring', property });
+const tag = {
+  set,
   properties: {
     h: container('height'),
     pad: padding(container),
@@ -30,5 +37,12 @@ export default {
     font: { ...label('textStyleId'), weight: 400 },
     // Core binds no opacity: a Disabled tag dims by its disabled tokens.
     opacity: { literal: 1 },
+  },
+};
+
+export default {
+  parts: {
+    tag,
+    focusRing: { set, properties: { radius: ring('cornerRadius'), border: { strokeOf: 'Container / Focus ring' } } },
   },
 };

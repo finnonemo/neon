@@ -171,7 +171,7 @@ Picture: `One look across a group`.
 
 ### States
 
-Three `State`s and `Selected` (Axes). Which to use when:
+Four `State`s and `Selected` (Axes). Which to use when:
 
 - **Selected** marks the chosen tags: the check and the 2 px ring, the fill unchanged (Hierarchy above). In a scope row, one is always selected; in a filter group, none selected means no filter.
 - **Disabled** for a filter that can't be used now, such as a category with no funds in this portfolio, with the reason next to it, never as the only cue ([rule 6](../hierarchy.md); R5). A Disabled tag leaves the focus order (Carbon, States: "completely removes the interactive function"). Primary and Secondary look the same when Disabled (Base, Spec). A Disabled tag that is selected keeps the check, in the Disabled colour; its ring barely shows.
@@ -182,7 +182,7 @@ Three `State`s and `Selected` (Axes). Which to use when:
 Picture: `Disabled says why`.
 
 - **Hover** is a pointer's feedback only, never a Hierarchy change. Uber has Pressed in its place (Known gaps).
-- **Focus**: keyboard focus is on each tag, Tab between the tags of a group, Enter or Space to select; on a removable tag, on its remove (Carbon, Accessibility). The set has no Focus `State` (Known gaps).
+- **Focus**: keyboard focus is on each tag, Tab between the tags of a group, Enter or Space to select; on a removable tag, on its remove (Carbon, Accessibility). `State=Focus` keeps the Enabled look and draws a ring outside the tag, apart from Selected's own ring. On a removable tag the set rings the whole tag; code rings the remove.
 
 ### Content
 
@@ -203,11 +203,12 @@ Drawn on: `Size=Medium` `Leading Icon=false` `Trailing Icon=false`
 
 ## Anatomy and layer tree
 
-Unchanged but for the four BOOLEANs and the `Leading Image` and `Remove` layers (2026-11-09), and the `Check` layer (2026-12-22):
+Unchanged but for the four BOOLEANs and the `Leading Image` and `Remove` layers (2026-11-09), the `Check` layer (2026-12-22) and the `Focus ring` (2026-12-30):
 
 ```
 Selection Tag (variant root)
 └─ Container           HORIZONTAL; fill, stroke INSIDE, padding, gap, height and radius bound to Tag/Container/<Size>
+   ├─ Focus ring       `State=Focus` only: absolute, 4 out on every side (2 gap + 2 ring), Stretch, stroke 2 inside `Focus/focus`, radius Container's + 4
    ├─ Leading Image    Avatar instance `Artwork=Image`, Badge off: `2XSmall` 24 at Large, `3XSmall` 18 at Medium and Small (20 until the owner cut it, 2026-11-09); exposed; visible = BOOLEAN `Leading Image`; no layer at XSmall
    ├─ Check            TEXT `check`, Leading Icon's style and fill; `Selected=True` only, no property
    ├─ Leading Icon     TEXT `add`; visible = BOOLEAN `Leading Icon` on `Selected=False`; hidden and unlinked on `Selected=True`
@@ -222,11 +223,11 @@ Selection Tag (variant root)
 | --- | --- | --- |
 | `Color` | White · Yellow · Navy · Light Grey · Green · Blue · Purple · Red · Orange · Indigo | the `Tag/<Color>/…` tokens |
 | `Hierarchy` | Primary · Secondary · Tertiary | the `Tag/<Color>/<Hierarchy>/…` tokens |
-| `State` | Enabled · Hover · Disabled | fill step; Disabled tokens |
+| `State` | Enabled · Hover · Disabled · Focus | fill step; Disabled tokens; the Focus ring. Focus is last so that Disabled's variants keep their keys |
 | `Size` | Large · Medium · Small · XSmall | `Tag/Container | Label | Icon/<Size>`: 40 · 32 · 24 · 20, radius 8 · 8 · 4 · 4 |
 | `Selected` | False · True | the ring's colour and weight (added 2026-11-02); the check in the Leading Icon's place (2026-12-22) |
 
-10 × 3 × 3 × 4 × 2 = **720 variants**. Properties: BOOLEAN `Leading Icon` and `Trailing Icon`, on by default, as Button's and Display tag's (owner, 2026-11-09), `Leading Icon` acting on `Selected=False` only; BOOLEAN `Leading Image`, off by default; BOOLEAN `Remove`, off by default. Grid: columns `Size`; rows `Color`, `Hierarchy`, `Selected`, then `State` innermost (Grid order; `Selected` was innermost until an issue in Core).
+10 × 3 × 4 × 4 × 2 = **960 variants**. Properties: BOOLEAN `Leading Icon` and `Trailing Icon`, on by default, as Button's and Display tag's (owner, 2026-11-09), `Leading Icon` acting on `Selected=False` only; BOOLEAN `Leading Image`, off by default; BOOLEAN `Remove`, off by default. Grid: columns `Size`; rows `Color`, `Hierarchy`, `Selected`, then `State` innermost (Grid order; `Selected` was innermost until an issue in Core).
 
 ## Ring
 
@@ -245,5 +246,7 @@ Weights, two new `Components` variables (the owner's call, 2026-11-02: the share
 | --- | --- |
 | `Tag/Container/Unselected/Stroke weight` | 1 (`Sizing/stroke-default = 1`) |
 | `Tag/Container/Selected/Stroke weight` | 2 (`Sizing/stroke-selected = 2`) |
+
+`State=Focus` adds a second ring outside this one: `Tag/Focus ring/<Size>/Radius` (12 · 12 · 8 · 8, Container's + 4) and `/Stroke weight` (`Sizing/focus-ring = 2`), eight variables, in `Theme/Focus/focus`.
 
 No Theme token was added. The `Tag/<C>/Primary|Secondary/border` and `border-disabled` aliases were moved to Uber's selected ring earlier the same day ([display-tag.md](display-tag.md) build log, `docs/theme/theme.json`).

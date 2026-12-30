@@ -47,7 +47,7 @@ A Radio is a round input and its value; a group adds a group label above it (Car
 3. **Subtitle**: Full-bleed's `Description`, a second line for more detail.
 4. **Row**: the radio and its text together, the touch target (Touch target).
 
-A group label (Inset's `Label`, optional) says what the options are for (Content); it isn't drawn here until an issue in Core.
+A group label (Inset's `Label`, optional) says what the options are for (Content); it isn't drawn here.
 
 Picture: `Anatomy`.
 
@@ -60,7 +60,7 @@ Picture: `Anatomy`.
 | Icon only | the radio alone in a 48 × 48 target, nested in a List item, a Selection tile or a Table row that owns the tap and the accessible name |
 
 - **Alignment** (R4): `Left`, the radio at the leading end and the value after it, as Carbon and Base place them, in a form and a settings sheet. `Right`, the radio at the trailing end, for a plain list of options, as Checkbox's (the owner's call in [List item](list-item.md), 2026-11-02). Inset and Icon only are Left only.
-- Inset wraps its value only once an issue in Core is built; until then a long value or group label belongs in Full-bleed.
+- Inset wraps its value under a width the layout gives it: place it at Fill. An instance still set to Hug stays 48 wide.
 
 Full-bleed rows in a list, an Inset group in a form, and Icon only inside Selection tiles.
 
@@ -146,9 +146,9 @@ Picture: `Touch target: the whole row`.
 Checkbox's tree ([checkbox.md](checkbox.md)), same sizing, padding, gaps and bindings, with three differences: `Radio button margin` for `Checkbox margin` (Carbon's name), the glyph, and a round Focus ring.
 
 ```
-Radio (variant root)                 Full-bleed: Fixed × Hug (240 × 72, Skeleton 48) · Inset: Hug × Hug · Icon only: 48 × 48;
+Radio (variant root)                 Full-bleed: Fixed × Hug (240 × 72, Skeleton 48) · Inset: Fixed × Hug (156, Skeleton 112) · Icon only: 48 × 48;
 │                                    no fill, no padding; min width Interactive/Medium (48); the min height is the row's
-└─ Container                         VERTICAL, no paint; Full-bleed: Fill × Hug, padding 0 · 8, radius 12 · Inset, Icon only: radius full
+└─ Container                         VERTICAL, no paint; Full-bleed, Inset: Fill × Hug; Full-bleed: padding 0 · 8, radius 12 · Inset, Icon only: radius full
    ├─ Label                          TEXT, Inset only, the group label, text-secondary (BOOLEAN `Label`)
    ├─ Icon + Value                   the row: HORIZONTAL, padding 0 · 8, gap 8, min height 48, fill layer-01 (Active layer-active-01),
    │                                 stroke 2 inside, Transparent; Full-bleed Focus: Focus/focus; Inset and Icon only bare, as Checkbox
@@ -159,7 +159,7 @@ Radio (variant root)                 Full-bleed: Fixed × Hug (240 × 72, Skelet
    │  │     │                        icon-primary (Disabled icon-disabled)
    │  │     └─ Focus ring            absolute, 4 out on every side (Stretch), stroke 2 inside Focus/focus, round; Inset and Icon only Focus
    │  ├─ Text                        VERTICAL, padding 12 · 0, centred; hidden in Skeleton and on Icon only
-   │  │  ├─ Value                    Body, text-primary; Full-bleed wraps, Inset hugs (BOOLEAN `Value`, Inset)
+   │  │  ├─ Value                    Body, text-primary; Full-bleed and Inset wrap (BOOLEAN `Value`, Inset)
    │  │  └─ Subtitle                 Subheadline, text-secondary, wraps; Full-bleed only (BOOLEAN `Description`)
    │  └─ Skeleton                    Skeleton only, not Icon only; `Value line margin` › `Value line` 80 × 8, skeleton-background
                                      Full-bleed only, none on Active or Focus (BOOLEAN `Bottom border`)
@@ -216,7 +216,7 @@ Properties, Checkbox's names, defaults and conditions; Icon only has none:
 
 ## Text styles, wrapping and truncation
 
-As Checkbox: `Label` `$subhead` one line; `Value` `$body`, Full-bleed wraps, Inset hugs one line; `Subtitle` `$subhead` wraps; `Icon` the FA step. Nothing is truncated.
+As Checkbox: `Label` `$subhead` one line; `Value` `$body`, Full-bleed and Inset wrap; `Subtitle` `$subhead` wraps; `Icon` the FA step. Nothing is truncated.
 
 ## Hit target and Skeleton
 

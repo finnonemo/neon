@@ -4,7 +4,8 @@
 // Supporting item, is measured here through toggle-group's items and has no screen of its own.
 // The CDS selectors (a ButtonGroup of Buttons) stay for the CDS target and for the widths and
 // gaps, which Core's Selection tag does not give.
-import { selectionTagCell } from '../core/selection-tag.mjs';
+import { coreBaseline } from '../core-baseline.mjs';
+import { selectionTagCell, selectionTagFocusRing } from '../core/selection-tag.mjs';
 
 const at = (hook) => `[data-measure=toggle-group-${hook}]`;
 const neon = (hook, n) => `${at(hook)} [data-slot=toggle-group-item]:nth-child(${n})`;
@@ -54,20 +55,32 @@ export const screens = [
 // Radix's keyboard model: one Tab stop per group, which lands on its first
 // pressed item; arrows move focus without pressing, Space and Enter press. Single mode is a radio group, so pressing
 // one item releases the other; multiple mode is a toolbar of aria-pressed
-// buttons, each pressed on its own. Core's Selection tag has no Focus state: keyboard focus
-// draws Focus/focus 2px wide round the tag, outside its ring.
-export function a11y({ test, expect, gotoExpansion, keyboardFocus }) {
-  test('a toggle reached from the keyboard shows a focus indicator', async ({ page }) => {
+// buttons, each pressed on its own. Keyboard focus keeps the tag's look and
+// draws Core's Focus ring round it, 2px wide with a 2px gap.
+export function a11y({ test, expect, gotoExpansion, keyboardFocus, focusColor }) {
+  test("a toggle reached from the keyboard shows Core's Focus ring outside its own", async ({ page }) => {
     await gotoExpansion(page);
-    const stock = page.getByRole('toolbar', { name: 'สินทรัพย์ / Assets' }).getByRole('button', { name: 'หุ้น' });
-    const focus = await keyboardFocus(page, stock);
-    await expect(stock).toBeFocused();
-    expect(focus.focusVisible).toBe(true);
-    expect(focus.after, 'the focused toggle draws an indicator').not.toBe('');
-    expect(focus.after, 'the focused toggle looks different').not.toBe(focus.before);
-    // The ring inside still tells pressed from not: 2px in the tag's ink.
-    await expect(stock).toHaveCSS('outline-width', '2px');
-    await expect(stock).toHaveCSS('outline-offset', '-2px');
+    const assets = page.getByRole('toolbar', { name: 'สินทรัพย์ / Assets' }).getByRole('button', { name: 'หุ้น' });
+    const period = page.getByRole('radiogroup', { name: 'ช่วงเวลา / Period' }).getByRole('radio', { name: 'สัปดาห์ / 1W' });
+    const view = page.getByRole('radiogroup', { name: 'มุมมอง / View' }).getByRole('radio', { name: 'รายการ / List' });
+    // The ring is a pseudo-element: the tag's outline is already the ring inside it.
+    const focusRing = (toggle) => toggle.evaluate((el) => {
+      const ring = getComputedStyle(el, '::after');
+      if (ring.content === 'none') return null;
+      return { inset: [ring.top, ring.right, ring.bottom, ring.left].map(parseFloat), radius: parseFloat(ring.borderTopLeftRadius), border: { width: parseFloat(ring.borderTopWidth), color: ring.borderTopColor } };
+    });
+    for (const [toggle, Size] of [[assets, 'Medium'], [period, 'Small'], [view, 'Large']]) {
+      expect(await focusRing(toggle), `${Size} at rest`).toBeNull();
+      const focus = await keyboardFocus(page, toggle);
+      await expect(toggle).toBeFocused();
+      expect(focus.focusVisible).toBe(true);
+      const core = await coreBaseline(selectionTagFocusRing({ Size }), 'light');
+      expect(await focusRing(toggle), Size).toEqual({ inset: [-4, -4, -4, -4], radius: core.radius, border: { width: core.border.width, color: await focusColor(page) } });
+      // The ring inside stays and still tells pressed from not: 2px in the tag's ink.
+      expect(focus.after, `${Size}'s own ring`).toBe(focus.before);
+      await expect(toggle).toHaveCSS('outline-width', '2px');
+      await expect(toggle).toHaveCSS('outline-offset', '-2px');
+    }
   });
 
   test('single mode: arrows move focus, Space and Enter choose one item and release the other', async ({ page }) => {
