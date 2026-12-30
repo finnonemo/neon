@@ -436,6 +436,16 @@
       ]
     },
     {
+      "name": "chart-colors",
+      "type": "registry:item",
+      "title": "Chart colors",
+      "description": "Core's chart, mutual fund, dividend and domain colors as CSS variables, in the four themes. Colors only: Neon has no chart component.",
+      "docs": "Import it once, after neon.css, in src/index.css: @import \"./theme/chart-colors.css\";",
+      "files": [
+        { "path": "../theme/css/chart-colors.css", "type": "registry:file", "target": "src/theme/chart-colors.css" }
+      ]
+    },
+    {
       "name": "layouts",
       "type": "registry:item",
       "title": "Functional layouts",

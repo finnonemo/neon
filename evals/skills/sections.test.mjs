@@ -41,15 +41,15 @@ test('a saved set with anything unknown stops and names what is valid', () => {
   for (const [input, name, message] of cases) assert.throws(() => readSet(input, name), message);
 });
 
-test('each fixed color is the Core token or palette step it names, and section code holds none', async () => {
-  const css = await read('examples/sections/sections.css'), theme = JSON.parse(await read('core/theme.json')), palette = JSON.parse(await read('theme/tokens/colors.json'));
+test('each fixed color is the Core token it names, and section code holds none', async () => {
+  const css = await read('examples/sections/sections.css'), theme = JSON.parse(await read('core/theme.json'));
   const blocks = Object.fromEntries([...css.matchAll(/^:root(?:\[data-theme="(\w+)"\])? \{\n([\s\S]*?)^\}/gm)].map(([, mode = 'light', source]) => [mode, source]));
   assert.deepEqual(Object.keys(blocks), ['light', 'dark', 'ash', 'onyx']);
   for (const [mode, source] of Object.entries(blocks)) {
     const colors = [...source.matchAll(/^\s+--[\w-]+: (#[0-9a-f]+); \/\* (.+) \*\/$/gm)];
-    assert.equal(colors.length, 25);
+    assert.equal(colors.length, 8);
     for (const [, hex, token] of colors) {
-      const [hue, step] = token.split('/'), value = theme[token]?.[mode].hex ?? palette[hue][step].value;
+      const value = theme[token][mode].hex;
       assert.equal((hex + 'ff').slice(0, 9), (value + 'ff').slice(0, 9).toLowerCase(), `${token} in ${mode}`);
     }
   }

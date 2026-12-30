@@ -11,7 +11,7 @@ Six page sections with fixed options, for a page about what a customer holds. Ru
 | [HoldingsList.tsx](HoldingsList.tsx) | `holdings-list` | `toggle-group`, `tag`, `button` | The rows, the empty state |
 | [GroupedAssetList.tsx](GroupedAssetList.tsx) | `grouped-asset-list` | `list-row`, `collapsible` | |
 
-To copy a section, take its file with [parts.tsx](parts.tsx), [options.ts](options.ts) and [sections.css](sections.css), and [charts.tsx](charts.tsx) for a chart or an allocation. [Sections.tsx](Sections.tsx) shows how pages place them, [data.ts](data.ts) the shape of their data and [neon.sections.json](neon.sections.json) two saved sets, which `readSet` in `options.ts` checks.
+To copy a section, take its file with [parts.tsx](parts.tsx), [options.ts](options.ts) and [sections.css](sections.css), and [charts.tsx](charts.tsx) for a chart or an allocation. `sections.css` takes its chart and asset colors from the `chart-colors` item, so add that too. [Sections.tsx](Sections.tsx) shows how pages place them, [data.ts](data.ts) the shape of their data and [neon.sections.json](neon.sections.json) two saved sets, which `readSet` in `options.ts` checks.
 
 | `?page=` | View |
 | --- | --- |

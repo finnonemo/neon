@@ -1,0 +1,1320 @@
+{
+  "Chart/chart-positive": {
+    "light": {
+      "primitive": "Green/135",
+      "hex": "#009646FF"
+    },
+    "ash": {
+      "primitive": "Green/115",
+      "hex": "#00C45BFF"
+    },
+    "onyx": {
+      "primitive": "Green/115",
+      "hex": "#00C45BFF"
+    },
+    "dark": {
+      "primitive": "Green/115",
+      "hex": "#00C45BFF"
+    }
+  },
+  "Chart/chart-negative": {
+    "light": {
+      "primitive": "Red/125",
+      "hex": "#D60808FF"
+    },
+    "ash": {
+      "primitive": "Red/70",
+      "hex": "#F97070FF"
+    },
+    "onyx": {
+      "primitive": "Red/115",
+      "hex": "#F30909FF"
+    },
+    "dark": {
+      "primitive": "Red/115",
+      "hex": "#F30909FF"
+    }
+  },
+  "Chart/chart-neutral": {
+    "light": {
+      "primitive": "Navy/55",
+      "hex": "#737F8AFF"
+    },
+    "ash": {
+      "primitive": "Grey/40",
+      "hex": "#99999EFF"
+    },
+    "onyx": {
+      "primitive": "Grey/50",
+      "hex": "#7C7C80FF"
+    },
+    "dark": {
+      "primitive": "Grey/50",
+      "hex": "#7C7C80FF"
+    }
+  },
+  "Chart/chart-positive-area": {
+    "light": {
+      "primitive": "Green/15A",
+      "hex": "#00E76B26"
+    },
+    "ash": {
+      "primitive": "Green/25A",
+      "hex": "#00E76B40"
+    },
+    "onyx": {
+      "primitive": "Green/25A",
+      "hex": "#00E76B40"
+    },
+    "dark": {
+      "primitive": "Green/25A",
+      "hex": "#00E76B40"
+    }
+  },
+  "Chart/chart-negative-area": {
+    "light": {
+      "primitive": "Red/15A",
+      "hex": "#F7323226"
+    },
+    "ash": {
+      "primitive": "Red/25A",
+      "hex": "#F7323240"
+    },
+    "onyx": {
+      "primitive": "Red/25A",
+      "hex": "#F7323240"
+    },
+    "dark": {
+      "primitive": "Red/25A",
+      "hex": "#F7323240"
+    }
+  },
+  "Chart/chart-gridline": {
+    "light": {
+      "primitive": "Navy/12A",
+      "hex": "#01172B1F"
+    },
+    "ash": {
+      "primitive": "White/15A",
+      "hex": "#FFFFFF26"
+    },
+    "onyx": {
+      "primitive": "White/15A",
+      "hex": "#FFFFFF26"
+    },
+    "dark": {
+      "primitive": "White/15A",
+      "hex": "#FFFFFF26"
+    }
+  },
+  "Chart/chart-gridline-subtle": {
+    "light": {
+      "primitive": "Navy/5A",
+      "hex": "#01172B0D"
+    },
+    "ash": {
+      "primitive": "White/8A",
+      "hex": "#FFFFFF14"
+    },
+    "onyx": {
+      "primitive": "White/8A",
+      "hex": "#FFFFFF14"
+    },
+    "dark": {
+      "primitive": "White/8A",
+      "hex": "#FFFFFF14"
+    }
+  },
+  "Chart/chart-axis": {
+    "light": {
+      "primitive": "Navy/25A",
+      "hex": "#01172B40"
+    },
+    "ash": {
+      "primitive": "White/25A",
+      "hex": "#FFFFFF40"
+    },
+    "onyx": {
+      "primitive": "White/25A",
+      "hex": "#FFFFFF40"
+    },
+    "dark": {
+      "primitive": "White/25A",
+      "hex": "#FFFFFF40"
+    }
+  },
+  "Chart/chart-other": {
+    "light": {
+      "primitive": "Navy/50",
+      "hex": "#808B95FF"
+    },
+    "ash": {
+      "primitive": "Grey/40",
+      "hex": "#99999EFF"
+    },
+    "onyx": {
+      "primitive": "Grey/40",
+      "hex": "#99999EFF"
+    },
+    "dark": {
+      "primitive": "Grey/40",
+      "hex": "#99999EFF"
+    }
+  },
+  "Chart/chart-not-classified": {
+    "light": {
+      "primitive": "Navy/25",
+      "hex": "#C0C5CAFF"
+    },
+    "ash": {
+      "primitive": "Grey/50",
+      "hex": "#7C7C80FF"
+    },
+    "onyx": {
+      "primitive": "Grey/55",
+      "hex": "#636366FF"
+    },
+    "dark": {
+      "primitive": "Grey/55",
+      "hex": "#636366FF"
+    }
+  },
+  "Chart/chart-empty": {
+    "light": {
+      "primitive": "Navy/8",
+      "hex": "#EBECEEFF"
+    },
+    "ash": {
+      "primitive": "Grey/60",
+      "hex": "#545456FF"
+    },
+    "onyx": {
+      "primitive": "Grey/75",
+      "hex": "#333335FF"
+    },
+    "dark": {
+      "primitive": "Grey/75",
+      "hex": "#333335FF"
+    }
+  },
+  "Chart/chart-line-01": {
+    "light": {
+      "primitive": "Violet/105",
+      "hex": "#643EBEFF"
+    },
+    "ash": {
+      "primitive": "Violet/50",
+      "hex": "#B5A3E1FF"
+    },
+    "onyx": {
+      "primitive": "Violet/65",
+      "hex": "#9F87D8FF"
+    },
+    "dark": {
+      "primitive": "Violet/65",
+      "hex": "#9F87D8FF"
+    }
+  },
+  "Chart/chart-line-02": {
+    "light": {
+      "primitive": "Blue/135",
+      "hex": "#009EDAFF"
+    },
+    "ash": {
+      "primitive": "Blue/65",
+      "hex": "#8DE0FFFF"
+    },
+    "onyx": {
+      "primitive": "Blue/95",
+      "hex": "#59D1FFFF"
+    },
+    "dark": {
+      "primitive": "Blue/95",
+      "hex": "#59D1FFFF"
+    }
+  },
+  "Chart/chart-line-03": {
+    "light": {
+      "primitive": "Teal/155",
+      "hex": "#1D5A4BFF"
+    },
+    "ash": {
+      "primitive": "Teal/100",
+      "hex": "#46C3A4FF"
+    },
+    "onyx": {
+      "primitive": "Teal/130",
+      "hex": "#2D8C75FF"
+    },
+    "dark": {
+      "primitive": "Teal/120",
+      "hex": "#34A085FF"
+    }
+  },
+  "Chart/chart-line-04": {
+    "light": {
+      "primitive": "Magenta/145",
+      "hex": "#9D0651FF"
+    },
+    "ash": {
+      "primitive": "Magenta/105",
+      "hex": "#F6248DFF"
+    },
+    "onyx": {
+      "primitive": "Magenta/100",
+      "hex": "#F73294FF"
+    },
+    "dark": {
+      "primitive": "Magenta/130",
+      "hex": "#C80867FF"
+    }
+  },
+  "Chart/chart-line-05": {
+    "light": {
+      "primitive": "Red/85",
+      "hex": "#F85151FF"
+    },
+    "ash": {
+      "primitive": "Red/55",
+      "hex": "#FB8E8EFF"
+    },
+    "onyx": {
+      "primitive": "Red/45",
+      "hex": "#FBA3A3FF"
+    },
+    "dark": {
+      "primitive": "Red/45",
+      "hex": "#FBA3A3FF"
+    }
+  },
+  "Chart/chart-line-06": {
+    "light": {
+      "primitive": "Red/170",
+      "hex": "#560303FF"
+    },
+    "ash": {
+      "primitive": "Red/95",
+      "hex": "#F73C3CFF"
+    },
+    "onyx": {
+      "primitive": "Red/120",
+      "hex": "#E50909FF"
+    },
+    "dark": {
+      "primitive": "Red/85",
+      "hex": "#F85151FF"
+    }
+  },
+  "Chart/chart-line-07": {
+    "light": {
+      "primitive": "Green/145",
+      "hex": "#007F3BFF"
+    },
+    "ash": {
+      "primitive": "Green/70",
+      "hex": "#4DEE97FF"
+    },
+    "onyx": {
+      "primitive": "Green/40",
+      "hex": "#99F5C4FF"
+    },
+    "dark": {
+      "primitive": "Green/40",
+      "hex": "#99F5C4FF"
+    }
+  },
+  "Chart/chart-line-08": {
+    "light": {
+      "primitive": "Indigo/130",
+      "hex": "#1110A2FF"
+    },
+    "ash": {
+      "primitive": "Indigo/55",
+      "hex": "#807FF2FF"
+    },
+    "onyx": {
+      "primitive": "Indigo/70",
+      "hex": "#5D5DEEFF"
+    },
+    "dark": {
+      "primitive": "Indigo/70",
+      "hex": "#5D5DEEFF"
+    }
+  },
+  "Chart/chart-line-09": {
+    "light": {
+      "primitive": "Magenta/90",
+      "hex": "#F8479FFF"
+    },
+    "ash": {
+      "primitive": "Magenta/30",
+      "hex": "#FDC2DFFF"
+    },
+    "onyx": {
+      "primitive": "Magenta/55",
+      "hex": "#FB8EC4FF"
+    },
+    "dark": {
+      "primitive": "Magenta/55",
+      "hex": "#FB8EC4FF"
+    }
+  },
+  "Chart/chart-line-10": {
+    "light": {
+      "primitive": "Yellow/150",
+      "hex": "#919605FF"
+    },
+    "ash": {
+      "primitive": "Yellow/120",
+      "hex": "#E7F007FF"
+    },
+    "onyx": {
+      "primitive": "Yellow/135",
+      "hex": "#BCC306FF"
+    },
+    "dark": {
+      "primitive": "Yellow/135",
+      "hex": "#BCC306FF"
+    }
+  },
+  "Chart/chart-band-upside": {
+    "light": {
+      "primitive": "Green/20",
+      "hex": "#CCFAE1FF"
+    },
+    "ash": {
+      "primitive": "Green/160",
+      "hex": "#005C2BFF"
+    },
+    "onyx": {
+      "primitive": "Green/175",
+      "hex": "#003A1BFF"
+    },
+    "dark": {
+      "primitive": "Green/175",
+      "hex": "#003A1BFF"
+    }
+  },
+  "Chart/chart-band-normal": {
+    "light": {
+      "primitive": "Green/60",
+      "hex": "#66F1A6FF"
+    },
+    "ash": {
+      "primitive": "Green/145",
+      "hex": "#007F3BFF"
+    },
+    "onyx": {
+      "primitive": "Green/160",
+      "hex": "#005C2BFF"
+    },
+    "dark": {
+      "primitive": "Green/160",
+      "hex": "#005C2BFF"
+    }
+  },
+  "Chart/chart-band-downside": {
+    "light": {
+      "primitive": "Green/110",
+      "hex": "#00D060FF"
+    },
+    "ash": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    },
+    "onyx": {
+      "primitive": "Green/145",
+      "hex": "#007F3BFF"
+    },
+    "dark": {
+      "primitive": "Green/145",
+      "hex": "#007F3BFF"
+    }
+  },
+  "Chart/chart-median": {
+    "light": {
+      "primitive": "Navy/100",
+      "hex": "#01172BFF"
+    },
+    "ash": {
+      "primitive": "White/100",
+      "hex": "#FFFFFFFF"
+    },
+    "onyx": {
+      "primitive": "White/100",
+      "hex": "#FFFFFFFF"
+    },
+    "dark": {
+      "primitive": "White/100",
+      "hex": "#FFFFFFFF"
+    }
+  },
+  "Chart/chart-tax-saving-ssf": {
+    "light": {
+      "primitive": "Blue/135",
+      "hex": "#009EDAFF"
+    },
+    "ash": {
+      "primitive": "Blue/115",
+      "hex": "#1EC1FFFF"
+    },
+    "onyx": {
+      "primitive": "Blue/100",
+      "hex": "#50CFFFFF"
+    },
+    "dark": {
+      "primitive": "Blue/100",
+      "hex": "#50CFFFFF"
+    }
+  },
+  "Chart/chart-tax-saving-rmf": {
+    "light": {
+      "primitive": "Purple/115",
+      "hex": "#9337AAFF"
+    },
+    "ash": {
+      "primitive": "Purple/85",
+      "hex": "#B762CCFF"
+    },
+    "onyx": {
+      "primitive": "Purple/100",
+      "hex": "#AA46C3FF"
+    },
+    "dark": {
+      "primitive": "Purple/100",
+      "hex": "#AA46C3FF"
+    }
+  },
+  "Chart/chart-tax-saving-thaiesg": {
+    "light": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    },
+    "ash": {
+      "primitive": "Green/100",
+      "hex": "#00E76BFF"
+    },
+    "onyx": {
+      "primitive": "Green/100",
+      "hex": "#00E76BFF"
+    },
+    "dark": {
+      "primitive": "Green/100",
+      "hex": "#00E76BFF"
+    }
+  },
+  "Chart/chart-tax-saving-thaiesgx": {
+    "light": {
+      "primitive": "Green/155",
+      "hex": "#006830FF"
+    },
+    "ash": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    },
+    "onyx": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    },
+    "dark": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    }
+  },
+  "Chart/chart-tax-saving-ltf": {
+    "light": {
+      "primitive": "Navy/100",
+      "hex": "#01172BFF"
+    },
+    "ash": {
+      "primitive": "Navy/25",
+      "hex": "#C0C5CAFF"
+    },
+    "onyx": {
+      "primitive": "Navy/60",
+      "hex": "#677480FF"
+    },
+    "dark": {
+      "primitive": "Navy/60",
+      "hex": "#677480FF"
+    }
+  },
+  "Mutual fund/equity/01": {
+    "light": {
+      "primitive": "Purple/130",
+      "hex": "#792D8CFF"
+    },
+    "ash": {
+      "primitive": "Purple/85",
+      "hex": "#B762CCFF"
+    },
+    "onyx": {
+      "primitive": "Purple/100",
+      "hex": "#AA46C3FF"
+    },
+    "dark": {
+      "primitive": "Purple/100",
+      "hex": "#AA46C3FF"
+    }
+  },
+  "Mutual fund/equity/02": {
+    "light": {
+      "primitive": "Purple/115",
+      "hex": "#9337AAFF"
+    },
+    "ash": {
+      "primitive": "Purple/75",
+      "hex": "#BF74D2FF"
+    },
+    "onyx": {
+      "primitive": "Purple/90",
+      "hex": "#B359C9FF"
+    },
+    "dark": {
+      "primitive": "Purple/90",
+      "hex": "#B359C9FF"
+    }
+  },
+  "Mutual fund/equity/03": {
+    "light": {
+      "primitive": "Purple/100",
+      "hex": "#AA46C3FF"
+    },
+    "ash": {
+      "primitive": "Purple/65",
+      "hex": "#C887D8FF"
+    },
+    "onyx": {
+      "primitive": "Purple/75",
+      "hex": "#BF74D2FF"
+    },
+    "dark": {
+      "primitive": "Purple/75",
+      "hex": "#BF74D2FF"
+    }
+  },
+  "Mutual fund/equity/04": {
+    "light": {
+      "primitive": "Purple/90",
+      "hex": "#B359C9FF"
+    },
+    "ash": {
+      "primitive": "Purple/55",
+      "hex": "#D099DEFF"
+    },
+    "onyx": {
+      "primitive": "Purple/60",
+      "hex": "#CC90DBFF"
+    },
+    "dark": {
+      "primitive": "Purple/60",
+      "hex": "#CC90DBFF"
+    }
+  },
+  "Mutual fund/equity/05": {
+    "light": {
+      "primitive": "Purple/75",
+      "hex": "#BF74D2FF"
+    },
+    "ash": {
+      "primitive": "Purple/45",
+      "hex": "#D9ACE4FF"
+    },
+    "onyx": {
+      "primitive": "Purple/50",
+      "hex": "#D5A3E1FF"
+    },
+    "dark": {
+      "primitive": "Purple/50",
+      "hex": "#D5A3E1FF"
+    }
+  },
+  "Mutual fund/fixed-income/01": {
+    "light": {
+      "primitive": "Green/165",
+      "hex": "#005125FF"
+    },
+    "ash": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    },
+    "onyx": {
+      "primitive": "Green/140",
+      "hex": "#008B40FF"
+    },
+    "dark": {
+      "primitive": "Green/140",
+      "hex": "#008B40FF"
+    }
+  },
+  "Mutual fund/fixed-income/02": {
+    "light": {
+      "primitive": "Green/155",
+      "hex": "#006830FF"
+    },
+    "ash": {
+      "primitive": "Green/115",
+      "hex": "#00C45BFF"
+    },
+    "onyx": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    },
+    "dark": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    }
+  },
+  "Mutual fund/fixed-income/03": {
+    "light": {
+      "primitive": "Green/150",
+      "hex": "#007435FF"
+    },
+    "ash": {
+      "primitive": "Green/100",
+      "hex": "#00E76BFF"
+    },
+    "onyx": {
+      "primitive": "Green/115",
+      "hex": "#00C45BFF"
+    },
+    "dark": {
+      "primitive": "Green/115",
+      "hex": "#00C45BFF"
+    }
+  },
+  "Mutual fund/fixed-income/04": {
+    "light": {
+      "primitive": "Green/140",
+      "hex": "#008B40FF"
+    },
+    "ash": {
+      "primitive": "Green/65",
+      "hex": "#59EF9FFF"
+    },
+    "onyx": {
+      "primitive": "Green/100",
+      "hex": "#00E76BFF"
+    },
+    "dark": {
+      "primitive": "Green/100",
+      "hex": "#00E76BFF"
+    }
+  },
+  "Mutual fund/fixed-income/05": {
+    "light": {
+      "primitive": "Green/130",
+      "hex": "#00A24BFF"
+    },
+    "ash": {
+      "primitive": "Green/40",
+      "hex": "#99F5C4FF"
+    },
+    "onyx": {
+      "primitive": "Green/50",
+      "hex": "#80F3B5FF"
+    },
+    "dark": {
+      "primitive": "Green/50",
+      "hex": "#80F3B5FF"
+    }
+  },
+  "Mutual fund/balanced/01": {
+    "light": {
+      "primitive": "Navy/160",
+      "hex": "#000911FF"
+    },
+    "ash": {
+      "primitive": "Navy/50",
+      "hex": "#808B95FF"
+    },
+    "onyx": {
+      "primitive": "Navy/60",
+      "hex": "#677480FF"
+    },
+    "dark": {
+      "primitive": "Navy/60",
+      "hex": "#677480FF"
+    }
+  },
+  "Mutual fund/balanced/02": {
+    "light": {
+      "primitive": "Navy/100",
+      "hex": "#01172BFF"
+    },
+    "ash": {
+      "primitive": "Navy/40",
+      "hex": "#99A2AAFF"
+    },
+    "onyx": {
+      "primitive": "Navy/50",
+      "hex": "#808B95FF"
+    },
+    "dark": {
+      "primitive": "Navy/50",
+      "hex": "#808B95FF"
+    }
+  },
+  "Mutual fund/balanced/03": {
+    "light": {
+      "primitive": "Navy/90",
+      "hex": "#1A2E40FF"
+    },
+    "ash": {
+      "primitive": "Navy/25",
+      "hex": "#C0C5CAFF"
+    },
+    "onyx": {
+      "primitive": "Navy/25",
+      "hex": "#C0C5CAFF"
+    },
+    "dark": {
+      "primitive": "Navy/25",
+      "hex": "#C0C5CAFF"
+    }
+  },
+  "Mutual fund/balanced/04": {
+    "light": {
+      "primitive": "Navy/80",
+      "hex": "#344555FF"
+    },
+    "ash": {
+      "primitive": "Navy/15",
+      "hex": "#D9DCDFFF"
+    },
+    "onyx": {
+      "primitive": "Navy/15",
+      "hex": "#D9DCDFFF"
+    },
+    "dark": {
+      "primitive": "Navy/15",
+      "hex": "#D9DCDFFF"
+    }
+  },
+  "Mutual fund/balanced/05": {
+    "light": {
+      "primitive": "Navy/65",
+      "hex": "#5A6875FF"
+    },
+    "ash": {
+      "primitive": "Navy/8",
+      "hex": "#EBECEEFF"
+    },
+    "onyx": {
+      "primitive": "Navy/8",
+      "hex": "#EBECEEFF"
+    },
+    "dark": {
+      "primitive": "Navy/8",
+      "hex": "#EBECEEFF"
+    }
+  },
+  "Mutual fund/reits/01": {
+    "light": {
+      "primitive": "Blue/160",
+      "hex": "#006186FF"
+    },
+    "ash": {
+      "primitive": "Blue/140",
+      "hex": "#0092C9FF"
+    },
+    "onyx": {
+      "primitive": "Blue/150",
+      "hex": "#007AA8FF"
+    },
+    "dark": {
+      "primitive": "Blue/150",
+      "hex": "#007AA8FF"
+    }
+  },
+  "Mutual fund/reits/02": {
+    "light": {
+      "primitive": "Blue/155",
+      "hex": "#006D97FF"
+    },
+    "ash": {
+      "primitive": "Blue/130",
+      "hex": "#00AAEBFF"
+    },
+    "onyx": {
+      "primitive": "Blue/140",
+      "hex": "#0092C9FF"
+    },
+    "dark": {
+      "primitive": "Blue/140",
+      "hex": "#0092C9FF"
+    }
+  },
+  "Mutual fund/reits/03": {
+    "light": {
+      "primitive": "Blue/150",
+      "hex": "#007AA8FF"
+    },
+    "ash": {
+      "primitive": "Blue/115",
+      "hex": "#1EC1FFFF"
+    },
+    "onyx": {
+      "primitive": "Blue/130",
+      "hex": "#00AAEBFF"
+    },
+    "dark": {
+      "primitive": "Blue/130",
+      "hex": "#00AAEBFF"
+    }
+  },
+  "Mutual fund/reits/04": {
+    "light": {
+      "primitive": "Blue/140",
+      "hex": "#0092C9FF"
+    },
+    "ash": {
+      "primitive": "Blue/100",
+      "hex": "#50CFFFFF"
+    },
+    "onyx": {
+      "primitive": "Blue/100",
+      "hex": "#50CFFFFF"
+    },
+    "dark": {
+      "primitive": "Blue/100",
+      "hex": "#50CFFFFF"
+    }
+  },
+  "Mutual fund/reits/05": {
+    "light": {
+      "primitive": "Blue/135",
+      "hex": "#009EDAFF"
+    },
+    "ash": {
+      "primitive": "Blue/50",
+      "hex": "#A8E7FFFF"
+    },
+    "onyx": {
+      "primitive": "Blue/50",
+      "hex": "#A8E7FFFF"
+    },
+    "dark": {
+      "primitive": "Blue/50",
+      "hex": "#A8E7FFFF"
+    }
+  },
+  "Mutual fund/commodities/01": {
+    "light": {
+      "primitive": "Yellow/185",
+      "hex": "#2B2D01FF"
+    },
+    "ash": {
+      "primitive": "Yellow/150",
+      "hex": "#919605FF"
+    },
+    "onyx": {
+      "primitive": "Yellow/160",
+      "hex": "#747804FF"
+    },
+    "dark": {
+      "primitive": "Yellow/160",
+      "hex": "#747804FF"
+    }
+  },
+  "Mutual fund/commodities/02": {
+    "light": {
+      "primitive": "Yellow/175",
+      "hex": "#484B02FF"
+    },
+    "ash": {
+      "primitive": "Yellow/140",
+      "hex": "#ADB406FF"
+    },
+    "onyx": {
+      "primitive": "Yellow/145",
+      "hex": "#9FA505FF"
+    },
+    "dark": {
+      "primitive": "Yellow/145",
+      "hex": "#9FA505FF"
+    }
+  },
+  "Mutual fund/commodities/03": {
+    "light": {
+      "primitive": "Yellow/165",
+      "hex": "#656903FF"
+    },
+    "ash": {
+      "primitive": "Yellow/130",
+      "hex": "#CAD206FF"
+    },
+    "onyx": {
+      "primitive": "Yellow/130",
+      "hex": "#CAD206FF"
+    },
+    "dark": {
+      "primitive": "Yellow/130",
+      "hex": "#CAD206FF"
+    }
+  },
+  "Mutual fund/commodities/04": {
+    "light": {
+      "primitive": "Yellow/155",
+      "hex": "#828704FF"
+    },
+    "ash": {
+      "primitive": "Yellow/100",
+      "hex": "#F2F93CFF"
+    },
+    "onyx": {
+      "primitive": "Yellow/100",
+      "hex": "#F2F93CFF"
+    },
+    "dark": {
+      "primitive": "Yellow/100",
+      "hex": "#F2F93CFF"
+    }
+  },
+  "Mutual fund/commodities/05": {
+    "light": {
+      "primitive": "Yellow/150",
+      "hex": "#919605FF"
+    },
+    "ash": {
+      "primitive": "Yellow/25",
+      "hex": "#FCFECEFF"
+    },
+    "onyx": {
+      "primitive": "Yellow/25",
+      "hex": "#FCFECEFF"
+    },
+    "dark": {
+      "primitive": "Yellow/25",
+      "hex": "#FCFECEFF"
+    }
+  },
+  "Dividend/payout/01": {
+    "light": {
+      "primitive": "Indigo/25",
+      "hex": "#C5C5F9FF"
+    },
+    "ash": {
+      "primitive": "Indigo/0",
+      "hex": "#FFFFFFFF"
+    },
+    "onyx": {
+      "primitive": "Indigo/3",
+      "hex": "#F8F8FEFF"
+    },
+    "dark": {
+      "primitive": "Indigo/3",
+      "hex": "#F8F8FEFF"
+    }
+  },
+  "Dividend/payout/02": {
+    "light": {
+      "primitive": "Indigo/40",
+      "hex": "#A3A2F5FF"
+    },
+    "ash": {
+      "primitive": "Indigo/12",
+      "hex": "#E3E3FCFF"
+    },
+    "onyx": {
+      "primitive": "Indigo/18",
+      "hex": "#D5D5FBFF"
+    },
+    "dark": {
+      "primitive": "Indigo/18",
+      "hex": "#D5D5FBFF"
+    }
+  },
+  "Dividend/payout/03": {
+    "light": {
+      "primitive": "Indigo/60",
+      "hex": "#7474F1FF"
+    },
+    "ash": {
+      "primitive": "Indigo/25",
+      "hex": "#C5C5F9FF"
+    },
+    "onyx": {
+      "primitive": "Indigo/35",
+      "hex": "#AEAEF7FF"
+    },
+    "dark": {
+      "primitive": "Indigo/35",
+      "hex": "#AEAEF7FF"
+    }
+  },
+  "Dividend/payout/04": {
+    "light": {
+      "primitive": "Indigo/85",
+      "hex": "#3B3AEBFF"
+    },
+    "ash": {
+      "primitive": "Indigo/40",
+      "hex": "#A3A2F5FF"
+    },
+    "onyx": {
+      "primitive": "Indigo/50",
+      "hex": "#8C8BF3FF"
+    },
+    "dark": {
+      "primitive": "Indigo/50",
+      "hex": "#8C8BF3FF"
+    }
+  },
+  "Dividend/payout/05": {
+    "light": {
+      "primitive": "Indigo/130",
+      "hex": "#1110A2FF"
+    },
+    "ash": {
+      "primitive": "Indigo/55",
+      "hex": "#807FF2FF"
+    },
+    "onyx": {
+      "primitive": "Indigo/65",
+      "hex": "#6968EFFF"
+    },
+    "dark": {
+      "primitive": "Indigo/65",
+      "hex": "#6968EFFF"
+    }
+  },
+  "Dividend/payout/none": {
+    "light": {
+      "primitive": "Navy/8",
+      "hex": "#EBECEEFF"
+    },
+    "ash": {
+      "primitive": "Grey/60",
+      "hex": "#545456FF"
+    },
+    "onyx": {
+      "primitive": "Grey/75",
+      "hex": "#333335FF"
+    },
+    "dark": {
+      "primitive": "Grey/75",
+      "hex": "#333335FF"
+    }
+  },
+  "Categorical/Full/01": {
+    "light": {
+      "via": "Chart/chart-line-01",
+      "primitive": "Violet/105",
+      "hex": "#643EBEFF"
+    },
+    "ash": {
+      "via": "Chart/chart-line-01",
+      "primitive": "Violet/50",
+      "hex": "#B5A3E1FF"
+    },
+    "onyx": {
+      "via": "Chart/chart-line-01",
+      "primitive": "Violet/65",
+      "hex": "#9F87D8FF"
+    },
+    "dark": {
+      "via": "Chart/chart-line-01",
+      "primitive": "Violet/65",
+      "hex": "#9F87D8FF"
+    }
+  },
+  "Categorical/Full/02": {
+    "light": {
+      "via": "Chart/chart-line-02",
+      "primitive": "Blue/135",
+      "hex": "#009EDAFF"
+    },
+    "ash": {
+      "via": "Chart/chart-line-02",
+      "primitive": "Blue/65",
+      "hex": "#8DE0FFFF"
+    },
+    "onyx": {
+      "via": "Chart/chart-line-02",
+      "primitive": "Blue/95",
+      "hex": "#59D1FFFF"
+    },
+    "dark": {
+      "via": "Chart/chart-line-02",
+      "primitive": "Blue/95",
+      "hex": "#59D1FFFF"
+    }
+  },
+  "Categorical/Full/03": {
+    "light": {
+      "via": "Chart/chart-line-03",
+      "primitive": "Teal/155",
+      "hex": "#1D5A4BFF"
+    },
+    "ash": {
+      "via": "Chart/chart-line-03",
+      "primitive": "Teal/100",
+      "hex": "#46C3A4FF"
+    },
+    "onyx": {
+      "via": "Chart/chart-line-03",
+      "primitive": "Teal/130",
+      "hex": "#2D8C75FF"
+    },
+    "dark": {
+      "via": "Chart/chart-line-03",
+      "primitive": "Teal/120",
+      "hex": "#34A085FF"
+    }
+  },
+  "Categorical/Full/04": {
+    "light": {
+      "via": "Chart/chart-line-04",
+      "primitive": "Magenta/145",
+      "hex": "#9D0651FF"
+    },
+    "ash": {
+      "via": "Chart/chart-line-04",
+      "primitive": "Magenta/105",
+      "hex": "#F6248DFF"
+    },
+    "onyx": {
+      "via": "Chart/chart-line-04",
+      "primitive": "Magenta/100",
+      "hex": "#F73294FF"
+    },
+    "dark": {
+      "via": "Chart/chart-line-04",
+      "primitive": "Magenta/130",
+      "hex": "#C80867FF"
+    }
+  },
+  "Categorical/Full/05": {
+    "light": {
+      "via": "Chart/chart-line-05",
+      "primitive": "Red/85",
+      "hex": "#F85151FF"
+    },
+    "ash": {
+      "via": "Chart/chart-line-05",
+      "primitive": "Red/55",
+      "hex": "#FB8E8EFF"
+    },
+    "onyx": {
+      "via": "Chart/chart-line-05",
+      "primitive": "Red/45",
+      "hex": "#FBA3A3FF"
+    },
+    "dark": {
+      "via": "Chart/chart-line-05",
+      "primitive": "Red/45",
+      "hex": "#FBA3A3FF"
+    }
+  },
+  "Categorical/Full/06": {
+    "light": {
+      "via": "Chart/chart-line-06",
+      "primitive": "Red/170",
+      "hex": "#560303FF"
+    },
+    "ash": {
+      "via": "Chart/chart-line-06",
+      "primitive": "Red/95",
+      "hex": "#F73C3CFF"
+    },
+    "onyx": {
+      "via": "Chart/chart-line-06",
+      "primitive": "Red/120",
+      "hex": "#E50909FF"
+    },
+    "dark": {
+      "via": "Chart/chart-line-06",
+      "primitive": "Red/85",
+      "hex": "#F85151FF"
+    }
+  },
+  "Categorical/Full/07": {
+    "light": {
+      "via": "Chart/chart-line-07",
+      "primitive": "Green/145",
+      "hex": "#007F3BFF"
+    },
+    "ash": {
+      "via": "Chart/chart-line-07",
+      "primitive": "Green/70",
+      "hex": "#4DEE97FF"
+    },
+    "onyx": {
+      "via": "Chart/chart-line-07",
+      "primitive": "Green/40",
+      "hex": "#99F5C4FF"
+    },
+    "dark": {
+      "via": "Chart/chart-line-07",
+      "primitive": "Green/40",
+      "hex": "#99F5C4FF"
+    }
+  },
+  "Categorical/Full/08": {
+    "light": {
+      "via": "Chart/chart-line-08",
+      "primitive": "Indigo/130",
+      "hex": "#1110A2FF"
+    },
+    "ash": {
+      "via": "Chart/chart-line-08",
+      "primitive": "Indigo/55",
+      "hex": "#807FF2FF"
+    },
+    "onyx": {
+      "via": "Chart/chart-line-08",
+      "primitive": "Indigo/70",
+      "hex": "#5D5DEEFF"
+    },
+    "dark": {
+      "via": "Chart/chart-line-08",
+      "primitive": "Indigo/70",
+      "hex": "#5D5DEEFF"
+    }
+  },
+  "Categorical/Full/09": {
+    "light": {
+      "via": "Chart/chart-line-09",
+      "primitive": "Magenta/90",
+      "hex": "#F8479FFF"
+    },
+    "ash": {
+      "via": "Chart/chart-line-09",
+      "primitive": "Magenta/30",
+      "hex": "#FDC2DFFF"
+    },
+    "onyx": {
+      "via": "Chart/chart-line-09",
+      "primitive": "Magenta/55",
+      "hex": "#FB8EC4FF"
+    },
+    "dark": {
+      "via": "Chart/chart-line-09",
+      "primitive": "Magenta/55",
+      "hex": "#FB8EC4FF"
+    }
+  },
+  "Categorical/Full/10": {
+    "light": {
+      "via": "Chart/chart-line-10",
+      "primitive": "Yellow/150",
+      "hex": "#919605FF"
+    },
+    "ash": {
+      "via": "Chart/chart-line-10",
+      "primitive": "Yellow/120",
+      "hex": "#E7F007FF"
+    },
+    "onyx": {
+      "via": "Chart/chart-line-10",
+      "primitive": "Yellow/135",
+      "hex": "#BCC306FF"
+    },
+    "dark": {
+      "via": "Chart/chart-line-10",
+      "primitive": "Yellow/135",
+      "hex": "#BCC306FF"
+    }
+  }
+}

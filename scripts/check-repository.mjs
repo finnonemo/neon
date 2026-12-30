@@ -10,6 +10,7 @@ import { checkAdrNumbers } from './lib/adr-numbers.mjs';
 import { checkMarkdownEncoding, checkSkillMetadata, checkStepReads } from './lib/skill-files.mjs';
 import { checkCoreSnapshot, checkCorePalette, checkCounterpartTable, SNAPSHOT_DIR, COUNTERPARTS_FILE } from './lib/core-snapshot.mjs';
 import { checkBlockSnapshot, BLOCK_SNAPSHOT_DIR } from './lib/block-snapshot.mjs';
+import { checkCoreCharts } from './lib/core-charts.mjs';
 import { checkCoreTheme } from './lib/core-theme.mjs';
 import { checkCoreType } from './lib/core-type.mjs';
 import { registryComponents } from './lib/registry.mjs';
@@ -58,6 +59,7 @@ async function check(root, { sourceTree = false } = {}) {
   await checkCorePalette(root);
   await checkBlockSnapshot(join(root, BLOCK_SNAPSHOT_DIR));
   await checkCoreTheme(root);
+  await checkCoreCharts(root);
   await checkCoreType(root);
   const files = [...await markdownFiles(join(root, 'skills')), ...await markdownFiles(join(root, SNAPSHOT_DIR)), ...await markdownFiles(join(root, 'examples'))];
   if (sourceTree) files.push(join(root, 'README.md'));

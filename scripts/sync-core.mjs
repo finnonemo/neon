@@ -27,7 +27,8 @@
 // It takes no other flag.
 // The same run writes what follows the snapshot's Theme: the Theme token export
 // and the CSS adapter's colors (scripts/lib/core-theme.mjs); and what follows its
-// text styles: the adapter's type sizes and line heights (scripts/lib/core-type.mjs). It also rewrites the fixed colors
+// text styles: the adapter's type sizes and line heights (scripts/lib/core-type.mjs); and the chart colors, whole
+// (scripts/lib/core-charts.mjs). It also rewrites the fixed colors
 // of examples/sections/sections.css from the token or palette step each one names.
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -35,6 +36,7 @@ import { resolve } from 'node:path';
 import { syncCore, indexCore, movedReport, SNAPSHOT_DIR, COUNTERPARTS_FILE } from './lib/core-snapshot.mjs';
 import { PALETTE_FILE, paletteChanges, paletteReport, paletteCount } from './lib/core-palette.mjs';
 import { writeCoreTheme, writeSectionColors, changedRolesReport, SECTION_COLORS, THEME_EXPORT, ADAPTER } from './lib/core-theme.mjs';
+import { writeCoreCharts, CHART_COLORS } from './lib/core-charts.mjs';
 import { writeCoreType } from './lib/core-type.mjs';
 import { readUsage, usageChanges, usageReport } from './lib/core-usage.mjs';
 import { registryComponents } from './lib/registry.mjs';
@@ -87,6 +89,8 @@ try {
   await writeCoreType(root);
   console.log(`Wrote ${THEME_EXPORT} and the colors of ${ADAPTER} from the snapshot's Theme, and its type sizes and line heights from the snapshot's text styles. Rebuild the registry: node scripts/build-registry.mjs`);
   for (const line of changedRolesReport(changed)) console.log(line);
+  const charts = await writeCoreCharts(root);
+  console.log(charts.length ? `Wrote ${CHART_COLORS} from the snapshot's chart colors. Changed: ${charts.join(', ')}.` : `No color of ${CHART_COLORS} changed.`);
   if (await writeSectionColors(root)) console.log(`Wrote the fixed colors of ${SECTION_COLORS} from the tokens and palette steps it names.`);
 } catch (error) {
   console.error(error.message);

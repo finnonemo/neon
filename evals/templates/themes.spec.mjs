@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { cssColor } from '../../scripts/lib/colors.mjs';
+import { chartProperty } from '../../scripts/lib/core-charts.mjs';
 
 // Core's four themes on a real screen (ADR 0022). Each color is the snapshot's, so a resync needs no edit here. Each
 // theme is read under both OS preferences: the OS-preference block in theme.css also matches a page on Ash or Onyx.
@@ -40,6 +41,23 @@ for (const mode of ['light', 'ash', 'onyx', 'dark']) {
     });
   }
 }
+
+// The chart-colors item (ADR 0023), which the sections example imports: every variable, in each theme and under both OS
+// preferences, and with no theme set, where the OS picks Light or Dark.
+const charts = JSON.parse(readFileSync(new URL('../../core/charts.json', import.meta.url), 'utf8'));
+const CHART_COLORS = Object.entries({ ...charts, ...Object.fromEntries(Object.entries(theme).filter(([name]) => name.startsWith('Domain/'))) }).filter(([, modes]) => !modes.light.via);
+test("a chart color is Core's in each theme, whatever the OS prefers", async ({ page }) => {
+  await page.goto('/?example=sections&page=one');
+  const expected = async mode => printed(page, Object.fromEntries(CHART_COLORS.map(([token, modes]) => [chartProperty(token), cssColor(modes[mode].hex)])));
+  const drawn = async () => printed(page, Object.fromEntries(CHART_COLORS.map(([token]) => [chartProperty(token), `var(${chartProperty(token)})`])));
+  for (const os of ['light', 'dark']) {
+    await page.emulateMedia({ colorScheme: os });
+    for (const mode of ['light', 'ash', 'onyx', 'dark', null]) {
+      await page.evaluate(name => { if (name) document.documentElement.dataset.theme = name; else delete document.documentElement.dataset.theme; }, mode);
+      expect(await drawn(), `${mode ?? 'no theme'} under a ${os} OS`).toEqual(await expected(mode ?? os));
+    }
+  }
+});
 
 test('the logo in Ash and Onyx is the one for a dark surface', async ({ page }) => {
   const logo = async mode => { await page.goto(`/?layout=logo&mode=${mode}`); return page.getByRole('img', { name: 'Finnomena', exact: true }).first().getAttribute('src'); };
