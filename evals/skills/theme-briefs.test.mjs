@@ -1096,10 +1096,12 @@ test('a brief offers ImmersiveLayout and the theme attribute on the page\'s own 
   assert.match(section(briefText, 'Quick Start'), /^Build on the Neon base\. Add `@neon\/theme`, `@neon\/immersive-themes` and this brief's item, `@neon\/theme-brief-club-run`\. `ImmersiveLayout` is optional: pass it `immersiveTheme="club"`, or, on the page's own root, .*`data-immersive-theme="club"` on that root and on `<html>`/m);
 });
 
-test('the Block Colourways a picks file may name are the ones Block\'s engine draws in its primary group', async () => {
+test('the Block Colourways a picks file may name are Block\'s primary ones with both colors at full strength', async () => {
   const { BLOCK_COLOURWAYS, blockColourway } = await import(join(repo, 'scripts/theme-briefs/schemas.mjs'));
   const { COLOURWAYS_LIST } = await import(join(repo, 'block/block-engine.mjs'));
-  assert.deepEqual(BLOCK_COLOURWAYS, COLOURWAYS_LIST.filter(({ group }) => group === 'primary').map(({ id }) => id));
+  // An id states a ground below full strength as `<color>-<tint>`; the tone-on-tone Colourways have one such color.
+  const fullStrength = ({ id }) => /^[a-z]+__[a-z]+-100$/.test(id);
+  assert.deepEqual(BLOCK_COLOURWAYS, COLOURWAYS_LIST.filter((colourway) => colourway.group === 'primary' && fullStrength(colourway)).map(({ id }) => id));
   assert.deepEqual(blockColourway('grey__yellow-100'), { ground: 'Light Grey.100', blocks: 'Yellow.100' });
 });
 

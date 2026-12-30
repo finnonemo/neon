@@ -3,8 +3,8 @@
 // (type and colors come from the theme, never from an input).
 
 export const COLOURWAYS = ['palette', 'accent', 'support'];
-// Block's primary Colourways (COLOURWAYS_LIST in block/block-engine.mjs): a ground color and one block color.
-// Block draws a Brand Pattern in one of these and no other; a test holds this list to the engine's.
+// Block's primary Colourways (COLOURWAYS_LIST in block/block-engine.mjs) with both colors at full strength: a ground
+// color and one block color. A brief names no tone-on-tone Colourway; a test holds this list to the engine's.
 const BLOCK_COLORS = { navy: 'Navy', grey: 'Light Grey', white: 'White', yellow: 'Yellow' };
 export const BLOCK_COLOURWAYS = ['navy__yellow-100', 'navy__grey-100', 'navy__white-100', 'grey__yellow-100', 'grey__navy-100', 'grey__white-100', 'white__yellow-100', 'white__grey-100', 'white__navy-100'];
 // The two colors a Block Colourway draws with, as Immersive Theme color names.

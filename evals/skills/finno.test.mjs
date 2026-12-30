@@ -22,7 +22,7 @@ test('options lists only what this release draws, and every id it lists is accep
   const listed = await options();
   assert.deepEqual(listed.layouts.map(layout => layout.id), ['pattern', 'headline', 'cover', 'closing']);
   assert.ok(!listed.formats.some(format => format.id === 'custom'));
-  assert.equal(listed.colourways.length, 29);
+  assert.equal(listed.colourways.length, 39);
   assert.deepEqual(listed.layouts.find(layout => layout.id === 'cover').text, ['headline', 'secondary', 'label']);
   const out = await scratch();
   for (const format of listed.formats) {
@@ -217,7 +217,7 @@ test('setup --yes installs through each agent\'s own commands, keeps a backup of
   await writeFile(config, before);
   const { run, calls } = fakeAgents();
   const lines = [];
-  const code = await setup(['--yes'], { run, home, platform: 'darwin', log: line => lines.push(line), interactive: false, test: async () => ({ tools: ['options', 'candidates', 'render'], formats: 7, colourways: 29 }) });
+  const code = await setup(['--yes'], { run, home, platform: 'darwin', log: line => lines.push(line), interactive: false, test: async () => ({ tools: ['options', 'candidates', 'render'], formats: 7, colourways: 39 }) });
   assert.equal(code, 0, lines.join('\n'));
   assert.ok(calls.includes('claude plugin marketplace add finnonemo/neon'));
   assert.ok(calls.includes('claude plugin install neon@finnomena-plugins'));
@@ -238,7 +238,7 @@ test('setup leaves the Desktop file alone while Claude Desktop is open, and says
   const before = `${JSON.stringify({ preferences: { theme: 'dark' } })}\n`;
   await writeFile(config, before);
   const { run, calls } = fakeAgents({ marketplace: false, plugin: false, server: false, desktopOpen: true });
-  const selfTest = async () => ({ tools: ['options', 'candidates', 'render'], formats: 7, colourways: 29 });
+  const selfTest = async () => ({ tools: ['options', 'candidates', 'render'], formats: 7, colourways: 39 });
 
   const plan = [];
   await setup([], { run, home, platform: 'darwin', log: line => plan.push(line), interactive: false });
@@ -317,7 +317,7 @@ test('setup reads which release each agent has: an older one or an unnamed one f
   const outcome = async (version) => {
     const lines = [];
     const { run } = fakeAgents({ marketplace: true, plugin: true, server: true, version });
-    const code = await setup(['--yes', '--agent', 'claude-code,codex'], { run, home: '/nowhere', platform: 'linux', log: line => lines.push(line), interactive: false, test: async () => ({ tools: ['options', 'candidates', 'render'], formats: 7, colourways: 29 }) });
+    const code = await setup(['--yes', '--agent', 'claude-code,codex'], { run, home: '/nowhere', platform: 'linux', log: line => lines.push(line), interactive: false, test: async () => ({ tools: ['options', 'candidates', 'render'], formats: 7, colourways: 39 }) });
     return { code, shown: lines.join('\n') };
   };
   const stale = await outcome('1.10.0');
@@ -342,7 +342,7 @@ test('setup names the step it is running, and warns when Claude Code would copy 
   const lines = [];
   const order = [];
   const watched = (command, args) => { order.push(`run ${args.join(' ')}`); return run(command, args); };
-  const code = await setup(['--yes', '--agent', 'claude-code'], { run: watched, home: '/nowhere', platform: 'linux', log: line => { lines.push(line); order.push(line); }, interactive: false, test: async () => ({ tools: ['options', 'candidates', 'render'], formats: 7, colourways: 29 }) });
+  const code = await setup(['--yes', '--agent', 'claude-code'], { run: watched, home: '/nowhere', platform: 'linux', log: line => { lines.push(line); order.push(line); }, interactive: false, test: async () => ({ tools: ['options', 'candidates', 'render'], formats: 7, colourways: 39 }) });
   assert.equal(code, 0, lines.join('\n'));
   assert.match(lines[0], /This marketplace is a folder on this computer \(\/Users\/u\/neon\)/);
   assert.match(lines[0], /claude plugin marketplace remove finnomena-plugins/);

@@ -1,11 +1,11 @@
 {
   "block": {
     "repository": "github.com/pawisssh/block",
-    "commit": "6709336de87598a1bfa822ac53296eb50f8cab49"
+    "commit": "c98a62261b46008b17696e8a5f0ce67304b9a713"
   },
   "files": {
-    "NOTICE": "ca6ebb2be744f01096b318fca61f4e6ad019cd79663c58bc8b503f7b9e0155c0",
-    "block-engine.mjs": "5e4e7de8e4c549938f1756c02d8e73fab035d4bfe4e8b561aecd4cbe073896c9",
+    "NOTICE": "97c1d23a9a0895fed8bc793a036851cc9540f36aa9d2ecbd61e2d381d614a7a0",
+    "block-engine.mjs": "4be353ad542b9c916f70eafa0c8ad7a616e014e62036ca82239b2a37f93b3847",
     "fonts/IBMPlexMono-LICENSE.txt": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
     "fonts/IBMPlexMono-Regular.ttf": "d71c5e8ce165981d5d0c9c62f2e2c046adfcdfd507e209bd1e641cb1c9849aeb",
     "fonts/IBMPlexSansThai-LICENSE.txt": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
@@ -13,5 +13,5 @@
     "fonts/IBMPlexSansThai-Regular.ttf": "daa1e3024598fc137aa2b96716cce8607923ae80a3a83687174034f36bdd6a4f",
     "hb.wasm": "90c0bd6c34d54ac8730366f4ed7f7ce870e4b6b9260cbe92e728ffa6c4694c0a"
   },
-  "seal": "5af72f05974b7ed24e3fe886bf3ce1346713a1263a4a94fa5e352fb5537972ac"
+  "seal": "a2bb3de4f1cac903cf8c0cc4a4460d8acd51c30fce1f5264822128cec55d1b9a"
 }
