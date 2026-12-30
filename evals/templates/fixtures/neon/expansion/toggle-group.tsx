@@ -1,7 +1,8 @@
 // toggle-group, measured against CDS's grouped toggle buttons
 // (fixtures/cds-baseline.json): one group per size, a disabled group
-// and a vertical one. The default and disabled groups are type="multiple"
+// and a vertical one, then icons with and without a label. The default and disabled groups are type="multiple"
 // (aria-pressed); the sm and lg groups are type="single" (radios).
+import { Heart, Wallet } from "lucide-react"
 import { ToggleGroup as NeonToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Hook } from "../Hook"
 
@@ -40,6 +41,10 @@ export default function ToggleGroup() {
           <ToggleGroupItem value="sms">ข้อความ / SMS</ToggleGroupItem>
         </NeonToggleGroup>
       </Hook>
+      <NeonToggleGroup type="multiple" aria-label="ตัวกรอง / Icons">
+        <ToggleGroupItem value="held"><Wallet />ถือครอง / Held</ToggleGroupItem>
+        <ToggleGroupItem value="follow" aria-label="ติดตาม / Follow"><Heart /></ToggleGroupItem>
+      </NeonToggleGroup>
     </div>
   )
 }

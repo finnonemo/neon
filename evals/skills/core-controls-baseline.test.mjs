@@ -14,7 +14,7 @@ import { checkboxCell } from '../templates/core/checkbox.mjs';
 import { radioCell } from '../templates/core/radio.mjs';
 import { toggleCell } from '../templates/core/toggle.mjs';
 import { segmentedCell, segmentCell } from '../templates/core/segmented-control.mjs';
-import { selectionTagCell, selectionTagFocusRing } from '../templates/core/selection-tag.mjs';
+import { selectionTagCell, selectionTagCheck, selectionTagFocusRing } from '../templates/core/selection-tag.mjs';
 
 const NONE = 'rgba(0, 0, 0, 0)';
 const tokens = (cell, names) => coreBaseline(cell, 'token', names);
@@ -142,6 +142,11 @@ test('a toggle is Core\'s Selection tag in Secondary Navy at Large, Medium and S
   assert.deepEqual(await at('Large'), { h: 40, pad: [10, 8, 10, 8], radius: 8, font: { size: 17, lineHeight: 24, weight: 400 } });
   assert.deepEqual(await at('Medium'), { h: 32, pad: [6, 8, 6, 8], radius: 8, font: { size: 15, lineHeight: 24, weight: 400 } });
   assert.deepEqual(await at('Small'), { h: 24, pad: [2, 6, 2, 6], radius: 4, font: { size: 13, lineHeight: 20, weight: 400 } });
+});
+
+test('a pressed toggle\'s check takes the tag\'s ink, and its disabled ink when disabled', async () => {
+  assert.deepEqual(await tokens(selectionTagCheck()), { color: 'Tag/Navy/Secondary/color' });
+  assert.deepEqual(await tokens(selectionTagCheck({ State: 'Disabled' })), { color: 'Tag/Navy/Secondary/color-disabled' });
 });
 
 test('a focused toggle keeps its look and takes a 2px Focus ring whose corners are the tag\'s plus 4', async () => {

@@ -1,17 +1,18 @@
 // toggle-group → Core's Selection tag in Secondary Navy. Each size's pressed and unpressed items
-// (box, padding, type, fill and the ring inside, which alone tells pressed from not), the 8px
+// (box, padding, type, fill and the ring inside), the check a pressed one adds, the 8px
 // between items, a disabled group's tokens and a vertical group's full-width items. toggle, a
 // Supporting item, is measured here through toggle-group's items and has no screen of its own.
 // The CDS selectors (a ButtonGroup of Buttons) stay for the CDS target and for the widths and
 // gaps, which Core's Selection tag does not give.
 import { coreBaseline } from '../core-baseline.mjs';
-import { selectionTagCell, selectionTagFocusRing } from '../core/selection-tag.mjs';
+import { selectionTagCell, selectionTagCheck, selectionTagFocusRing } from '../core/selection-tag.mjs';
 
 const at = (hook) => `[data-measure=toggle-group-${hook}]`;
 const neon = (hook, n) => `${at(hook)} [data-slot=toggle-group-item]:nth-child(${n})`;
 const item = (hook, n, check, cell) => ({ cds: `${at(hook)} li:nth-child(${n}) > button`, neon: neon(hook, n), check, core: selectionTagCell(cell) });
 // CDS's buttons have no ring, so the baseline holds none: the ring is held to Core alone.
 const ring = (hook, n, cell) => ({ neon: neon(hook, n), check: ['border'], core: selectionTagCell(cell) });
+const check = (hook, n, cell) => ({ neon: `${neon(hook, n)} [data-slot=toggle-check]`, check: ['color'], core: selectionTagCheck(cell) });
 const look = ['h', 'w', 'pad', 'radius', 'font', 'color', 'bg'];
 const pressed = (cell) => ({ ...cell, Selected: 'True' });
 const [sm, lg, off] = [{ Size: 'Small' }, { Size: 'Large' }, { State: 'Disabled' }];
@@ -22,6 +23,8 @@ export const screens = [
       defaultPressed: item('default', 1, look, pressed({})),
       defaultUnpressed: item('default', 2, look, {}),
       defaultPressedLast: item('default', 3, ['h', 'w', 'bg'], pressed({})),
+      defaultPressedCheck: check('default', 1, {}),
+      disabledPressedCheck: check('disabled', 1, off),
       defaultPressedRing: ring('default', 1, pressed({})),
       defaultUnpressedRing: ring('default', 2, {}),
       smPressed: item('sm', 2, look, pressed(sm)),
@@ -80,6 +83,44 @@ export function a11y({ test, expect, gotoExpansion, keyboardFocus, focusColor })
       expect(focus.after, `${Size}'s own ring`).toBe(focus.before);
       await expect(toggle).toHaveCSS('outline-width', '2px');
       await expect(toggle).toHaveCSS('outline-offset', '-2px');
+    }
+  });
+
+  test("a pressed toggle shows Core's check in the leading icon's place, and an icon alone keeps its icon", async ({ page }) => {
+    await gotoExpansion(page);
+    const check = (toggle) => toggle.locator('[data-slot=toggle-check]');
+    const width = async (toggle) => (await toggle.boundingBox()).width;
+    for (const [group, role, on, off, size, gap] of [
+      ['สินทรัพย์ / Assets', 'button', 'หุ้น', 'กองทุน', 18, 8],
+      ['ช่วงเวลา / Period', 'radio', 'สัปดาห์ / 1W', 'เดือน / 1M', 16, 4],
+      ['มุมมอง / View', 'radio', 'รายการ / List', 'ตาราง / Grid', 20, 12],
+    ]) {
+      const items = page.getByRole(role === 'radio' ? 'radiogroup' : 'toolbar', { name: group });
+      const [pressed, unpressed] = [on, off].map((name) => items.getByRole(role, { name, exact: true }));
+      await expect(check(pressed)).toBeVisible();
+      await expect(check(unpressed)).toBeHidden();
+      const box = await check(pressed).boundingBox();
+      expect([box.width, box.height], group).toEqual([size, size]);
+      const before = await width(unpressed);
+      await unpressed.click();
+      await expect(check(unpressed)).toBeVisible();
+      expect(await width(unpressed) - before, `${group}: wider by the check and its gap`).toBeCloseTo(size + gap, 0);
+    }
+    const icons = page.getByRole('toolbar', { name: 'ตัวกรอง / Icons' });
+    const labelled = icons.getByRole('button', { name: 'ถือครอง / Held' });
+    const alone = icons.getByRole('button', { name: 'ติดตาม / Follow' });
+    for (const [toggle, icon, checked] of [[labelled, 'wallet', true], [alone, 'heart', false]]) {
+      const own = toggle.locator(`.lucide-${icon}`);
+      await expect(own).toBeVisible();
+      await expect(check(toggle)).toBeHidden();
+      const before = await width(toggle);
+      await toggle.click();
+      await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+      await expect(own).toBeVisible({ visible: !checked });
+      await expect(check(toggle)).toBeVisible({ visible: checked });
+      expect(await width(toggle), `${icon}: the same width`).toBeCloseTo(before, 1);
+      await toggle.click();
+      await expect(own, 'the icon comes back').toBeVisible();
     }
   });
 

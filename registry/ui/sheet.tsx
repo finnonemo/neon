@@ -11,7 +11,8 @@ import { cn } from "@/lib/utils"
 // alone: the top, left and right sides are Neon's, drawn the same way with the open edge's two
 // corners rounded. Bottom and top sheets are up to 85% of the height, their content column
 // capped at 70em; left and right sheets are min(400px, 100vw) wide and full height. A bottom
-// sheet shows Core's Grabber, which is its close button; the other sides show an X. Radix closes
+// sheet shows Core's Grabber, which is its close button; the other sides show Core's X, a grey
+// Secondary Icon button, since a way out is never a Primary. Radix closes
 // it on Escape or a scrim click and returns focus to the trigger; there is no drag to dismiss
 // and there are no detents. From Core's lg tier (988px) up, a bottom sheet is Core's centred
 // sheet for a wide screen (Sheet - iPad at iOS=False): 600px wide, centred over the dimming,
@@ -116,7 +117,7 @@ function SheetHeader({
         <div className="flex min-w-0 flex-col gap-1">{children}</div>
         {side !== "bottom" && (
           <SheetPrimitive.Close asChild>
-            <Button data-slot="sheet-close" variant="ghost" size="icon" aria-label={closeLabel} className={cn(sideways && "-m-3")}>
+            <Button data-slot="sheet-close" variant="secondary" size="icon" aria-label={closeLabel} className={cn(sideways && "-my-1.5")}>
               <XIcon className="size-4" />
             </Button>
           </SheetPrimitive.Close>

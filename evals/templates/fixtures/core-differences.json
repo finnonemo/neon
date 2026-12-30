@@ -186,14 +186,18 @@
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
-    "sheetBody: h 72 ≠ 66"
+    "sheetBody: h 72 ≠ 66",
+    "gap sheetClose→sheet: -351 ≠ -363",
+    "gap sheet→sheetClose: -786 ≠ -792"
   ],
   "expansion-sheet-right@375-light": [
     "sheet: radii 16,0,0,16 ≠ 32,0,0,32",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
-    "sheetBody: h 72 ≠ 66"
+    "sheetBody: h 72 ≠ 66",
+    "gap sheetClose→sheet: -351 ≠ -363",
+    "gap sheet→sheetClose: -786 ≠ -792"
   ],
   "expansion-switch@375-light": [
     "offLabel: font.lineHeight 24 ≠ 22",
@@ -220,13 +224,13 @@
     "gap inactiveTab→disabledTab: 0 ≠ 32"
   ],
   "expansion-toggle-group@375-light": [
-    "defaultPressed: w 34 ≠ 53",
+    "defaultPressed: w 60 ≠ 53",
     "defaultUnpressed: w 60 ≠ 83",
-    "defaultPressedLast: w 42 ≠ 62",
-    "smPressed: w 81 ≠ 108",
+    "defaultPressedLast: w 68 ≠ 62",
+    "smPressed: w 101 ≠ 108",
     "smUnpressed: w 54 ≠ 79",
     "smUnpressedLast: w 70 ≠ 95",
-    "lgPressed: w 112 ≠ 147",
+    "lgPressed: w 144 ≠ 147",
     "lgUnpressed: w 108 ≠ 143"
   ],
   "approval@375-dark": [
@@ -419,7 +423,9 @@
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
-    "sheetBody: w 327 ≠ 325"
+    "sheetBody: w 327 ≠ 325",
+    "gap sheetClose→sheet: -351 ≠ -362",
+    "gap sheet→sheetClose: -786 ≠ -791"
   ],
   "expansion-sheet-right@375-dark": [
     "sheet: radii 16,0,0,16 ≠ 32,0,0,32",
@@ -427,7 +433,9 @@
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
-    "sheetBody: w 327 ≠ 325"
+    "sheetBody: w 327 ≠ 325",
+    "gap sheetClose→sheet: -351 ≠ -362",
+    "gap sheet→sheetClose: -786 ≠ -791"
   ],
   "expansion-switch@375-dark": [
     "offLabel: font.lineHeight 24 ≠ 22",
@@ -454,13 +462,13 @@
     "gap inactiveTab→disabledTab: 0 ≠ 32"
   ],
   "expansion-toggle-group@375-dark": [
-    "defaultPressed: w 34 ≠ 53",
+    "defaultPressed: w 60 ≠ 53",
     "defaultUnpressed: w 60 ≠ 83",
-    "defaultPressedLast: w 42 ≠ 62",
-    "smPressed: w 81 ≠ 108",
+    "defaultPressedLast: w 68 ≠ 62",
+    "smPressed: w 101 ≠ 108",
     "smUnpressed: w 54 ≠ 79",
     "smUnpressedLast: w 70 ≠ 95",
-    "lgPressed: w 112 ≠ 147",
+    "lgPressed: w 144 ≠ 147",
     "lgUnpressed: w 108 ≠ 143"
   ],
   "approval@1440-light": [
@@ -659,14 +667,18 @@
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
-    "sheetBody: h 72 ≠ 66"
+    "sheetBody: h 72 ≠ 66",
+    "gap sheetClose→sheet: -368 ≠ -380",
+    "gap sheet→sheetClose: -874 ≠ -880"
   ],
   "expansion-sheet-right@1440-light": [
     "sheet: radii 16,0,0,16 ≠ 32,0,0,32",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
-    "sheetBody: h 72 ≠ 66"
+    "sheetBody: h 72 ≠ 66",
+    "gap sheetClose→sheet: -368 ≠ -380",
+    "gap sheet→sheetClose: -874 ≠ -880"
   ],
   "expansion-switch@1440-light": [
     "offLabel: font.lineHeight 24 ≠ 22",
@@ -693,13 +705,13 @@
     "gap inactiveTab→disabledTab: 0 ≠ 32"
   ],
   "expansion-toggle-group@1440-light": [
-    "defaultPressed: w 34 ≠ 53",
+    "defaultPressed: w 60 ≠ 53",
     "defaultUnpressed: w 60 ≠ 83",
-    "defaultPressedLast: w 42 ≠ 62",
-    "smPressed: w 81 ≠ 108",
+    "defaultPressedLast: w 68 ≠ 62",
+    "smPressed: w 101 ≠ 108",
     "smUnpressed: w 54 ≠ 79",
     "smUnpressedLast: w 70 ≠ 95",
-    "lgPressed: w 112 ≠ 147",
+    "lgPressed: w 144 ≠ 147",
     "lgUnpressed: w 108 ≠ 143"
   ],
   "approval@1440-dark": [
@@ -896,7 +908,9 @@
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
-    "sheetBody: w 336 ≠ 334"
+    "sheetBody: w 336 ≠ 334",
+    "gap sheetClose→sheet: -368 ≠ -379",
+    "gap sheet→sheetClose: -874 ≠ -879"
   ],
   "expansion-sheet-right@1440-dark": [
     "sheet: radii 16,0,0,16 ≠ 32,0,0,32",
@@ -904,7 +918,9 @@
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
-    "sheetBody: w 336 ≠ 334"
+    "sheetBody: w 336 ≠ 334",
+    "gap sheetClose→sheet: -368 ≠ -379",
+    "gap sheet→sheetClose: -874 ≠ -879"
   ],
   "expansion-switch@1440-dark": [
     "offLabel: font.lineHeight 24 ≠ 22",
@@ -931,13 +947,13 @@
     "gap inactiveTab→disabledTab: 0 ≠ 32"
   ],
   "expansion-toggle-group@1440-dark": [
-    "defaultPressed: w 34 ≠ 53",
+    "defaultPressed: w 60 ≠ 53",
     "defaultUnpressed: w 60 ≠ 83",
-    "defaultPressedLast: w 42 ≠ 62",
-    "smPressed: w 81 ≠ 108",
+    "defaultPressedLast: w 68 ≠ 62",
+    "smPressed: w 101 ≠ 108",
     "smUnpressed: w 54 ≠ 79",
     "smUnpressedLast: w 70 ≠ 95",
-    "lgPressed: w 112 ≠ 147",
+    "lgPressed: w 144 ≠ 147",
     "lgUnpressed: w 108 ≠ 143"
   ]
 }
