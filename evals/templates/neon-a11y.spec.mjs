@@ -1097,13 +1097,25 @@ test('toasts show one at a time, stay by their lines, and one with an action sta
   await expect(toasts).toHaveCount(0);
 });
 
+for (const mode of ['light', 'ash', 'onyx', 'dark']) test(`${mode}: a toast's Close has no fill until a pointer reaches it`, async ({ page }) => {
+  await page.goto(`/?layout=extras&mode=${mode}`);
+  await page.locator('[data-measure=toast-action] button').click();
+  const close = page.getByRole('button', { name: 'Close toast' });
+  await expect(close).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await close.hover();
+  await expect(close).toHaveCSS('background-color', await computed(page, 'var(--color-bgButtonTertiaryInverseHover)'));
+});
+
 test('a loading toast shows a ring, and its outcome takes the ring\'s place', async ({ page }) => {
   await page.goto('/?layout=extras');
   await page.getByRole('button', { name: 'บันทึกแผน' }).click();
   const toast = page.locator('[data-sonner-toast]');
   await expect(toast.locator('.animate-spin')).toBeVisible();
   const icon = await toast.locator('[data-icon]').boundingBox();
+  // The ring turns, so its centre is what holds still.
+  const ring = await toast.locator('.animate-spin').boundingBox();
   expect([icon.width, icon.height]).toEqual([24, 24]);
+  for (const [at, size] of [['x', 'width'], ['y', 'height']]) expect(Math.abs(ring[at] + ring[size] / 2 - (icon[at] + icon[size] / 2)), at).toBeLessThanOrEqual(1);
   await expect(toast).toHaveText('บันทึกแผนแล้ว');
   await expect(toast.locator('.animate-spin')).toBeHidden();
   await expect(toast.locator('[data-icon] svg')).toBeVisible();

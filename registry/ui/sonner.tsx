@@ -67,8 +67,9 @@ function Toaster(props: ToasterProps) {
           content: "flex min-w-0 flex-1 flex-col py-4",
           title: "text-headline",
           description: "text-label2",
-          loader: "data-[visible=false]:hidden",
-          closeButton: `${button} order-last -ml-2 w-12`,
+          loader: "static! transform-none! data-[visible=false]:hidden",
+          // sonner gives its close button a fill of its own in the dark themes.
+          closeButton: `${button} order-last -ml-2 w-12 bg-transparent! text-inverse-foreground! hover:bg-button-tertiary-inverse-hover! focus-visible:bg-button-tertiary-inverse-hover! active:bg-button-tertiary-inverse-active!`,
           actionButton: `${button} px-6 py-3`,
           cancelButton: `${button} px-6 py-3`,
         },
