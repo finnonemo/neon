@@ -22,6 +22,7 @@ import { Tag } from "@/components/ui/tag"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Hook } from "./Hook"
+import { Toaster } from "@/components/ui/sonner"
 import { requests, statusLabel, types } from "./shared/data"
 
 // Core's Checkbox in each Selection, Enabled then Disabled.
@@ -373,6 +374,23 @@ export function Extras() {
           </AlertDialog>
           <Button variant="secondary" size="md" onClick={() => toast.promise(new Promise((done) => setTimeout(done, 600)), { loading: "กำลังบันทึก", success: "บันทึกแผนแล้ว" })}>บันทึกแผน</Button>
           <Button variant="secondary" size="md" onClick={() => toast("ยกเลิกคำขอเบิกค่าเดินทางเดือนตุลาคมแล้ว และแจ้งผู้อนุมัติทั้งสองคนแล้ว")}>ยกเลิกคำขอ</Button>
+          <AlertDialog>
+            <AlertDialogTrigger asChild><Button variant="secondary" size="md">ขออนุมัติ</Button></AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>ขออนุมัติ?</AlertDialogTitle>
+                <AlertDialogDescription>ผู้อนุมัติจะได้รับทันที</AlertDialogDescription>
+              </AlertDialogHeader>
+              <form><Label><Checkbox name="copy" />ส่งสำเนาถึงฉัน</Label></form>
+              <AlertDialogFooter>
+                <AlertDialogCancel>ยกเลิก</AlertDialogCancel>
+                <AlertDialogAction>ส่ง</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
+          {/* A second Toaster, as an app sets it: Close on every toast. Only its test asks for it. */}
+          {new URLSearchParams(location.search).has("own-toaster") && <Toaster id="own" closeButton containerAriaLabel="Own toasts" />}
+          <Button variant="secondary" size="md" onClick={() => toast("คัดลอกแล้ว", { toasterId: "own" })}>คัดลอกลิงก์</Button>
         </Hook>
       </div>
     </main>

@@ -45,7 +45,8 @@ function AlertDialogOverlay({ className, ...props }: React.ComponentProps<typeof
 function focusFirst(event: Event) {
   const alert = event.currentTarget as HTMLElement
   const target =
-    alert.querySelector<HTMLElement>("input:enabled:not([type=hidden]), textarea:enabled, select:enabled") ??
+    // Radix puts an aria-hidden input behind each checkbox, radio, switch and select in a form.
+    alert.querySelector<HTMLElement>(":is(input:not([type=hidden]), textarea, select):enabled:not([aria-hidden=true])") ??
     alert.querySelector<HTMLElement>("[data-slot=alert-dialog-action]:enabled:not([data-variant=destructive])")
   if (!target) return
   event.preventDefault()

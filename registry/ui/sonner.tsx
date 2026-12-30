@@ -12,7 +12,7 @@ import { toast, Toaster as Sonner, useSonner, type ToasterProps } from "sonner"
 // Core has one text, so a description is Neon's own, in label2.
 // A toast with no action leaves after 3 seconds for one line, 5 for two and 7 for more; one with an
 // action stays until it is used or closed, and has Core's Close, an Icon button, after it. A toast's
-// own duration or closeButton wins. Loading is Core's 24px ring and has no timer.
+// own duration or closeButton wins, and so does the Toaster's. Loading is Core's 24px ring and has no timer.
 // One toast shows at a time. Sonner has no queue: a new toast covers the one before it.
 // Core places it at the top, never the bottom: up to 600px wide it is flush under the status bar
 // (the top of the page, below a device's safe area) and 8px from each side; past 600px it is
@@ -27,12 +27,14 @@ const button =
 const again = { success: toast.success, info: toast.info, warning: toast.warning, error: toast.error }
 
 // Gives each toast Core's time on screen and Close, by updating it once it is drawn and its lines can be counted.
-function useCoreTiming(enabled: boolean) {
+function useCoreTiming({ id, duration, closeButton, toastOptions }: ToasterProps) {
   const { toasts } = useSonner()
+  const enabled = duration === undefined && toastOptions?.duration === undefined
+  const ownClose = closeButton !== undefined || toastOptions?.closeButton !== undefined
   const given = React.useRef(new Map<string | number, number>())
   React.useLayoutEffect(() => {
     if (!enabled) return
-    toasts.forEach((item, index) => {
+    toasts.filter((item) => item.toasterId === id).forEach((item, index) => {
       if (item.type === "loading" || item.jsx) return
       if (item.duration !== undefined && item.duration !== given.current.get(item.id)) return
       const content = index === 0 ? document.querySelector("[data-sonner-toast][data-front=true] [data-content]") : null
@@ -42,13 +44,13 @@ function useCoreTiming(enabled: boolean) {
       if (item.duration === duration) return
       given.current.set(item.id, duration)
       const update = again[item.type as keyof typeof again] ?? toast
-      update(item.title, { id: item.id, duration, closeButton: item.closeButton ?? Boolean(item.action), dismissible: item.dismissible })
+      update(item.title, { id: item.id, duration, closeButton: item.closeButton ?? (item.action && !ownClose ? true : undefined), dismissible: item.dismissible })
     })
-  }, [toasts, enabled])
+  }, [toasts, id, enabled, ownClose])
 }
 
 function Toaster(props: ToasterProps) {
-  useCoreTiming(props.duration === undefined && props.toastOptions?.duration === undefined)
+  useCoreTiming(props)
   return (
     <Sonner
       visibleToasts={1}

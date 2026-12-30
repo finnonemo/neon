@@ -1066,6 +1066,23 @@ test('an alert that is not destructive opens on its action, side by side with Ca
   expect([left.y === right.y, Math.round(left.width), Math.round(right.width)]).toEqual([true, 130, 130]);
 });
 
+test('an alert whose only field is a checkbox in a form opens on its action, not on the unseen input', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  await page.getByRole('button', { name: 'ขออนุมัติ' }).click();
+  await expect(page.getByRole('alertdialog').getByRole('button', { name: 'ส่ง', exact: true })).toBeFocused();
+});
+
+test('a Toaster with closeButton keeps Close on a toast with no action, which still leaves by its lines', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/?layout=extras&own-toaster');
+  await page.getByRole('button', { name: 'คัดลอกลิงก์' }).click();
+  await page.clock.runFor(500);
+  await expect(page.getByRole('button', { name: 'Close toast' })).toBeVisible();
+  await page.mouse.move(2, 700);
+  await page.clock.runFor(3500);
+  await expect(page.locator('[data-sonner-toast]')).toHaveCount(0);
+});
+
 test('toasts show one at a time, stay by their lines, and one with an action stays until it is closed', async ({ page }) => {
   await page.clock.install();
   await page.goto('/?layout=extras');
