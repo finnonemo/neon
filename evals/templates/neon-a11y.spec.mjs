@@ -997,7 +997,8 @@ test('a select opened from the keyboard rings one option, and the arrows move th
   };
   expect(await ringed()).toEqual([0]);
   await page.keyboard.press('ArrowDown');
-  expect(await ringed()).toEqual([1]);
+  // Radix moves focus in a timeout after the key, so the first read can come before it.
+  await expect.poll(ringed).toEqual([1]);
 });
 
 test('a press between two stacked checkboxes 12px apart belongs to the nearer one', async ({ page }) => {
