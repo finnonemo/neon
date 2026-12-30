@@ -132,6 +132,11 @@
           "path": "ui/input.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/input.tsx"
+        },
+        {
+          "path": "lib/field-press.ts",
+          "type": "registry:file",
+          "target": "src/lib/field-press.ts"
         }
       ]
     },
@@ -147,6 +152,11 @@
           "path": "ui/textarea.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/textarea.tsx"
+        },
+        {
+          "path": "lib/field-press.ts",
+          "type": "registry:file",
+          "target": "src/lib/field-press.ts"
         }
       ]
     },
@@ -283,7 +293,8 @@
       "type": "registry:ui",
       "title": "Toast",
       "dependencies": [
-        "sonner@^2.0.8"
+        "sonner@^2.0.8",
+        "lucide-react@^1.66.0"
       ],
       "files": [
         {
@@ -601,6 +612,11 @@
           "path": "ui/input-group.tsx",
           "type": "registry:ui",
           "target": "src/components/ui/input-group.tsx"
+        },
+        {
+          "path": "lib/field-press.ts",
+          "type": "registry:file",
+          "target": "src/lib/field-press.ts"
         }
       ]
     },

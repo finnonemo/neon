@@ -11,8 +11,8 @@ import { cn } from "@/lib/utils"
 // a press Layer/layer-active-01; keyboard focus is a 2px Focus/focus stroke centered on the pill,
 // with no fill (a row the keyboard reached under a resting pointer shows the fill instead). A destructive item is Core's Danger (Text/text-negative); a disabled one takes
 // Text/text-disabled, with no opacity. The label is Core's Section Title (Footnote in
-// Text/text-secondary, 32px tall) and the separator a 1px Border/border-subtle line, each 8px
-// inside the rows' sides. `Menu has Selection=True` is the radio and checkbox items: a 24 x 24
+// Text/text-secondary, 32px tall), in line with a row that has no icon, and the separator a 1px
+// Border/border-subtle line 8px inside the rows' sides. `Menu has Selection=True` is the radio and checkbox items: a 24 x 24
 // frame holds the checkmark (Icon/icon-primary, Icon/icon-disabled when disabled), set 6 in from
 // the row's left and 6 before the label, so a row without the mark takes 36 on its left (6 + 24 + 6,
 // Core's `Menu/Submenu/Selection/Padding left`): the `inset` prop of DropdownMenuItem. Core draws
@@ -114,7 +114,7 @@ function DropdownMenuRadioItem({ className, children, ...props }: React.Componen
 }
 
 function DropdownMenuLabel({ className, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Label>) {
-  return <DropdownMenuPrimitive.Label data-slot="dropdown-menu-label" className={cn("mx-4 truncate px-2 pt-1 pb-2 text-caption text-muted-foreground", className)} {...props} />
+  return <DropdownMenuPrimitive.Label data-slot="dropdown-menu-label" className={cn("mx-4 truncate pt-1 pr-2 pb-2 pl-1.5 text-caption text-muted-foreground", className)} {...props} />
 }
 
 function DropdownMenuSeparator({ className, ...props }: React.ComponentProps<typeof DropdownMenuPrimitive.Separator>) {

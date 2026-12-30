@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 // Core's List item at Medium. A row is Core's Main table cell: at least 48px tall, 12px corners,
 // 8px padding and gaps, with no fill of its own, set 8px in from the list's sides, so its text starts
 // 16px in. The text beside it is at least 56px with 14px above and below: one line is 56px, a
-// title and a description 72px. Rows touch, with a 1px Divider under each but the last; the
+// title and a description 72px. Rows touch, with a 1px Divider under each but the last, 16px in from each side; the
 // Divider hides while its row is pressed or has keyboard focus. Pressing fills the row
 // Layer/layer-active-01, and keyboard focus turns the 2px stroke inside it Focus/focus. A
 // disabled row takes Text/text-disabled. Core has no Hover; a pointer gets Layer/layer-hover-01.
@@ -70,7 +70,7 @@ function ListRow({
       <span
         data-slot="list-row-divider"
         aria-hidden
-        className="h-px bg-border group-last/list-row:hidden group-has-[button:active]/list-row:invisible group-has-[button:focus-visible]/list-row:invisible"
+        className="mx-2 h-px bg-border group-last/list-row:hidden group-has-[button:active]/list-row:invisible group-has-[button:focus-visible]/list-row:invisible"
       />
     </li>
   )

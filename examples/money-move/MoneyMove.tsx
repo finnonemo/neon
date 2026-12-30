@@ -41,7 +41,7 @@ export function MoneyMove() {
           <SheetHeader closeLabel="ปิด">
             <div className="flex items-center gap-2">
               {/* From the second step a back control sits before the title; closing stays on the sheet's own control. The negative margins keep the title where it is without it. */}
-              {back[step] && <Button variant="ghost" size="icon" aria-label="ย้อนกลับ" className="-my-1.5 -ms-3" onClick={() => setStep(back[step]!)}><ArrowLeft /></Button>}
+              {back[step] && <Button variant="ghost" size="icon" aria-label="ย้อนกลับ" className="-my-2.5 -ms-3.5" onClick={() => setStep(back[step]!)}><ArrowLeft /></Button>}
               <SheetTitle>{title[step]}</SheetTitle>
             </div>
             {step === "pay" && <SheetDescription>ด้วย{way.name}</SheetDescription>}

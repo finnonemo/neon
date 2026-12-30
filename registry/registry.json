@@ -62,7 +62,8 @@
       "title": "Input",
       "registryDependencies": ["@neon/utils"],
       "files": [
-        { "path": "ui/input.tsx", "type": "registry:ui", "target": "src/components/ui/input.tsx" }
+        { "path": "ui/input.tsx", "type": "registry:ui", "target": "src/components/ui/input.tsx" },
+        { "path": "lib/field-press.ts", "type": "registry:file", "target": "src/lib/field-press.ts" }
       ]
     },
     {
@@ -71,7 +72,8 @@
       "title": "Textarea",
       "registryDependencies": ["@neon/utils"],
       "files": [
-        { "path": "ui/textarea.tsx", "type": "registry:ui", "target": "src/components/ui/textarea.tsx" }
+        { "path": "ui/textarea.tsx", "type": "registry:ui", "target": "src/components/ui/textarea.tsx" },
+        { "path": "lib/field-press.ts", "type": "registry:file", "target": "src/lib/field-press.ts" }
       ]
     },
     {
@@ -148,7 +150,7 @@
       "name": "sonner",
       "type": "registry:ui",
       "title": "Toast",
-      "dependencies": ["sonner@^2.0.8"],
+      "dependencies": ["sonner@^2.0.8", "lucide-react@^1.66.0"],
       "files": [
         { "path": "ui/sonner.tsx", "type": "registry:ui", "target": "src/components/ui/sonner.tsx" }
       ]
@@ -316,7 +318,8 @@
       "dependencies": ["class-variance-authority@^0.7.1"],
       "registryDependencies": ["@neon/utils", "@neon/button"],
       "files": [
-        { "path": "ui/input-group.tsx", "type": "registry:ui", "target": "src/components/ui/input-group.tsx" }
+        { "path": "ui/input-group.tsx", "type": "registry:ui", "target": "src/components/ui/input-group.tsx" },
+        { "path": "lib/field-press.ts", "type": "registry:file", "target": "src/lib/field-press.ts" }
       ]
     },
     {

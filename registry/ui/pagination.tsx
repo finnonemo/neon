@@ -129,7 +129,7 @@ function PaginationPrevious({
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
-    <PaginationLink data-pagination="previous" className={cn("after:absolute after:-inset-1", className)} {...props}>
+    <PaginationLink data-pagination="previous" className={cn("size-10 after:absolute after:-inset-1", className)} {...props}>
       <ChevronLeftIcon />
       <span className="sr-only">{text}</span>
     </PaginationLink>
@@ -142,7 +142,7 @@ function PaginationNext({
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
-    <PaginationLink data-pagination="next" className={cn("after:absolute after:-inset-1", className)} {...props}>
+    <PaginationLink data-pagination="next" className={cn("size-10 after:absolute after:-inset-1", className)} {...props}>
       <ChevronRightIcon />
       <span className="sr-only">{text}</span>
     </PaginationLink>

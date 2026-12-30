@@ -18,10 +18,35 @@ function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive
   return <TabsPrimitive.Root data-slot="tabs" className={cn("flex flex-col gap-2", className)} {...props} />
 }
 
+// The Line slides from the tab that was selected to the one that is, in Core's 70ms; under reduced
+// motion it is there at once. track is a child of the tab list, which it watches.
+function useSlidingLine(track: React.RefObject<HTMLElement | null>) {
+  React.useEffect(() => {
+    const list = track.current?.parentElement
+    if (!list) return
+    const observer = new MutationObserver((changes) => {
+      const tabs = changes.map(({ target }) => target as HTMLElement).filter((el) => el.dataset.slot === "tabs-trigger")
+      const from = tabs.find((el) => el.dataset.state === "inactive")?.getBoundingClientRect()
+      const selected = tabs.find((el) => el.dataset.state === "active")
+      const line = selected?.querySelector("[data-slot=tabs-indicator]")
+      if (!from || !selected || !line || matchMedia("(prefers-reduced-motion: reduce)").matches) return
+      const to = selected.getBoundingClientRect()
+      line.animate(
+        [{ transformOrigin: "left", transform: `translateX(${from.left - to.left}px) scaleX(${from.width / to.width})` }, { transformOrigin: "left", transform: "none" }],
+        { duration: 70, easing: "cubic-bezier(0.2,0,0.38,0.9)" }
+      )
+    })
+    observer.observe(list, { subtree: true, attributeFilter: ["data-state"] })
+    return () => observer.disconnect()
+  }, [track])
+}
+
 function TabsList({ className, children, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
+  const track = React.useRef<HTMLSpanElement>(null)
+  useSlidingLine(track)
   return (
     <TabsPrimitive.List data-slot="tabs-list" className={cn("relative flex w-full items-center overflow-x-auto overflow-y-hidden [scrollbar-width:none]", className)} {...props}>
-      <span aria-hidden data-slot="tabs-track" className="pointer-events-none sticky left-0 -mr-[100%] h-px w-full shrink-0 self-end bg-border" />
+      <span ref={track} aria-hidden data-slot="tabs-track" className="pointer-events-none sticky left-0 -mr-[100%] h-px w-full shrink-0 self-end bg-border" />
       {children}
     </TabsPrimitive.List>
   )

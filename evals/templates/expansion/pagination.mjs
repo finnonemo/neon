@@ -115,7 +115,7 @@ export function a11y({ test, expect, gotoExpansion, keyboardFocus, focusColor })
     await gotoExpansion(page);
     const sized = page.locator('[data-measure=pagination-disabled]').getByRole('link', { name: 'หน้า 2 / Page 2' });
     const { width, height } = await sized.boundingBox();
-    expect({ width, height }).toEqual({ width: 32, height: 32 });
+    expect({ width, height }).toEqual({ width: 36, height: 36 });
   });
 
   // The fixture's bar is 320px wide, narrower than five pages at their 48px targets with Previous

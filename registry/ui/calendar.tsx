@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils"
 // columns close up evenly, 41px each at 288, and the 36px Mark still fits. A day's number is Title 3 inside a 36px round Mark.
 // The Mark is the disc of a picked day (layer-selected-inverse under an
 // inverse number), takes layer-hover under the pointer and carries the focus
-// ring. Today is link ink with a 4px dot under the number; a disabled day is
+// ring. Today is link ink with a 4px round dot under the number; a disabled day is
 // text-disabled, with no opacity. mode="range" draws Core's Range start, In
 // range and Range end: a 36px highlight band behind the days, each end a
 // picked disc over half of it. Days of other months are not shown.
@@ -131,7 +131,7 @@ function CalendarDayButton({ className, day, modifiers, children, ...props }: Re
       >
         <span data-slot="calendar-day-number">{children}</span>
       </span>
-      {modifiers.today && !picked && <span data-slot="calendar-day-dot" aria-hidden="true" className="absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 bg-link" />}
+      {modifiers.today && !picked && <span data-slot="calendar-day-dot" aria-hidden="true" className="absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-link" />}
     </button>
   )
 }
