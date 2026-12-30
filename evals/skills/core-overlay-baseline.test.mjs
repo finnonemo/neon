@@ -86,7 +86,7 @@ test('a dropdown menu is Core\'s Menu at iOS=False: 238px on Layer/layer-01 with
   assert.deepEqual(await tokens(menuCell('checkmark')), { w: 24, h: 24, color: 'Icon/icon-primary' });
   assert.deepEqual(await tokens(menuCell('danger')), { font: { size: 17, lineHeight: 24 }, color: 'Text/text-negative' });
   assert.deepEqual(await tokens(menuCell('disabled')), { color: 'Text/text-disabled', opacity: 1 });
-  assert.deepEqual(await tokens(menuCell('sectionTitle')), { h: 32, pad: [4, 8, 8, 8], font: { size: 13, lineHeight: 20 }, color: 'Text/text-secondary' });
+  assert.deepEqual(await tokens(menuCell('sectionTitle')), { h: 32, pad: [4, 8, 8, 6], font: { size: 13, lineHeight: 20 }, color: 'Text/text-secondary' });
   assert.deepEqual(await tokens(menuCell('separator')), { h: 1, bg: 'Border/border-subtle' });
 });
 
