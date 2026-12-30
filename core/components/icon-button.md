@@ -83,10 +83,10 @@ Picture: `Secondary by default`.
 
 #### Tertiary inside a container
 
-Tertiary only inside a container with its own surface: a toolbar, a navigation bar, a Snackbar, a banner, a sheet header, an alert, a menu, a list or table row, a Stepper's field, and the inline ⓘ beside a label ([H3](../hierarchy.md)). Tertiary Inverse only on `Background/background-inverse` (Snackbar), for Close or a quiet action; Primary Inverse there for a filled call (P2).
+Tertiary only inside a container with its own surface: a toolbar, a navigation bar, a Snackbar, a banner, an alert, a menu, a list or table row, a Stepper's field, and the inline ⓘ beside a label ([H3](../hierarchy.md)). A [Sheet](sheet.md)'s Close is the exception: Secondary, grey. Tertiary Inverse only on `Background/background-inverse` (Snackbar), for Close or a quiet action; Primary Inverse there for a filled call (P2).
 
 - **Do**: Tertiary inside a surface that shows its edge: the banner's close.
-- **Do**: A sheet's header: Tertiary xmark beside the title.
+- **Do**: The exception, a sheet's header: its Close is Secondary, grey.
 
 Picture: `Tertiary inside a container`.
 

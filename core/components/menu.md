@@ -206,7 +206,7 @@ _Menu Items - Submenus (variant)       as `_Menu Items`, with a trailing chevron
                                        `Menu has Selection=True`: no checkmark, padding left 36 [`Menu/Submenu/Selection/Padding left`], in line with checkmark rows;
                                        `Open=True`: the pill, `layer-selected-02` fill, chevron down
 _Menu Profile Item (variant)           as `_Menu Items`, an exposed `Avatar` `Size=Small` (36) in place of Symbol, centred;
-_Menu Section Title                    Fixed × Hug, H, padding 4/8/8/8 [`Menu/Section title/Default/*`], Header text: 32 tall (owner, 2026-11-08)
+_Menu Section Title                    Fixed × Hug, H, padding 4/8/8/6 [`Menu/Section title/Default/*`], Header text: 32 tall (owner, 2026-11-08)
 _Menu Separator                        Fixed × Hug, V, padding 10/8/10/8 [`Menu/Separator/Default/*`], a 1-tall line
 _Menu Quick Action (variant)           Fixed × Hug, V, padding 6/4/6/4, gap 5, radius 20 [`Menu/Quick action/Default/*`]; BG (absolute, `Show Selection`), Symbol, Label
 ```
@@ -260,7 +260,8 @@ These are in `Components`, Tag-shaped, 35 in all, and hold for both looks. Every
 | `Menu/Leading/Default/Gap horizontal` | `Spacing/spacing-03` (8) | `Leading` |
 | `Menu/Label/Default/Gap vertical` | `Spacing/spacing-01` (2) | `Label and Subtitle` |
 | `Menu/Section title/Default/Padding top` | `Spacing/spacing-02` (4) | `_Menu Section Title` |
-| `Menu/Section title/Default/Padding bottom`, `Padding left`, `Padding right` | `Spacing/spacing-03` (8) | `_Menu Section Title` |
+| `Menu/Section title/Default/Padding bottom`, `Padding right` | `Spacing/spacing-03` (8) | `_Menu Section Title` |
+| `Menu/Section title/Default/Padding left` | 6, the rows' own | `_Menu Section Title` |
 | `Menu/Separator/Default/Padding top`, `Padding bottom` | 10 | `_Menu Separator` |
 | `Menu/Separator/Default/Padding left`, `Padding right` | `Spacing/spacing-03` (8) | `_Menu Separator` |
 | `Menu/Quick action/Default/Layout height` | `Sizing/control-large` (56, the kit's) | min height of `_Menu Quick Action` and the `Action` instances |
