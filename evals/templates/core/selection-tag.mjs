@@ -16,6 +16,11 @@ export function selectionTagCell({ Size = 'Medium', State = 'Enabled', Selected 
   return { item: 'toggle-group', part: 'tag', cell: { Color: 'Navy', Hierarchy: 'Secondary', State, Size, Selected } };
 }
 
+/** Core's check on a pressed toggle: its color. Its glyph's size is the label's, which Neon draws 1.2× as large. */
+export function selectionTagCheck(cell = {}) {
+  return { ...selectionTagCell({ ...cell, Selected: 'True' }), part: 'check' };
+}
+
 /** Core's Focus ring round a focused toggle: its corners and stroke. It sits 4px out from the tag, which the snapshot does not state. */
 export function selectionTagFocusRing(cell = {}) {
   return { ...selectionTagCell({ ...cell, State: 'Focus' }), part: 'focusRing' };
@@ -43,6 +48,7 @@ const tag = {
 export default {
   parts: {
     tag,
+    check: { set, properties: { color: { layer: 'Container / Check', property: 'fills.0' } } },
     focusRing: { set, properties: { radius: ring('cornerRadius'), border: { strokeOf: 'Container / Focus ring' } } },
   },
 };

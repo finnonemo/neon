@@ -94,7 +94,7 @@ for (const [theme, scheme] of Object.entries(SCHEMES)) {
 }
 
 // Text on the fills a themed page paints (white on white on Ultra before the adapter mapped them). Expected colors come from
-// immersive.css's mapping: palette 75 under the theme's text. A pressed toggle keeps that fill and shows a 2px ring in the
+// immersive.css's mapping: palette 75 under the theme's text. A pressed toggle keeps that fill and shows a check and a 2px ring in the
 // theme's text; the chosen segment is palette 75 under the theme's text, on a track with no fill of its own.
 // Computed colors come as rgb(0-255) or, for a color-mix(), color(srgb 0-1).
 const channels = text => { const values = text.match(/[\d.]+/g).slice(0, 3).map(Number); return text.startsWith('color(') ? values : values.map(v => v / 255); };
@@ -128,11 +128,13 @@ for (const theme of Object.keys(SCHEMES)) {
       expect(await colors(locator), name).toEqual({ background, color });
       expect(ratio(color, background), `${name} text contrast`).toBeGreaterThanOrEqual(4.5);
     }
-    // Pressed shows by a 2px ring inside, in the theme's text; the chosen segment shows by its fill.
+    // Pressed shows by a check and a 2px ring inside, in the theme's text; the chosen segment shows by its fill.
     for (const ringed of [page.getByRole('button', { name: 'Pressed toggle', exact: true })]) {
       await expect(ringed).toHaveCSS('outline-width', '2px');
       await expect(ringed).toHaveCSS('outline-offset', '-2px');
       await expect(ringed).toHaveCSS('outline-color', expected.text);
+      await expect(ringed.locator('[data-slot=toggle-check]')).toBeVisible();
+      await expect(ringed.locator('[data-slot=toggle-check]')).toHaveCSS('color', expected.text);
     }
     // Hover fills are the accent slot; the text stays the theme's.
     for (const name of ['Outline action', 'Ghost action', 'Secondary action']) {

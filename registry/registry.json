@@ -355,7 +355,7 @@
       "title": "Toggle",
       "description": "Supporting item for toggle-group; not a component to choose on its own.",
       "meta": { "supporting": true },
-      "dependencies": ["radix-ui@^1.8.1", "class-variance-authority@^0.7.1"],
+      "dependencies": ["lucide-react@^1.66.0", "radix-ui@^1.8.1", "class-variance-authority@^0.7.1"],
       "registryDependencies": ["@neon/utils"],
       "files": [
         { "path": "ui/toggle.tsx", "type": "registry:ui", "target": "src/components/ui/toggle.tsx" }

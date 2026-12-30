@@ -6,8 +6,10 @@
 // (core-differences.json). The overlay spans the viewport, so the gaps between it and the sheet
 // pin the sheet's left and bottom edges; with its size, that places it. Gaps are keyed by their
 // pair, so each pair is measured along one axis. The handle and the close button are measured
-// on every side: a side without one must have none. radii reads all four corners, since only
+// on every side: a side without one must have none. The close button's look is Core's Secondary,
+// whose fill its Icon button shares. radii reads all four corners, since only
 // the open edge's two are rounded.
+import { buttonCell } from '../core/button.mjs';
 import { sheetCell } from '../core/sheet.mjs';
 
 const side = (pin) => ({
@@ -19,6 +21,7 @@ const side = (pin) => ({
     sheetPad: { neon: '[data-slot=sheet-content]', check: ['pad'], core: sheetCell('surface') },
     sheetHandle: { cds: '.cds-Tray-handleBarHandle', neon: '[data-slot=sheet-handle]', check: ['h', 'w', 'radius', 'bg', 'opacity'], core: sheetCell('grabber') },
     sheetClose: { cds: '[data-testid=tray-close-button]', neon: '[data-slot=sheet-header] [data-slot=sheet-close]', check: ['h', 'w', 'radius', 'color'], coreColors: { color: 'Text/text-primary' } },
+    ...(pin !== 'bottom' && { sheetCloseLook: { neon: '[data-slot=sheet-header] [data-slot=sheet-close]', check: ['bg', 'color'], core: buttonCell('Secondary') } }),
     sheetCloseIcon: { cds: '[data-testid=tray-close-button] .cds-Icon', neon: '[data-slot=sheet-header] [data-slot=sheet-close] svg', check: ['h', 'w'] },
     sheetTitle: { cds: '.cds-Tray-title', neon: '[data-slot=sheet-title]', check: ['font', 'color', 'h'], coreColors: { color: 'Text/text-primary' } },
     sheetBody: { cds: '.cds-Tray-content p', neon: '[data-slot=sheet-body] p', check: ['font', 'color', 'h', 'w'], coreColors: { color: 'Text/text-primary' } },
@@ -133,6 +136,33 @@ export function a11y({ test, expect, gotoExpansion, focusColor }) {
       expect(outline, mode).toEqual(['2px', await focusColor(page)]);
       await page.keyboard.press('Escape');
       await expect(sheet).toBeHidden();
+    }
+  });
+
+  test("a sheet opened from the keyboard focuses its X, and nothing cuts the X's focus ring", async ({ page }) => {
+    await gotoExpansion(page);
+    for (const pin of ['top', 'left', 'right']) {
+      await trigger(page, pin).focus();
+      await page.keyboard.press('Enter');
+      const close = page.locator('[data-slot=sheet-header] [data-slot=sheet-close]');
+      await expect(close).toBeFocused();
+      await settled(page);
+      await expect(close, pin).toHaveCSS('outline-width', '2px');
+      const cut = await close.evaluate((el) => {
+        const style = getComputedStyle(el);
+        const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+        const box = el.getBoundingClientRect();
+        const clips = [];
+        for (let up = el.parentElement; up; up = up.parentElement) {
+          if (getComputedStyle(up).overflow === 'visible') continue;
+          const around = up.getBoundingClientRect();
+          if (box.top - ring < around.top || box.right + ring > around.right || box.bottom + ring > around.bottom || box.left - ring < around.left) clips.push(up.dataset.slot ?? up.tagName);
+        }
+        return clips;
+      });
+      expect(cut, pin).toEqual([]);
+      await page.keyboard.press('Escape');
+      await expect(close).toHaveCount(0);
     }
   });
 

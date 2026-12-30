@@ -1,4 +1,5 @@
 import * as React from "react"
+import { CheckIcon } from "lucide-react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { Toggle as TogglePrimitive } from "radix-ui"
 
@@ -27,7 +28,7 @@ const toggleVariants = cva(
 )
 
 // The tag's fill and ink with a ring inside it: 1px in the tag's border, and 2px in its ink when
-// pressed, the one thing that tells pressed from not. Hover darkens the fill. Disabled takes
+// pressed, with Core's check before the label (ToggleContent). Hover darkens the fill. Disabled takes
 // Core's disabled tokens with no opacity, and its ring is its fill's color. Keyboard focus keeps
 // the tag's look and adds Core's Focus ring, Focus/focus 2px wide, its outer edge 4px out from
 // the tag and its corners the tag's plus 4px (each size's focus-visible:after:rounded-*). The outline is
@@ -37,8 +38,35 @@ const toggleVariants = cva(
 const toggleStates =
   "bg-selection-tag text-selection-tag-foreground outline-1 -outline-offset-1 outline-selection-tag-border hover:bg-selection-tag-hover data-[state=on]:outline-2 data-[state=on]:-outline-offset-2 data-[state=on]:outline-selection-tag-foreground focus-visible:z-10 focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:-inset-1 focus-visible:after:border-2 focus-visible:after:border-ring disabled:pointer-events-none disabled:bg-selection-tag-disabled disabled:text-disabled-foreground disabled:outline-selection-tag-disabled data-[state=on]:disabled:outline-selection-tag-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0"
 
+// Core's check on a pressed tag, in the leading icon's place, at the icon's size and in the tag's
+// ink. It has no prop: it follows data-state, which Radix sets. A pressed toggle is wider by the
+// check and its gap, or as wide as before where it had a leading icon. An icon with no label
+// (a heart to follow) keeps its icon and shows pressed by the ring, since Core's tag always has a
+// label. aria-pressed or aria-checked says the state, so the check is hidden from screen readers.
+function ToggleContent({ children }: { children?: React.ReactNode }) {
+  const items = React.Children.toArray(children)
+  const leading = React.isValidElement(items[0])
+  const alone = leading && items.length === 1
+  return (
+    <>
+      <CheckIcon
+        data-slot="toggle-check"
+        aria-hidden="true"
+        className={cn(
+          "hidden",
+          alone ? "[[data-state=on]>&:not(:has(+svg))]:block" : "[[data-state=on]>&]:block",
+          leading && !alone && "[[data-state=on]>&+svg]:hidden"
+        )}
+      />
+      {children}
+    </>
+  )
+}
+
+// With asChild the child is the button, so it draws its own content.
 function Toggle({
   className,
+  children,
   size = "default",
   ...props
 }: React.ComponentProps<typeof TogglePrimitive.Root> &
@@ -49,8 +77,10 @@ function Toggle({
       data-size={size}
       className={cn(toggleVariants({ size }), toggleStates, className)}
       {...props}
-    />
+    >
+      {props.asChild ? children : <ToggleContent>{children}</ToggleContent>}
+    </TogglePrimitive.Root>
   )
 }
 
-export { Toggle, toggleStates, toggleVariants }
+export { Toggle, ToggleContent, toggleStates, toggleVariants }
