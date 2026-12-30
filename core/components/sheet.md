@@ -66,9 +66,9 @@ Picture: `One sheet at a time`.
 
 ### Hierarchy
 
-None: Sheet has no `Hierarchy` axis. What it holds keeps [hierarchy.md](../hierarchy.md)'s rules: one Primary per sheet (rule 1), in the Footer's Button dock or, on iOS, Done in the Header. The `iOS=False` X is an Icon button `Primary · Inverse`, the white surface look that carries a way out and doesn't count ([H6](../hierarchy.md); R4).
+None: Sheet has no `Hierarchy` axis. What it holds keeps [hierarchy.md](../hierarchy.md)'s rules: one Primary per sheet (rule 1), in the Footer's Button dock or, on iOS, Done in the Header. The X is a grey Icon button, `Secondary · Default`, on both looks: a way out is never a Primary (R1).
 
-- **Do**: one Primary, in the Footer; the X is the white Primary · Inverse, a way out that doesn't count.
+- **Do**: one Primary, in the Footer; the X is grey, Secondary, because it is only a way out.
 - **Don't**: a navy X beside the Footer's Primary: two Primaries, and one of them closes the sheet.
 
 Picture: `One Primary, in the Footer`.
@@ -106,15 +106,15 @@ Picture: `Title: always shown`.
 ### Dismissing
 
 - **Always an explicit way out**: an X or Close in the Header, or Cancel in the Footer. A swipe down, a tap on the dimming and Esc close it too, but only as extras: some users never find them (Base, Dismissal; R2).
-- **Unsaved changes**: a swipe down on a sheet with unsaved changes asks first, with an [Action Sheet](action-sheet.md) on iOS (HIG).
+- **Unsaved changes**: a sheet with unsaved changes always asks before it closes, on every platform and whichever way the user leaves: X or Close, Cancel, a swipe down, Esc, Back or a tap on the dimming. It asks with an [Action Sheet](action-sheet.md): discard the changes, or stay. With nothing changed it closes at once (R2).
 - Done is always paired with Close, or with Back on a later step, and never all three (HIG, iOS). On `iOS=False`, the X on the trailing side (Base: dismiss X on the right) and the action in the Footer.
 
-- **Do**: an X in the Header closes the sheet without saving.
+- **Do**: an X in the Header closes the sheet, and asks first when there are unsaved changes.
 - **Don't**: no X and no Cancel: only a swipe or a tap on the dimming closes it.
 
 Picture: `Dismiss: always an X or Cancel`.
 
-- **Do**: iOS: Close on the leading side, Done on the trailing side, so the user can leave without saving.
+- **Do**: iOS: Close on the leading side, Done on the trailing side, so saving isn't the only way out.
 - **Don't**: Done alone: saving looks like the only way out.
 
 Picture: `iOS: Close leading, Done trailing`.
@@ -188,6 +188,7 @@ Sheet - iPhone (variant root)       Fixed 402 × 874, sizing only [kit: the scre
       │                                          at y 409 (the same top edge), Large 402 × 812 at y 62; `Layer/layer-01`,
       │                                          radius 16 (`radius-lg`) on the top corners only; `Elevation/Sheet` (K3, K4)
       ├─ Header                     nested instance, Fill × Hug, its properties exposed [new, K5]
+      │                               iOS=False leading hidden, Close `xmark` Secondary trailing
       ├─ Content                    SLOT, Fill × Fill, VERTICAL [kit `Content`, which also held the toolbar]
       ├─ Footer                     SLOT, Fill × Hug; BOOLEAN `Show Footer` (off); a Button dock goes here [new, K5]
       └─ Grabber                    absolute, top, centred, Fixed 96 × 48 [kit 10 tall, K7]; BOOLEAN `Show Grabber` (on)
@@ -201,7 +202,6 @@ Sheet - iPad (variant root)         Fixed 936 × 852 (`width` bound), sizing onl
 └─ Container                        Fill × Fill, VERTICAL, padding top 16 (`spacing-05`), clip [kit: the 10 Grabber
    │                                  frame in the flow pushes the toolbar down; ours is absolute, owner 2026-11-09]
    │                                  iOS=False: `Layer/layer-01`, radius 16 (`radius-lg`), `Elevation/Floating`
-   │                                  iOS=False: Toolbar - Top `Style=Title 2 Line` (64)
    ├─ Content                       SLOT, Fill × Fill
    │                                 as the iOS Button dock pads 0 there and a centred sheet has no home indicator
    └─ Grabber                       as Sheet - iPhone; BOOLEAN `Show Grabber` (on: the kit's iPad sheet draws it; owner 2026-11-09)
@@ -215,7 +215,7 @@ Each detent's sheet height is the same in both looks, so `iOS=False`'s Content i
 | --- | --- |
 | `Sheet - iPhone` | `Detent` Medium · Large · Large (Stacked) |
 
-- `iOS` is last, `True` first (ADR 0005). The grid has one column per `iOS`, with the `iOS=False` cell empty on `Large (Stacked)`, as Sidebar's `Floating Window`.
+- `iOS` is last (ADR 0005); Core's default is `False`. The grid has one column per `iOS`, with the `iOS=False` cell empty on `Large (Stacked)`, as Sidebar's `Floating Window`.
 - No width axis (ADR 0013).
 - Properties: BOOLEAN `Show Grabber`, `Show Dimming Layer` (`Sheet - iPhone` only), `Show Footer`; SLOT `Content`, `Footer`; the Header's exposed Toolbar properties (`Title`, `Subtitle`, `Show Subtitle`, `Leading`, `Trailing`).
 

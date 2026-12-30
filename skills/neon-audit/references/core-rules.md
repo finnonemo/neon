@@ -41,34 +41,39 @@ Two cases need a doc's token tables as well as its Usage: the item lacks the val
 1. In the doc, read `## Axes` and `## Component variables and Theme tokens`, or the sections holding its axes and tokens where they are named otherwise (and the contrast table, which names a pair's background), for that value and `iOS=False` only. Take the fill, stroke, label, radius and state each row gives. Choose none of them.
 2. Turn each Core token into a Neon role with [the Role table](../../../theme/css/core-roles.json): the role that names the token, then the utility for that role in the app's `src/theme/neon.css` (`Border/border-strong` is `bgLineStrong`, `line-strong`). A near-looking role is not a match: `bg-card` does not stand for `Button/button-secondary`.
 3. Put the look in one app component that every screen imports, never in each screen.
-4. Where no role names the token but [Core's Theme](../../../core/theme.json) has it, use that token's Light and Dark values and report the missing role. A `Chart/chart-*` token is not in Core's Theme: its doc row names a palette step for Light and for Dark, so take their values from [the palette](../../../theme/tokens/colors.json), alpha included, and report it the same way. Where no file gives a value (the `Categorical` chart colors) or two places in the doc disagree, ask which to use. When nobody can answer, use one value throughout, mark it unconfirmed and report the token: never a fixed hex presented as Core's.
+4. Where no role names the token but [Core's Theme](../../../core/theme.json) has it, use that token's Light and Dark values and report the missing role. A `Chart/*`, `Categorical/Full/*`, `Mutual fund/*`, `Dividend/*` or `Domain/*` token is a variable of the `chart-colors` item ([Color a chart](#color-a-chart)). Where no file gives a value or two places in the doc disagree, ask which to use. When nobody can answer, use one value throughout, mark it unconfirmed and report the token: never a fixed hex presented as Core's.
 5. Report each such component with the doc and the rows it took: "Core `segmented-control.md` › Item on `Floating=True`: selected fill `background-primary`, stroke `border-strong`". The source lint's `item-color` warning on it is kept with that citation.
 
 ## Color a chart
 
-A chart being built or rebuilt, with any library or none, takes the colors of Core's [line chart](../../../core/components/line-chart.md), [bar chart](../../../core/components/bar-chart.md), [donut](../../../core/components/donut.md), [area chart](../../../core/components/area-chart.md) and [range area chart](../../../core/components/range-area-chart.md). Neon has no chart item and no chart role. Each token reaches the app by steps 2 to 4 above.
+A chart being built or rebuilt, with any library or none, takes the colors of Core's [line chart](../../../core/components/line-chart.md), [bar chart](../../../core/components/bar-chart.md), [donut](../../../core/components/donut.md), [area chart](../../../core/components/area-chart.md) and [range area chart](../../../core/components/range-area-chart.md). Neon has no chart item. The `chart-colors` item has the colors, in the four themes: add it (`node "<Neon root>/scripts/install.mjs" <app-dir> --add chart-colors`) and import `./theme/chart-colors.css` once in `src/index.css`, after `neon.css`. An app that is not on the Neon base copies [the file](../../../theme/css/chart-colors.css) beside its `theme.css`.
 
 | Part | Core token | In the app |
 | --- | --- | --- |
-| One series over time: line and dot, by the period's change | `Chart/chart-positive`, `Chart/chart-negative`, `Chart/chart-neutral` | palette steps |
-| The area under that line | `Chart/chart-positive-area`, `Chart/chart-negative-area`; for neutral the line chart's `## Axes` names a twin its token table does not list | palette steps; for neutral, ask (step 4) |
-| Gain and loss bars | `Chart/chart-positive`, `Chart/chart-negative` | palette steps |
-| Categories in a Core domain set | `Domain/<set>/<member>` | [Core's Theme](../../../core/theme.json) |
-| Other categories | `Categorical/Full/01` to `08`, in order, each an alias of a `Chart/chart-line` token (`-01` to `-08`) | no file gives a value: ask (step 4) |
-| A forecast's bands: better, usual and worse than usual | `Chart/chart-band-upside`, `Chart/chart-band-normal`, `Chart/chart-band-downside` | palette steps |
-| A forecast's median line; its worst case is `Chart/chart-neutral` | `Chart/chart-median` | palette steps |
-| A donut's remaining parts, as Other | `Chart/chart-other` | palette steps |
-| Gridlines and the scrubber's rule | `Chart/chart-gridline` | palette steps |
-| The base or zero line | `Chart/chart-axis` | palette steps |
-| A donut's track | `Chart/chart-empty` | palette steps |
-| Axis labels and the readout's date | `Text/text-secondary` | `fgMuted` |
-| Legend labels and the readout's value | `Text/text-primary` | `fg` |
-| The scrubber dot's ring, and the line between slices on a card | `Layer/layer-01` | `bgElevation1` |
-| Loading | `Skeleton/skeleton-background` | `bgSkeleton` |
+| One series over time: line and dot, by the period's change | `Chart/chart-positive`, `Chart/chart-negative`, `Chart/chart-neutral` | `--chart-positive`, `--chart-negative`, `--chart-neutral` |
+| The area under that line | `Chart/chart-positive-area`, `Chart/chart-negative-area` | `--chart-positive-area`, `--chart-negative-area`; none under a neutral line: the line chart's `## Axes` names a twin Core has no color for |
+| Gain and loss bars | `Chart/chart-positive`, `Chart/chart-negative` | `--chart-positive`, `--chart-negative` |
+| Categories in a Core domain set | `Domain/<set>/<member>` | `--domain-<set>-<member>`, such as `--domain-asset-allocation-equity` |
+| Tax-saving fund types in a chart | `Chart/chart-tax-saving-<type>` | `--chart-tax-saving-<type>`; text and marks outside a chart take `--domain-tax-saving-<type>` |
+| Other categories, and lines compared | `Categorical/Full/01` to `10`, in order, each an alias of a `Chart/chart-line` token (`-01` to `-10`) | `--chart-line-01` to `--chart-line-10` |
+| Funds inside one fund type | `Mutual fund/<type>/01` to `05`, the largest fund first | `--mutual-fund-<type>-01` to `-05` |
+| Dividends by month, smallest to largest | `Dividend/payout/01` to `05`, and `none` for a month that paid nothing | `--dividend-payout-01` to `-05`, `--dividend-payout-none` |
+| A forecast's bands: better, usual and worse than usual | `Chart/chart-band-upside`, `Chart/chart-band-normal`, `Chart/chart-band-downside` | `--chart-band-upside`, `--chart-band-normal`, `--chart-band-downside` |
+| A forecast's median line; its worst case is `Chart/chart-neutral` | `Chart/chart-median` | `--chart-median` |
+| A donut's remaining parts, as Other; a part with no class | `Chart/chart-other`, `Chart/chart-not-classified` | `--chart-other`, `--chart-not-classified` |
+| Gridlines and the scrubber's rule | `Chart/chart-gridline`, `Chart/chart-gridline-subtle` | `--chart-gridline`, `--chart-gridline-subtle` |
+| The base or zero line | `Chart/chart-axis` | `--chart-axis` |
+| A donut's track | `Chart/chart-empty` | `--chart-empty` |
+| Axis labels and the readout's date | `Text/text-secondary` | `--color-fgMuted` |
+| Legend labels and the readout's value | `Text/text-primary` | `--color-fg` |
+| The scrubber dot's ring, and the line between slices on a card | `Layer/layer-01` | `--color-bgElevation1` |
+| Loading | `Skeleton/skeleton-background` | `--color-bgSkeleton` |
 
+- **More series than colors.** Past the eighth part of a donut or a stacked bar, or the tenth line, the rest become Other. Core's other palettes (Monochromatic, Diverging, Alert) are not in Neon: most of their steps can't be seen in a dark theme. For low to high take the dividend levels, for gain and loss `--chart-positive` and `--chart-negative`.
+- **Never color alone.** Several of these are under 3:1 on their surface, or close to each other for a color-blind reader. Each line, slice or cell also has a label, or a legend with its value.
 - **No near match.** `bgPositive`, `fgPositive` and `fgNegative` do not stand for `chart-positive` or `chart-negative`.
 - **Tooltip.** Core's charts draw no floating tooltip: a line chart has a readout in the page, and a bar chart shows none. Where the app must have one, take the colors of Core's [tooltip](../../../core/components/tooltip.md), `bgInverse` with `fgInverse`, and name the series in its text.
-- **Dark.** A role's variable (`var(--color-fgMuted)`) already switches. Declare each other value once in the app's stylesheet, not in the installed `neon.css`, as the app's own variable (`--chart-gridline`): Light on `:root`, Dark under `[data-theme="dark"]`. An app that offers Ash or Onyx declares each value there too, or its page shows Light's: a Theme token has its own Ash and Onyx value, and `examples/sections/sections.css` has the palette steps of the common chart tokens. An app that sets no `data-theme` also repeats the Dark values under `prefers-color-scheme`, as `theme.css` does.
+- **Dark.** Every variable above switches with the page's `data-theme`, and with the OS when the page sets none. Never write a second value for a dark theme.
 - **Colors as JS props.** Pass the CSS variable, `var(--chart-gridline)`, never a copied hex. A canvas library cannot resolve `var()`: read the computed values in an effect, and again when the color scheme changes.
 
 ## Rules for every screen

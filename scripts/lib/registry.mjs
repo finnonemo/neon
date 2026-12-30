@@ -329,7 +329,7 @@ export const SHADCN = 'shadcn@4.23.0';
 // component, and the Theme Briefs, which no other item depends on. Supporting
 // items come in through the components that use them, as in an app.
 export function browserSuiteItems(items) {
-  return items.filter((item) => (item.type === 'registry:ui' && !item.meta?.supporting) || item.name.startsWith('theme-brief-')).map((item) => item.name);
+  return items.filter((item) => (item.type === 'registry:ui' && !item.meta?.supporting) || item.name.startsWith('theme-brief-') || item.name === 'chart-colors').map((item) => item.name);
 }
 
 // Items that neither neon-base nor the added items reach through

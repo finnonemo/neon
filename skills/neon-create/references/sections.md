@@ -31,7 +31,7 @@ The first value is the default.
 - **One section is one component** that takes the options as props, with its spacing and button widths inside it. Copy it from the example into the app and give it the app's data. `@neon` has no section item to install.
 - **In a `.elyx` file, place the whole section**, never its buttons one by one: a `Button` placed there ignores `className` and does not stretch to its instance's width.
 - Options are the table's and nothing else. Colors, sizes, spacing, warnings and anything the data decides (gain or loss, a banner's status, hierarchy and action) are not options.
-- Asset and chart colors come from the example's `sections.css`, which names the Core token or palette step behind each ([Color a chart](../../neon-audit/references/core-rules.md#color-a-chart)), until Neon's theme has them. An asset keeps one color across the page.
+- Asset and chart colors come from the `chart-colors` item ([Color a chart](../../neon-audit/references/core-rules.md#color-a-chart)), which the example's `sections.css` imports. An asset keeps one color across the page.
 
 ## Rules every section shares
 
