@@ -55,7 +55,7 @@ function ListRow({
           className={cn(
             "flex items-center gap-2 rounded-lg pe-2 transition-colors",
             selected
-              ? "bg-layer-selected"
+              ? "has-[[data-slot=list-row]:enabled]:bg-layer-selected"
               : "has-[[data-slot=list-row]:hover]:bg-layer-hover has-[[data-slot=list-row]:active]:bg-layer-active"
           )}
         >
@@ -80,9 +80,9 @@ function ListRowContent({ className, ...props }: React.ComponentProps<"span">) {
   return <span data-slot="list-row-content" className={cn("flex min-h-14 min-w-0 flex-1 flex-col justify-center py-3.5", className)} {...props} />
 }
 
-// Headline, in the row's text color.
+// Headline, in the row's text color. It wraps, as Core's Label and Subtitle do, and is never cut.
 function ListRowTitle({ className, ...props }: React.ComponentProps<"span">) {
-  return <span data-slot="list-row-title" className={cn("truncate text-headline", className)} {...props} />
+  return <span data-slot="list-row-title" className={cn("text-headline [overflow-wrap:anywhere]", className)} {...props} />
 }
 
 // Footnote in Text/text-secondary; Text/text-disabled in a disabled row.
@@ -90,7 +90,7 @@ function ListRowDescription({ className, ...props }: React.ComponentProps<"span"
   return (
     <span
       data-slot="list-row-description"
-      className={cn("truncate text-legal text-muted-foreground group-has-[button:disabled]/list-row:text-disabled-foreground", className)}
+      className={cn("text-legal [overflow-wrap:anywhere] text-muted-foreground group-has-[button:disabled]/list-row:text-disabled-foreground", className)}
       {...props}
     />
   )

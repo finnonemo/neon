@@ -5,8 +5,8 @@ import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 import { ToggleContent, toggleStates, toggleVariants } from "@/components/ui/toggle"
 
-// A group of Core's Selection tags (see toggle), 8px apart in a row, or stretched full width in a
-// column. The tags are never joined, so radix-nova's spacing and outline variant are gone. Radix
+// A group of Core's Selection tags (see toggle), 8px apart across and down: a row wraps
+// when it runs out of room, and a column stretches them full width. The tags are never joined, so radix-nova's spacing and outline variant are gone. Radix
 // gives the keyboard model: one Tab stop, arrow keys move between items, Space or Enter presses.
 // type="single" is a radio group (aria-checked), type="multiple" a toolbar of aria-pressed
 // buttons. Radix sets data-orientation only when given one, so it is always passed.
@@ -28,7 +28,7 @@ function ToggleGroup({
       data-size={size}
       orientation={orientation}
       className={cn(
-        "flex flex-row flex-nowrap items-stretch gap-2 data-[orientation=vertical]:flex-col",
+        "flex flex-row flex-wrap items-stretch gap-2 data-[orientation=vertical]:flex-col data-[orientation=vertical]:flex-nowrap",
         className
       )}
       {...props}

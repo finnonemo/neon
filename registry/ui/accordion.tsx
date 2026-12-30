@@ -41,7 +41,7 @@ function AccordionTrigger({ className, children, ...props }: React.ComponentProp
         <ChevronDownIcon
           aria-hidden
           data-slot="accordion-trigger-icon"
-          className="pointer-events-none size-6 shrink-0 text-icon-muted transition-transform group-disabled/accordion-trigger:text-icon-disabled group-data-[state=open]/accordion-trigger:rotate-180"
+          className="pointer-events-none size-6 shrink-0 p-0.5 text-icon-muted transition-transform group-disabled/accordion-trigger:text-icon-disabled group-data-[state=open]/accordion-trigger:rotate-180"
         />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>

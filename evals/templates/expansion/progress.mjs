@@ -37,9 +37,13 @@ export function a11y({ test, expect, gotoExpansion }) {
     await expect(bar).toHaveAttribute('aria-valuemax', '100');
   });
 
-  // Core's Indeterminate: no Indicator and no value, a Segment 72% of the Track wide, centred.
+  // Core's Indeterminate: no Indicator and no value, a Segment 72% of the Track wide that sweeps along it, and holds still in the
+  // middle under reduced motion.
   test('a progress bar with no value draws Core\'s Segment and states no value', async ({ page }) => {
     await gotoExpansion(page);
+    const sweep = await page.locator('[data-measure=progress-indeterminate] [data-slot=progress-segment]').evaluate((el) => el.getAnimations().map((animation) => { const { duration, iterations } = animation.effect.getTiming(); return [duration, iterations === Infinity]; }));
+    expect(sweep).toEqual([[400, true]]);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     const bar = page.locator('[data-measure=progress-indeterminate]').getByRole('progressbar', { name: 'กำลังเตรียม / Preparing' });
     await expect(bar).not.toHaveAttribute('aria-valuenow');
     await expect(bar.locator('[data-slot=progress-indicator]')).toHaveCount(0);

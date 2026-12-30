@@ -950,3 +950,69 @@ test('a selection menu marks its checked rows, announces them, and keeps an unma
   await trigger.click();
   await expect(page.getByRole('menuitemcheckbox', { name: 'แสดงกองทุนที่ปิดรับ' })).toHaveAttribute('aria-checked', 'false');
 });
+
+// Core's Motion: a small surface arrives in 240ms from 0.96 and leaves in 150, a scrim dims in over 700, and
+// under reduced motion nothing scales. Read from each open surface's style, which a slow machine can't miss as
+// it can a 110ms animation.
+test('overlays open with Core\'s motion, and only fade under reduced motion', async ({ page }) => {
+  const entrance = (selector) => page.locator(selector).evaluate((el) => {
+    const { animationName, animationDuration } = getComputedStyle(el);
+    return { duration: animationName === 'enter' ? Math.round(parseFloat(animationDuration) * 1000) : undefined, scale: Number(getComputedStyle(el).getPropertyValue('--tw-enter-scale').match(/[\d.]+/)[0]) };
+  });
+  const scale = (text) => (text > 1 ? text / 100 : text);
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    await page.emulateMedia({ reducedMotion });
+    for (const [trigger, surface] of [
+      ['[data-measure=select] [data-slot=select-trigger]', '[data-slot=select-content]'],
+      ['[data-measure=actions] button:nth-of-type(1)', '[data-slot=dialog-content]'],
+    ]) {
+      await page.goto('/?layout=extras');
+      await page.locator(trigger).click();
+      const read = await entrance(surface);
+      expect([read.duration, scale(read.scale)], `${surface} ${reducedMotion}`).toEqual(reducedMotion === 'reduce' ? [110, 1] : [240, 0.96]);
+    }
+    expect((await entrance('[data-slot=dialog-overlay]')).duration).toBe(700);
+  }
+});
+
+test('a select shows its prompt in the value\'s ink and checks the chosen option at its left', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  const trigger = page.getByRole('combobox', { name: 'กรองประเภท / Filter by type' });
+  await expect(trigger).toHaveCSS('color', await computed(page, 'var(--foreground)'));
+  await trigger.click();
+  await settled(page);
+  const chosen = page.locator('[role=option][data-state=checked]');
+  const [row, mark] = [await chosen.boundingBox(), await chosen.locator('[data-slot=select-item-indicator] svg').boundingBox()];
+  // The 20px check is centred in the 24px frame, 6 from the row's left.
+  expect(Math.round(mark.x - row.x)).toBe(8);
+});
+
+test('a select opened from the keyboard rings one option, and the arrows move the ring', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  await page.getByRole('combobox', { name: 'ประเภท / Type' }).focus();
+  await page.keyboard.press('Enter');
+  const ring = await computed(page, 'var(--ring)');
+  const ringed = async () => {
+    await settled(page);
+    return page.locator('[role=option]').evaluateAll((options, color) => options.flatMap((el, index) => (getComputedStyle(el).outlineColor === color ? [index] : [])), ring);
+  };
+  expect(await ringed()).toEqual([0]);
+  await page.keyboard.press('ArrowDown');
+  // Radix moves focus in a timeout after the key, so the first read can come before it.
+  await expect.poll(ringed).toEqual([1]);
+});
+
+test('a press between two stacked checkboxes 12px apart belongs to the nearer one', async ({ page }) => {
+  await page.goto('/?layout=extras');
+  const nearer = await page.locator('#check-unchecked, [data-slot=checkbox]:not([disabled])').first().evaluate((el) => {
+    const stack = document.body.appendChild(Object.assign(document.createElement('div'), { style: 'position:fixed;top:40px;left:40px;z-index:99;display:grid;gap:12px' }));
+    const [a, b] = [el.cloneNode(true), el.cloneNode(true)];
+    stack.append(a, b);
+    const [first, second] = [a.getBoundingClientRect(), b.getBoundingClientRect()];
+    const at = (y) => document.elementFromPoint(first.x + 12, y);
+    const out = [at(first.bottom + 4) === a, at(second.top - 4) === b];
+    stack.remove();
+    return out;
+  });
+  expect(nearer).toEqual([true, true]);
+});

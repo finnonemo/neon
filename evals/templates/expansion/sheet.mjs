@@ -6,8 +6,8 @@
 // (core-differences.json). The overlay spans the viewport, so the gaps between it and the sheet
 // pin the sheet's left and bottom edges; with its size, that places it. Gaps are keyed by their
 // pair, so each pair is measured along one axis. The handle and the close button are measured
-// on every side: a side without one must have none. The close button's look is Core's Secondary,
-// whose fill its Icon button shares. radii reads all four corners, since only
+// on every side: the bottom alone has a handle, and CDS has no close button there, where Core does. The close button's look is Core's Secondary at
+// Medium, whose height and fill its Icon button shares. radii reads all four corners, since only
 // the open edge's two are rounded.
 import { buttonCell } from '../core/button.mjs';
 import { sheetCell } from '../core/sheet.mjs';
@@ -21,7 +21,7 @@ const side = (pin) => ({
     sheetPad: { neon: '[data-slot=sheet-content]', check: ['pad'], core: sheetCell('surface') },
     sheetHandle: { cds: '.cds-Tray-handleBarHandle', neon: '[data-slot=sheet-handle]', check: ['h', 'w', 'radius', 'bg', 'opacity'], core: sheetCell('grabber') },
     sheetClose: { cds: '[data-testid=tray-close-button]', neon: '[data-slot=sheet-header] [data-slot=sheet-close]', check: ['h', 'w', 'radius', 'color'], coreColors: { color: 'Text/text-primary' } },
-    ...(pin !== 'bottom' && { sheetCloseLook: { neon: '[data-slot=sheet-header] [data-slot=sheet-close]', check: ['bg', 'color'], core: buttonCell('Secondary') } }),
+    sheetCloseLook: { neon: '[data-slot=sheet-header] [data-slot=sheet-close]', check: ['h', 'radius', 'bg', 'color'], core: buttonCell('Secondary', { Size: 'Medium' }) },
     sheetCloseIcon: { cds: '[data-testid=tray-close-button] .cds-Icon', neon: '[data-slot=sheet-header] [data-slot=sheet-close] svg', check: ['h', 'w'] },
     sheetTitle: { cds: '.cds-Tray-title', neon: '[data-slot=sheet-title]', check: ['font', 'color', 'h'], coreColors: { color: 'Text/text-primary' } },
     sheetBody: { cds: '.cds-Tray-content p', neon: '[data-slot=sheet-body] p', check: ['font', 'color', 'h', 'w'], coreColors: { color: 'Text/text-primary' } },
@@ -44,11 +44,10 @@ const sides = ['bottom', 'top', 'left', 'right'];
 export const screens = sides.map(side);
 
 const trigger = (page, pin) => page.locator(`[data-measure=sheet-${pin}]`).getByRole('button', { name: pin, exact: true });
-const settled = (page) => page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== 'running'));
+const settled = (page) => page.waitForFunction(() => document.getAnimations().every((animation) => animation.playState !== 'running' || animation.effect?.getComputedTiming().iterations === Infinity));
 
-// The bottom sheet shows Core's Grabber, which is its close button; the other
-// sides show the close button instead. Every way out returns focus to the
-// trigger. Core's sheet has no stroke in either mode, and its Grabber's target is 96 by 48px
+// Every side has the X, and it is the one close button a screen reader meets; the bottom sheet
+// has Core's Grabber too, which closes it on a press. Every way out returns focus to the trigger. Core's sheet has no stroke in either mode, and its Grabber's target is 96 by 48px
 // at the top of the sheet. Axe reads each side open.
 export function a11y({ test, expect, gotoExpansion, focusColor }) {
   const open = async (page, pin) => {
@@ -58,7 +57,7 @@ export function a11y({ test, expect, gotoExpansion, focusColor }) {
     return sheet;
   };
 
-  test('only a bottom sheet shows the handle, and it closes the sheet like the close button elsewhere', async ({ page }) => {
+  test('every side has one close button, and a bottom sheet a handle that closes it too', async ({ page }) => {
     await gotoExpansion(page);
     for (const pin of sides) {
       const sheet = await open(page, pin);
@@ -67,7 +66,10 @@ export function a11y({ test, expect, gotoExpansion, focusColor }) {
       await expect(close).toHaveCount(1);
       if (pin === 'bottom') {
         await expect(handle).toBeVisible();
-        await expect(close.locator('[data-slot=sheet-handle]')).toHaveCount(1);
+        await handle.click();
+        await expect(sheet).toBeHidden();
+        await expect(trigger(page, pin)).toBeFocused();
+        await open(page, pin);
       } else {
         await expect(handle).toHaveCount(0);
       }
@@ -110,7 +112,7 @@ export function a11y({ test, expect, gotoExpansion, focusColor }) {
     }
   });
 
-  test('a sheet has no border in light or dark, and a bottom sheet\'s grabber is a 96 by 48px target at its top that shows keyboard focus', async ({ page }) => {
+  test('a sheet has no border in light or dark, and a bottom sheet\'s grabber is a 96 by 48px target at its top, clear of the X', async ({ page }) => {
     for (const mode of ['light', 'dark']) {
       await gotoExpansion(page, mode);
       for (const pin of sides) {
@@ -121,19 +123,14 @@ export function a11y({ test, expect, gotoExpansion, focusColor }) {
         await page.keyboard.press('Escape');
         await expect(sheet).toBeHidden();
       }
-      // Opened from the keyboard, focus lands on the grabber, the sheet's first control.
-      await trigger(page, 'bottom').focus();
-      await page.keyboard.press('Enter');
-      const sheet = page.getByRole('dialog', { name: 'ตัวกรอง / Filters' });
-      await expect(sheet).toBeVisible();
+      const sheet = await open(page, 'bottom');
       await settled(page);
       const grabber = sheet.locator('[data-slot=sheet-handle-bar]');
-      await expect(grabber).toBeFocused();
       const [box, around] = [await grabber.boundingBox(), await sheet.boundingBox()];
       expect([Math.round(box.width), Math.round(box.height), Math.round(box.y - around.y)], mode).toEqual([96, 48, 0]);
       expect(Math.abs(box.x + box.width / 2 - (around.x + around.width / 2)), mode).toBeLessThanOrEqual(1);
-      const outline = await grabber.evaluate((el) => [getComputedStyle(el).outlineWidth, getComputedStyle(el).outlineColor]);
-      expect(outline, mode).toEqual(['2px', await focusColor(page)]);
+      const close = await sheet.locator('[data-slot=sheet-close]').boundingBox();
+      expect(close.x, mode).toBeGreaterThanOrEqual(box.x + box.width);
       await page.keyboard.press('Escape');
       await expect(sheet).toBeHidden();
     }
@@ -141,13 +138,14 @@ export function a11y({ test, expect, gotoExpansion, focusColor }) {
 
   test("a sheet opened from the keyboard focuses its X, and nothing cuts the X's focus ring", async ({ page }) => {
     await gotoExpansion(page);
-    for (const pin of ['top', 'left', 'right']) {
+    for (const pin of sides) {
       await trigger(page, pin).focus();
       await page.keyboard.press('Enter');
       const close = page.locator('[data-slot=sheet-header] [data-slot=sheet-close]');
       await expect(close).toBeFocused();
       await settled(page);
       await expect(close, pin).toHaveCSS('outline-width', '2px');
+      await expect(close, pin).toHaveCSS('outline-color', await focusColor(page));
       const cut = await close.evaluate((el) => {
         const style = getComputedStyle(el);
         const ring = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
@@ -163,6 +161,31 @@ export function a11y({ test, expect, gotoExpansion, focusColor }) {
       expect(cut, pin).toEqual([]);
       await page.keyboard.press('Escape');
       await expect(close).toHaveCount(0);
+    }
+  });
+
+  test('under reduced motion a sheet fades in without sliding', async ({ page }) => {
+    // Read as the animation starts: 110ms can be over before the test gets to look.
+    await page.addInitScript(() => addEventListener('animationstart', ({ target: el }) => {
+      if (!el.matches('[data-slot=sheet-content][data-state=open]')) return;
+      const [animation] = el.getAnimations();
+      animation.pause();
+      animation.currentTime = 0;
+      const { m41, m42 } = new DOMMatrix(getComputedStyle(el).transform);
+      window.sheetEntrance = { duration: animation.effect.getTiming().duration, from: Math.round(Math.abs(m41) + Math.abs(m42)) > 0 };
+      animation.finish();
+    }, true));
+    for (const reducedMotion of ['no-preference', 'reduce']) {
+      await page.emulateMedia({ reducedMotion });
+      await gotoExpansion(page);
+      for (const pin of sides) {
+        const sheet = await open(page, pin);
+        const read = await (await page.waitForFunction(() => window.sheetEntrance)).jsonValue();
+        await page.evaluate(() => { window.sheetEntrance = undefined; });
+        expect(read, `${pin} ${reducedMotion}`).toEqual(reducedMotion === 'reduce' ? { duration: 110, from: false } : { duration: 400, from: true });
+        await page.keyboard.press('Escape');
+        await expect(sheet).toBeHidden();
+      }
     }
   });
 

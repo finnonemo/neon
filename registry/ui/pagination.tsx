@@ -1,5 +1,5 @@
 import * as React from "react"
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
+import { ChevronLeftIcon, ChevronRightIcon, EllipsisIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
@@ -15,14 +15,15 @@ import { cn } from "@/lib/utils"
 // with its Hover and Active fills, marked aria-current="page". Disabled takes Text/text-disabled with no
 // opacity. Keyboard focus is Core's 2px Focus/focus ring round the box, inside the target.
 // Core's Previous and Next are its Icon button (Tertiary, 48px), which the registry has no item
-// for: they stay the Button's 40px ghost icon size. Core's page number is Callout, Strong when
+// for: they stay the Button's 40px ghost icon size, with a 48px target, since five pages with
+// 48px arrows don't fit a phone. The Overflow type has the room and takes Core's 48. Core's page number is Callout, Strong when
 // selected, which no type role holds: it stays Headline. Core's Small size has no prop.
 //
 // Core's Overflow type is PaginationOverflow, below: Rows per page, the Range, the Page select and
 // Previous and Next, Dividers between the groups. Core has no first or last page control, so
 // none is built; the Overflow type's page Select is how a reader jumps. In Numbered, Core's
 // Ellipsis opens a Menu of the hidden pages: give PaginationEllipsis those pages in `pages`
-// and it is that control, otherwise it stays Core's "..." glyph.
+// and it is that control, otherwise it stays Core's ellipsis glyph.
 //
 // Changing the page scrolls back to the top of the list: the item does not own the list, so the
 // caller's onPageChange (or the link's click) resets the list's scroll position, as a page of
@@ -120,7 +121,7 @@ function PaginationLink({ className, isActive, disabled, size, href, onClick, ch
   )
 }
 
-// Previous and Next are 40px icon buttons with a 16px icon and no visible text, 16px from
+// Previous and Next are 40px icon buttons with a 20px icon, a 48px target and no visible text, 16px from
 // the pages by their item; text is their accessible name.
 function PaginationPrevious({
   className,
@@ -128,7 +129,7 @@ function PaginationPrevious({
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
-    <PaginationLink data-pagination="previous" className={cn("[&_svg:not([class*='size-'])]:size-4", className)} {...props}>
+    <PaginationLink data-pagination="previous" className={cn("after:absolute after:-inset-1", className)} {...props}>
       <ChevronLeftIcon />
       <span className="sr-only">{text}</span>
     </PaginationLink>
@@ -141,14 +142,14 @@ function PaginationNext({
   ...props
 }: React.ComponentProps<typeof PaginationLink> & { text?: string }) {
   return (
-    <PaginationLink data-pagination="next" className={cn("[&_svg:not([class*='size-'])]:size-4", className)} {...props}>
+    <PaginationLink data-pagination="next" className={cn("after:absolute after:-inset-1", className)} {...props}>
       <ChevronRightIcon />
       <span className="sr-only">{text}</span>
     </PaginationLink>
   )
 }
 
-// Core's Ellipsis item is Text/text-primary: "..." in headline type. On its own it is hidden from
+// Core's Ellipsis item is its ellipsis glyph in Text/text-primary. On its own it is hidden from
 // screen readers. Given `pages`, the pages the list hides, it is Core's control: a button that
 // opens a Menu of them (Core: "the Slot's `…` item opens a Menu with the hidden pages"), each page
 // an item that calls onPageSelect. The button has the page box and states, its glyph Core's
@@ -160,7 +161,7 @@ type PaginationEllipsisProps = React.ComponentProps<"span"> & {
   pageLabel?: (page: number) => string
 }
 
-function PaginationEllipsis({ className, children = "...", pages, onPageSelect, label = "More pages", pageLabel = String, ...props }: PaginationEllipsisProps) {
+function PaginationEllipsis({ className, children = <EllipsisIcon aria-hidden="true" className="mx-auto size-5" />, pages, onPageSelect, label = "More pages", pageLabel = String, ...props }: PaginationEllipsisProps) {
   if (!pages) {
     return (
       <span
@@ -221,7 +222,7 @@ type PaginationOverflowProps = Omit<React.ComponentProps<"nav">, "onChange"> & {
 // Core's Overflow type: a bar that fills its container, its groups spaced between and wrapping
 // when it is narrow. Rows per page is Text/text-primary beside a Select; the Range is
 // Text/text-secondary; the Page is a Select of the page number and `of N pages`; Nav is Previous
-// and Next as Core's Tertiary text buttons, Disabled at the ends. Divider instances in
+// and Next as Core's Tertiary Icon buttons at Medium, Disabled at the ends and named by their text. Divider instances in
 // Border/border-subtle sit between the groups (Dividers). Core says to leave out the Rows per
 // page group when there is no choice of rows: leave out its props. Core's Select has no size here
 // but the registry's one, 56px, as the bar's own height. The dividers follow Core's Dividers
@@ -306,11 +307,11 @@ function PaginationOverflow({
       </div>
       {divider()}
       <div data-slot="pagination-nav" className="flex items-center">
-        <Button variant="ghost" size="md" disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
-          {previousText}
+        <Button variant="ghost" size="icon" className="size-12" aria-label={previousText} disabled={page <= 1} onClick={() => onPageChange(page - 1)}>
+          <ChevronLeftIcon />
         </Button>
-        <Button variant="ghost" size="md" disabled={page >= pageCount} onClick={() => onPageChange(page + 1)}>
-          {nextText}
+        <Button variant="ghost" size="icon" className="size-12" aria-label={nextText} disabled={page >= pageCount} onClick={() => onPageChange(page + 1)}>
+          <ChevronRightIcon />
         </Button>
       </div>
     </nav>

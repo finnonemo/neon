@@ -27,7 +27,7 @@ export function HoldingsList({ holdings, filter = "none", tag = "none", state = 
       {/* The scroller's padding leaves room for each tag's 48px target. */}
       {filter !== "none" && (
         <div ref={filters} className="overflow-x-auto px-4 py-2 [scrollbar-width:none]">
-          <ToggleGroup type="single" aria-label="กรองกองทุน" value={picked} onValueChange={(v) => v && setPicked(v)}>
+          <ToggleGroup type="single" className="w-max flex-nowrap" aria-label="กรองกองทุน" value={picked} onValueChange={(v) => v && setPicked(v)}>
             {[[ALL, "ทั้งหมด"], ...choices].map(([v, label]) => <ToggleGroupItem key={v} value={v} className="section-target">{label}</ToggleGroupItem>)}
           </ToggleGroup>
         </div>

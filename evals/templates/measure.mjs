@@ -301,8 +301,9 @@ export const screens = [
     targets: {
       // Open is Core's Active. CDS has no such element, so it is held to Core alone.
       openTrigger: { neon: '[data-measure=select] [data-slot=select-trigger]', check: fieldBox, core: selectCell('field', { State: 'Active' }) },
-      listbox: { neon: '[data-slot=select-content]', cds: '[role=listbox] > div > div', check: ['radius', 'bg'], coreColors: { bg: 'Layer/layer-01' } },
-      option: { neon: '[role=option]:nth-of-type(2)', cds: '[role=option]:nth-of-type(2)', check: ['h', 'font', 'color'], coreColors: { color: 'Text/text-primary' } },
+      listbox: { neon: '[data-slot=select-content]', cds: '[role=listbox] > div > div', check: ['radius', 'bg'], core: menuCell('surface') },
+      option: { neon: '[role=option]:nth-of-type(2)', cds: '[role=option]:nth-of-type(2)', check: ['h', 'font', 'color'], core: menuCell('selectionItem') },
+      optionBox: { neon: '[role=option]:nth-of-type(2)', check: ['pad', 'radius'], core: menuCell('selectionItem') },
     },
     gaps: [],
   },
@@ -377,7 +378,7 @@ export const screens = [
       dialogOverlay: { neon: '[data-slot=dialog-overlay]', check: ['bg'], core: alertCell('overlay', 'dialog') },
       dialogTitle: { neon: '[data-slot=dialog-title]', cds: '[role=dialog] h2', check: ['font', 'color'], core: alertCell('title', 'dialog') },
       dialogBody: { neon: '[data-slot=dialog-body]', cds: '[role=dialog] [tabindex="0"] span', check: ['font', 'color'], core: alertCell('message', 'dialog') },
-      dialogClose: { neon: '[data-slot=dialog-header] button', check: ['bg', 'color'], core: buttonCell('Secondary') },
+      dialogClose: { neon: '[data-slot=dialog-header] button', check: ['h', 'radius', 'bg', 'color'], core: buttonCell('Secondary', { Size: 'Medium' }) },
       dialogCancel: { neon: '[data-slot=dialog-footer] [data-variant=secondary]', cds: '[role=dialog] button[data-variant=secondary]:not([data-compact])', check: ['h', 'font', 'pad', 'radius', 'bg'], core: secondary },
       dialogConfirm: { neon: '[data-slot=dialog-footer] [data-variant=destructive]', cds: '[role=dialog] button[data-variant=negative]', check: ['h', 'font', 'pad', 'radius', 'bg'], core: danger },
     },

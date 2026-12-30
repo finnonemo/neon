@@ -15,14 +15,18 @@
   ],
   "extras@375-light": [
     "title: font.lineHeight 32 ≠ 28",
+    "selectValue: color rgba(0, 0, 0, 0.85) ≠ rgba(0, 0, 0, 0.65)",
     "gap selectLabel→selectTrigger: 8 ≠ 4"
   ],
   "select-open@375-light": [
-    "option: font.lineHeight 24 ≠ 22"
+    "option: font.weight 400 ≠ 500"
   ],
   "menu-open@375-light": [
     "menuItem: font.weight 400 ≠ 500",
     "menuItemNegative: font.weight 400 ≠ 500"
+  ],
+  "popover-open@375-light": [
+    "popover: w 343 ≠ 352"
   ],
   "toast-open@375-light": [
     "toastText: font.lineHeight 24 ≠ 22"
@@ -140,16 +144,22 @@
     "startInput: pad 16,16,16,16 ≠ 16,16,16,4",
     "suffixInput: h 56 ≠ 54",
     "suffixText: w 49 ≠ 43",
-    "buttonInput: h 56 ≠ 54"
+    "buttonInput: h 56 ≠ 54",
+    "endIcon: h 18 ≠ 16",
+    "endIcon: w 18 ≠ 16"
   ],
   "expansion-pagination@375-light": [
     "previous: opacity 1 ≠ 0.5",
+    "previousIcon: h 20 ≠ 16",
+    "previousIcon: w 20 ≠ 16",
     "current: font.lineHeight 24 ≠ 22",
     "page: font.lineHeight 24 ≠ 22",
-    "ellipsis: h 24 ≠ 22",
+    "ellipsis: h 20 ≠ 22",
     "ellipsis: w 36 ≠ 15",
     "ellipsis: font.lineHeight 24 ≠ 22",
     "last: font.lineHeight 24 ≠ 22",
+    "nextIcon: h 20 ≠ 16",
+    "nextIcon: w 20 ≠ 16",
     "gap previous→current: 7 ≠ 4",
     "gap last→next: 7 ≠ 4"
   ],
@@ -160,44 +170,68 @@
     "gap uncheckedRing→disabledCheckedRing: 104 ≠ 102"
   ],
   "expansion-sheet-bottom@375-light": [
-    "sheet: h 139 ≠ 134",
+    "sheet: h 143 ≠ 134",
+    "sheetClose: rendered but the baseline does not",
+    "sheetCloseIcon: rendered but the baseline does not",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
-    "gap sheet→sheetTitle: -107 ≠ -98",
-    "gap sheet→sheetHandle: -131 ≠ -118",
-    "gap sheetHandle→sheetTitle: 20 ≠ 16"
+    "gap sheet→sheetTitle: -117 ≠ -98",
+    "gap sheet→sheetHandle: -135 ≠ -118",
+    "gap sheetHandle→sheetTitle: 14 ≠ 16",
+    "gap sheetClose→sheet: -351 ≠ null",
+    "gap sheet→sheetClose: -127 ≠ null",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-sheet-top@375-light": [
-    "sheet: h 135 ≠ 129",
+    "sheet: h 143 ≠ 129",
     "sheet: radii 0,0,16,16 ≠ 0,0,32,32",
+    "sheetClose: h 48 ≠ 40",
+    "sheetClose: w 48 ≠ 40",
+    "sheetClose: radius 24 ≠ 20",
+    "sheetCloseIcon: h 20 ≠ 16",
+    "sheetCloseIcon: w 20 ≠ 16",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
-    "gap sheet→sheetOverlay: -135 ≠ -129",
-    "gap sheet→sheetTitle: -113 ≠ -105",
-    "gap sheet→sheetClose: -119 ≠ -113",
-    "gap sheetTitle→sheetBody: 13 ≠ 15"
+    "gap sheet→sheetOverlay: -143 ≠ -129",
+    "gap sheet→sheetTitle: -117 ≠ -105",
+    "gap sheet→sheetClose: -127 ≠ -113",
+    "gap sheetTitle→sheetBody: 17 ≠ 15"
   ],
   "expansion-sheet-left@375-light": [
     "sheet: radii 0,16,16,0 ≠ 0,32,32,0",
+    "sheetClose: h 48 ≠ 40",
+    "sheetClose: w 48 ≠ 40",
+    "sheetClose: radius 24 ≠ 20",
+    "sheetCloseIcon: h 20 ≠ 16",
+    "sheetCloseIcon: w 20 ≠ 16",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
+    "gap sheet→sheetTitle: -786 ≠ -780",
     "gap sheetClose→sheet: -351 ≠ -363",
-    "gap sheet→sheetClose: -786 ≠ -792"
+    "gap sheet→sheetClose: -796 ≠ -792",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-sheet-right@375-light": [
     "sheet: radii 16,0,0,16 ≠ 32,0,0,32",
+    "sheetClose: h 48 ≠ 40",
+    "sheetClose: w 48 ≠ 40",
+    "sheetClose: radius 24 ≠ 20",
+    "sheetCloseIcon: h 20 ≠ 16",
+    "sheetCloseIcon: w 20 ≠ 16",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
+    "gap sheet→sheetTitle: -786 ≠ -780",
     "gap sheetClose→sheet: -351 ≠ -363",
-    "gap sheet→sheetClose: -786 ≠ -792"
+    "gap sheet→sheetClose: -796 ≠ -792",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-switch@375-light": [
     "offLabel: font.lineHeight 24 ≠ 22",
@@ -249,14 +283,18 @@
   ],
   "extras@375-dark": [
     "title: font.lineHeight 32 ≠ 28",
+    "selectValue: color rgb(255, 255, 255) ≠ rgba(255, 255, 255, 0.65)",
     "gap selectLabel→selectTrigger: 8 ≠ 4"
   ],
   "select-open@375-dark": [
-    "option: font.lineHeight 24 ≠ 22"
+    "option: font.weight 400 ≠ 500"
   ],
   "menu-open@375-dark": [
     "menuItem: font.weight 400 ≠ 500",
     "menuItemNegative: font.weight 400 ≠ 500"
+  ],
+  "popover-open@375-dark": [
+    "popover: w 343 ≠ 352"
   ],
   "toast-open@375-dark": [
     "toastText: font.lineHeight 24 ≠ 22"
@@ -374,16 +412,22 @@
     "startInput: pad 16,16,16,16 ≠ 16,16,16,4",
     "suffixInput: h 56 ≠ 54",
     "suffixText: w 49 ≠ 43",
-    "buttonInput: h 56 ≠ 54"
+    "buttonInput: h 56 ≠ 54",
+    "endIcon: h 18 ≠ 16",
+    "endIcon: w 18 ≠ 16"
   ],
   "expansion-pagination@375-dark": [
     "previous: opacity 1 ≠ 0.5",
+    "previousIcon: h 20 ≠ 16",
+    "previousIcon: w 20 ≠ 16",
     "current: font.lineHeight 24 ≠ 22",
     "page: font.lineHeight 24 ≠ 22",
-    "ellipsis: h 24 ≠ 22",
+    "ellipsis: h 20 ≠ 22",
     "ellipsis: w 36 ≠ 15",
     "ellipsis: font.lineHeight 24 ≠ 22",
     "last: font.lineHeight 24 ≠ 22",
+    "nextIcon: h 20 ≠ 16",
+    "nextIcon: w 20 ≠ 16",
     "gap previous→current: 7 ≠ 4",
     "gap last→next: 7 ≠ 4"
   ],
@@ -394,48 +438,72 @@
     "gap uncheckedRing→disabledCheckedRing: 104 ≠ 102"
   ],
   "expansion-sheet-bottom@375-dark": [
-    "sheet: h 139 ≠ 136",
+    "sheet: h 143 ≠ 136",
+    "sheetClose: rendered but the baseline does not",
+    "sheetCloseIcon: rendered but the baseline does not",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
     "sheetBody: w 327 ≠ 325",
-    "gap sheet→sheetTitle: -107 ≠ -99",
-    "gap sheet→sheetHandle: -131 ≠ -119",
-    "gap sheetHandle→sheetTitle: 20 ≠ 16"
+    "gap sheet→sheetTitle: -117 ≠ -99",
+    "gap sheet→sheetHandle: -135 ≠ -119",
+    "gap sheetHandle→sheetTitle: 14 ≠ 16",
+    "gap sheetClose→sheet: -351 ≠ null",
+    "gap sheet→sheetClose: -127 ≠ null",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-sheet-top@375-dark": [
-    "sheet: h 135 ≠ 131",
+    "sheet: h 143 ≠ 131",
     "sheet: radii 0,0,16,16 ≠ 0,0,32,32",
+    "sheetClose: h 48 ≠ 40",
+    "sheetClose: w 48 ≠ 40",
+    "sheetClose: radius 24 ≠ 20",
+    "sheetCloseIcon: h 20 ≠ 16",
+    "sheetCloseIcon: w 20 ≠ 16",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
     "sheetBody: w 327 ≠ 325",
-    "gap sheet→sheetOverlay: -135 ≠ -131",
-    "gap sheet→sheetTitle: -113 ≠ -106",
-    "gap sheet→sheetClose: -119 ≠ -114",
-    "gap sheetTitle→sheetBody: 13 ≠ 15"
+    "gap sheet→sheetOverlay: -143 ≠ -131",
+    "gap sheet→sheetTitle: -117 ≠ -106",
+    "gap sheet→sheetClose: -127 ≠ -114",
+    "gap sheetTitle→sheetBody: 17 ≠ 15"
   ],
   "expansion-sheet-left@375-dark": [
     "sheet: radii 0,16,16,0 ≠ 0,32,32,0",
+    "sheetClose: h 48 ≠ 40",
+    "sheetClose: w 48 ≠ 40",
+    "sheetClose: radius 24 ≠ 20",
+    "sheetCloseIcon: h 20 ≠ 16",
+    "sheetCloseIcon: w 20 ≠ 16",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
     "sheetBody: w 327 ≠ 325",
+    "gap sheet→sheetTitle: -786 ≠ -779",
     "gap sheetClose→sheet: -351 ≠ -362",
-    "gap sheet→sheetClose: -786 ≠ -791"
+    "gap sheet→sheetClose: -796 ≠ -791",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-sheet-right@375-dark": [
     "sheet: radii 16,0,0,16 ≠ 32,0,0,32",
+    "sheetClose: h 48 ≠ 40",
+    "sheetClose: w 48 ≠ 40",
+    "sheetClose: radius 24 ≠ 20",
+    "sheetCloseIcon: h 20 ≠ 16",
+    "sheetCloseIcon: w 20 ≠ 16",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
     "sheetBody: w 327 ≠ 325",
+    "gap sheet→sheetTitle: -786 ≠ -779",
     "gap sheetClose→sheet: -351 ≠ -362",
-    "gap sheet→sheetClose: -786 ≠ -791"
+    "gap sheet→sheetClose: -796 ≠ -791",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-switch@375-dark": [
     "offLabel: font.lineHeight 24 ≠ 22",
@@ -487,10 +555,11 @@
   ],
   "extras@1440-light": [
     "title: font.lineHeight 32 ≠ 28",
+    "selectValue: color rgba(0, 0, 0, 0.85) ≠ rgba(0, 0, 0, 0.65)",
     "gap selectLabel→selectTrigger: 8 ≠ 4"
   ],
   "select-open@1440-light": [
-    "option: font.lineHeight 24 ≠ 22"
+    "option: font.weight 400 ≠ 500"
   ],
   "menu-open@1440-light": [
     "menuItem: font.weight 400 ≠ 500",
@@ -615,16 +684,22 @@
     "startInput: pad 16,16,16,16 ≠ 16,16,16,4",
     "suffixInput: h 56 ≠ 54",
     "suffixText: w 49 ≠ 43",
-    "buttonInput: h 56 ≠ 54"
+    "buttonInput: h 56 ≠ 54",
+    "endIcon: h 18 ≠ 16",
+    "endIcon: w 18 ≠ 16"
   ],
   "expansion-pagination@1440-light": [
     "previous: opacity 1 ≠ 0.5",
+    "previousIcon: h 20 ≠ 16",
+    "previousIcon: w 20 ≠ 16",
     "current: font.lineHeight 24 ≠ 22",
     "page: font.lineHeight 24 ≠ 22",
-    "ellipsis: h 24 ≠ 22",
+    "ellipsis: h 20 ≠ 22",
     "ellipsis: w 36 ≠ 15",
     "ellipsis: font.lineHeight 24 ≠ 22",
     "last: font.lineHeight 24 ≠ 22",
+    "nextIcon: h 20 ≠ 16",
+    "nextIcon: w 20 ≠ 16",
     "gap previous→current: 7 ≠ 4",
     "gap last→next: 7 ≠ 4"
   ],
@@ -635,50 +710,74 @@
     "gap uncheckedRing→disabledCheckedRing: 104 ≠ 102"
   ],
   "expansion-sheet-bottom@1440-light": [
-    "sheet: h 115 ≠ 90",
+    "sheet: h 119 ≠ 90",
     "sheet: w 600 ≠ 1440",
     "sheet: radii 16,16,16,16 ≠ 16,16,0,0",
+    "sheetClose: rendered but the baseline does not",
+    "sheetCloseIcon: rendered but the baseline does not",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 48 ≠ 22",
     "sheetBody: w 536 ≠ 1126",
     "gap sheetOverlay→sheet: -1020 ≠ -1440",
-    "gap sheet→sheetOverlay: -507 ≠ -900",
-    "gap sheet→sheetTitle: -83 ≠ -54",
+    "gap sheet→sheetOverlay: -509 ≠ -900",
+    "gap sheet→sheetTitle: -93 ≠ -54",
     "gap sheetBody→sheet: -568 ≠ -1283",
-    "gap sheet→sheetHandle: -107 ≠ -74",
-    "gap sheetHandle→sheetTitle: 20 ≠ 16"
+    "gap sheet→sheetHandle: -111 ≠ -74",
+    "gap sheetHandle→sheetTitle: 14 ≠ 16",
+    "gap sheetClose→sheet: -568 ≠ null",
+    "gap sheet→sheetClose: -103 ≠ null",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-sheet-top@1440-light": [
-    "sheet: h 87 ≠ 85",
+    "sheet: h 95 ≠ 85",
     "sheet: radii 0,0,16,16 ≠ 0,0,32,32",
+    "sheetClose: h 48 ≠ 40",
+    "sheetClose: w 48 ≠ 40",
+    "sheetClose: radius 24 ≠ 20",
+    "sheetCloseIcon: h 20 ≠ 16",
+    "sheetCloseIcon: w 20 ≠ 16",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 24 ≠ 22",
-    "gap sheet→sheetOverlay: -87 ≠ -85",
-    "gap sheet→sheetTitle: -65 ≠ -61",
-    "gap sheet→sheetClose: -71 ≠ -69",
-    "gap sheetTitle→sheetBody: 13 ≠ 15"
+    "gap sheet→sheetOverlay: -95 ≠ -85",
+    "gap sheet→sheetTitle: -69 ≠ -61",
+    "gap sheet→sheetClose: -79 ≠ -69",
+    "gap sheetTitle→sheetBody: 17 ≠ 15"
   ],
   "expansion-sheet-left@1440-light": [
     "sheet: radii 0,16,16,0 ≠ 0,32,32,0",
+    "sheetClose: h 48 ≠ 40",
+    "sheetClose: w 48 ≠ 40",
+    "sheetClose: radius 24 ≠ 20",
+    "sheetCloseIcon: h 20 ≠ 16",
+    "sheetCloseIcon: w 20 ≠ 16",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
+    "gap sheet→sheetTitle: -874 ≠ -868",
     "gap sheetClose→sheet: -368 ≠ -380",
-    "gap sheet→sheetClose: -874 ≠ -880"
+    "gap sheet→sheetClose: -884 ≠ -880",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-sheet-right@1440-light": [
     "sheet: radii 16,0,0,16 ≠ 32,0,0,32",
+    "sheetClose: h 48 ≠ 40",
+    "sheetClose: w 48 ≠ 40",
+    "sheetClose: radius 24 ≠ 20",
+    "sheetCloseIcon: h 20 ≠ 16",
+    "sheetCloseIcon: w 20 ≠ 16",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
+    "gap sheet→sheetTitle: -874 ≠ -868",
     "gap sheetClose→sheet: -368 ≠ -380",
-    "gap sheet→sheetClose: -874 ≠ -880"
+    "gap sheet→sheetClose: -884 ≠ -880",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-switch@1440-light": [
     "offLabel: font.lineHeight 24 ≠ 22",
@@ -730,10 +829,11 @@
   ],
   "extras@1440-dark": [
     "title: font.lineHeight 32 ≠ 28",
+    "selectValue: color rgb(255, 255, 255) ≠ rgba(255, 255, 255, 0.65)",
     "gap selectLabel→selectTrigger: 8 ≠ 4"
   ],
   "select-open@1440-dark": [
-    "option: font.lineHeight 24 ≠ 22"
+    "option: font.weight 400 ≠ 500"
   ],
   "menu-open@1440-dark": [
     "menuItem: font.weight 400 ≠ 500",
@@ -858,16 +958,22 @@
     "startInput: pad 16,16,16,16 ≠ 16,16,16,4",
     "suffixInput: h 56 ≠ 54",
     "suffixText: w 49 ≠ 43",
-    "buttonInput: h 56 ≠ 54"
+    "buttonInput: h 56 ≠ 54",
+    "endIcon: h 18 ≠ 16",
+    "endIcon: w 18 ≠ 16"
   ],
   "expansion-pagination@1440-dark": [
     "previous: opacity 1 ≠ 0.5",
+    "previousIcon: h 20 ≠ 16",
+    "previousIcon: w 20 ≠ 16",
     "current: font.lineHeight 24 ≠ 22",
     "page: font.lineHeight 24 ≠ 22",
-    "ellipsis: h 24 ≠ 22",
+    "ellipsis: h 20 ≠ 22",
     "ellipsis: w 36 ≠ 15",
     "ellipsis: font.lineHeight 24 ≠ 22",
     "last: font.lineHeight 24 ≠ 22",
+    "nextIcon: h 20 ≠ 16",
+    "nextIcon: w 20 ≠ 16",
     "gap previous→current: 7 ≠ 4",
     "gap last→next: 7 ≠ 4"
   ],
@@ -878,49 +984,76 @@
     "gap uncheckedRing→disabledCheckedRing: 104 ≠ 102"
   ],
   "expansion-sheet-bottom@1440-dark": [
-    "sheet: h 115 ≠ 92",
+    "sheet: h 119 ≠ 92",
     "sheet: w 600 ≠ 1440",
     "sheet: radii 16,16,16,16 ≠ 16,16,0,0",
+    "sheetClose: rendered but the baseline does not",
+    "sheetCloseIcon: rendered but the baseline does not",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 48 ≠ 22",
     "sheetBody: w 536 ≠ 1126",
     "gap sheetOverlay→sheet: -1020 ≠ -1440",
-    "gap sheet→sheetOverlay: -507 ≠ -900",
-    "gap sheet→sheetTitle: -83 ≠ -55",
+    "gap sheet→sheetOverlay: -509 ≠ -900",
+    "gap sheet→sheetTitle: -93 ≠ -55",
     "gap sheetBody→sheet: -568 ≠ -1283",
-    "gap sheet→sheetHandle: -107 ≠ -75",
-    "gap sheetHandle→sheetTitle: 20 ≠ 16"
+    "gap sheet→sheetHandle: -111 ≠ -75",
+    "gap sheetHandle→sheetTitle: 14 ≠ 16",
+    "gap sheetClose→sheet: -568 ≠ null",
+    "gap sheet→sheetClose: -103 ≠ null",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-sheet-top@1440-dark": [
+    "sheet: h 95 ≠ 87",
     "sheet: radii 0,0,16,16 ≠ 0,0,32,32",
+    "sheetClose: h 48 ≠ 40",
+    "sheetClose: w 48 ≠ 40",
+    "sheetClose: radius 24 ≠ 20",
+    "sheetCloseIcon: h 20 ≠ 16",
+    "sheetCloseIcon: w 20 ≠ 16",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 24 ≠ 22",
-    "gap sheet→sheetTitle: -65 ≠ -62",
-    "gap sheetTitle→sheetBody: 13 ≠ 15"
+    "gap sheet→sheetOverlay: -95 ≠ -87",
+    "gap sheet→sheetTitle: -69 ≠ -62",
+    "gap sheet→sheetClose: -79 ≠ -70",
+    "gap sheetTitle→sheetBody: 17 ≠ 15"
   ],
   "expansion-sheet-left@1440-dark": [
     "sheet: radii 0,16,16,0 ≠ 0,32,32,0",
+    "sheetClose: h 48 ≠ 40",
+    "sheetClose: w 48 ≠ 40",
+    "sheetClose: radius 24 ≠ 20",
+    "sheetCloseIcon: h 20 ≠ 16",
+    "sheetCloseIcon: w 20 ≠ 16",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
     "sheetBody: w 336 ≠ 334",
+    "gap sheet→sheetTitle: -874 ≠ -867",
     "gap sheetClose→sheet: -368 ≠ -379",
-    "gap sheet→sheetClose: -874 ≠ -879"
+    "gap sheet→sheetClose: -884 ≠ -879",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-sheet-right@1440-dark": [
     "sheet: radii 16,0,0,16 ≠ 32,0,0,32",
+    "sheetClose: h 48 ≠ 40",
+    "sheetClose: w 48 ≠ 40",
+    "sheetClose: radius 24 ≠ 20",
+    "sheetCloseIcon: h 20 ≠ 16",
+    "sheetCloseIcon: w 20 ≠ 16",
     "sheetTitle: font.lineHeight 28 ≠ 25",
     "sheetTitle: h 28 ≠ 25",
     "sheetBody: font.lineHeight 24 ≠ 22",
     "sheetBody: h 72 ≠ 66",
     "sheetBody: w 336 ≠ 334",
+    "gap sheet→sheetTitle: -874 ≠ -867",
     "gap sheetClose→sheet: -368 ≠ -379",
-    "gap sheet→sheetClose: -874 ≠ -879"
+    "gap sheet→sheetClose: -884 ≠ -879",
+    "gap sheetTitle→sheetBody: 17 ≠ 7"
   ],
   "expansion-switch@1440-dark": [
     "offLabel: font.lineHeight 24 ≠ 22",

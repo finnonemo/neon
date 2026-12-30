@@ -17,9 +17,9 @@ const tagVariants = cva("inline-flex w-fit shrink-0 items-center whitespace-nowr
       negative: "bg-tag-negative-wash text-tag-negative",
     },
     size: {
-      sm: "min-h-6 gap-1 rounded-sm px-1.5 py-0.5 text-legal [&>svg]:size-3.5",
-      md: "min-h-8 gap-2 rounded-md px-2 py-1 text-label2 [&>svg]:size-4",
-      lg: "min-h-10 gap-3 rounded-md p-2 text-body [&>svg]:size-4",
+      sm: "min-h-6 gap-1 rounded-sm px-1.5 py-0.5 text-legal [&>svg]:size-4",
+      md: "min-h-8 gap-2 rounded-md px-2 py-1 text-label2 [&>svg]:size-4.5",
+      lg: "min-h-10 gap-3 rounded-md p-2 text-body [&>svg]:size-5",
     },
   },
   defaultVariants: { variant: "neutral", size: "sm" },

@@ -5,7 +5,8 @@ import { cn } from "@/lib/utils"
 
 // Core's Tabs (core/components/tabs.md), Style=Underline with tabs as wide as their labels: the
 // bar fills its container over a 1px Track in Border/border-subtle, and the tabs touch. A tab is
-// at least 48px each way, padded 12 and 16, its label Subheadline in Text/text-secondary. The
+// at least 48px each way, padded 12 and 16, its label Subheadline in Text/text-secondary. When
+// they don't fit, the row scrolls sideways over the Track, which stays put. The
 // selected tab's label is Text/text-primary over a 2px Line in Border/border-strong, which draws
 // over the Track. Active fills the tab Layer/layer-active-01, Disabled takes Text/text-disabled
 // with no opacity, and a disabled selected tab's Line is Border/border-disabled. Keyboard focus is
@@ -19,8 +20,8 @@ function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive
 
 function TabsList({ className, children, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
   return (
-    <TabsPrimitive.List data-slot="tabs-list" className={cn("relative flex w-full items-center", className)} {...props}>
-      <span aria-hidden data-slot="tabs-track" className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-border" />
+    <TabsPrimitive.List data-slot="tabs-list" className={cn("relative flex w-full items-center overflow-x-auto overflow-y-hidden [scrollbar-width:none]", className)} {...props}>
+      <span aria-hidden data-slot="tabs-track" className="pointer-events-none sticky left-0 -mr-[100%] h-px w-full shrink-0 self-end bg-border" />
       {children}
     </TabsPrimitive.List>
   )
@@ -31,10 +32,10 @@ function TabsTrigger({ className, children, ...props }: React.ComponentProps<typ
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "group/tabs-trigger relative inline-flex min-h-12 min-w-12 items-center justify-center gap-2 px-4 py-3 text-label2 whitespace-nowrap text-muted-foreground inset-ring-2 inset-ring-transparent transition-[color,background-color,box-shadow] outline-none",
+        "group/tabs-trigger relative inline-flex min-h-12 min-w-12 shrink-0 items-center justify-center gap-2 px-4 py-3 text-label2 whitespace-nowrap text-muted-foreground inset-ring-2 inset-ring-transparent transition-[color,background-color,box-shadow] outline-none",
         "focus-visible:inset-ring-ring active:bg-layer-active data-[state=active]:text-foreground",
         "disabled:pointer-events-none disabled:text-disabled-foreground disabled:data-[state=active]:text-disabled-foreground",
-        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5",
         className
       )}
       {...props}

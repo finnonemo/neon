@@ -9,10 +9,13 @@ import { cn } from "@/lib/utils"
 // ADR 0009) where it can: Layer/layer-01 with 16px corners over the Miscellaneous/overlay scrim, a
 // Headline title and Body text in Text/text-primary. An Alert is a 300px card for one question;
 // a dialog holds more, so its size is Neon's: full screen below 768px, from there 612px wide.
-// The header, which centers the title beside a close button (grey, as on Core's sheet), and the footer, which stacks its
+// The header, which centers the title beside a close button (grey and 48px, as on
+// Core's sheet), and the footer, which stacks its
 // buttons full width on phones (the last one on top) and lines them up at the right from 768px,
 // are Neon's too. Radix hides the rest of the page and returns focus on close. The snapshot has
 // no Elevation token, so the shadow is Neon's.
+// The dialog opens in Core's 240ms, fading and scaling up from 0.96, and leaves in 150ms the same way; under
+// reduced motion it only fades.
 function Dialog(props: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
@@ -30,7 +33,7 @@ function DialogOverlay({ className, ...props }: React.ComponentProps<typeof Dial
     <DialogPrimitive.Overlay
       data-slot="dialog-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-overlay data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
+        "fixed inset-0 z-50 bg-overlay data-[state=open]:animate-in data-[state=open]:animation-duration-700 data-[state=open]:ease-[cubic-bezier(0,0,0.38,0.9)] data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:animation-duration-150 data-[state=closed]:ease-[cubic-bezier(0.2,0,1,0.9)] data-[state=closed]:fade-out-0",
         className
       )}
       {...props}
@@ -47,7 +50,8 @@ function DialogContent({ className, children, ...props }: React.ComponentProps<t
         className={cn(
           "fixed inset-0 z-50 flex flex-col bg-popover text-popover-foreground shadow-[0_8px_24px_rgba(0,0,0,0.12)] outline-none",
           "md:inset-auto md:top-1/2 md:left-1/2 md:max-h-[calc(100svh-4rem)] md:w-[612px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-xl",
-          "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+          "data-[state=open]:animate-in data-[state=open]:animation-duration-240 data-[state=open]:ease-[cubic-bezier(0,0,0.38,0.9)] data-[state=open]:fade-in-0 data-[state=open]:zoom-in-96 data-[state=closed]:animate-out data-[state=closed]:animation-duration-150 data-[state=closed]:ease-[cubic-bezier(0.2,0,1,0.9)] data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-96",
+          "motion-reduce:data-[state=open]:animation-duration-110 motion-reduce:data-[state=open]:zoom-in-100 motion-reduce:data-[state=closed]:animation-duration-110 motion-reduce:data-[state=closed]:zoom-out-100",
           className
         )}
         {...props}
@@ -67,12 +71,12 @@ function DialogHeader({
   return (
     <div
       data-slot="dialog-header"
-      className={cn("grid grid-cols-[2.5rem_1fr_2.5rem] items-center gap-4 border-b border-border px-6 py-4", className)}
+      className={cn("grid grid-cols-[3rem_1fr_3rem] items-center gap-4 border-b border-border px-6 py-3", className)}
       {...props}
     >
       <div className="col-start-2 flex flex-col gap-1 text-center">{children}</div>
       <DialogPrimitive.Close asChild>
-        <Button variant="secondary" size="icon" aria-label={closeLabel}>
+        <Button variant="secondary" size="icon" aria-label={closeLabel} className="size-12">
           <XIcon />
         </Button>
       </DialogPrimitive.Close>
