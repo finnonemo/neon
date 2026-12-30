@@ -98,8 +98,14 @@ export function detect({ run = defaultRun, ...where } = {}) {
   if (run('codex', ['--version']).ok) {
     const rows = args => run('codex', args).output.split('\n').map(line => line.trim().split(/\s+/)[0]);
     const json = (args) => { try { return JSON.parse(run('codex', args).output); } catch { return {}; } };
-    const marketplace = json(['plugin', 'marketplace', 'list', '--json']).marketplaces?.find(entry => entry.name === MARKETPLACE);
-    // Named by its marketplace, since Codex lists no plugin at all while any other marketplace fails to load.
+    // Codex lists no marketplace at all while any one of them fails to load. Asked for this one's plugins, installed or
+    // not, it still answers, and each names where its marketplace came from.
+    const throughPlugins = () => {
+      const { installed = [], available = [] } = json(['plugin', 'list', '--json', '--available', '--marketplace', MARKETPLACE]);
+      return [...installed, ...available].find(entry => entry.marketplaceName === MARKETPLACE);
+    };
+    const marketplace = json(['plugin', 'marketplace', 'list', '--json']).marketplaces?.find(entry => entry.name === MARKETPLACE) ?? throughPlugins();
+    // Named by its marketplace for the same reason.
     const plugin = json(['plugin', 'list', '--json', '--marketplace', MARKETPLACE]).installed?.find(entry => entry.pluginId === PLUGIN);
     found.codex = {
       marketplace: Boolean(marketplace),
