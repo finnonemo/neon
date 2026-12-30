@@ -952,11 +952,12 @@ test('a selection menu marks its checked rows, announces them, and keeps an unma
 });
 
 // Core's Motion: a small surface arrives in 240ms from 0.96 and leaves in 150, a scrim dims in over 700, and
-// under reduced motion nothing scales. Read from each open surface's own animation.
+// under reduced motion nothing scales. Read from each open surface's style, which a slow machine can't miss as
+// it can a 110ms animation.
 test('overlays open with Core\'s motion, and only fade under reduced motion', async ({ page }) => {
   const entrance = (selector) => page.locator(selector).evaluate((el) => {
-    const [animation] = el.getAnimations();
-    return { duration: animation?.effect.getTiming().duration, scale: Number(getComputedStyle(el).getPropertyValue('--tw-enter-scale').match(/[\d.]+/)[0]) };
+    const { animationName, animationDuration } = getComputedStyle(el);
+    return { duration: animationName === 'enter' ? Math.round(parseFloat(animationDuration) * 1000) : undefined, scale: Number(getComputedStyle(el).getPropertyValue('--tw-enter-scale').match(/[\d.]+/)[0]) };
   });
   const scale = (text) => (text > 1 ? text / 100 : text);
   for (const reducedMotion of ['no-preference', 'reduce']) {

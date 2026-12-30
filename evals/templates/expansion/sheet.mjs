@@ -165,22 +165,24 @@ export function a11y({ test, expect, gotoExpansion, focusColor }) {
   });
 
   test('under reduced motion a sheet fades in without sliding', async ({ page }) => {
+    // Read as the animation starts: 110ms can be over before the test gets to look.
+    await page.addInitScript(() => addEventListener('animationstart', ({ target: el }) => {
+      if (!el.matches('[data-slot=sheet-content][data-state=open]')) return;
+      const [animation] = el.getAnimations();
+      animation.pause();
+      animation.currentTime = 0;
+      const { m41, m42 } = new DOMMatrix(getComputedStyle(el).transform);
+      window.sheetEntrance = { duration: animation.effect.getTiming().duration, from: Math.round(Math.abs(m41) + Math.abs(m42)) > 0 };
+      animation.finish();
+    }, true));
     for (const reducedMotion of ['no-preference', 'reduce']) {
       await page.emulateMedia({ reducedMotion });
       await gotoExpansion(page);
       for (const pin of sides) {
         const sheet = await open(page, pin);
-        const { duration, from } = await sheet.evaluate((el) => {
-          const [animation] = el.getAnimations();
-          animation.pause();
-          animation.currentTime = 0;
-          const box = el.getBoundingClientRect();
-          const { m41, m42 } = new DOMMatrix(getComputedStyle(el).transform);
-          const read = { duration: animation.effect.getTiming().duration, from: Math.round(Math.abs(m41) + Math.abs(m42)) > 0 && box.width > 0 };
-          animation.finish();
-          return read;
-        });
-        expect({ duration, from }, `${pin} ${reducedMotion}`).toEqual(reducedMotion === 'reduce' ? { duration: 110, from: false } : { duration: 400, from: true });
+        const read = await (await page.waitForFunction(() => window.sheetEntrance)).jsonValue();
+        await page.evaluate(() => { window.sheetEntrance = undefined; });
+        expect(read, `${pin} ${reducedMotion}`).toEqual(reducedMotion === 'reduce' ? { duration: 110, from: false } : { duration: 400, from: true });
         await page.keyboard.press('Escape');
         await expect(sheet).toBeHidden();
       }
