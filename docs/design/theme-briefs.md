@@ -86,7 +86,7 @@ It rewrites the scripted parts of every brief in `registry/theme-briefs` (or `--
 
 A preset drawn from a public page may record it in `source`: an https URL with no fragment, the date measured, what was kept and whether robots.txt disallowed the page. A Refero Styles page is never a source. The source is provenance only: it is never a drafting input, and no name from it may appear in a brief.
 
-A **picks file** is named after its theme and brief name: theme `club` with brief name `Run` gives `club-run.json`. Its `blockColourway` is one of Block's nine primary Colourways, the only ones its generator draws: a Navy, Light Grey or White ground with blocks in one other of Navy, Light Grey, White and Yellow. Both colors must be the theme's at full strength (its canvas, its text or a family's 100 step).
+A **picks file** is named after its theme and brief name: theme `club` with brief name `Run` gives `club-run.json`. Its `blockColourway` is one of the nine primary Colourways Block draws with both colors at full strength, which leaves out its tone-on-tone ones: a Navy, Light Grey or White ground with blocks in one other of Navy, Light Grey, White and Yellow. Both colors must be the theme's at full strength (its canvas, its text or a family's 100 step).
 
 When any chosen preset has a source outside finnomena.com, the picks file needs a `review` record in the [example library](example-library.md) shape. It holds `status`, `source_revision`, `reviewer`, `reviewed_on` and `approved_properties`. Its status must be past `illustrative`, with the reviewer and date filled in, and a `partially-reviewed` record lists its approved properties. A source URL the tool cannot read counts as third-party. A picks file with no such source carries no review record.
 
