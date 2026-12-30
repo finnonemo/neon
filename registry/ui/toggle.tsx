@@ -11,13 +11,13 @@ import { cn } from "@/lib/utils"
 // the same at 17/24. The gap to an icon is 4, 8 and 12px. Radix sets data-state=on|off;
 // radix-nova's aria-pressed: classes miss a toggle-group's single mode, which sets aria-checked.
 const toggleVariants = cva(
-  "inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-[color,background-color,outline-color,box-shadow]",
+  "relative inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-[color,background-color,outline-color]",
   {
     variants: {
       size: {
-        sm: "h-6 gap-1 rounded-sm px-1.5 py-0.5 text-legal [&_svg:not([class*='size-'])]:size-4",
-        default: "h-8 gap-2 rounded-md px-2 py-1.5 text-label2 [&_svg:not([class*='size-'])]:size-4.5",
-        lg: "h-10 gap-3 rounded-md px-2 py-2.5 text-body [&_svg:not([class*='size-'])]:size-5",
+        sm: "h-6 gap-1 rounded-sm focus-visible:after:rounded-md px-1.5 py-0.5 text-legal [&_svg:not([class*='size-'])]:size-4",
+        default: "h-8 gap-2 rounded-md focus-visible:after:rounded-lg px-2 py-1.5 text-label2 [&_svg:not([class*='size-'])]:size-4.5",
+        lg: "h-10 gap-3 rounded-md focus-visible:after:rounded-lg px-2 py-2.5 text-body [&_svg:not([class*='size-'])]:size-5",
       },
     },
     defaultVariants: {
@@ -28,11 +28,14 @@ const toggleVariants = cva(
 
 // The tag's fill and ink with a ring inside it: 1px in the tag's border, and 2px in its ink when
 // pressed, the one thing that tells pressed from not. Hover darkens the fill. Disabled takes
-// Core's disabled tokens with no opacity, and its ring is its fill's color. Core's Selection tag
-// has no Focus state: keyboard focus draws Focus/focus 2px wide round the tag, outside the ring,
-// so a focused toggle still shows whether it is pressed.
+// Core's disabled tokens with no opacity, and its ring is its fill's color. Keyboard focus keeps
+// the tag's look and adds Core's Focus ring, Focus/focus 2px wide, its outer edge 4px out from
+// the tag and its corners the tag's plus 4px (each size's focus-visible:after:rounded-*). The outline is
+// already the ring inside, so a pseudo-element draws it: a focused toggle still shows whether it
+// is pressed. Every class of it is focus-visible:after:*, since one after: class alone would
+// create the pseudo-element at rest, and its gap would widen the tag.
 const toggleStates =
-  "bg-selection-tag text-selection-tag-foreground outline-1 -outline-offset-1 outline-selection-tag-border hover:bg-selection-tag-hover data-[state=on]:outline-2 data-[state=on]:-outline-offset-2 data-[state=on]:outline-selection-tag-foreground focus-visible:z-10 focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:bg-selection-tag-disabled disabled:text-disabled-foreground disabled:outline-selection-tag-disabled data-[state=on]:disabled:outline-selection-tag-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0"
+  "bg-selection-tag text-selection-tag-foreground outline-1 -outline-offset-1 outline-selection-tag-border hover:bg-selection-tag-hover data-[state=on]:outline-2 data-[state=on]:-outline-offset-2 data-[state=on]:outline-selection-tag-foreground focus-visible:z-10 focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:-inset-1 focus-visible:after:border-2 focus-visible:after:border-ring disabled:pointer-events-none disabled:bg-selection-tag-disabled disabled:text-disabled-foreground disabled:outline-selection-tag-disabled data-[state=on]:disabled:outline-selection-tag-disabled [&_svg]:pointer-events-none [&_svg]:shrink-0"
 
 function Toggle({
   className,

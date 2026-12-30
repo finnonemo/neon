@@ -72,6 +72,27 @@ export function a11y({ test, expect, gotoExpansion, keyboardFocus, focusColor })
     await expect(requester).not.toHaveAttribute('aria-invalid', 'true');
   });
 
+  test('a checkbox or a radio stays on the first line of a label that wraps', async ({ page }) => {
+    await gotoExpansion(page);
+    await page.evaluate(() => document.fonts.ready);
+    const choices = await page.locator('[data-measure=field-choices] [data-slot=field]').evaluateAll((fields) => fields.map((field) => {
+      const control = field.querySelector('[role=checkbox], [role=radio]').getBoundingClientRect();
+      const label = field.querySelector('[data-slot=field-label]');
+      const text = label.getBoundingClientRect();
+      const line = parseFloat(getComputedStyle(label).lineHeight);
+      return {
+        lines: Math.round(text.height / line),
+        off: Math.abs((control.top + control.height / 2) - (text.top + line / 2)),
+        inside: text.right <= field.getBoundingClientRect().right + 0.5 && label.scrollWidth <= label.clientWidth,
+      };
+    }));
+    expect(choices.map(({ lines }) => lines > 1)).toEqual([true, true, false]);
+    for (const { off, inside } of choices) {
+      expect(off).toBeLessThanOrEqual(1);
+      expect(inside).toBe(true);
+    }
+  });
+
   test('long Thai helper text wraps inside the field without overflow', async ({ page }) => {
     for (const width of [375, 1440]) {
       await page.setViewportSize({ width, height: 900 });
